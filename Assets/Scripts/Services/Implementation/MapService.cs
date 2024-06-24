@@ -12,24 +12,14 @@ namespace Tonarchy.MiniGame.Services.Implementation
 		public List<HexagonDTO> Hexagons => _hexagons;
 		private List<HexagonDTO> _hexagons;
 		private readonly int[,] _map = {
-			{0, 0, 0, 0, 1, 0, 0, 0},
-			{0, 0, 0, 1, 0, 1, 0, 0},
-			{0, 0, 1, 0, 2, 0, 1, 0},
-			{0, 1, 0, 2, 0, 2, 0, 0},
-			{0, 0, 2, 0, 2, 0, 1, 0},
-			{0, 1, 0, 1, 0, 2, 0, 0},
-			{0, 0, 2, 0, 5, 0, 1, 0},
-			{0, 1, 0, 3, 0, 1, 0, 0},
-			{1, 0, 3, 0, 5, 0, 1, 0},
-			{0, 3, 0, 5, 0, 1, 0, 1},
-			{1, 0, 3, 0, 5, 0, 4, 0},
-			{0, 5, 0, 3, 0, 4, 0, 1},
-			{1, 0, 3, 0, 4, 0, 4, 0},
-			{0, 1, 0, 4, 0, 4, 0, 1},
-			{0, 0, 1, 0, 5, 0, 4, 0},
-			{0, 0, 0, 4, 0, 1, 0, 1},
-			{0, 0, 1, 0, 1, 0, 1, 0},
-			{0, 0, 0, 1, 0, 0, 0, 0}
+			{0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0},
+			{0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0},
+			{2, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0},
+			{0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0},
+			{2, 0, 0, 0, 2, 0, 2, 0, 3, 0, 0},
+			{0, 2, 0, 2, 0, 2, 0, 3, 0, 0, 0},
+			{0, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3},
+			{0, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0}
 		};
 
 		public MapService()
@@ -42,12 +32,13 @@ namespace Tonarchy.MiniGame.Services.Implementation
 			return UniTask.CompletedTask;
 		}
 
+		// TODO Remove it when hexagons will come from backend
 		private List<HexagonDTO> MapToHexos(int[,] map)
 		{
 			var hexos = new List<HexagonDTO>();
-			for (byte i = 0; i < 18; i++)
+			for (byte i = 0; i < 8; i++)
 			{
-				for (byte j = 0; j < 8; j++)
+				for (byte j = 0; j < 11; j++)
 				{
 					var value = map[i, j];
 					if (value > 0)
