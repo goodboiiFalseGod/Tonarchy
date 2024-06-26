@@ -2,7 +2,6 @@ using System;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Systems;
-using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.ECS
@@ -16,7 +15,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 		public EcsStartup(MapInitializationSystem mapInitializationSystem)
 		{
 			_mapInitializationSystem = mapInitializationSystem;
-			Debug.Log(_mapInitializationSystem);
 		}
 
 		public void Initialize()

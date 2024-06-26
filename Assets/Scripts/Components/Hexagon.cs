@@ -1,9 +1,10 @@
+using Tonarchy.MiniGame.Views;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
 	public struct Hexagon
 	{
-		public Vector2Int Position;
+		public HexagonView View { get; set; }
 	}
 }

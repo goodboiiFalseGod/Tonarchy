@@ -179,7 +179,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89715ad69b973a14899afa2c6730b30b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _scriptableObjectInstallers: []
+  _scriptableObjectInstallers:
+  - {fileID: 11400000, guid: 4a853069fde3343d587b086ffdd4fec6, type: 2}
   _monoInstallers:
   - {fileID: 106158817}
   _installerPrefabs: []
@@ -577,7 +578,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d19a2196f4f5448f9fdf92af47ef786e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _flatLandHex: {fileID: 6647946295473242410, guid: 9f516ca0500674c29bdb6d92e8da65e3, type: 3}
+  _flatLandHex: {fileID: 6647946295473242410, guid: c85903a600e4a4cb1a70de5dbcb37cd1, type: 3}
   _map: {fileID: 1690713760}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
