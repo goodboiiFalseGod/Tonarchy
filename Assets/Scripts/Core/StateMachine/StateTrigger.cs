@@ -2,6 +2,8 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 {
 	public enum StateTrigger
 	{
-		Main
+		Main,
+		Loading,
+		HexagonData,
 	}
 }

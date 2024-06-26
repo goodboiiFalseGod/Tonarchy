@@ -1,7 +1,11 @@
+using System.Collections.Generic;
+using System.Linq;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Services.Infrastructure;
+using Tonarchy.MiniGame.Utils;
 using Tonarchy.MiniGame.Views;
 using UnityEngine;
 
@@ -11,16 +15,19 @@ namespace Tonarchy.MiniGame.Systems
 	{
 		private readonly IMapService _mapService;
 		private readonly MapView _mapView;
-		private EcsWorldInject _ecsWorld = default;
+		private readonly List<BiomeAssets> _biomeAssets;
+		private readonly EcsWorldInject _ecsWorld = default;
 		private readonly EcsPoolInject<Hexagon> _hexPool = default;
 
 		public MapInitializationSystem(
 			IMapService mapService,
-			MapView mapView
+			MapView mapView,
+			BiomeAssetsSO biomeAssets
 			)
 		{
 			_mapService = mapService;
 			_mapView = mapView;
+			_biomeAssets = biomeAssets.biomes.ToList();
 		}
 		
 		public void Init(IEcsSystems systems)
@@ -34,8 +41,12 @@ namespace Tonarchy.MiniGame.Systems
 			{
 				var hexEntity = _ecsWorld.Value.NewEntity();
 				ref var hex = ref _hexPool.Value.Add(hexEntity);
-				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1] * -1);
-				_mapView.InstantiateHexagon(new Vector2((float)(hexagon.Coordinates[0] * 0.9), (float)(hexagon.Coordinates[1] * -1.65)));
+				var hexView = _mapView.InstantiateHexagon(new Vector2((float)(hexagon.Coordinates[0] * 0.96), (float)(hexagon.Coordinates[1] * -1.71)));
+				var biome = MapUtils.FindBiomeByType(hexagon.Type, _biomeAssets);
+				var hexagonViewScript = hexView.GetComponent<HexagonView>();
+				hexagonViewScript.SetBackground(biome.GroundAssets[0]);
+				hex.View = hexagonViewScript;
+				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 			}
 		}
 	}

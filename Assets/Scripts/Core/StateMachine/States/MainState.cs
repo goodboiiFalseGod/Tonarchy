@@ -1,4 +1,7 @@
+using Tonarchy.MiniGame.Core.ECS;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
+using UnityEngine;
+using Zenject;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States
 {
@@ -10,10 +13,12 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 
 		public void OnStateEntered()
 		{
+			
 		}
 
 		public void OnStateExit()
 		{
+			
 		}
 	}
 }

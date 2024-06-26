@@ -31,14 +31,17 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
 
-                if (hex.Position.y * 1.65f < mapBounds.minY)
-                    mapBounds.minY = hex.Position.y * 1.65f;
-                if(hex.Position.y * 1.65f > mapBounds.maxY)
-                    mapBounds.maxY = hex.Position.y * 1.65f;
-                if(hex.Position.x * 0.9f < mapBounds.minX)
-                    mapBounds.minX  = hex.Position.x * 0.9f;
-                if(hex.Position.x * 0.9f > mapBounds.maxX)
-                    mapBounds.maxX = hex.Position.x * 0.9f;
+                const float xMultiplier = 0.96f;
+                const float yMultiplier = -1.71f;
+                
+                if (hex.Position.y * yMultiplier < mapBounds.minY)
+                    mapBounds.minY = hex.Position.y * yMultiplier;
+                if(hex.Position.y * yMultiplier > mapBounds.maxY)
+                    mapBounds.maxY = hex.Position.y * yMultiplier;
+                if(hex.Position.x * xMultiplier < mapBounds.minX)
+                    mapBounds.minX  = hex.Position.x * xMultiplier;
+                if(hex.Position.x * xMultiplier > mapBounds.maxX)
+                    mapBounds.maxX = hex.Position.x * xMultiplier;
             }
 
             Debug.Log($"mapBounds.minX: {mapBounds.minX}");

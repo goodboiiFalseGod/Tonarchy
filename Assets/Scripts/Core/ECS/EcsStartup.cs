@@ -2,7 +2,6 @@ using System;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Systems;
-using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.ECS
@@ -34,7 +33,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_cameraInitiateSystem = cameraInitiateSystem;
             _pinchDragDifferenceSystem = pinchDragDifferenceSystem;
 			_mapBoundsInitializeSystem = mapBoundsInitializeSystem;
-			Debug.Log(_mapInitializationSystem);
 		}
 
 		public void Initialize()
