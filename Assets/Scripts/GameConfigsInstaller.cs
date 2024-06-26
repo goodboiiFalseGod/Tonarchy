@@ -8,8 +8,11 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
 {
     [SerializeField]
     private BiomeAssetsSO _biomeAssets;
+    [SerializeField]
+    private MapConfig _mapConfig;
     public override void InstallBindings()
     {
         Container.BindInstances(_biomeAssets);
+        Container.BindInstances(_mapConfig);
     }
 }

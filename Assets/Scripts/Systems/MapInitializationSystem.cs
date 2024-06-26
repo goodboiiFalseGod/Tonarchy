@@ -15,6 +15,7 @@ namespace Tonarchy.MiniGame.Systems
 	{
 		private readonly IMapService _mapService;
 		private readonly MapView _mapView;
+		private readonly MapConfig _mapConfig;
 		private readonly List<BiomeAssets> _biomeAssets;
 		private readonly EcsWorldInject _ecsWorld = default;
 		private readonly EcsPoolInject<Hexagon> _hexPool = default;
@@ -22,12 +23,14 @@ namespace Tonarchy.MiniGame.Systems
 		public MapInitializationSystem(
 			IMapService mapService,
 			MapView mapView,
-			BiomeAssetsSO biomeAssets
+			BiomeAssetsSO biomeAssets,
+			MapConfig mapConfig
 			)
 		{
 			_mapService = mapService;
 			_mapView = mapView;
 			_biomeAssets = biomeAssets.biomes.ToList();
+			_mapConfig = mapConfig;
 		}
 		
 		public void Init(IEcsSystems systems)
@@ -41,7 +44,8 @@ namespace Tonarchy.MiniGame.Systems
 			{
 				var hexEntity = _ecsWorld.Value.NewEntity();
 				ref var hex = ref _hexPool.Value.Add(hexEntity);
-				var hexView = _mapView.InstantiateHexagon(new Vector2((float)(hexagon.Coordinates[0] * 0.96), (float)(hexagon.Coordinates[1] * -1.71)));
+				var hexPosition = new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
+				var hexView = _mapView.InstantiateHexagon(hexPosition);
 				var biome = MapUtils.FindBiomeByType(hexagon.Type, _biomeAssets);
 				var hexagonViewScript = hexView.GetComponent<HexagonView>();
 				hexagonViewScript.SetBackground(biome.GroundAssets[0]);
