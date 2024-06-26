@@ -46,6 +46,7 @@ namespace Tonarchy.MiniGame.Systems
 				var hexagonViewScript = hexView.GetComponent<HexagonView>();
 				hexagonViewScript.SetBackground(biome.GroundAssets[0]);
 				hex.View = hexagonViewScript;
+				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 			}
 		}
 	}
