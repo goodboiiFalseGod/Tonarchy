@@ -12,13 +12,12 @@ public class ClickHandler : MonoBehaviour
     public void OnFingerTap(LeanFinger lean)
     {
         var ray = lean.GetRay();
-        var hit = default(RaycastHit);
 
-        var hit2 = Physics2D.Raycast(ray.origin, ray.direction);
+        var hit = Physics2D.Raycast(ray.origin, ray.direction);
 
-        if (hit2.collider == true)
+        if (hit.collider == true)
         {
-            var tmp = hit2.collider.gameObject.GetComponent<IClickable>();
+            var tmp = hit.collider.gameObject.GetComponent<IClickable>();
 
             if (tmp != null)
             {
