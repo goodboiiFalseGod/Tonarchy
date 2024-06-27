@@ -9,8 +9,6 @@ namespace Tonarchy.MiniGame.Views
 		
 		[SerializeField] private GameObject _flatLandHex;
 		[SerializeField] private GameObject _map;
-		[SerializeField] private GameObject _fogView;
-		[SerializeField] private GameObject _lightningView;
 
 		public GameObject InstantiateHexagon(Vector2 position)
 		{

@@ -22,6 +22,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
 		private readonly ChangeFogTransparency _changeFogTransparency;
 		private readonly HealthAnimHexClickSystem _healthAnimHexClick;
+		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private EcsWorld _world;
 		private EcsSystems _systems;
 
@@ -38,7 +39,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 			HexHealthInitializeSystem hexHealthInitialize,
 			RaiseHexClearLevelSystem raiseHexClearLevelSystem,
 			ChangeFogTransparency changeFogTransparency,
-			HealthAnimHexClickSystem healthAnimHexClickSystem)
+			HealthAnimHexClickSystem healthAnimHexClickSystem,
+			CameraCentralizeSystem cameraCentralizeSystem)
 		{
 			_mapInitializationSystem = mapInitializationSystem;
 			_fingerPinchSystem = fingerPinchSystem;
@@ -54,6 +56,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_raiseHexClearLevel = raiseHexClearLevelSystem;
 			_changeFogTransparency = changeFogTransparency;
             _healthAnimHexClick = healthAnimHexClickSystem;
+            _cameraCentralizeSystem = cameraCentralizeSystem;
 		}
 
 		public void Initialize()
@@ -67,6 +70,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_hexHeathInitialize)
 				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
+
+				.Add(_cameraCentralizeSystem)
 
 				.Add(_fingerPinchSystem)
 				.Add(_pinchDragDifferenceSystem)
