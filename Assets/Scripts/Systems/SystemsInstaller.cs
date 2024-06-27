@@ -21,6 +21,7 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<ChangeFogTransparency>().AsSingle();
 			Container.Bind<HealthAnimHexClickSystem>().AsSingle();
 			Container.Bind<CameraCentralizeSystem>().AsSingle();
+			Container.Bind<HexSelectionOnClickSystem>().AsSingle();
 		}
 	}
 }
