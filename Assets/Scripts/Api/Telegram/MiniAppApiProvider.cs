@@ -7,11 +7,14 @@ namespace Tonarchy.MiniGame.Api.Telegram
 	{
 		public static IMiniAppApi Create()
 		{
+			//TODO: Delete after implementing MiniApp
+            return new MiniAppMock();
+
 #if UNITY_EDITOR
-			return new MiniAppMock();
+            return new MiniAppMock();
 #else
 			return new MiniApp();
 #endif
-		}
+        }
 	}
 }

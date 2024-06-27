@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33adc59901f147b88b332f5e16dd68b2, type: 3}
   m_Name: MapConfig
   m_EditorClassIdentifier: 
-  OffsetX: 0
-  OffsetY: 0
+  OffsetX: 1.275
+  OffsetY: -2.2

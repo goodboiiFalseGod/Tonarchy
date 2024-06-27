@@ -1,0 +1,57 @@
+using Leopotam.EcsLite;
+using System.Linq;
+using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Services.Infrastructure;
+using Tonarchy.MiniGame.Views;
+using UnityEngine;
+
+namespace Tonarchy.MiniGame.Systems
+{
+    public class MapBoundsInitializeSystem : IEcsInitSystem
+    {
+        private MapConfig _mapConfig;
+        private EcsFilter _hexagonFilter;
+        private EcsPool<MapBounds> _mapBoundsPool;
+        private EcsPool<Hexagon> _hexagonPool;
+
+        public MapBoundsInitializeSystem(
+            MapConfig mapConfig
+            )
+        {
+            _mapConfig = mapConfig;
+        }
+
+        public void Init(IEcsSystems systems)
+        {
+            EcsWorld world = systems.GetWorld();
+            _mapBoundsPool = world.GetPool<MapBounds>();
+            _hexagonPool = world.GetPool<Hexagon>();
+
+            _hexagonFilter = world.Filter<Hexagon>().End();
+
+            int entity = world.NewEntity();
+            _mapBoundsPool.Add(entity);
+
+            ref var mapBounds = ref _mapBoundsPool.Get(entity);
+            mapBounds.minX = float.MaxValue;
+            mapBounds.maxX = float.MinValue;
+            mapBounds.minY = float.MaxValue;
+            mapBounds.maxY = float.MinValue;
+
+            foreach(var hexagonEntity in _hexagonFilter)
+            {
+                ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
+                
+                if (hex.Position.y * _mapConfig.OffsetY < mapBounds.minY)
+                    mapBounds.minY = hex.Position.y * _mapConfig.OffsetY;
+                if(hex.Position.y * _mapConfig.OffsetY > mapBounds.maxY)
+                    mapBounds.maxY = hex.Position.y * _mapConfig.OffsetY;
+                if(hex.Position.x * _mapConfig.OffsetX < mapBounds.minX)
+                    mapBounds.minX  = hex.Position.x * _mapConfig.OffsetX;
+                if(hex.Position.x * _mapConfig.OffsetX > mapBounds.maxX)
+                    mapBounds.maxX = hex.Position.x * _mapConfig.OffsetX;
+            }
+        }
+    }
+}

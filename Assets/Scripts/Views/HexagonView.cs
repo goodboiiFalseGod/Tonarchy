@@ -3,22 +3,40 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
 {
-	public class HexagonView : MonoBehaviour
+	public class HexagonView : MonoBehaviour, IClickable
 	{
-		public event EventHandler OnClick;
+		public event Action OnClick;
 
 		[SerializeField] private GameObject _background;
+		[SerializeField] private LightningView _lightningView;
+		[SerializeField] private FogView _fogView;
+		[SerializeField] private HealthTextView _healthTextView;
+		[SerializeField] private SpriteRenderer _selection;
+
 		private SpriteRenderer _bgSpriteRenderer;
 
-		private void Start()
+		public LightningView LightningView => _lightningView;
+		public FogView FogView => _fogView;
+		public HealthTextView HealthTextView => _healthTextView;
+
+		private void Awake()
 		{
 			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
 		}
 
-		public void SetBackground(Sprite newBackgroundSprite)
+        void IClickable.OnClick()
+        {
+			OnClick?.Invoke();
+        }
+
+        public void SetBackground(Sprite newBackgroundSprite)
 		{
-			var bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
-			bgSpriteRenderer.sprite = newBackgroundSprite;
+			_bgSpriteRenderer.sprite = newBackgroundSprite;
 		}
-	}
+
+		public void SetSelection(bool enabled)
+		{
+			_selection.gameObject.SetActive(enabled);
+		}
+    }
 }
