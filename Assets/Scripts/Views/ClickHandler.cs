@@ -1,28 +1,21 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using Lean.Touch;
 
 public class ClickHandler : MonoBehaviour
 {
-    void Start()
+    private void Start()
     {
         LeanTouch.OnFingerTap += OnFingerTap;
     }
 
-    public void OnFingerTap(LeanFinger lean)
+    private void OnFingerTap(LeanFinger lean)
     {
-        var ray = lean.GetRay();
+        Ray ray = lean.GetRay();
 
-        var hit = Physics2D.Raycast(ray.origin, ray.direction);
+        RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
 
-        if (hit.collider == true)
-        {
-            var tmp = hit.collider.gameObject.GetComponent<IClickable>();
-
-            if (tmp != null)
-            {
-                tmp.OnClick();
-            }
-        }
+        if (hit.collider != true) return;
+        IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
+        clickable?.OnClick();
     }
 }

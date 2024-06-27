@@ -19,8 +19,6 @@ namespace Tonarchy.MiniGame.Systems
 
             foreach(int hexEntity in _filter)
             {
-                ref Hexagon hex = ref _hexagonPool.Get(hexEntity);
-
                 _healthPool.Add(hexEntity);
 
                 ref Health health = ref _healthPool.Get(hexEntity);

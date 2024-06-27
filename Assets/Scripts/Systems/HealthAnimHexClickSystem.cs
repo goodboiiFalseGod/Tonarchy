@@ -27,7 +27,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (health.Current < 0) return;
 
-                hex.View.HealthextView.ShowHealth(0.5f, health.Max - health.Current, health.Max);
+                hex.View.HealthTextView.ShowHealth(0.5f, health.Max - health.Current, health.Max);
             }
         }
     }

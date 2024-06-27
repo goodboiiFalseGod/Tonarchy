@@ -10,13 +10,13 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private GameObject _background;
 		[SerializeField] private LightningView _lightningView;
 		[SerializeField] private FogView _fogView;
-		[SerializeField] private HealthTextView _healthextView;
+		[SerializeField] private HealthTextView _healthTextView;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
 		public LightningView LightningView => _lightningView;
 		public FogView FogView => _fogView;
-		public HealthTextView HealthextView => _healthextView;
+		public HealthTextView HealthTextView => _healthTextView;
 
 		private void Start()
 		{
@@ -30,8 +30,7 @@ namespace Tonarchy.MiniGame.Views
 
         public void SetBackground(Sprite newBackgroundSprite)
 		{
-			var bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
-			bgSpriteRenderer.sprite = newBackgroundSprite;
+			_bgSpriteRenderer.sprite = newBackgroundSprite;
 		}
     }
 }
