@@ -13,6 +13,13 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<CameraInitiateSystem>().AsSingle();
 			Container.Bind<PinchDragDifferenceSystem>().AsSingle();
 			Container.Bind<MapBoundsInitializeSystem>().AsSingle();
+			Container.Bind<ClickInitializeSystem>().AsSingle();
+			Container.Bind<AnimateHexClickSystem>().AsSingle();
+			Container.Bind<ClearClickedSystem>().AsSingle();
+			Container.Bind<HexHealthInitializeSystem>().AsSingle();
+			Container.Bind<RaiseHexClearLevelSystem>().AsSingle();
+			Container.Bind<ChangeFogTransparency>().AsSingle();
+			Container.Bind<HealthAnimHexClickSystem>().AsSingle();
 		}
 	}
 }

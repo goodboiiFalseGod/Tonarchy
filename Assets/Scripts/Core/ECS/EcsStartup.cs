@@ -15,6 +15,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraInitiateSystem _cameraInitiateSystem;
 		private readonly PinchDragDifferenceSystem _pinchDragDifferenceSystem;
 		private readonly MapBoundsInitializeSystem _mapBoundsInitializeSystem;
+		private readonly ClickInitializeSystem _clickInitializeSystem;
+		private readonly AnimateHexClickSystem _animateHexClick;
+		private readonly ClearClickedSystem _clearClicked;
+		private readonly HexHealthInitializeSystem _hexHeathInitialize;
+		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
+		private readonly ChangeFogTransparency _changeFogTransparency;
+		private readonly HealthAnimHexClickSystem _healthAnimHexClick;
 		private EcsWorld _world;
 		private EcsSystems _systems;
 
@@ -24,7 +31,14 @@ namespace Tonarchy.MiniGame.Core.ECS
 			FingerDragSystem fingerDragSystem,
 			CameraInitiateSystem cameraInitiateSystem,
 			PinchDragDifferenceSystem pinchDragDifferenceSystem,
-			MapBoundsInitializeSystem mapBoundsInitializeSystem)
+			MapBoundsInitializeSystem mapBoundsInitializeSystem,
+			ClickInitializeSystem clickInitializeSystem,
+			AnimateHexClickSystem animateHexClick,
+			ClearClickedSystem clearClicked,
+			HexHealthInitializeSystem hexHealthInitialize,
+			RaiseHexClearLevelSystem raiseHexClearLevelSystem,
+			ChangeFogTransparency changeFogTransparency,
+			HealthAnimHexClickSystem healthAnimHexClickSystem)
 		{
 			_mapInitializationSystem = mapInitializationSystem;
 			_fingerPinchSystem = fingerPinchSystem;
@@ -33,6 +47,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_cameraInitiateSystem = cameraInitiateSystem;
             _pinchDragDifferenceSystem = pinchDragDifferenceSystem;
 			_mapBoundsInitializeSystem = mapBoundsInitializeSystem;
+			_clickInitializeSystem = clickInitializeSystem;
+			_animateHexClick = animateHexClick;
+			_clearClicked = clearClicked;
+			_hexHeathInitialize = hexHealthInitialize;
+			_raiseHexClearLevel = raiseHexClearLevelSystem;
+			_changeFogTransparency = changeFogTransparency;
+            _healthAnimHexClick = healthAnimHexClickSystem;
 		}
 
 		public void Initialize()
@@ -43,11 +64,22 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_systems
 				.Add(_mapInitializationSystem)
 				.Add(_mapBoundsInitializeSystem)
+				.Add(_hexHeathInitialize)
 				.Add(_cameraInitiateSystem)
+				.Add(_clickInitializeSystem)
+
 				.Add(_fingerPinchSystem)
 				.Add(_pinchDragDifferenceSystem)
-                .Add(_fingerZoomSystem)
-                .Add(_fingerDragSystem)
+				.Add(_fingerZoomSystem)
+				.Add(_fingerDragSystem)
+
+				.Add(_raiseHexClearLevel)
+
+				.Add(_animateHexClick)
+				.Add(_changeFogTransparency)
+				.Add(_healthAnimHexClick)
+
+				.Add(_clearClicked)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

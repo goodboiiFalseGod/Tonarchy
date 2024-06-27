@@ -1,14 +1,26 @@
 using Leopotam.EcsLite;
+using System.Linq;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Services.Infrastructure;
+using Tonarchy.MiniGame.Views;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
     public class MapBoundsInitializeSystem : IEcsInitSystem
     {
+        private MapConfig _mapConfig;
         private EcsFilter _hexagonFilter;
         private EcsPool<MapBounds> _mapBoundsPool;
         private EcsPool<Hexagon> _hexagonPool;
+
+        public MapBoundsInitializeSystem(
+            MapConfig mapConfig
+            )
+        {
+            _mapConfig = mapConfig;
+        }
 
         public void Init(IEcsSystems systems)
         {
@@ -30,24 +42,16 @@ namespace Tonarchy.MiniGame.Systems
             foreach(var hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
-
-                const float xMultiplier = 0.96f;
-                const float yMultiplier = -1.71f;
                 
-                if (hex.Position.y * yMultiplier < mapBounds.minY)
-                    mapBounds.minY = hex.Position.y * yMultiplier;
-                if(hex.Position.y * yMultiplier > mapBounds.maxY)
-                    mapBounds.maxY = hex.Position.y * yMultiplier;
-                if(hex.Position.x * xMultiplier < mapBounds.minX)
-                    mapBounds.minX  = hex.Position.x * xMultiplier;
-                if(hex.Position.x * xMultiplier > mapBounds.maxX)
-                    mapBounds.maxX = hex.Position.x * xMultiplier;
+                if (hex.Position.y * _mapConfig.OffsetY < mapBounds.minY)
+                    mapBounds.minY = hex.Position.y * _mapConfig.OffsetY;
+                if(hex.Position.y * _mapConfig.OffsetY > mapBounds.maxY)
+                    mapBounds.maxY = hex.Position.y * _mapConfig.OffsetY;
+                if(hex.Position.x * _mapConfig.OffsetX < mapBounds.minX)
+                    mapBounds.minX  = hex.Position.x * _mapConfig.OffsetX;
+                if(hex.Position.x * _mapConfig.OffsetX > mapBounds.maxX)
+                    mapBounds.maxX = hex.Position.x * _mapConfig.OffsetX;
             }
-
-            Debug.Log($"mapBounds.minX: {mapBounds.minX}");
-            Debug.Log($"mapBounds.maxX: {mapBounds.maxX}");
-            Debug.Log($"mapBounds.minY: {mapBounds.minY}");
-            Debug.Log($"mapBounds.maxY: {mapBounds.maxY}");
         }
     }
 }

@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: GameConfigsInstaller
   m_EditorClassIdentifier: 
   _biomeAssets: {fileID: 11400000, guid: 22ab47445187944e9b5e9b52bd0bcd9f, type: 2}
+  _mapConfig: {fileID: 11400000, guid: f7945a9e2bfb4f80be13d60dce53cc04, type: 2}
