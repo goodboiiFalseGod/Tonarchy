@@ -23,10 +23,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ClearClickedSystem _clearClicked;
 		private readonly HexHealthInitializeSystem _hexHeathInitialize;
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
-		private readonly ChangeFogTransparency _changeFogTransparency;
+		private readonly UpdateFogTransparency _changeFogTransparency;
 		private readonly HealthAnimHexClickSystem _healthAnimHexClick;
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
+		private readonly ClearHealthChangedSystem _clearHealthChangedSystem;
 
 		public EcsStartup(MapInitializationSystem mapInitializationSystem, 
 			FingerPinchSystem fingerPinchSystem,
@@ -40,10 +41,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 			ClearClickedSystem clearClicked,
 			HexHealthInitializeSystem hexHealthInitialize,
 			RaiseHexClearLevelSystem raiseHexClearLevelSystem,
-			ChangeFogTransparency changeFogTransparency,
+			UpdateFogTransparency changeFogTransparency,
 			HealthAnimHexClickSystem healthAnimHexClickSystem,
 			CameraCentralizeSystem cameraCentralizeSystem, 
-			HexSelectionOnClickSystem hexSelectionOnClickSystem)
+			HexSelectionOnClickSystem hexSelectionOnClickSystem,
+			ClearHealthChangedSystem clearHealthChangedSystem)
 		{
 			_mapInitializationSystem = mapInitializationSystem;
 			_fingerPinchSystem = fingerPinchSystem;
@@ -61,6 +63,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _healthAnimHexClick = healthAnimHexClickSystem;
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
+			_clearHealthChangedSystem = clearHealthChangedSystem;
 		}
 
 		public void Initialize()
@@ -85,11 +88,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_raiseHexClearLevel)
 
 				.Add(_animateHexClick)
-				.Add(_changeFogTransparency)
 				.Add(_healthAnimHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
-				.Add(_clearClicked)
+                .Add(_changeFogTransparency)
+
+                .Add(_clearClicked)
+				.Add(_clearHealthChangedSystem)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

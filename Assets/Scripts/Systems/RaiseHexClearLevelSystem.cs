@@ -7,11 +7,13 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsFilter _filter;
         private EcsPool<Health> _healthPool;
+        private EcsPool<HealthChanged> _healthChangedPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _healthPool = world.GetPool<Health>();
+            _healthChangedPool = world.GetPool<HealthChanged>();
 
             _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
         }
@@ -23,6 +25,8 @@ namespace Tonarchy.MiniGame.Systems
                 ref Health health = ref _healthPool.Get(entity);
 
                 health.Current--;
+
+                _healthChangedPool.Add(entity);
             }
         }
     }
