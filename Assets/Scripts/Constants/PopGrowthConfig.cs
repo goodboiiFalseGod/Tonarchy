@@ -1,9 +1,8 @@
-using System;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Constants
 {
-	[CreateAssetMenu(fileName = "PopGrowth", menuName = "ScriptableObjects/PopGrowth")]
+    [CreateAssetMenu(fileName = "PopGrowth", menuName = "ScriptableObjects/PopGrowth")]
 	public class PopGrowthCongif : ScriptableObject
 	{
 		[SerializeField]
@@ -11,5 +10,8 @@ namespace Tonarchy.MiniGame.Constants
 
 		[SerializeField]
 		public float BaseGrowthPerTick;
+
+		[SerializeField]
+		public int MaxPopCount;
 	}
 }

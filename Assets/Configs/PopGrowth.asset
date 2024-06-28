@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757584ac1dd79624199364285b32cfdf, type: 3}
   m_Name: PopGrowth
   m_EditorClassIdentifier: 
-  TickTime: 10
+  TickTime: 1
   BaseGrowthPerTick: 1
+  MaxPopCount: 10

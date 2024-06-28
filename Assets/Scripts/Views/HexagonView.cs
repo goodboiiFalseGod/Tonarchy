@@ -12,12 +12,14 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private FogView _fogView;
 		[SerializeField] private HealthTextView _healthTextView;
 		[SerializeField] private SpriteRenderer _selection;
+		[SerializeField] private PopCountView _popCountView;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
 		public LightningView LightningView => _lightningView;
 		public FogView FogView => _fogView;
 		public HealthTextView HealthTextView => _healthTextView;
+		public PopCountView PopCountView => _popCountView;
 
 		private void Awake()
 		{

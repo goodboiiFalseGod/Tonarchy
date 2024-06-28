@@ -26,6 +26,9 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<FogGrowthSystem>().AsSingle();
 			Container.Bind<UpdateCooldownSystem>().AsSingle();
 			Container.Bind<SetFogCooldownSystem>().AsSingle();
+			Container.Bind<PopInitializeSystem>().AsSingle();
+			Container.Bind<PopGrowthSystem>().AsSingle();
+			Container.Bind<PopCountDisplaySystem>().AsSingle();
 		}
 	}
 }

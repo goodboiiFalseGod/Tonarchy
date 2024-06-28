@@ -44,7 +44,6 @@ namespace Tonarchy.MiniGame.Systems
                 _healthChangedPool.Add(entity);
 
                 ref Health health = ref _healthPool.Get(entity);
-
                 health.Current += _fogGrowthConfig.GrowthPerTick;
 
                 fogGrowthData.TimeFromLastTick = 0;
