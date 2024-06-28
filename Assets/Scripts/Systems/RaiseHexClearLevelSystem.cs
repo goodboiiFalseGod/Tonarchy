@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -24,7 +25,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Health health = ref _healthPool.Get(entity);
 
-                health.Current--;
+                health.Current = Mathf.Clamp(health.Current - 1, 0, health.Max);
 
                 _healthChangedPool.Add(entity);
             }

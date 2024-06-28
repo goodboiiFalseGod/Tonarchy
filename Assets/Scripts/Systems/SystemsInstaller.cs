@@ -23,6 +23,9 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<CameraCentralizeSystem>().AsSingle();
 			Container.Bind<HexSelectionOnClickSystem>().AsSingle();
 			Container.Bind<ClearHealthChangedSystem>().AsSingle();
+			Container.Bind<FogGrowthSystem>().AsSingle();
+			Container.Bind<UpdateCooldownSystem>().AsSingle();
+			Container.Bind<SetFogCooldownSystem>().AsSingle();
 		}
 	}
 }

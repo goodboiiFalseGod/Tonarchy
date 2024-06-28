@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -25,9 +26,9 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Health health = ref _healthPool.Get(entity);
 
-                if (health.Current < 0) return;
+                if (health.Current <= 0) continue;
 
-                hex.View.HealthTextView.ShowHealth(0.5f, health.Max - health.Current, health.Max);
+                hex.View.HealthTextView.ShowHealth(0.5f, Mathf.Ceil(health.Max - health.Current), health.Max);
             }
         }
     }

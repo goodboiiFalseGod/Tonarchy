@@ -28,6 +28,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
 		private readonly ClearHealthChangedSystem _clearHealthChangedSystem;
+		private readonly SetFogCooldownSystem _setFogCooldownSystem;
+		private readonly UpdateCooldownSystem _updateCooldownSystem;
+		private readonly FogGrowthSystem _fogGrowthSystem;
 
 		public EcsStartup(MapInitializationSystem mapInitializationSystem, 
 			FingerPinchSystem fingerPinchSystem,
@@ -45,7 +48,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 			HealthAnimHexClickSystem healthAnimHexClickSystem,
 			CameraCentralizeSystem cameraCentralizeSystem, 
 			HexSelectionOnClickSystem hexSelectionOnClickSystem,
-			ClearHealthChangedSystem clearHealthChangedSystem)
+			ClearHealthChangedSystem clearHealthChangedSystem,
+			FogGrowthSystem fogGrowthSystem,
+			UpdateCooldownSystem updateCooldownSystem,
+			SetFogCooldownSystem setFogCooldownSystem)
 		{
 			_mapInitializationSystem = mapInitializationSystem;
 			_fingerPinchSystem = fingerPinchSystem;
@@ -64,6 +70,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
 			_clearHealthChangedSystem = clearHealthChangedSystem;
+			_setFogCooldownSystem = setFogCooldownSystem;
+			_updateCooldownSystem = updateCooldownSystem;
+			_fogGrowthSystem = fogGrowthSystem;
 		}
 
 		public void Initialize()
@@ -86,15 +95,18 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_fingerDragSystem)
 
 				.Add(_raiseHexClearLevel)
+				.Add(_setFogCooldownSystem)
 
 				.Add(_animateHexClick)
 				.Add(_healthAnimHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
+				.Add(_fogGrowthSystem)
                 .Add(_changeFogTransparency)
 
                 .Add(_clearClicked)
 				.Add(_clearHealthChangedSystem)
+				.Add(_updateCooldownSystem)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
