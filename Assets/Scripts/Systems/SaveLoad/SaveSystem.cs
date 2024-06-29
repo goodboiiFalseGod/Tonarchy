@@ -57,7 +57,7 @@ namespace Tonarchy.MiniGame.Systems
 
             string json = JsonUtility.ToJson(saveStruct);
             PlayerPrefs.SetString("Save", json);
-            string lastEnterDate = DateTime.Now.ToString();
+            string lastEnterDate = DateTime.Now.Ticks.ToString();
             PlayerPrefs.SetString("LastEnter", lastEnterDate);
         }
     }
