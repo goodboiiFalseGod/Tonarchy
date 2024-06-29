@@ -631,7 +631,7 @@ MonoBehaviour:
   _fogView: {fileID: 7234453729858302224}
   _healthTextView: {fileID: 5440416918244276884}
   _selection: {fileID: 7254364325430344771}
-  _popCountView: {fileID: 2759159293199675537}
+  _populationCountView: {fileID: 2759159293199675537}
 --- !u!114 &5607031069788413680
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
 {
-    public class PopCountView : MonoBehaviour
+    public class PopulationCountView : MonoBehaviour
     {
         [SerializeField] private Color _positiveColor;
         [SerializeField] private Color _negativeColor;
@@ -11,7 +11,7 @@ namespace Tonarchy.MiniGame.Views
 
         public void SetValue(float counter, bool active)
         {
-            _text.text = counter + " pops";
+            _text.text = "population " + counter;
 
             gameObject.SetActive(active);
         }

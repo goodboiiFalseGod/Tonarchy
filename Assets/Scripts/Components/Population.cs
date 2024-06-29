@@ -1,6 +1,9 @@
+using System;
+
 namespace Tonarchy.MiniGame.Components
 {
-    public struct Pop
+    [Serializable]
+    public struct Population
     {
         public int Current;
         public int Max;

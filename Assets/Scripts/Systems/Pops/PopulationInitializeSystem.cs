@@ -4,14 +4,14 @@ using Tonarchy.MiniGame.Constants;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class PopInitializeSystem : IEcsInitSystem, IEcsRunSystem
+    public class PopulationInitializeSystem : IEcsInitSystem, IEcsRunSystem
     {
         private readonly PopGrowthCongif _popGrowthCongif;
         private EcsFilter _filter;
         private EcsPool<Health> _healthPool;
-        private EcsPool<Pop> _popsPool;
+        private EcsPool<Population> _popsPool;
 
-        public PopInitializeSystem(PopGrowthCongif popGrowthCongif)
+        public PopulationInitializeSystem(PopGrowthCongif popGrowthCongif)
         {
             _popGrowthCongif = popGrowthCongif;
         }
@@ -20,7 +20,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _healthPool = world.GetPool<Health>();
-            _popsPool = world.GetPool<Pop>();
+            _popsPool = world.GetPool<Population>();
 
             _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
         }
@@ -33,7 +33,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (health.Current > 0 || _popsPool.Has(entity)) continue;
 
-                ref Pop pops = ref _popsPool.Add(entity);
+                ref Population pops = ref _popsPool.Add(entity);
 
                 pops.Current = 0;
                 pops.Max = _popGrowthCongif.MaxPopCount;

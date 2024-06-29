@@ -24,16 +24,18 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly HexHealthInitializeSystem _hexHeathInitialize;
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
 		private readonly UpdateFogTransparency _changeFogTransparency;
-		private readonly HealthAnimHexClickSystem _healthAnimHexClick;
+		private readonly HealthAnimateHexClickSystem _healthAnimateHexClick;
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
 		private readonly ClearHealthChangedSystem _clearHealthChangedSystem;
 		private readonly SetFogCooldownSystem _setFogCooldownSystem;
 		private readonly UpdateCooldownSystem _updateCooldownSystem;
 		private readonly FogGrowthSystem _fogGrowthSystem;
-		private readonly PopGrowthSystem _popGrowthSystem;
-		private readonly PopInitializeSystem _popInitializeSystem;
-		private readonly PopCountDisplaySystem _popCounterDisplaySystem;
+		private readonly PopulationGrowthSystem _populationGrowthSystem;
+		private readonly PopulationInitializeSystem _populationInitializeSystem;
+		private readonly PopulationCountDisplaySystem _populationCounterDisplaySystem;
+		private readonly SaveSystem _saveSystem;
+		private readonly LoadSystem _loadSystem;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
@@ -48,17 +50,18 @@ namespace Tonarchy.MiniGame.Core.ECS
             HexHealthInitializeSystem hexHealthInitialize,
             RaiseHexClearLevelSystem raiseHexClearLevelSystem,
             UpdateFogTransparency changeFogTransparency,
-            HealthAnimHexClickSystem healthAnimHexClickSystem,
+            HealthAnimateHexClickSystem healthAnimateHexClickSystem,
             CameraCentralizeSystem cameraCentralizeSystem,
             HexSelectionOnClickSystem hexSelectionOnClickSystem,
             ClearHealthChangedSystem clearHealthChangedSystem,
             FogGrowthSystem fogGrowthSystem,
             UpdateCooldownSystem updateCooldownSystem,
             SetFogCooldownSystem setFogCooldownSystem,
-            PopGrowthSystem popGrowthSystem,
-            PopInitializeSystem popInitializeSystem
-,
-            PopCountDisplaySystem popCounterDisplaySystem)
+            PopulationGrowthSystem populationGrowthSystem,
+            PopulationInitializeSystem populationInitializeSystem,
+            PopulationCountDisplaySystem populationCounterDisplaySystem,
+            SaveSystem saveSystem,
+            LoadSystem loadSystem)
         {
             _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -73,16 +76,18 @@ namespace Tonarchy.MiniGame.Core.ECS
             _hexHeathInitialize = hexHealthInitialize;
             _raiseHexClearLevel = raiseHexClearLevelSystem;
             _changeFogTransparency = changeFogTransparency;
-            _healthAnimHexClick = healthAnimHexClickSystem;
+            _healthAnimateHexClick = healthAnimateHexClickSystem;
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
             _clearHealthChangedSystem = clearHealthChangedSystem;
             _setFogCooldownSystem = setFogCooldownSystem;
             _updateCooldownSystem = updateCooldownSystem;
             _fogGrowthSystem = fogGrowthSystem;
-            _popGrowthSystem = popGrowthSystem;
-            _popInitializeSystem = popInitializeSystem;
-            _popCounterDisplaySystem = popCounterDisplaySystem;
+            _populationGrowthSystem = populationGrowthSystem;
+            _populationInitializeSystem = populationInitializeSystem;
+            _populationCounterDisplaySystem = populationCounterDisplaySystem;
+            _saveSystem = saveSystem;
+            _loadSystem = loadSystem;
         }
 
         public void Initialize()
@@ -96,8 +101,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_hexHeathInitialize)
 				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
+				.Add(_loadSystem)
 
-				.Add(_cameraCentralizeSystem)
+                .Add(_cameraCentralizeSystem)
 
 				.Add(_fingerPinchSystem)
 				.Add(_pinchDragDifferenceSystem)
@@ -106,21 +112,23 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_raiseHexClearLevel)
 				.Add(_setFogCooldownSystem)
-				.Add(_popInitializeSystem)
+				.Add(_populationInitializeSystem)
 
 				.Add(_animateHexClick)
-				.Add(_healthAnimHexClick)
+				.Add(_healthAnimateHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
 				.Add(_fogGrowthSystem)
                 .Add(_changeFogTransparency)
 
-				.Add(_popGrowthSystem)
-				.Add(_popCounterDisplaySystem)
+				.Add(_populationGrowthSystem)
+				.Add(_populationCounterDisplaySystem)
 
                 .Add(_clearClicked)
 				.Add(_clearHealthChangedSystem)
 				.Add(_updateCooldownSystem)
+
+				.Add(_saveSystem)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

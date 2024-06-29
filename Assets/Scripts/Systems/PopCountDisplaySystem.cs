@@ -4,19 +4,19 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class PopCountDisplaySystem : IEcsInitSystem, IEcsRunSystem
+    public class PopulationCountDisplaySystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexagonPool;
-        private EcsPool<Pop> _popsPool;
+        private EcsPool<Population> _populationsPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _hexagonPool = world.GetPool<Hexagon>();
-            _popsPool = world.GetPool<Pop>();
+            _populationsPool = world.GetPool<Population>();
 
-            _filter = world.Filter<Pop>().Inc<Hexagon>().End();
+            _filter = world.Filter<Population>().Inc<Hexagon>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -24,9 +24,9 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
-                ref Pop pop = ref _popsPool.Get(entity);
+                ref Population population = ref _populationsPool.Get(entity);
 
-                hex.View.PopCountView.SetValue(pop.Current, pop.Current > 0);
+                hex.View.PopulationCountView.SetValue(population.Current, population.Current > 0);
             }
         }
     }

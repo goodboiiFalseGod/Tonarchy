@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class HealthAnimHexClickSystem : IEcsInitSystem, IEcsRunSystem
+    public class HealthAnimateHexClickSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexagonPool;
