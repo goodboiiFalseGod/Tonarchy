@@ -26,6 +26,10 @@ namespace Tonarchy.MiniGame.Systems
 
             _filter = world.Filter<Hexagon>().Inc<Health>().End();
 
+            if (!PlayerPrefs.HasKey("Save") || !PlayerPrefs.HasKey("LastEnter"))
+            {
+                return;
+            }    
             Load();
         }
 

@@ -36,6 +36,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly PopulationCountDisplaySystem _populationCounterDisplaySystem;
 		private readonly SaveSystem _saveSystem;
 		private readonly LoadSystem _loadSystem;
+		private readonly FogLoadSystem _fogLoadSystem;
+		private readonly PopulationLoadSystem _populationLoadSystem;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
@@ -61,7 +63,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             PopulationInitializeSystem populationInitializeSystem,
             PopulationCountDisplaySystem populationCounterDisplaySystem,
             SaveSystem saveSystem,
-            LoadSystem loadSystem)
+            LoadSystem loadSystem,
+            FogLoadSystem fogLoadSystem,
+            PopulationLoadSystem populationLoadSystem)
         {
             _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -88,6 +92,8 @@ namespace Tonarchy.MiniGame.Core.ECS
             _populationCounterDisplaySystem = populationCounterDisplaySystem;
             _saveSystem = saveSystem;
             _loadSystem = loadSystem;
+            _fogLoadSystem = fogLoadSystem;
+            _populationLoadSystem = populationLoadSystem;
         }
 
         public void Initialize()
@@ -102,6 +108,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
 				.Add(_loadSystem)
+                .Add(_fogLoadSystem)
+                .Add(_populationLoadSystem)
 
                 .Add(_cameraCentralizeSystem)
 

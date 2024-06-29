@@ -31,6 +31,8 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<PopulationCountDisplaySystem>().AsSingle();
 			Container.Bind<SaveSystem>().AsSingle();
 			Container.Bind<LoadSystem>().AsSingle();
+			Container.Bind<PopulationLoadSystem>().AsSingle();
+			Container.Bind<FogLoadSystem>().AsSingle();
 		}
 	}
 }

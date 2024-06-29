@@ -1,5 +1,4 @@
 using Leopotam.EcsLite;
-using System;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
@@ -34,6 +33,12 @@ namespace Tonarchy.MiniGame.Systems
                 ref Health health = ref _healthPool.Get(entity);
                 ref Population population = ref _populationPool.Get(entity);
 
+                if (health.Current == health.Max && population.Current <= 0)
+                {
+                    _populationPool.Del(entity);
+                    continue;
+                }
+
                 if (!CheckAvailability(entity))
                 {
                     population.TimeFromLastTick += Time.deltaTime;
@@ -54,11 +59,6 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
                     population.ProgressToNewPop = 0;
-                }
-
-                if(health.Current == health.Max && population.Current <= 0)
-                {
-                    _populationPool.Del(entity);
                 }
             }
         }
