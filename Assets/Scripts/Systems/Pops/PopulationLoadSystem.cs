@@ -48,15 +48,16 @@ namespace Tonarchy.MiniGame.Systems
                     population.ProgressToNewPop += _populationConfig.BaseGrowthPerTick - _populationConfig.BaseGrowthPerTick * fogPercent * 2;
                     population.TimeFromLastTick = 0;
 
-                    if (population.ProgressToNewPop >= 1)
+                    switch (population.ProgressToNewPop)
                     {
-                        population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
-                        population.ProgressToNewPop = 0;
-                    }
-                    else if (population.ProgressToNewPop <= -1)
-                    {
-                        population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
-                        population.ProgressToNewPop = 0;
+                        case >= 1:
+                            population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
+                            population.ProgressToNewPop = 0;
+                            break;
+                        case <= -1:
+                            population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
+                            population.ProgressToNewPop = 0;
+                            break;
                     }
                 }
 

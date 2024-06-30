@@ -151,12 +151,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 		public void Dispose()
 		{
-			if (_systems != null) {
-				_systems.Destroy ();
-				_systems = null;
-				_world.Destroy ();
-				_world = null;
-			}
+			if (_systems == null) return;
+			_systems.Destroy ();
+			_systems = null;
+			_world.Destroy ();
+			_world = null;
 		}
 	}
 }

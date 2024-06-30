@@ -3,7 +3,7 @@ using Tonarchy.MiniGame.Components;
 using UnityEngine;
 
 [Serializable]
-public struct SaveData
+public struct HexagonSaveData
 {
     public Vector2Int Position;
     public Health Health;

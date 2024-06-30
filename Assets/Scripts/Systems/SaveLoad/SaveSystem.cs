@@ -30,8 +30,8 @@ namespace Tonarchy.MiniGame.Systems
         {
             if(_filter.GetEntitiesCount() < 1 ) return;
 
-            SaveStruct saveStruct;
-            saveStruct.datas = new System.Collections.Generic.List<SaveData>();
+            PlayerSave playerSave;
+            playerSave.HexagonsSaveData = new System.Collections.Generic.List<HexagonSaveData>();
 
             foreach(int entity in _filter)
             {
@@ -40,22 +40,22 @@ namespace Tonarchy.MiniGame.Systems
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
                 ref Health health = ref _healthPool.Get(entity);
 
-                SaveData saveData = new SaveData();
-                saveData.FogGrowthData = fogGrowthData;
-                saveData.Position = hex.Position;
-                saveData.Health = health;
-                saveData.Cooldown = cooldown;
+                HexagonSaveData hexagonSaveData = new HexagonSaveData();
+                hexagonSaveData.FogGrowthData = fogGrowthData;
+                hexagonSaveData.Position = hex.Position;
+                hexagonSaveData.Health = health;
+                hexagonSaveData.Cooldown = cooldown;
 
                 if(_populationsPool.Has(entity))
                 {
                     ref Population population = ref _populationsPool.Get(entity);
-                    saveData.Population = population;
+                    hexagonSaveData.Population = population;
                 }
 
-                saveStruct.datas.Add(saveData);
+                playerSave.HexagonsSaveData.Add(hexagonSaveData);
             }
 
-            string json = JsonUtility.ToJson(saveStruct);
+            string json = JsonUtility.ToJson(playerSave);
             PlayerPrefs.SetString("Save", json);
             string lastEnterDate = DateTime.Now.Ticks.ToString();
             PlayerPrefs.SetString("LastEnter", lastEnterDate);

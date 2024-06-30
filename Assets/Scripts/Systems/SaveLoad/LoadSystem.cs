@@ -36,33 +36,33 @@ namespace Tonarchy.MiniGame.Systems
         private void Load()
         {
             string json = PlayerPrefs.GetString("Save");
-            string lastDate = PlayerPrefs.GetString("LastEnter");
 
-            SaveStruct saveStruct = JsonUtility.FromJson<SaveStruct>(json);
+            PlayerSave playerSave = JsonUtility.FromJson<PlayerSave>(json);
 
             foreach (int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Health health = ref _healthPool.Get(entity);
-                foreach (var saveData in saveStruct.datas)
+                
+                foreach (HexagonSaveData saveData in playerSave.HexagonsSaveData)
                 {
-                    if (saveData.Position == hex.Position)
+                    if (saveData.Position != hex.Position) continue;
+                    
+                    health = saveData.Health;
+
+                    ref Cooldown cooldown = ref _cooldownPool.Add(entity);
+                    cooldown = saveData.Cooldown;
+                    
+                    ref FogGrowthData fogGrowth = ref _fogGrowthDataPool.Add(entity);
+                    fogGrowth = saveData.FogGrowthData;
+
+                    if(saveData.Population.Max != 0)
                     {
-                        health = saveData.Health;
-
-                        ref Cooldown cooldown = ref _cooldownPool.Add(entity);
-                        cooldown = saveData.Cooldown;
-                        ref FogGrowthData fogGrowth = ref _fogGrowthDataPool.Add(entity);
-                        fogGrowth = saveData.FogGrowthData;
-
-                        if(saveData.Population.Max != 0)
-                        {
-                            ref Population population = ref _populationPool.Add(entity);
-                            population = saveData.Population;
-                        }
-
-                        _healthChangedPool.Add(entity);
+                        ref Population population = ref _populationPool.Add(entity);
+                        population = saveData.Population;
                     }
+
+                    _healthChangedPool.Add(entity);
                 }
             }
         }

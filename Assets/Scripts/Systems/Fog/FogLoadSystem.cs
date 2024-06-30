@@ -33,9 +33,9 @@ namespace Tonarchy.MiniGame.Systems
             _filter = world.Filter<Health>().Inc<Cooldown>().Inc<FogGrowthData>().End();
 
             long lastTime = long.Parse(PlayerPrefs.GetString("LastEnter"));
-            float timePassed = (float)TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;
+            float timePassed = (float) TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;
 
-            foreach(int entity in _filter)
+            foreach (int entity in _filter)
             {
                 ref Health health = ref _healthPool.Get(entity);
                 ref AverageHealth averageHealth = ref _averageHealthPool.Add(entity);
@@ -50,16 +50,16 @@ namespace Tonarchy.MiniGame.Systems
 
                 float buff = timePassed - (cooldown.Max - cooldown.Current);
 
-                if(buff < 0)
+                if (buff < 0)
                 {
-                    cooldown.Current = cooldown.Current + timePassed;
+                    cooldown.Current += timePassed;
                     continue;
                 }
 
                 float growthTickRemains = buff;
                 float healthSum = 0;
 
-                for(int i = 0; i < (buff / _fogGrowthConfig.GrowthTickTime); i++)
+                for (int i = 0; i < buff / _fogGrowthConfig.GrowthTickTime; i++)
                 {
                     growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
 
