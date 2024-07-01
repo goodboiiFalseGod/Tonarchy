@@ -14,6 +14,14 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		public int Tools { get; set; }
 		[JsonProperty(PropertyName = "mysteryCurrency")]
 		public int MysteryCurrency { get; set; }
+		[JsonProperty(PropertyName = "protection")]
+		public int Protection { get; set; }
+		[JsonProperty(PropertyName = "neighbourProtection")]
+		public int NeighbourProtection { get; set; }
+		[JsonProperty(PropertyName = "enlightenment")]
+		public int Enlightenment { get; set; }
+		[JsonProperty(PropertyName = "vivacity")]
+		public int Vivacity { get; set; }
 
 		public ResourcesDTO() { }
 	}

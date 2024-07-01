@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using Newtonsoft.Json;
 using Requests;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Api.Http.Utils;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Http
 {
@@ -14,17 +12,23 @@ namespace Tonarchy.MiniGame.Api.Http
 		private const string Root = "hero";
 		private readonly string _uri = UrlBuilder.GetURL();
 		private readonly string _getHeroesListByUser = $"{Root}/";
+		private readonly string _updateHero = $@"{Root}/{{0}}";
 
 		public HeroesRequests(IMiniAppApi miniApp) : base(miniApp) { }
 		
 		public async UniTask<List<HeroDTO>> GetHeroes()
 		{
 			var url = _uri + _getHeroesListByUser;
-			Debug.Log(url);
 			var headers = GetAuthHeader();
-			Debug.Log(JsonConvert.SerializeObject(headers));
 			var answer = await Request.Get<List<HeroDTO>>(url, headers);
-			Debug.Log(answer.Message);
+			return answer.Payload;
+		}
+
+		public async UniTask<HeroDTO> Update(HeroDTO updatedHero)
+		{
+			var url = _uri + string.Format(_updateHero, updatedHero.Id);
+			var headers = GetAuthHeader();
+			var answer = await Request.Put<HeroDTO, HeroDTO>(url, updatedHero, headers);
 			return answer.Payload;
 		}
 	}

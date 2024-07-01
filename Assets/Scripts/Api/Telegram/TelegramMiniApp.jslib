@@ -1,7 +1,23 @@
 mergeInto(LibraryManager.library, {
+    ApiIsAvailable: function() {
+        let isAvailable = false;
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webApp = window.Telegram.WebApp;
+            const isAvailable = !!(webApp && webApp.initData !== "")
+        }
+
+        const bufferSize = lengthBytesUTF8(isAvailable.toString()) + 1;
+        let buffer = _malloc(bufferSize);
+        stringToUTF8(isAvailable.toString(), buffer, bufferSize);
+        return buffer;
+    },
     GetInitData: function () {
         const initData = window.Telegram.WebApp.initData;
-        return this.EncodeString(initData);
+
+        const bufferSize = lengthBytesUTF8(initData) + 1;
+        let buffer = _malloc(bufferSize);
+        stringToUTF8(initData, buffer, bufferSize);
+        return buffer;
     },
     SetReady: function () {
         window.Telegram.WebApp.ready();

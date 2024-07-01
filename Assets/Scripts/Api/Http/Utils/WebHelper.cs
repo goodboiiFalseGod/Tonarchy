@@ -43,6 +43,15 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			var webRequest = UnityWebRequest.Put(url, payloadJson);
 			return SendChangeRequest<TResultType>(webRequest, payloadJson, headers);
 		}
+		
+		public static UniTask<JsonResponseBase<TResultType>> Put<TResultType>(
+			string url,
+			Dictionary<string, string> headers = null
+		) where TResultType : new()
+		{
+			var webRequest = UnityWebRequest.Put(url, String.Empty);
+			return SendChangeRequest<TResultType>(webRequest, headers: headers);
+		}
 
 		public static async UniTask<JsonResponseBase<TResultType>> Get<TResultType>(
 			string url,
