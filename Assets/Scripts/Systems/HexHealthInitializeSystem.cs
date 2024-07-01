@@ -6,13 +6,12 @@ namespace Tonarchy.MiniGame.Systems
     public class HexHealthInitializeSystem : IEcsInitSystem
     {
         private EcsFilter _filter;
-        private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Health> _healthPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _hexagonPool = world.GetPool<Hexagon>();
+            world.GetPool<Hexagon>();
             _healthPool = world.GetPool<Health>();
 
             _filter = world.Filter<Hexagon>().End();

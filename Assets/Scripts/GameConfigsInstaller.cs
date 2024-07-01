@@ -10,9 +10,16 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
     private BiomeAssetsSO _biomeAssets;
     [SerializeField]
     private MapConfig _mapConfig;
+    [SerializeField]
+    private FogGrowthConfig _fogCooldownConfig;
+    [SerializeField]
+    private PopGrowthCongif _popGrowthCongif;
+
     public override void InstallBindings()
     {
         Container.BindInstances(_biomeAssets);
         Container.BindInstances(_mapConfig);
+        Container.BindInstances(_fogCooldownConfig);
+        Container.BindInstance(_popGrowthCongif);
     }
 }

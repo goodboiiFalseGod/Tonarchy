@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _biomeAssets: {fileID: 11400000, guid: 22ab47445187944e9b5e9b52bd0bcd9f, type: 2}
   _mapConfig: {fileID: 11400000, guid: f7945a9e2bfb4f80be13d60dce53cc04, type: 2}
+  _fogCooldownConfig: {fileID: 11400000, guid: b3ee6475efbb77546b7d1a12921945c4, type: 2}
+  _popGrowthCongif: {fileID: 11400000, guid: 0895365af5686d8448a5840748ec5592, type: 2}

@@ -7,7 +7,7 @@ public class FogView : MonoBehaviour
     public void SetTransparency(float transparencyPercantage)
     {
         Color tmp = _fogRenderer.color;
-        tmp.a = tmp.a * transparencyPercantage * 0.01f;
+        tmp.a = 1 * transparencyPercantage * 0.01f;
         _fogRenderer.color = tmp;
     }
 }

@@ -3,7 +3,7 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ChangeFogTransparency : IEcsInitSystem, IEcsRunSystem
+    public class UpdateFogTransparency : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexPool;
@@ -15,16 +15,16 @@ namespace Tonarchy.MiniGame.Systems
             _hexPool = world.GetPool<Hexagon>();
             _healthPool = world.GetPool<Health>();
 
-            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
+            _filter = world.Filter<Hexagon>().Inc<HealthChanged>().Inc<Health>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                ref Hexagon hex = ref _hexPool.Get(entity);
                 ref Health health = ref _healthPool.Get(entity);
 
+                ref Hexagon hex = ref _hexPool.Get(entity);
                 hex.View.FogView.SetTransparency(CalcHealthLevel(health));
             }
         }
