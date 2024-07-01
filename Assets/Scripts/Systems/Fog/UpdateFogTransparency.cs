@@ -25,15 +25,9 @@ namespace Tonarchy.MiniGame.Systems
                 ref Health health = ref _healthPool.Get(entity);
 
                 ref Hexagon hex = ref _hexPool.Get(entity);
-                hex.View.FogView.SetTransparency(CalcHealthLevel(health));
+                float transparency = health.Current / health.Max;
+                hex.View.FogView.SetTransparency(transparency);
             }
-        }
-
-        private float CalcHealthLevel(Health health)
-        {
-            float res = health.Current / health.Max * 100;
-
-            return res;
         }
     }
 }

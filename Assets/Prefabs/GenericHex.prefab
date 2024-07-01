@@ -827,8 +827,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3629025165390344406, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8174884826465070741}
   m_SourcePrefab: {fileID: 100100000, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
+--- !u!1 &576185020535480503 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3629025165390344406, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
+  m_PrefabInstance: {fileID: 3865185862310449249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8174884826465070741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576185020535480503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9b825e908350034c84d54441a4979c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 6917278376038432731}
+  _parameterName: Offset
+  _minValue: 0
+  _maxValue: 1
 --- !u!212 &2451970202595417211 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 1703702030388464666, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
@@ -837,6 +861,11 @@ SpriteRenderer:
 --- !u!4 &5929211474300134749 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7488127715484382524, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
+  m_PrefabInstance: {fileID: 3865185862310449249}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6917278376038432731 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7664275649173041082, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
   m_PrefabInstance: {fileID: 3865185862310449249}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4046491367862585142
