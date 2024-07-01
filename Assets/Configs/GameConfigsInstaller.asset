@@ -16,3 +16,4 @@ MonoBehaviour:
   _mapConfig: {fileID: 11400000, guid: f7945a9e2bfb4f80be13d60dce53cc04, type: 2}
   _fogCooldownConfig: {fileID: 11400000, guid: b3ee6475efbb77546b7d1a12921945c4, type: 2}
   _popGrowthCongif: {fileID: 11400000, guid: 0895365af5686d8448a5840748ec5592, type: 2}
+  _playerInputConfig: {fileID: 11400000, guid: 035ed34dda12d9e47825395bb6bacad5, type: 2}

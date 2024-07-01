@@ -14,6 +14,8 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
     private FogGrowthConfig _fogCooldownConfig;
     [SerializeField]
     private PopGrowthCongif _popGrowthCongif;
+    [SerializeField] 
+    private PlayerInputConfig _playerInputConfig;
 
     public override void InstallBindings()
     {
@@ -21,5 +23,6 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
         Container.BindInstances(_mapConfig);
         Container.BindInstances(_fogCooldownConfig);
         Container.BindInstance(_popGrowthCongif);
+        Container.BindInstance(_playerInputConfig);
     }
 }
