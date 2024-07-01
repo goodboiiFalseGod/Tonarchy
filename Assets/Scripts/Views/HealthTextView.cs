@@ -4,13 +4,13 @@ using TMPro;
 
 public class HealthTextView : MonoBehaviour
 {
-    [SerializeField] private MeshRenderer _healthRenderer;
+    [SerializeField] private MeshRenderer _fogRenderer;
     [SerializeField] private TextMeshPro _tmpText;
     private Sequence _sequence;
 
     private void Start()
     {
-        _healthRenderer.enabled = false;
+        _fogRenderer.enabled = false;
     }
 
     public void ShowHealth(float playTime, float current, float max)
@@ -19,11 +19,11 @@ public class HealthTextView : MonoBehaviour
 
         _sequence.Kill();
 
-        _healthRenderer.enabled = true;
+        _fogRenderer.enabled = true;
 
         _sequence = DOTween.Sequence();
         _sequence.AppendInterval(playTime);
-        _sequence.OnComplete(() => _healthRenderer.enabled = false);
+        _sequence.OnComplete(() => _fogRenderer.enabled = false);
         _sequence.Play();
     }
 }

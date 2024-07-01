@@ -21,13 +21,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ClickInitializeSystem _clickInitializeSystem;
 		private readonly AnimateHexClickSystem _animateHexClick;
 		private readonly ClearClickedSystem _clearClicked;
-		private readonly HexHealthInitializeSystem _hexHeathInitialize;
+		private readonly HexFogInitializeSystem _hexHeathInitialize;
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
 		private readonly UpdateFogTransparency _changeFogTransparency;
-		private readonly HealthAnimateHexClickSystem _healthAnimateHexClick;
+		private readonly AnimateClickProgressSystem _fogAnimateHexClick;
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
-		private readonly ClearHealthChangedSystem _clearHealthChangedSystem;
+		private readonly ClearFogChangedSystem _clearHealthChangedSystem;
 		private readonly SetFogCooldownSystem _setFogCooldownSystem;
 		private readonly UpdateCooldownSystem _updateCooldownSystem;
 		private readonly FogGrowthSystem _fogGrowthSystem;
@@ -49,13 +49,13 @@ namespace Tonarchy.MiniGame.Core.ECS
             ClickInitializeSystem clickInitializeSystem,
             AnimateHexClickSystem animateHexClick,
             ClearClickedSystem clearClicked,
-            HexHealthInitializeSystem hexHealthInitialize,
+            HexFogInitializeSystem hexHealthInitialize,
             RaiseHexClearLevelSystem raiseHexClearLevelSystem,
             UpdateFogTransparency changeFogTransparency,
-            HealthAnimateHexClickSystem healthAnimateHexClickSystem,
+            AnimateClickProgressSystem fogAnimateHexClickSystem,
             CameraCentralizeSystem cameraCentralizeSystem,
             HexSelectionOnClickSystem hexSelectionOnClickSystem,
-            ClearHealthChangedSystem clearHealthChangedSystem,
+            ClearFogChangedSystem clearHealthChangedSystem,
             FogGrowthSystem fogGrowthSystem,
             UpdateCooldownSystem updateCooldownSystem,
             SetFogCooldownSystem setFogCooldownSystem,
@@ -80,7 +80,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _hexHeathInitialize = hexHealthInitialize;
             _raiseHexClearLevel = raiseHexClearLevelSystem;
             _changeFogTransparency = changeFogTransparency;
-            _healthAnimateHexClick = healthAnimateHexClickSystem;
+            _fogAnimateHexClick = fogAnimateHexClickSystem;
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
             _clearHealthChangedSystem = clearHealthChangedSystem;
@@ -123,7 +123,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_populationInitializeSystem)
 
 				.Add(_animateHexClick)
-				.Add(_healthAnimateHexClick)
+				.Add(_fogAnimateHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
 				.Add(_fogGrowthSystem)

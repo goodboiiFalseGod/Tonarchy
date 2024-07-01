@@ -16,13 +16,13 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<ClickInitializeSystem>().AsSingle();
 			Container.Bind<AnimateHexClickSystem>().AsSingle();
 			Container.Bind<ClearClickedSystem>().AsSingle();
-			Container.Bind<HexHealthInitializeSystem>().AsSingle();
+			Container.Bind<HexFogInitializeSystem>().AsSingle();
 			Container.Bind<RaiseHexClearLevelSystem>().AsSingle();
 			Container.Bind<UpdateFogTransparency>().AsSingle();
-			Container.Bind<HealthAnimateHexClickSystem>().AsSingle();
+			Container.Bind<AnimateClickProgressSystem>().AsSingle();
 			Container.Bind<CameraCentralizeSystem>().AsSingle();
 			Container.Bind<HexSelectionOnClickSystem>().AsSingle();
-			Container.Bind<ClearHealthChangedSystem>().AsSingle();
+			Container.Bind<ClearFogChangedSystem>().AsSingle();
 			Container.Bind<FogGrowthSystem>().AsSingle();
 			Container.Bind<UpdateCooldownSystem>().AsSingle();
 			Container.Bind<SetFogCooldownSystem>().AsSingle();

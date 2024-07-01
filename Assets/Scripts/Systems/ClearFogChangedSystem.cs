@@ -3,24 +3,24 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ClearHealthChangedSystem : IEcsInitSystem, IEcsRunSystem
+    public class ClearFogChangedSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
-        private EcsPool<HealthChanged> _healthChangedPool;
+        private EcsPool<FogChanged> _fogChangedPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _healthChangedPool = world.GetPool<HealthChanged>();
+            _fogChangedPool = world.GetPool<FogChanged>();
 
-            _filter = world.Filter<HealthChanged>().End();
+            _filter = world.Filter<FogChanged>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                _healthChangedPool.Del(entity);
+                _fogChangedPool.Del(entity);
             }
         }
     }

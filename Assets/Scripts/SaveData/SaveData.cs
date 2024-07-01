@@ -6,7 +6,7 @@ using UnityEngine;
 public struct SaveData
 {
     public Vector2Int Position;
-    public Health Health;
+    public Fog Health;
     public Population Population;
     public FogGrowthData FogGrowthData;
     public Cooldown Cooldown;

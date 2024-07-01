@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Population> _populationsPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
         private EcsPool<Cooldown> _cooldownPool;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -21,9 +21,9 @@ namespace Tonarchy.MiniGame.Systems
             _populationsPool = world.GetPool<Population>();
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
 
-            _filter = world.Filter<Hexagon>().Inc<FogGrowthData>().Inc<Cooldown>().Inc<Health>().End();
+            _filter = world.Filter<Hexagon>().Inc<FogGrowthData>().Inc<Cooldown>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -38,12 +38,12 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref FogGrowthData fogGrowthData = ref _fogGrowthDataPool.Get(entity);
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
                 SaveData saveData = new SaveData();
                 saveData.FogGrowthData = fogGrowthData;
                 saveData.Position = hex.Position;
-                saveData.Health = health;
+                saveData.Health = fog;
                 saveData.Cooldown = cooldown;
 
                 if(_populationsPool.Has(entity))

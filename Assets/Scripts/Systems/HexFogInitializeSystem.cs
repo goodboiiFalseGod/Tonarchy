@@ -3,27 +3,27 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class HexHealthInitializeSystem : IEcsInitSystem
+    public class HexFogInitializeSystem : IEcsInitSystem
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexagonPool;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _hexagonPool = world.GetPool<Hexagon>();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
 
             _filter = world.Filter<Hexagon>().End();
 
             foreach(int hexEntity in _filter)
             {
-                _healthPool.Add(hexEntity);
+                _fogPool.Add(hexEntity);
 
-                ref Health health = ref _healthPool.Get(hexEntity);
-                health.Max = 10;
-                health.Current = health.Max;
+                ref Fog fog = ref _fogPool.Get(hexEntity);
+                fog.Max = 10;
+                fog.Current = fog.Max;
             }
         }
     }

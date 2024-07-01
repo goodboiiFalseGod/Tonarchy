@@ -7,31 +7,31 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexPool;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _hexPool = world.GetPool<Hexagon>();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
 
-            _filter = world.Filter<Hexagon>().Inc<HealthChanged>().Inc<Health>().End();
+            _filter = world.Filter<Hexagon>().Inc<FogChanged>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
                 ref Hexagon hex = ref _hexPool.Get(entity);
-                hex.View.FogView.SetTransparency(CalcHealthLevel(health));
+                hex.View.FogView.SetTransparency(CalcHealthLevel(fog));
             }
         }
 
-        private float CalcHealthLevel(Health health)
+        private float CalcHealthLevel(Fog fog)
         {
-            float res = health.Current / health.Max * 100;
+            float res = (float)fog.Current / (float)fog.Max * 100;
 
             return res;
         }
