@@ -10,10 +10,10 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly FogGrowthConfig _fogGrowthConfig;
         private EcsFilter _filter;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
-        private EcsPool<AverageHealth> _averageHealthPool;
+        private EcsPool<AverageFog> _averageHealthPool;
 
         public FogLoadSystem(FogGrowthConfig fogGrowthConfig)
         {
@@ -25,24 +25,24 @@ namespace Tonarchy.MiniGame.Systems
             if (!PlayerPrefs.HasKey("LastEnter")) return;
 
             EcsWorld world = systems.GetWorld();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
-            _averageHealthPool = world.GetPool<AverageHealth>();
+            _averageHealthPool = world.GetPool<AverageFog>();
 
-            _filter = world.Filter<Health>().Inc<Cooldown>().Inc<FogGrowthData>().End();
+            _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().End();
 
             long lastTime = long.Parse(PlayerPrefs.GetString("LastEnter"));
             float timePassed = (float) TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;
 
             foreach (int entity in _filter)
             {
-                ref Health health = ref _healthPool.Get(entity);
-                ref AverageHealth averageHealth = ref _averageHealthPool.Add(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
+                ref AverageFog averageHealth = ref _averageHealthPool.Add(entity);
 
-                if (health.Current >= health.Max)
+                if (fog.Current >= fog.Max)
                 {
-                    averageHealth.Value = health.Max;
+                    averageHealth.Value = fog.Max;
                     continue;
                 }
 
@@ -57,24 +57,28 @@ namespace Tonarchy.MiniGame.Systems
                 }
 
                 float growthTickRemains = buff;
-                float healthSum = 0;
+                float fogSum = 0;
 
                 for (int i = 0; i < buff / _fogGrowthConfig.GrowthTickTime; i++)
                 {
                     growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
 
-                    if (health.Current >= health.Max)
+                    fog.Progress += _fogGrowthConfig.GrowthPerTick;
+
+                    if (fog.Progress >= 1)
                     {
-                        continue;
+                        fog.Current++;
+                        fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
+
+                        fog.Progress--;
                     }
 
-                    health.Current += _fogGrowthConfig.GrowthPerTick;
-                    healthSum += health.Current;
+                    fogSum += fog.Current;
                 }
 
                 ref FogGrowthData growthData = ref _fogGrowthDataPool.Get(entity);
                 growthData.TimeFromLastTick = growthTickRemains;
-                averageHealth.Value = healthSum / (buff / _fogGrowthConfig.GrowthTickTime);
+                averageHealth.Value = fogSum / (buff / _fogGrowthConfig.GrowthTickTime);
             }
         }
     }

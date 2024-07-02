@@ -21,13 +21,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ClickInitializeSystem _clickInitializeSystem;
 		private readonly AnimateHexClickSystem _animateHexClick;
 		private readonly ClearClickedSystem _clearClicked;
-		private readonly HexHealthInitializeSystem _hexHeathInitialize;
+		private readonly HexFogInitializeSystem _hexHeathInitialize;
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
 		private readonly UpdateFogTransparency _changeFogTransparency;
-		private readonly HealthAnimateHexClickSystem _healthAnimateHexClick;
+		private readonly AnimateClickProgressSystem _fogAnimateHexClick;
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
-		private readonly ClearHealthChangedSystem _clearHealthChangedSystem;
+		private readonly ClearFogChangedSystem _clearHealthChangedSystem;
 		private readonly SetFogCooldownSystem _setFogCooldownSystem;
 		private readonly UpdateCooldownSystem _updateCooldownSystem;
 		private readonly FogGrowthSystem _fogGrowthSystem;
@@ -38,6 +38,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly LoadSystem _loadSystem;
 		private readonly FogLoadSystem _fogLoadSystem;
 		private readonly PopulationLoadSystem _populationLoadSystem;
+		private readonly CameraFocusSystem _cameraFocusSystem;
+		private readonly CameraFocusOffsetSystem _cameraFocusOffsetSystem;
+		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
@@ -49,13 +52,13 @@ namespace Tonarchy.MiniGame.Core.ECS
             ClickInitializeSystem clickInitializeSystem,
             AnimateHexClickSystem animateHexClick,
             ClearClickedSystem clearClicked,
-            HexHealthInitializeSystem hexHealthInitialize,
+            HexFogInitializeSystem hexHealthInitialize,
             RaiseHexClearLevelSystem raiseHexClearLevelSystem,
             UpdateFogTransparency changeFogTransparency,
-            HealthAnimateHexClickSystem healthAnimateHexClickSystem,
+            AnimateClickProgressSystem fogAnimateHexClickSystem,
             CameraCentralizeSystem cameraCentralizeSystem,
             HexSelectionOnClickSystem hexSelectionOnClickSystem,
-            ClearHealthChangedSystem clearHealthChangedSystem,
+            ClearFogChangedSystem clearHealthChangedSystem,
             FogGrowthSystem fogGrowthSystem,
             UpdateCooldownSystem updateCooldownSystem,
             SetFogCooldownSystem setFogCooldownSystem,
@@ -65,7 +68,10 @@ namespace Tonarchy.MiniGame.Core.ECS
             SaveSystem saveSystem,
             LoadSystem loadSystem,
             FogLoadSystem fogLoadSystem,
-            PopulationLoadSystem populationLoadSystem)
+            PopulationLoadSystem populationLoadSystem,
+            CameraFocusSystem cameraFocusSystem,
+            CameraFocusOffsetSystem cameraFocusOffsetSystem,
+            CameraUnfocusSystem cameraUnfocusSystme)
         {
             _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -80,7 +86,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _hexHeathInitialize = hexHealthInitialize;
             _raiseHexClearLevel = raiseHexClearLevelSystem;
             _changeFogTransparency = changeFogTransparency;
-            _healthAnimateHexClick = healthAnimateHexClickSystem;
+            _fogAnimateHexClick = fogAnimateHexClickSystem;
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
             _clearHealthChangedSystem = clearHealthChangedSystem;
@@ -94,6 +100,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             _loadSystem = loadSystem;
             _fogLoadSystem = fogLoadSystem;
             _populationLoadSystem = populationLoadSystem;
+            _cameraFocusSystem = cameraFocusSystem;
+            _cameraFocusOffsetSystem = cameraFocusOffsetSystem;
+            _cameraUnfocusSystem = cameraUnfocusSystme;
         }
 
         public void Initialize()
@@ -107,6 +116,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_hexHeathInitialize)
 				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
+				.Add(_cameraFocusOffsetSystem)
 				.Add(_loadSystem)
                 .Add(_fogLoadSystem)
                 .Add(_populationLoadSystem)
@@ -123,7 +133,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_populationInitializeSystem)
 
 				.Add(_animateHexClick)
-				.Add(_healthAnimateHexClick)
+				.Add(_fogAnimateHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
 				.Add(_fogGrowthSystem)
@@ -131,6 +141,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_populationGrowthSystem)
 				.Add(_populationCounterDisplaySystem)
+
+                .Add(_cameraUnfocusSystem)
+                .Add(_cameraFocusSystem)
 
                 .Add(_clearClicked)
 				.Add(_clearHealthChangedSystem)

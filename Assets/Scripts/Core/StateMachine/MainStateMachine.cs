@@ -52,9 +52,12 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 			_machine.Configure(_loadingState)
 				.Permit(StateTrigger.Main, _mainState);
 			
+			_machine.Configure(_mainState)
+				.Permit(StateTrigger.HexagonData, _hexagonDataState);
+
 			_machine.Configure(_hexagonDataState)
-				.SubstateOf(_mainState)
 				.Permit(StateTrigger.Main, _mainState);
+
 		}
 
 		private void ConfigureStates()

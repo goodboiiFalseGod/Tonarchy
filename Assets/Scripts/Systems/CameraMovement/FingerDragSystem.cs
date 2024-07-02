@@ -10,7 +10,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _pinchDataFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _mapBoundsFilter;
-        private EcsPool<Components.Camera> _cameraPool;
+        private EcsPool<Components.CameraComponent> _cameraPool;
         private EcsPool<PinchData> _pinchDataPool;
         private EcsPool<MapBounds> _mapBoundsPool;
 
@@ -19,12 +19,12 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
 
             _pinchDataPool = world.GetPool<PinchData>();
-            _cameraPool = world.GetPool<Components.Camera>();
+            _cameraPool = world.GetPool<Components.CameraComponent>();
             _mapBoundsPool = world.GetPool<MapBounds>();
 
             _mapBoundsFilter = world.Filter<MapBounds>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _cameraFilter = world.Filter<Components.Camera>().Inc<Movable>().End();
+            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Movable>().End();
         }
 
         public void Run(IEcsSystems systems)

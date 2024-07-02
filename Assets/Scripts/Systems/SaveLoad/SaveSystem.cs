@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Population> _populationsPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
         private EcsPool<Cooldown> _cooldownPool;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -21,41 +21,45 @@ namespace Tonarchy.MiniGame.Systems
             _populationsPool = world.GetPool<Population>();
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
 
-            _filter = world.Filter<Hexagon>().Inc<FogGrowthData>().Inc<Cooldown>().Inc<Health>().End();
+            _filter = world.Filter<Hexagon>().Inc<FogGrowthData>().Inc<Cooldown>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             if(_filter.GetEntitiesCount() < 1 ) return;
 
-            PlayerSave playerSave;
-            playerSave.HexagonsSaveData = new System.Collections.Generic.List<HexagonSaveData>();
+            PlayerSave saveStruct = new()
+            {
+                HexagonsSaveData = new System.Collections.Generic.List<HexagonSaveData>()
+            };
 
             foreach(int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref FogGrowthData fogGrowthData = ref _fogGrowthDataPool.Get(entity);
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
-                HexagonSaveData hexagonSaveData = new HexagonSaveData();
-                hexagonSaveData.FogGrowthData = fogGrowthData;
-                hexagonSaveData.Position = hex.Position;
-                hexagonSaveData.Health = health;
-                hexagonSaveData.Cooldown = cooldown;
+                HexagonSaveData saveData = new HexagonSaveData
+                {
+                    FogGrowthData = fogGrowthData,
+                    Position = hex.Position,
+                    Health = fog,
+                    Cooldown = cooldown
+                };
 
                 if(_populationsPool.Has(entity))
                 {
                     ref Population population = ref _populationsPool.Get(entity);
-                    hexagonSaveData.Population = population;
+                    saveData.Population = population;
                 }
 
-                playerSave.HexagonsSaveData.Add(hexagonSaveData);
+                saveStruct.HexagonsSaveData.Add(saveData);
             }
 
-            string json = JsonUtility.ToJson(playerSave);
+            string json = JsonUtility.ToJson(saveStruct);
             PlayerPrefs.SetString("Save", json);
             string lastEnterDate = DateTime.Now.Ticks.ToString();
             PlayerPrefs.SetString("LastEnter", lastEnterDate);

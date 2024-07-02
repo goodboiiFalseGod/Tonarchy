@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly PopGrowthCongif _populationConfig;
         private EcsFilter _filter;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
         private EcsPool<Population> _populationPool;
 
         public PopulationGrowthSystem(PopGrowthCongif populationConfig)
@@ -20,20 +20,20 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
             _populationPool = world.GetPool<Population>();
 
-            _filter = world.Filter<Population>().Inc<Health>().Inc<Hexagon>().End();
+            _filter = world.Filter<Population>().Inc<Fog>().Inc<Hexagon>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
                 ref Population population = ref _populationPool.Get(entity);
 
-                if (health.Current == health.Max && population.Current <= 0)
+                if (fog.Current >= fog.Max && population.Current <= 0)
                 {
                     _populationPool.Del(entity);
                     continue;
@@ -45,21 +45,20 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                float fogPercent = health.Current / health.Max;
+                float fogPercent = fog.Current / fog.Max;
 
                 population.ProgressToNewPop += _populationConfig.BaseGrowthPerTick - _populationConfig.BaseGrowthPerTick * fogPercent * 2;
                 population.TimeFromLastTick = 0;
 
-                switch (population.ProgressToNewPop)
+                if(population.ProgressToNewPop >= 1)
                 {
-                    case >= 1:
-                        population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
-                        population.ProgressToNewPop = 0;
-                        break;
-                    case <= -1:
-                        population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
-                        population.ProgressToNewPop = 0;
-                        break;
+                    population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
+                    population.ProgressToNewPop--;
+                }
+                else if(population.ProgressToNewPop <= -1)
+                {
+                    population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
+                    population.ProgressToNewPop--;
                 }
             }
         }
@@ -68,7 +67,9 @@ namespace Tonarchy.MiniGame.Systems
         {
             ref Population population = ref _populationPool.Get(entity);
 
-            return !(population.TimeFromLastTick < _populationConfig.BaseGrowthPerTick);
+            if (population.TimeFromLastTick < _populationConfig.BaseGrowthPerTick) return false;
+
+            return true;
         }
     }
 }

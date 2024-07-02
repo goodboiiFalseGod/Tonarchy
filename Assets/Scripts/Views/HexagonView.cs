@@ -10,7 +10,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private GameObject _background;
 		[SerializeField] private LightningView _lightningView;
 		[SerializeField] private FogView _fogView;
-		[SerializeField] private HealthTextView _healthTextView;
+		[SerializeField] private HealthTextView _fogTextView;
 		[SerializeField] private SpriteRenderer _selection;
 		[SerializeField] private PopulationCountView _populationCountView;
 
@@ -18,7 +18,7 @@ namespace Tonarchy.MiniGame.Views
 
 		public LightningView LightningView => _lightningView;
 		public FogView FogView => _fogView;
-		public HealthTextView HealthTextView => _healthTextView;
+		public HealthTextView HealthTextView => _fogTextView;
 		public PopulationCountView PopulationCountView => _populationCountView;
 
 		private void Awake()

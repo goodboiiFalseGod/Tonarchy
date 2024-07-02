@@ -6,7 +6,7 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class CameraCentralizeSystem : IEcsInitSystem
     {
-        private EcsPool<Camera> _cameraPool;
+        private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<MapBounds> _mapBoundsPool;
         private EcsFilter _cameraFilter;
         private EcsFilter _mapBoundsFilter;
@@ -22,10 +22,10 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _cameraPool = world.GetPool<Camera>();
+            _cameraPool = world.GetPool<CameraComponent>();
             _mapBoundsPool = world.GetPool<MapBounds>();
 
-            _cameraFilter = world.Filter<Camera>().End();
+            _cameraFilter = world.Filter<CameraComponent>().End();
             _mapBoundsFilter = world.Filter<MapBounds>().End();
 
             foreach(int mapBoundsEntity in _mapBoundsFilter)

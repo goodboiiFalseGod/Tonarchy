@@ -2,28 +2,31 @@ using UnityEngine;
 using DG.Tweening;
 using TMPro;
 
-public class HealthTextView : MonoBehaviour
+namespace Tonarchy.MiniGame.Views
 {
-    [SerializeField] private MeshRenderer _healthRenderer;
-    [SerializeField] private TextMeshPro _tmpText;
-    private Sequence _sequence;
-
-    private void Start()
+    public class HealthTextView : MonoBehaviour
     {
-        _healthRenderer.enabled = false;
-    }
+        [SerializeField] private MeshRenderer _fogRenderer;
+        [SerializeField] private TextMeshPro _tmpText;
+        private Sequence _sequence;
 
-    public void ShowHealth(float playTime, float current, float max)
-    {
-        _tmpText.text = current + "/" + max;
+        private void Start()
+        {
+            _fogRenderer.enabled = false;
+        }
 
-        _sequence.Kill();
+        public void ShowHealth(float playTime, float current, float max)
+        {
+            _tmpText.text = current + "/" + max;
 
-        _healthRenderer.enabled = true;
+            _sequence.Kill();
 
-        _sequence = DOTween.Sequence();
-        _sequence.AppendInterval(playTime);
-        _sequence.OnComplete(() => _healthRenderer.enabled = false);
-        _sequence.Play();
+            _fogRenderer.enabled = true;
+
+            _sequence = DOTween.Sequence();
+            _sequence.AppendInterval(playTime);
+            _sequence.OnComplete(() => _fogRenderer.enabled = false);
+            _sequence.Play();
+        }
     }
 }

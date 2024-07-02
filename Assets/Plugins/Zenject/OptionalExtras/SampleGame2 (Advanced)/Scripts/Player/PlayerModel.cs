@@ -7,7 +7,7 @@ namespace Zenject.SpaceFighter
         readonly Rigidbody _rigidBody;
         readonly MeshRenderer _renderer;
 
-        float _health = 100.0f;
+        float _fog = 100.0f;
 
         public Player(
             Rigidbody rigidBody,
@@ -29,7 +29,7 @@ namespace Zenject.SpaceFighter
 
         public float Health
         {
-            get { return _health; }
+            get { return _fog; }
         }
 
         public Vector3 LookDir
@@ -54,9 +54,9 @@ namespace Zenject.SpaceFighter
             get { return _rigidBody.velocity; }
         }
 
-        public void TakeDamage(float healthLoss)
+        public void TakeDamage(float fogLoss)
         {
-            _health = Mathf.Max(0.0f, _health - healthLoss);
+            _fog = Mathf.Max(0.0f, _fog - fogLoss);
         }
 
         public void AddForce(Vector3 force)

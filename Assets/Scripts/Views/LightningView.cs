@@ -1,25 +1,28 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class LightningView : MonoBehaviour
+namespace Tonarchy.MiniGame.Views
 {
-    [SerializeField] private SpriteRenderer _lightningRenderer;
-    private Sequence _sequence;
-
-    private void Start()
+    public class LightningView : MonoBehaviour
     {
-        _lightningRenderer.enabled = false;
-    }
+        [SerializeField] private SpriteRenderer _lightningRenderer;
+        private Sequence _sequence;
 
-    public void PlayLightning(float playTime)
-    {
-        _sequence.Kill();
+        private void Start()
+        {
+            _lightningRenderer.enabled = false;
+        }
 
-        _lightningRenderer.enabled = true;
+        public void PlayLightning(float playTime)
+        {
+            _sequence.Kill();
 
-        _sequence = DOTween.Sequence();
-        _sequence.AppendInterval(playTime);
-        _sequence.OnComplete(() => _lightningRenderer.enabled = false);
-        _sequence.Play();
+            _lightningRenderer.enabled = true;
+
+            _sequence = DOTween.Sequence();
+            _sequence.AppendInterval(playTime);
+            _sequence.OnComplete(() => _lightningRenderer.enabled = false);
+            _sequence.Play();
+        }
     }
 }

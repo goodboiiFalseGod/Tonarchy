@@ -6,7 +6,7 @@ using UnityEngine;
 public struct HexagonSaveData
 {
     public Vector2Int Position;
-    public Health Health;
+    public Fog Health;
     public Population Population;
     public FogGrowthData FogGrowthData;
     public Cooldown Cooldown;

@@ -8,7 +8,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _pinchDataFilter;
         private EcsFilter _cameraFilter;
         private EcsPool<PinchData> _pinchDataPool;
-        private EcsPool<Camera> _cameraPool;
+        private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<Movable> _movablePool;
         private EcsPool<Zoomable> _zoomablePool;
 
@@ -16,11 +16,11 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
 
-            _cameraFilter = world.Filter<Camera>().End();
+            _cameraFilter = world.Filter<CameraComponent>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
 
             _pinchDataPool = world.GetPool<PinchData>();
-            _cameraPool = world.GetPool<Camera>();
+            _cameraPool = world.GetPool<CameraComponent>();
 
             _movablePool = world.GetPool<Movable>();
             _zoomablePool = world.GetPool<Zoomable>();
@@ -34,7 +34,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 foreach (int cameraEntity in _cameraFilter)
                 {
-                    ref Camera camera = ref _cameraPool.Get(cameraEntity);
+                    ref CameraComponent camera = ref _cameraPool.Get(cameraEntity);
 
                     if (pinchData.Fingers.Count != 2)
                     {

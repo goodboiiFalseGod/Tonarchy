@@ -1,21 +1,29 @@
 using UnityEngine;
 using Lean.Touch;
 
-public class ClickHandler : MonoBehaviour
+namespace Tonarchy.MiniGame.Views
 {
-    private void Start()
+    public class ClickHandler : MonoBehaviour
     {
-        LeanTouch.OnFingerTap += OnFingerTap;
-    }
+        private void Start()
+        {
+            LeanTouch.OnFingerTap += OnFingerTap;
+        }
 
-    private void OnFingerTap(LeanFinger lean)
-    {
-        Ray ray = lean.GetRay();
+        private void OnFingerTap(LeanFinger lean)
+        {
+            if (lean.IsOverGui)
+            {
+                return;
+            }
 
-        RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+            Ray ray = lean.GetRay();
 
-        if (hit.collider != true) return;
-        IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
-        clickable?.OnClick();
+            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+            if (hit.collider != true) return;
+            IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
+            clickable?.OnClick();
+        }
     }
 }
