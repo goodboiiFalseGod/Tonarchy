@@ -38,6 +38,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly LoadSystem _loadSystem;
 		private readonly FogLoadSystem _fogLoadSystem;
 		private readonly PopulationLoadSystem _populationLoadSystem;
+		private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
@@ -65,7 +66,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             SaveSystem saveSystem,
             LoadSystem loadSystem,
             FogLoadSystem fogLoadSystem,
-            PopulationLoadSystem populationLoadSystem)
+            PopulationLoadSystem populationLoadSystem,
+			HttpApiTest httpApiTest
+            )
         {
             _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -94,6 +97,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _loadSystem = loadSystem;
             _fogLoadSystem = fogLoadSystem;
             _populationLoadSystem = populationLoadSystem;
+            _httpApiTest = httpApiTest;
         }
 
         public void Initialize()
@@ -137,6 +141,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_updateCooldownSystem)
 
 				.Add(_saveSystem)
+				// .Add(_httpApiTest)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

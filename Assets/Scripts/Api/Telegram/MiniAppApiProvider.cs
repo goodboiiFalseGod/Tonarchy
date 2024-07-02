@@ -12,10 +12,10 @@ namespace Tonarchy.MiniGame.Api.Telegram
 #else
 			if(MiniApp.Enable)
 			{
-				return new MiniAppMock();
+				return new MiniApp();
 			}
 
-			return new MiniApp();
+			return new MiniAppMock();
 #endif
         }
 	}

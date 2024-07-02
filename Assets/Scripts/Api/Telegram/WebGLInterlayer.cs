@@ -21,5 +21,8 @@ namespace Tonarchy.MiniGame.Api.Telegram
 		
 		[DllImport("__Internal")]
 		public static extern string SetHeaderColor(string color);
+		
+		[DllImport("__Internal")]
+		public static extern string SendMessageToBot(string message);
 	}
 }

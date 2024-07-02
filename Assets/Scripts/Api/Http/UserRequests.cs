@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.Api.Http
 {
 	public class UserRequests : RequestsBase
 	{
-		private const string Root = "hero";
+		private const string Root = "user";
 		private readonly string _uri = UrlBuilder.GetURL();
 		private readonly string _getUserInfo = $"{Root}/";
 
@@ -20,7 +20,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			var url = _uri + _getUserInfo;
 			var headers = GetAuthHeader();
 			var answer = await Request.Put<UserDTO>(url, headers);
-			return answer.Payload;
+			return answer;
 		}
 	}
 }

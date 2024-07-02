@@ -33,6 +33,7 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<LoadSystem>().AsSingle();
 			Container.Bind<PopulationLoadSystem>().AsSingle();
 			Container.Bind<FogLoadSystem>().AsSingle();
+			Container.Bind<HttpApiTest>().AsSingle();
 		}
 	}
 }

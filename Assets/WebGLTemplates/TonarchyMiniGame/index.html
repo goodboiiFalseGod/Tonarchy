@@ -24,8 +24,10 @@
       <div id="unity-warning"> </div>
     </div>
     <script>
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
+      if(window.Telegram) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
       
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");

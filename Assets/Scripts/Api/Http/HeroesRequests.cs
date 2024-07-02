@@ -21,7 +21,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			var url = _uri + _getHeroesListByUser;
 			var headers = GetAuthHeader();
 			var answer = await Request.Get<List<HeroDTO>>(url, headers);
-			return answer.Payload;
+			return answer;
 		}
 
 		public async UniTask<HeroDTO> Update(HeroDTO updatedHero)
@@ -29,7 +29,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			var url = _uri + string.Format(_updateHero, updatedHero.Id);
 			var headers = GetAuthHeader();
 			var answer = await Request.Put<HeroDTO, HeroDTO>(url, updatedHero, headers);
-			return answer.Payload;
+			return answer;
 		}
 	}
 }
