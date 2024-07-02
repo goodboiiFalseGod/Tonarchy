@@ -5,7 +5,7 @@ using Zenject;
 
 namespace Tonarchy.MiniGame.UI
 {
-    public class HeroesWindow : MonoBehaviour, IInitializable
+    public class HeroesWindow : MonoBehaviour
     {
         [SerializeField] private GameObject _target;
 
@@ -16,7 +16,7 @@ namespace Tonarchy.MiniGame.UI
 
         public GameObject Target => _target;
 
-        public void Initialize()
+        public HeroesWindow()
         {
             _heroViewsInstances = new List<HeroView>();
             _heroViewPool = new Queue<HeroView>();

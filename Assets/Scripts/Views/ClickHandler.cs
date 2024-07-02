@@ -1,16 +1,25 @@
 using UnityEngine;
 using Lean.Touch;
+using System;
 
 namespace Tonarchy.MiniGame.Views
 {
     public class ClickHandler : MonoBehaviour
     {
+        public event Action<LeanFinger> Tapped;
+
         private void Start()
         {
-            LeanTouch.OnFingerTap += OnFingerTap;
+            LeanTouch.OnFingerTap += OnHexagonClick;
+            LeanTouch.OnFingerTap += OnTap;
         }
 
-        private void OnFingerTap(LeanFinger lean)
+        private void OnTap(LeanFinger lean)
+        {
+            Tapped?.Invoke(lean);
+        }
+
+        private void OnHexagonClick(LeanFinger lean)
         {
             if (lean.IsOverGui)
             {
