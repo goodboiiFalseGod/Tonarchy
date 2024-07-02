@@ -1,3 +1,4 @@
+using Tonarchy.MiniGame.Api.Telegram.DTO;
 using Tonarchy.MiniGame.Core.ECS;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
 using UnityEngine;

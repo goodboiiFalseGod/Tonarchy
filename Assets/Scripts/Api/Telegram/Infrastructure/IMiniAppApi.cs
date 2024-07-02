@@ -1,4 +1,5 @@
 using System;
+using Tonarchy.MiniGame.Api.Telegram.DTO;
 
 namespace Tonarchy.MiniGame.Api.Telegram.Infrastructure
 {
@@ -9,6 +10,7 @@ namespace Tonarchy.MiniGame.Api.Telegram.Infrastructure
 		void SetHeaderColor(string color);
 		void Expand();
 		void Ready();
+		void SendMessageToBot(MessageForBot message);
 		void Close();
 		void OnEvent(string eventType, Action eventHandler);
 		void OffEvent(string eventType, Action eventHandler);

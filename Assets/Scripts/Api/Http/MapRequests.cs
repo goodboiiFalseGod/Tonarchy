@@ -4,6 +4,7 @@ using Requests;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Api.Http.Utils;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Http
 {
@@ -21,7 +22,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			var url = _uri + _getMapByUser;
 			var headers = GetAuthHeader();
 			var answer = await Request.Get<List<HexagonDTO>>(url, headers);
-			return answer.Payload;
+			return answer;
 		}
 
 		public async UniTask<HexagonDTO> UpdateHexagon(HexagonDTO updatedHex)
@@ -29,7 +30,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			var url = _uri + string.Format(_updateHexagon, updatedHex.Id);
 			var headers = GetAuthHeader();
 			var answer = await Request.Put<HexagonDTO, HexagonDTO>(url, updatedHex, headers);
-			return answer.Payload;
+			return answer;
 		}
 	}
 }

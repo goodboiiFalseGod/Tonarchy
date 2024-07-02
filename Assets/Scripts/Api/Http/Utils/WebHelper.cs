@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Api.Http.Utils;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Requests.DTO;
@@ -13,7 +14,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 	{
 		private const string ContentType = "application/json";
 		
-		public static UniTask<JsonResponseBase<TResultType>> Post<TPayloadType, TResultType>(
+		public static UniTask<TResultType> Post<TPayloadType, TResultType>(
 			string url,
 			TPayloadType payload,
 			Dictionary<string, string> headers = null
@@ -24,7 +25,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			return SendChangeRequest<TResultType>(webRequest, payloadJson, headers);
 		}
 
-		public static UniTask<JsonResponseBase<TResultType>> Post<TResultType>(
+		public static UniTask<TResultType> Post<TResultType>(
 			string url,
 			Dictionary<string, string> headers = null
 		) where TResultType : new()
@@ -33,7 +34,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			return SendChangeRequest<TResultType>(webRequest, headers: headers);
 		}
 
-		public static UniTask<JsonResponseBase<TResultType>> Put<TPayloadType, TResultType>(
+		public static UniTask<TResultType> Put<TPayloadType, TResultType>(
 			string url,
 			TPayloadType payload,
 			Dictionary<string, string> headers = null
@@ -44,7 +45,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			return SendChangeRequest<TResultType>(webRequest, payloadJson, headers);
 		}
 		
-		public static UniTask<JsonResponseBase<TResultType>> Put<TResultType>(
+		public static UniTask<TResultType> Put<TResultType>(
 			string url,
 			Dictionary<string, string> headers = null
 		) where TResultType : new()
@@ -53,7 +54,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			return SendChangeRequest<TResultType>(webRequest, headers: headers);
 		}
 
-		public static async UniTask<JsonResponseBase<TResultType>> Get<TResultType>(
+		public static async UniTask<TResultType> Get<TResultType>(
 			string url,
 			Dictionary<string, string> headers = null
 		) where TResultType : new()
@@ -73,7 +74,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			return ParseJsonResponse<TResultType>(answer, json, webRequest);
 		}
 
-		private static async UniTask<JsonResponseBase<TResultType>> SendChangeRequest<TResultType>(
+		private static async UniTask<TResultType> SendChangeRequest<TResultType>(
 			UnityWebRequest request,
 			string payloadJson = null,
 			Dictionary<string, string> headers = null
@@ -97,38 +98,37 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 
 				var answer = await request.SendWebRequest();
 				var json = request.downloadHandler.text;
+				Debug.Log(json);
 
 				return ParseJsonResponse<TResultType>(answer, json, request);
 			}
 		}
 
-		private static JsonResponseBase<TResultType> ParseJsonResponse<TResultType>(UnityWebRequest.Result answer, string json,
+		private static TResultType ParseJsonResponse<TResultType>(UnityWebRequest.Result answer, string json,
 			UnityWebRequest request) where TResultType : new()
 		{
-			var result = new JsonResponseBase<TResultType>();
 			switch (answer)
 			{
 				case UnityWebRequest.Result.Success:
+					JsonResponseBase<TResultType> result = null;
 					try
 					{
-						var body = JsonConvert.DeserializeObject<TResultType>(json);
-						result.Success = true;
-						result.Payload = body;
+						result = JsonConvert.DeserializeObject<JsonResponseBase<TResultType>>(json);
 					}
 					catch (Exception e)
 					{
-						result.Error = true;
-						result.Message = e.Message;
+						throw new HttpApiException(e.Message);
 					}
-					break;
-				default:
-					result.Error = true;
-					result.Code = request.responseCode;
-					result.Message = request.error;
-					break;
-			}
 
-			return result;
+					if (result.Error)
+					{
+						throw new HttpApiException(result.Code, result.Message);
+					}
+				
+					return result.Payload;
+				default:
+					throw new HttpApiException(request.responseCode, request.error);
+			}
 		}
 
 		private static void AddHeaders(this UnityWebRequest request, Dictionary<string, string> headers)

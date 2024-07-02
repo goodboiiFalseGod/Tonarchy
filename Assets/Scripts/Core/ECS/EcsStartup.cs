@@ -41,6 +41,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraFocusSystem _cameraFocusSystem;
 		private readonly CameraFocusOffsetSystem _cameraFocusOffsetSystem;
 		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
+		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
@@ -71,7 +72,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             PopulationLoadSystem populationLoadSystem,
             CameraFocusSystem cameraFocusSystem,
             CameraFocusOffsetSystem cameraFocusOffsetSystem,
-            CameraUnfocusSystem cameraUnfocusSystme)
+            CameraUnfocusSystem cameraUnfocusSystme
+            // HttpApiTest httpApiTest
+            )
         {
             _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -103,6 +106,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _cameraFocusSystem = cameraFocusSystem;
             _cameraFocusOffsetSystem = cameraFocusOffsetSystem;
             _cameraUnfocusSystem = cameraUnfocusSystme;
+            // _httpApiTest = httpApiTest;
         }
 
         public void Initialize()
@@ -150,6 +154,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_updateCooldownSystem)
 
 				.Add(_saveSystem)
+				// .Add(_httpApiTest)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

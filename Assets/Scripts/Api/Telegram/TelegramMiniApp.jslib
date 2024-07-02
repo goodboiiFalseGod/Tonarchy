@@ -3,9 +3,8 @@ mergeInto(LibraryManager.library, {
         let isAvailable = false;
         if (window.Telegram && window.Telegram.WebApp) {
             const webApp = window.Telegram.WebApp;
-            const isAvailable = !!(webApp && webApp.initData !== "")
+            isAvailable = webApp.initData !== "";
         }
-
         const bufferSize = lengthBytesUTF8(isAvailable.toString()) + 1;
         let buffer = _malloc(bufferSize);
         stringToUTF8(isAvailable.toString(), buffer, bufferSize);
@@ -31,6 +30,10 @@ mergeInto(LibraryManager.library, {
     SetHeaderColor: function (color) {
         const encodedColor = Pointer_stringify(color)
         window.Telegram.WebApp.setHeaderColor(encodedColor);
+    },
+    SendMessageToBot: function (message) {
+        const encodedMessage = Pointer_stringify(message);
+        window.Telegram.WebApp.sendData(encodedMessage);
     },
     EncodeString: function (str) {
         const bufferSize = lengthBytesUTF8(str) + 1;
