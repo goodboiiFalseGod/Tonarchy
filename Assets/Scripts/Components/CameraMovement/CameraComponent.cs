@@ -1,6 +1,6 @@
 namespace Tonarchy.MiniGame.Components
 {
-    public struct Camera
+    public struct CameraComponent
     {
         public UnityEngine.Camera CameraView;
 

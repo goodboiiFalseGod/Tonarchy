@@ -1,13 +1,16 @@
 using UnityEngine;
 
-public class FogView : MonoBehaviour
+namespace Tonarchy.MiniGame.Views
 {
-    [SerializeField] private SpriteRenderer _fogRenderer;
-   
-    public void SetTransparency(float transparencyPercantage)
+    public class FogView : MonoBehaviour
     {
-        Color tmp = _fogRenderer.color;
-        tmp.a = 1 * transparencyPercantage * 0.01f;
-        _fogRenderer.color = tmp;
+        [SerializeField] private SpriteRenderer _fogRenderer;
+
+        public void SetTransparency(float transparencyPercantage)
+        {
+            Color tmp = _fogRenderer.color;
+            tmp.a = 1 * transparencyPercantage * 0.01f;
+            _fogRenderer.color = tmp;
+        }
     }
 }
