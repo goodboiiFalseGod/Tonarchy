@@ -5,12 +5,12 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class CameraInitiateSystem : IEcsInitSystem
     {
-        private EcsPool<Camera> _cameraPool;
+        private EcsPool<CameraComponent> _cameraPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _cameraPool = world.GetPool<Camera>();
+            _cameraPool = world.GetPool<CameraComponent>();
 
             int entity = world.NewEntity();
 

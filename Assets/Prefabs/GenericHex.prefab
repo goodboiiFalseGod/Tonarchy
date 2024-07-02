@@ -629,7 +629,7 @@ MonoBehaviour:
   _background: {fileID: 7500252339538435406}
   _lightningView: {fileID: 5607031069788413680}
   _fogView: {fileID: 7234453729858302224}
-  _healthTextView: {fileID: 5440416918244276884}
+  _fogTextView: {fileID: 5440416918244276884}
   _selection: {fileID: 7254364325430344771}
   _populationCountView: {fileID: 2759159293199675537}
 --- !u!114 &5607031069788413680
@@ -670,7 +670,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37679e606f8a1da4e927ec81acc9450a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _healthRenderer: {fileID: 1796846453598532776}
+  _fogRenderer: {fileID: 1796846453598532776}
   _tmpText: {fileID: 7066750938200639677}
 --- !u!1 &7500252339538435406
 GameObject:

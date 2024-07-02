@@ -10,7 +10,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly FogGrowthConfig _fogCooldownConfig;
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexagonPool;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
 
@@ -23,11 +23,11 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _hexagonPool = world.GetPool<Hexagon>();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
             _cooldownPool = world.GetPool<Cooldown>();
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
 
-            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
+            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -35,7 +35,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
                 LazyInit(entity);
 
@@ -43,7 +43,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 cooldown.Current = 0;
 
-                if (health.Current <= 0)
+                if (fog.Current <= 0)
                 {
                     cooldown.Max = _fogCooldownConfig.FullCooldown;
                     continue;

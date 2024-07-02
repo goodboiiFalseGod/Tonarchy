@@ -1,6 +1,7 @@
 ﻿using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -8,10 +9,10 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly FogGrowthConfig _fogGrowthConfig;
         private EcsFilter _filter;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
-        private EcsPool<HealthChanged> _healthChangedPool;
+        private EcsPool<FogChanged> _fogChangedPool;
 
         public FogGrowthSystem(FogGrowthConfig fogGrowthConfig)
         {
@@ -21,17 +22,17 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
-            _healthChangedPool = world.GetPool<HealthChanged>();
+            _fogChangedPool = world.GetPool<FogChanged>();
 
-            _filter = world.Filter<Health>().Inc<Cooldown>().Inc<FogGrowthData>().End();
+            _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
-            foreach(int entity in _filter)
+            foreach (int entity in _filter)
             {
                 ref FogGrowthData fogGrowthData = ref _fogGrowthDataPool.Get(entity);
 
@@ -41,10 +42,19 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                _healthChangedPool.Add(entity);
+                _fogChangedPool.Add(entity);
 
-                ref Health health = ref _healthPool.Get(entity);
-                health.Current += _fogGrowthConfig.GrowthPerTick;
+                ref Fog fog = ref _fogPool.Get(entity);
+                fog.Progress += _fogGrowthConfig.GrowthPerTick;
+
+                if (fog.Progress >= 1)
+                {
+                    fog.Current++;
+                    fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
+
+                    fog.Progress--;
+                }
+
 
                 fogGrowthData.TimeFromLastTick = 0;
 
@@ -62,9 +72,9 @@ namespace Tonarchy.MiniGame.Systems
 
             if (fogGrowthData.TimeFromLastTick < _fogGrowthConfig.GrowthTickTime) return false;
 
-            ref Health health = ref _healthPool.Get(entity);
+            ref Fog fog = ref _fogPool.Get(entity);
 
-            if (health.Current >= health.Max) return false;
+            if (fog.Current >= fog.Max) return false;
 
             return true;
         }

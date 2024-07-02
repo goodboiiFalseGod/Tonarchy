@@ -7,27 +7,31 @@ namespace Tonarchy.MiniGame.Systems
     public class RaiseHexClearLevelSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
-        private EcsPool<Health> _healthPool;
-        private EcsPool<HealthChanged> _healthChangedPool;
+        private EcsPool<Fog> _fogPool;
+        private EcsPool<FogChanged> _fogChangedPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _healthPool = world.GetPool<Health>();
-            _healthChangedPool = world.GetPool<HealthChanged>();
+            _fogPool = world.GetPool<Fog>();
+            _fogChangedPool = world.GetPool<FogChanged>();
 
-            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
+            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
-                health.Current = Mathf.Clamp(health.Current - 1, 0, health.Max);
+                var previousHealth = fog.Current;
 
-                _healthChangedPool.Add(entity);
+                fog.Current = Mathf.Clamp(fog.Current - 1, 0, fog.Max);
+
+                if (previousHealth == fog.Current) continue;
+
+                _fogChangedPool.Add(entity);
             }
         }
     }

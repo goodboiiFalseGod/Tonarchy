@@ -1,6 +1,7 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -8,7 +9,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly PopGrowthCongif _popGrowthCongif;
         private EcsFilter _filter;
-        private EcsPool<Health> _healthPool;
+        private EcsPool<Fog> _fogPool;
         private EcsPool<Population> _popsPool;
 
         public PopulationInitializeSystem(PopGrowthCongif popGrowthCongif)
@@ -19,19 +20,21 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _healthPool = world.GetPool<Health>();
+            _fogPool = world.GetPool<Fog>();
             _popsPool = world.GetPool<Population>();
 
-            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Health>().End();
+            _filter = world.Filter<Clicked>().Inc<Hexagon>().Inc<Fog>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                ref Health health = ref _healthPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
-                if (health.Current > 0 || _popsPool.Has(entity)) continue;
+                Debug.Log(fog.Current);
+
+                if (fog.Current > 0 || _popsPool.Has(entity)) continue;
 
                 ref Population pops = ref _popsPool.Add(entity);
 
