@@ -9,6 +9,7 @@ namespace Tonarchy.MiniGame.Api.Http
 			Container.Bind<HeroesRequests>().AsSingle();
 			Container.Bind<MapRequests>().AsSingle();
 			Container.Bind<UserRequests>().AsSingle();
+			Container.Bind<BalanceRequests>().AsSingle();
 		}
 	}
 }

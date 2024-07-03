@@ -12,12 +12,19 @@ namespace Tonarchy.MiniGame.Systems
 		private UserRequests _userRequests;
 		private MapRequests _mapRequests;
 		private HeroesRequests _heroesRequests;
+		private BalanceRequests _balanceRequests;
 		
-		public HttpApiTest(UserRequests userRequests, MapRequests mapRequests, HeroesRequests heroesRequests)
+		public HttpApiTest(
+			UserRequests userRequests,
+			MapRequests mapRequests,
+			HeroesRequests heroesRequests,
+			BalanceRequests balanceRequests
+			)
 		{
 			_userRequests = userRequests;
 			_mapRequests = mapRequests;
 			_heroesRequests = heroesRequests;
+			_balanceRequests = balanceRequests;
 		}
 		
 		public void Init(IEcsSystems systems)
@@ -39,6 +46,9 @@ namespace Tonarchy.MiniGame.Systems
 			firstHex.UserId = firstHero.Id;
 			await _heroesRequests.Update(firstHero);
 			await _mapRequests.UpdateHexagon(firstHex);
+			
+			// Balance tests
+			var tapsToOpen = await _balanceRequests.GetTapsToOpen();
 		}
 	}
 }
