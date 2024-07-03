@@ -46,6 +46,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
 		private readonly ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
 		private readonly PauseDetector _pauseDetector;
+		private readonly ClearAverageFogSystem _clearAverageFogSystem;
 		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(
@@ -81,10 +82,12 @@ namespace Tonarchy.MiniGame.Core.ECS
             CameraFocusOffsetSystem cameraFocusOffsetSystem,
             CameraUnfocusSystem cameraUnfocusSystme,
             ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
-            ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem
+            ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
+	        ClearAverageFogSystem clearAverageFogSystem
             // HttpApiTest httpApiTest
             )
         {
+	        _clearAverageFogSystem = clearAverageFogSystem;
 	        _pauseDetector = pauseDetector;
 	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
 	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
@@ -176,11 +179,14 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraUnfocusSystem)
                 .Add(_cameraFocusSystem)
 
-                .Add(_clearClicked)
-				.Add(_clearHealthChangedSystem)
 				.Add(_updateCooldownSystem)
 
 				.Add(_saveSystem)
+				
+				.Add(_clearClicked)
+				.Add(_clearHealthChangedSystem)
+				.Add(_clearAverageFogSystem)
+				
 				// .Add(_httpApiTest)
 				
 				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
