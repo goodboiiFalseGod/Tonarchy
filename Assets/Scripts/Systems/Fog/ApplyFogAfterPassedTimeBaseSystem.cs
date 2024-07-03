@@ -30,7 +30,7 @@ namespace Tonarchy.MiniGame.Systems
             _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().End();
         }
 
-        protected void Foo()
+        protected void ApplyFog()
         {
             float timePassed = GetTimePassed();
 
@@ -41,51 +41,47 @@ namespace Tonarchy.MiniGame.Systems
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
                 ref FogGrowthData growthData = ref _fogGrowthDataPool.Get(entity);
 
-                ApplyFogAfterPassedTime(timePassed, _fogGrowthConfig, ref fog, ref cooldown, ref averageFog, ref growthData);
+                if (fog.Current >= fog.Max)
+                {
+                    averageFog.Value = fog.Max;
+                }
+                else
+                {
+                    float buff = timePassed - (cooldown.Max - cooldown.Current);
+
+                    if (buff < 0)
+                    {
+                        cooldown.Current += timePassed;
+                    }
+                    else
+                    {
+                        float growthTickRemains = buff;
+                        float fogSum = 0;
+
+                        for (int i = 0; i < buff / _fogGrowthConfig.GrowthTickTime; i++)
+                        {
+                            growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
+
+                            fog.Progress += _fogGrowthConfig.GrowthPerTick;
+
+                            if (fog.Progress >= 1)
+                            {
+                                fog.Current++;
+                                fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
+
+                                fog.Progress--;
+                            }
+
+                            fogSum += fog.Current;
+                        }
+
+                        growthData.TimeFromLastTick = growthTickRemains;
+                        averageFog.Value = fogSum / (buff / _fogGrowthConfig.GrowthTickTime);
+                    }
+                }
             }
         }
 
         protected abstract float GetTimePassed();
-
-        private static void ApplyFogAfterPassedTime(float timePassed, FogGrowthConfig fogGrowthConfig, 
-            ref Fog fog, ref Cooldown cooldown, ref AverageFog averageFog, ref FogGrowthData growthData)
-        {
-            if (fog.Current >= fog.Max)
-            {
-                averageFog.Value = fog.Max;
-                return;
-            }
-
-            float buff = timePassed - (cooldown.Max - cooldown.Current);
-
-            if (buff < 0)
-            {
-                cooldown.Current += timePassed;
-                return;
-            }
-
-            float growthTickRemains = buff;
-            float fogSum = 0;
-
-            for (int i = 0; i < buff / fogGrowthConfig.GrowthTickTime; i++)
-            {
-                growthTickRemains -= fogGrowthConfig.GrowthTickTime;
-
-                fog.Progress += fogGrowthConfig.GrowthPerTick;
-
-                if (fog.Progress >= 1)
-                {
-                    fog.Current++;
-                    fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
-
-                    fog.Progress--;
-                }
-
-                fogSum += fog.Current;
-            }
-
-            growthData.TimeFromLastTick = growthTickRemains;
-            averageFog.Value = fogSum / (buff / fogGrowthConfig.GrowthTickTime);
-        }
     }
 }

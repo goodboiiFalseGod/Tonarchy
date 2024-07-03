@@ -14,7 +14,7 @@ namespace Tonarchy.MiniGame.Systems
         public override void Init(IEcsSystems systems)
         {
             base.Init(systems);
-            Foo();
+            ApplyFog();
         }
 
         protected override float GetTimePassed()

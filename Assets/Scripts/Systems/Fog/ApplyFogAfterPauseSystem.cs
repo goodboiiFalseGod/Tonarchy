@@ -25,10 +25,10 @@ namespace Tonarchy.MiniGame.Systems
         {
             EventsBus eventsBus = systems.GetShared<SharedData>().EventsBus;
             
-            if (!eventsBus.HasEventSingleton<ApplicationPaused>(out ApplicationPaused eventBody)) return;
+            if (!eventsBus.HasEventSingleton(out ApplicationPaused eventBody)) return;
             if (eventBody.Paused) return;
             
-            Foo();
+            ApplyFog();
         }
     }
 }
