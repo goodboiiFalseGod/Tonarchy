@@ -43,13 +43,14 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraFocusSystem _cameraFocusSystem;
 		private readonly CameraFocusOffsetSystem _cameraFocusOffsetSystem;
 		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
-
-		private ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
-
-		private ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
+		private readonly ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
+		private readonly ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
+		private readonly PauseDetector _pauseDetector;
 		// private readonly HttpApiTest _httpApiTest;
 
-        public EcsStartup(MapInitializationSystem mapInitializationSystem, 
+        public EcsStartup(
+	        PauseDetector pauseDetector,
+	        MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
             FingerZoomSystem fingerZoomSystem,
             FingerDragSystem fingerDragSystem,
@@ -84,6 +85,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             // HttpApiTest httpApiTest
             )
         {
+	        _pauseDetector = pauseDetector;
 	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
 	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
 	        _mapInitializationSystem = mapInitializationSystem;
@@ -121,12 +123,18 @@ namespace Tonarchy.MiniGame.Core.ECS
 
         public void Initialize()
         {
+	        
 	        SharedData sharedData = new()
 	        {
 		        EventsBus = new EventsBus()
 	        };
 			
 			_world = new EcsWorld();
+
+
+			_pauseDetector.ApplicationPaused += paused =>
+				sharedData.EventsBus.NewEventSingleton<ApplicationPaused>().Paused = paused;
+			
 			_systems = new EcsSystems(_world, sharedData);
 
 			_systems
