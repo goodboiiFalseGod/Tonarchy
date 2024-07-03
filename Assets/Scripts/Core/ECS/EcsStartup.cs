@@ -1,6 +1,8 @@
 using System;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using SevenBoldPencil.EasyEvents;
+using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Systems;
 using Zenject;
 
@@ -41,9 +43,15 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraFocusSystem _cameraFocusSystem;
 		private readonly CameraFocusOffsetSystem _cameraFocusOffsetSystem;
 		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
+		private readonly ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
+		private readonly ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
+		private readonly PauseDetector _pauseDetector;
+		private readonly ClearAverageFogSystem _clearAverageFogSystem;
 		// private readonly HttpApiTest _httpApiTest;
 
-        public EcsStartup(MapInitializationSystem mapInitializationSystem, 
+        public EcsStartup(
+	        PauseDetector pauseDetector,
+	        MapInitializationSystem mapInitializationSystem, 
             FingerPinchSystem fingerPinchSystem,
             FingerZoomSystem fingerZoomSystem,
             FingerDragSystem fingerDragSystem,
@@ -72,11 +80,18 @@ namespace Tonarchy.MiniGame.Core.ECS
             PopulationLoadSystem populationLoadSystem,
             CameraFocusSystem cameraFocusSystem,
             CameraFocusOffsetSystem cameraFocusOffsetSystem,
-            CameraUnfocusSystem cameraUnfocusSystme
+            CameraUnfocusSystem cameraUnfocusSystme,
+            ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
+            ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
+	        ClearAverageFogSystem clearAverageFogSystem
             // HttpApiTest httpApiTest
             )
         {
-            _mapInitializationSystem = mapInitializationSystem;
+	        _clearAverageFogSystem = clearAverageFogSystem;
+	        _pauseDetector = pauseDetector;
+	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
+	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
+	        _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
             _fingerZoomSystem = fingerZoomSystem;
             _fingerDragSystem = fingerDragSystem;
@@ -110,22 +125,37 @@ namespace Tonarchy.MiniGame.Core.ECS
         }
 
         public void Initialize()
-		{
+        {
+	        
+	        SharedData sharedData = new()
+	        {
+		        EventsBus = new EventsBus()
+	        };
+			
 			_world = new EcsWorld();
-			_systems = new EcsSystems(_world);
+
+
+			_pauseDetector.ApplicationPaused += paused =>
+				sharedData.EventsBus.NewEventSingleton<ApplicationPaused>().Paused = paused;
+			
+			_systems = new EcsSystems(_world, sharedData);
 
 			_systems
 				.Add(_mapInitializationSystem)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
-				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
+				
+				.Add(_cameraInitiateSystem)
 				.Add(_cameraFocusOffsetSystem)
+				.Add(_cameraCentralizeSystem)
+				
 				.Add(_loadSystem)
                 .Add(_fogLoadSystem)
                 .Add(_populationLoadSystem)
-
-                .Add(_cameraCentralizeSystem)
+				
+				.Add(_applyFogAfterPauseSystem)
+				.Add(_applyPopulationAfterPauseSystem)
 
 				.Add(_fingerPinchSystem)
 				.Add(_pinchDragDifferenceSystem)
@@ -149,12 +179,19 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraUnfocusSystem)
                 .Add(_cameraFocusSystem)
 
-                .Add(_clearClicked)
-				.Add(_clearHealthChangedSystem)
 				.Add(_updateCooldownSystem)
 
 				.Add(_saveSystem)
+				
+				.Add(_clearClicked)
+				.Add(_clearHealthChangedSystem)
+				.Add(_clearAverageFogSystem)
+				
 				// .Add(_httpApiTest)
+				
+				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
+					.IncSingleton<ApplicationPaused>()
+				)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif

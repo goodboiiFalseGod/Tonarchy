@@ -1,7 +1,9 @@
+using DG.Tweening;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Core.StateMachine;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -45,16 +47,17 @@ namespace Tonarchy.MiniGame.Systems
 
                 foreach(int cameraOffsetEntity in _cameraOffsetFilter)
                 {
-                    ref var cameraOffset = ref _cameraFocusOffsetPool.Get(cameraOffsetEntity);
+                    ref CameraFocusOffset cameraOffset = ref _cameraFocusOffsetPool.Get(cameraOffsetEntity);
 
                     foreach (int cameraEntity in _cameraFilter)
                     {
-                        ref var camera = ref _cameraPool.Get(cameraEntity);
+                        ref CameraComponent camera = ref _cameraPool.Get(cameraEntity);
 
-                        camera.CameraView.transform.localPosition = new UnityEngine.Vector3(
+                        Vector3 position = new Vector3(
                             hexagon.Position.x * _mapConfig.OffsetX,
                             hexagon.Position.y * _mapConfig.OffsetY,
                             camera.CameraView.transform.localPosition.z) + cameraOffset.Value;
+                        camera.CameraView.transform.DOLocalMove(position, .33f);
 
                        _stateRequester.GoToState(StateTrigger.HexagonData);
 
