@@ -11,7 +11,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _filter;
         private EcsPool<Fog> _fogPool;
         private EcsPool<Population> _populationPool;
-        private EcsPool<AverageFog> _averageHealthPool;
+        private EcsPool<AverageFog> _averageFogPool;
 
         protected ApplyPopulationAfterPassedTimeBaseSystem(PopGrowthCongif populationConfig)
         {
@@ -24,7 +24,7 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             _fogPool = world.GetPool<Fog>();
             _populationPool = world.GetPool<Population>();
-            _averageHealthPool = world.GetPool<AverageFog>();
+            _averageFogPool = world.GetPool<AverageFog>();
             _filter = world.Filter<Population>().Inc<Fog>().Inc<Hexagon>().Inc<AverageFog>().End();
             
             ApplyPopulation();
@@ -33,19 +33,20 @@ namespace Tonarchy.MiniGame.Systems
         protected void ApplyPopulation()
         {
             float timePassed = GetTimePassed();
+            if (timePassed == 0) return;
 
             foreach (int entity in _filter)
             {
                 float growthTickRemains = timePassed;
                 ref Population population = ref _populationPool.Get(entity);
                 ref Fog fog = ref _fogPool.Get(entity);
-                ref AverageFog avgHealth = ref _averageHealthPool.Get(entity);
+                ref AverageFog averageFog = ref _averageFogPool.Get(entity);
 
                 for (int i = 0; i < timePassed / _populationConfig.TickTime; i++)
                 {
                     growthTickRemains -= _populationConfig.TickTime;
 
-                    float fogPercent = avgHealth.Value / fog.Max;
+                    float fogPercent = averageFog.Value / fog.Max;
 
                     population.ProgressToNewPop += _populationConfig.BaseGrowthPerTick - _populationConfig.BaseGrowthPerTick * fogPercent * 2;
                     population.TimeFromLastTick = 0;

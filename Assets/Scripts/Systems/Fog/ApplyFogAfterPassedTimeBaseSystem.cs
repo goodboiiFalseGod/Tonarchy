@@ -33,6 +33,7 @@ namespace Tonarchy.MiniGame.Systems
         protected void ApplyFog()
         {
             float timePassed = GetTimePassed();
+            if (timePassed == 0) return;
 
             foreach (int entity in _filter)
             {
@@ -44,40 +45,39 @@ namespace Tonarchy.MiniGame.Systems
                 if (fog.Current >= fog.Max)
                 {
                     averageFog.Value = fog.Max;
+                    continue;
+                }
+
+                float buff = timePassed - (cooldown.Max - cooldown.Current);
+
+                if (buff < 0)
+                {
+                    cooldown.Current += timePassed;
                 }
                 else
                 {
-                    float buff = timePassed - (cooldown.Max - cooldown.Current);
+                    float growthTickRemains = buff;
+                    float fogSum = 0;
 
-                    if (buff < 0)
+                    for (int i = 0; i < buff / _fogGrowthConfig.GrowthTickTime; i++)
                     {
-                        cooldown.Current += timePassed;
-                    }
-                    else
-                    {
-                        float growthTickRemains = buff;
-                        float fogSum = 0;
+                        growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
 
-                        for (int i = 0; i < buff / _fogGrowthConfig.GrowthTickTime; i++)
+                        fog.Progress += _fogGrowthConfig.GrowthPerTick;
+
+                        if (fog.Progress >= 1)
                         {
-                            growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
+                            fog.Current++;
+                            fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
 
-                            fog.Progress += _fogGrowthConfig.GrowthPerTick;
-
-                            if (fog.Progress >= 1)
-                            {
-                                fog.Current++;
-                                fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
-
-                                fog.Progress--;
-                            }
-
-                            fogSum += fog.Current;
+                            fog.Progress--;
                         }
 
-                        growthData.TimeFromLastTick = growthTickRemains;
-                        averageFog.Value = fogSum / (buff / _fogGrowthConfig.GrowthTickTime);
+                        fogSum += fog.Current;
                     }
+
+                    growthData.TimeFromLastTick = growthTickRemains;
+                    averageFog.Value = fogSum / (buff / _fogGrowthConfig.GrowthTickTime);
                 }
             }
         }
