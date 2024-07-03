@@ -45,6 +45,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
 
 		private ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
+
+		private ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
 		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
@@ -77,10 +79,12 @@ namespace Tonarchy.MiniGame.Core.ECS
             CameraFocusSystem cameraFocusSystem,
             CameraFocusOffsetSystem cameraFocusOffsetSystem,
             CameraUnfocusSystem cameraUnfocusSystme,
-            ApplyFogAfterPauseSystem applyFogAfterPauseSystem
+            ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
+            ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem
             // HttpApiTest httpApiTest
             )
         {
+	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
 	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
 	        _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
@@ -129,15 +133,18 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_mapInitializationSystem)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
-				.Add(_cameraInitiateSystem)
 				.Add(_clickInitializeSystem)
+				
+				.Add(_cameraInitiateSystem)
 				.Add(_cameraFocusOffsetSystem)
+				.Add(_cameraCentralizeSystem)
+				
 				.Add(_loadSystem)
                 .Add(_fogLoadSystem)
-				.Add(_applyFogAfterPauseSystem)
                 .Add(_populationLoadSystem)
-
-                .Add(_cameraCentralizeSystem)
+				
+				.Add(_applyFogAfterPauseSystem)
+				.Add(_applyPopulationAfterPauseSystem)
 
 				.Add(_fingerPinchSystem)
 				.Add(_pinchDragDifferenceSystem)
