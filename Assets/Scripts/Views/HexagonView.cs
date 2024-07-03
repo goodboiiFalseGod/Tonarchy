@@ -13,6 +13,8 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private HealthTextView _fogTextView;
 		[SerializeField] private SpriteRenderer _selection;
 		[SerializeField] private PopulationCountView _populationCountView;
+		[SerializeField] private GameObject[] _buildingsSpawnPoints;
+		[SerializeField] private GameObject[] _envSpawnPoints;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
@@ -20,6 +22,8 @@ namespace Tonarchy.MiniGame.Views
 		public FogView FogView => _fogView;
 		public HealthTextView HealthTextView => _fogTextView;
 		public PopulationCountView PopulationCountView => _populationCountView;
+		public GameObject[] BuildingsSpawnPoints => _buildingsSpawnPoints;
+		public GameObject[] EnvSpawnPoints => _envSpawnPoints;
 
 		private void Awake()
 		{

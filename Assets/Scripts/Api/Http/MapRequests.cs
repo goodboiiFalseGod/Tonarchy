@@ -4,7 +4,6 @@ using Requests;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Api.Http.Utils;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Http
 {
