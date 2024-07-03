@@ -1,6 +1,8 @@
 using System;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using SevenBoldPencil.EasyEvents;
+using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Systems;
 using Zenject;
 
@@ -41,6 +43,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CameraFocusSystem _cameraFocusSystem;
 		private readonly CameraFocusOffsetSystem _cameraFocusOffsetSystem;
 		private readonly CameraUnfocusSystem _cameraUnfocusSystem;
+
+		private ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
 		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(MapInitializationSystem mapInitializationSystem, 
@@ -72,11 +76,13 @@ namespace Tonarchy.MiniGame.Core.ECS
             PopulationLoadSystem populationLoadSystem,
             CameraFocusSystem cameraFocusSystem,
             CameraFocusOffsetSystem cameraFocusOffsetSystem,
-            CameraUnfocusSystem cameraUnfocusSystme
+            CameraUnfocusSystem cameraUnfocusSystme,
+            ApplyFogAfterPauseSystem applyFogAfterPauseSystem
             // HttpApiTest httpApiTest
             )
         {
-            _mapInitializationSystem = mapInitializationSystem;
+	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
+	        _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
             _fingerZoomSystem = fingerZoomSystem;
             _fingerDragSystem = fingerDragSystem;
@@ -110,9 +116,14 @@ namespace Tonarchy.MiniGame.Core.ECS
         }
 
         public void Initialize()
-		{
+        {
+	        SharedData sharedData = new()
+	        {
+		        EventsBus = new EventsBus()
+	        };
+			
 			_world = new EcsWorld();
-			_systems = new EcsSystems(_world);
+			_systems = new EcsSystems(_world, sharedData);
 
 			_systems
 				.Add(_mapInitializationSystem)
@@ -123,6 +134,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_cameraFocusOffsetSystem)
 				.Add(_loadSystem)
                 .Add(_fogLoadSystem)
+				.Add(_applyFogAfterPauseSystem)
                 .Add(_populationLoadSystem)
 
                 .Add(_cameraCentralizeSystem)
@@ -155,6 +167,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_saveSystem)
 				// .Add(_httpApiTest)
+				
+				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
+					.IncSingleton<ApplicationPaused>()
+				)
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
