@@ -3,10 +3,9 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
 {
-	public class HexagonView : MonoBehaviour, IClickable, IHoldable
+	public class HexagonView : MonoBehaviour, IClickable
 	{
-		public event Action Clicked;
-		public event Action Held;
+		public event Action OnClick;
 
 		[SerializeField] private GameObject _background;
 		[SerializeField] private LightningView _lightningView;
@@ -31,14 +30,9 @@ namespace Tonarchy.MiniGame.Views
 			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
 		}
 
-        public void OnClick()
+        void IClickable.OnClick()
         {
-			Clicked?.Invoke();
-        }
-
-        public void OnHold()
-        {
-	        Held?.Invoke();
+			OnClick?.Invoke();
         }
 
         public void SetBackground(Sprite newBackgroundSprite)

@@ -202,7 +202,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_saveSystem)
 				
 				.Add(new CleanUpSystem<Clicked>())
-				.Add(new CleanUpSystem<Held>())
 				.Add(new CleanUpSystem<FogChanged>())
 				.Add(new CleanUpSystem<AverageFog>())
 				.Add(new CleanUpSystem<AvailableHeroClicked>())
