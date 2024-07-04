@@ -48,43 +48,49 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly UpdateHeroView _updateHeroView;
 		private readonly UpdateDTOInfo _updateDTOInfo;
 		private readonly BuildingsInitSystem _buildingsInitSystem;
+		private readonly FogIncomeDisplay _fogIncomeDisplay;
+		private readonly PopulationIncomeDisplay _populationIncomeDisplay;
+		private readonly HexUnfocusSystem _hexUnfocusSystem;
 
-        public EcsStartup(
-            PauseDetector pauseDetector,
-            MapInitializationSystem mapInitializationSystem,
-            FingerPinchSystem fingerPinchSystem,
-            FingerZoomSystem fingerZoomSystem,
-            FingerDragSystem fingerDragSystem,
-            CameraInitiateSystem cameraInitiateSystem,
-            PinchDragDifferenceSystem pinchDragDifferenceSystem,
-            MapBoundsInitializeSystem mapBoundsInitializeSystem,
-            ClickInitializeSystem clickInitializeSystem,
-            AnimateHexClickSystem animateHexClick,
-            HexFogInitializeSystem hexHealthInitialize,
-            RaiseHexClearLevelSystem raiseHexClearLevelSystem,
-            UpdateFogTransparency changeFogTransparency,
-            AnimateClickProgressSystem fogAnimateHexClickSystem,
-            CameraCentralizeSystem cameraCentralizeSystem,
-            HexSelectionOnClickSystem hexSelectionOnClickSystem,
-            FogGrowthSystem fogGrowthSystem,
-            UpdateCooldownSystem updateCooldownSystem,
-            SetFogCooldownSystem setFogCooldownSystem,
-            PopulationGrowthSystem populationGrowthSystem,
-            PopulationInitializeSystem populationInitializeSystem,
-            PopulationCountDisplaySystem populationCounterDisplaySystem,
-            SaveSystem saveSystem,
-            LoadSystem loadSystem,
-            FogLoadSystem fogLoadSystem,
-            PopulationLoadSystem populationLoadSystem,
-            CameraFocusSystem cameraFocusSystem,
-            CameraFocusOffsetSystem cameraFocusOffsetSystem,
-            CameraUnfocusSystem cameraUnfocusSystme,
-            ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
-            ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
-            HeroesInitializeSystem heroesInitialize,
-            UpdateHeroView updateHeroView,
+		public EcsStartup(
+			PauseDetector pauseDetector,
+			MapInitializationSystem mapInitializationSystem,
+			FingerPinchSystem fingerPinchSystem,
+			FingerZoomSystem fingerZoomSystem,
+			FingerDragSystem fingerDragSystem,
+			CameraInitiateSystem cameraInitiateSystem,
+			PinchDragDifferenceSystem pinchDragDifferenceSystem,
+			MapBoundsInitializeSystem mapBoundsInitializeSystem,
+			ClickInitializeSystem clickInitializeSystem,
+			AnimateHexClickSystem animateHexClick,
+			HexFogInitializeSystem hexHealthInitialize,
+			RaiseHexClearLevelSystem raiseHexClearLevelSystem,
+			UpdateFogTransparency changeFogTransparency,
+			AnimateClickProgressSystem fogAnimateHexClickSystem,
+			CameraCentralizeSystem cameraCentralizeSystem,
+			HexSelectionOnClickSystem hexSelectionOnClickSystem,
+			FogGrowthSystem fogGrowthSystem,
+			UpdateCooldownSystem updateCooldownSystem,
+			SetFogCooldownSystem setFogCooldownSystem,
+			PopulationGrowthSystem populationGrowthSystem,
+			PopulationInitializeSystem populationInitializeSystem,
+			PopulationCountDisplaySystem populationCounterDisplaySystem,
+			SaveSystem saveSystem,
+			LoadSystem loadSystem,
+			FogLoadSystem fogLoadSystem,
+			PopulationLoadSystem populationLoadSystem,
+			CameraFocusSystem cameraFocusSystem,
+			CameraFocusOffsetSystem cameraFocusOffsetSystem,
+			CameraUnfocusSystem cameraUnfocusSystme,
+			ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
+			ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
+			HeroesInitializeSystem heroesInitialize,
+			UpdateHeroView updateHeroView,
 			UpdateDTOInfo updateDTOInfo,
-			BuildingsInitSystem buildingsInitSystem
+			BuildingsInitSystem buildingsInitSystem,
+			PopulationIncomeDisplay populationIncomeDisplay,
+			FogIncomeDisplay fogIncomeDisplay,
+			HexUnfocusSystem hexUnfocusSystem
             )
         {
             _pauseDetector = pauseDetector;
@@ -122,6 +128,9 @@ namespace Tonarchy.MiniGame.Core.ECS
             _updateHeroView = updateHeroView;
 			_updateDTOInfo = updateDTOInfo;
 			_buildingsInitSystem = buildingsInitSystem;
+			_populationIncomeDisplay = populationIncomeDisplay;
+			_fogIncomeDisplay = fogIncomeDisplay;
+			_hexUnfocusSystem = hexUnfocusSystem;
         }
 
         public void Initialize()
@@ -178,10 +187,14 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_populationGrowthSystem)
 				.Add(_populationCounterDisplaySystem)
 
+				.Add(_hexUnfocusSystem)
                 .Add(_cameraUnfocusSystem)
                 .Add(_cameraFocusSystem)
 
 				.Add(_updateHeroView)
+
+				.Add(_populationIncomeDisplay)
+				.Add(_fogIncomeDisplay)
 
 				.Add(_updateCooldownSystem)
 

@@ -62,6 +62,7 @@ namespace Tonarchy.MiniGame.Systems
                        _stateRequester.GoToState(StateTrigger.HexagonData);
 
                         _focusedPool.Add(cameraEntity);
+                        _focusedPool.Add(hexEntity);
                     }
                 }
 
