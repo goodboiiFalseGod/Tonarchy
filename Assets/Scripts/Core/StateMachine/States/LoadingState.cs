@@ -1,12 +1,16 @@
+using System;
 using Tonarchy.MiniGame.Api.Telegram;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
 using Tonarchy.MiniGame.UI;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States
 {
 	public class LoadingState : ILoadingState
 	{
+		private const string FirstEnterStoreName = "IsFirstEnter";
+		private const string HeaderColor = "#21212A";
 		private readonly IMiniAppApi _miniAppApi;
 		private readonly StateRequester _stateRequester;
 		private readonly TutorialWindow _tutorialPanel;
@@ -22,8 +26,19 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		{
 			_miniAppApi.Ready();
 			_miniAppApi.Expand();
-			_tutorialPanel.Toggle(true);
-			_tutorialPanel.CloseButton.onClick.AddListener(HandleCloseButtonClick);
+			_miniAppApi.SetHeaderColor(HeaderColor);
+
+			var isFirstEnter = Convert.ToBoolean(PlayerPrefs.GetInt(FirstEnterStoreName, 1));
+			if (isFirstEnter)
+			{
+				_tutorialPanel.Toggle(true);
+				_tutorialPanel.CloseButton.onClick.AddListener(HandleCloseButtonClick);
+				PlayerPrefs.SetInt(FirstEnterStoreName, 0);
+			}
+			else
+			{
+				_stateRequester.GoToState(StateTrigger.Main);
+			}
 		}
 
 		public void OnStateExit()

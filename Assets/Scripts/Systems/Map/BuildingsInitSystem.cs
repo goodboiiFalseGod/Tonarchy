@@ -64,7 +64,6 @@ namespace Tonarchy.MiniGame.Systems
 		{
 			var seed = (position[0] + 1) * (position[1] + 1) * (int)type * dtoSeed;
 			var index = Convert.ToInt16(Mathf.Floor((float)seed % assets.Length));
-			Debug.Log("GetBuildingAsset = " + index);
 			return assets[index];
 		}
 		
@@ -72,7 +71,6 @@ namespace Tonarchy.MiniGame.Systems
 		{
 			var seed = (position[0] + 1) * (position[1] + 1) * dtoSeed;
 			var index = Convert.ToInt16(Mathf.Floor((float)seed % spawnPoints.Length));
-			Debug.Log("GetSpawnPoint = " + index);
 			return spawnPoints[index];
 		}
 	}

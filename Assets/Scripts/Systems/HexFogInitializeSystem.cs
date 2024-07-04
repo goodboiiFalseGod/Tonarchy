@@ -22,7 +22,7 @@ namespace Tonarchy.MiniGame.Systems
                 _fogPool.Add(hexEntity);
 
                 ref Fog fog = ref _fogPool.Get(hexEntity);
-                fog.Max = 10;
+                fog.Max = 70;
                 fog.Current = fog.Max;
             }
         }

@@ -24,8 +24,6 @@ namespace Tonarchy.MiniGame.Systems
             _fogPool = world.GetPool<Fog>();
 
             _filter = world.Filter<Hexagon>().Inc<FogGrowthData>().Inc<Cooldown>().Inc<Fog>().End();
-            
-            Debug.Log(PlayerPrefs.GetString("Save"));
         }
 
         public void Run(IEcsSystems systems)

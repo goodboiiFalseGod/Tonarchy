@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c766334c060df73409c75139adce8080, type: 3}
   m_Name: FogGrowth
   m_EditorClassIdentifier: 
-  FullCooldown: 10
-  PartialCooldown: 5
-  GrowthTickTime: 1
-  GrowthPerTick: 0.1
+  FullCooldown: 180
+  PartialCooldown: 20
+  GrowthTickTime: 60
+  GrowthPerTick: 1

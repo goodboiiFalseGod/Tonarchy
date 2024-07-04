@@ -98,7 +98,6 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 
 				var answer = await request.SendWebRequest();
 				var json = request.downloadHandler.text;
-				Debug.Log(json);
 
 				return ParseJsonResponse<TResultType>(answer, json, request);
 			}
