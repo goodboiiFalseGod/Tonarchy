@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: PopGrowth
   m_EditorClassIdentifier: 
   TickTime: 1
-  BaseGrowthPerTick: 1
+  BaseGrowthPerTick: 0.1
   MaxPopCount: 1000
