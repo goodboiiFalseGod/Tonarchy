@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -55,7 +56,7 @@ namespace Tonarchy.MiniGame.Systems
                     }
 
                     //default pinch scale value = 1
-                    if (!AreFloatsApproximatelyEqual(1, pinchData.pinchScale, 0))
+                    if (!(UnityEngine.Mathf.Abs(1 - pinchData.pinchScale) <= .005))
                     {
                         if (_zoomablePool.Has(cameraEntity)) continue;
                         _zoomablePool.Add(cameraEntity);
@@ -66,13 +67,6 @@ namespace Tonarchy.MiniGame.Systems
                     }
                 }                    
             }
-        }
-
-        public bool AreFloatsApproximatelyEqual(float value1, float value2, float percentageThreshold)
-        {
-            float difference = UnityEngine.Mathf.Abs(value1 - value2);
-            float percentageDifference = (difference / UnityEngine.Mathf.Abs(value1)) * 100.0f;
-            return percentageDifference <= percentageThreshold;
         }
     }
 }
