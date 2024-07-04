@@ -58,7 +58,7 @@ namespace Tonarchy.MiniGame.Systems
                         break;
                     case <= -1:
                         population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
-                        population.ProgressToNewPop--;
+                        population.ProgressToNewPop++;
                         break;
                 }
             }
