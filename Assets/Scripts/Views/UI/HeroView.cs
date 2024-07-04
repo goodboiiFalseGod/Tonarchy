@@ -22,9 +22,9 @@ namespace Tonarchy.MiniGame.UI
         public void UpdateView(HeroDTO hero)
         {
             _heroDTO = hero;
-            string text = hero.Name + " " 
-                + hero.Resources.Protection + " " 
-                + hero.Resources.Enlightenment + " " 
+            string text = hero.Name + "\t <sprite=0>"
+                + hero.Resources.Protection + "<sprite=1>"
+                + hero.Resources.Enlightenment + "<sprite=2>"
                 + hero.Resources.Vivacity;
 
             _textMeshPro.text = text;
