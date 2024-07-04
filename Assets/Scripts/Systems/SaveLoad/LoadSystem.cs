@@ -59,7 +59,9 @@ namespace Tonarchy.MiniGame.Systems
                     if(saveData.Population.Max != 0 && saveData.Population.Current != 0)
                     {
                         ref Population population = ref _populationPool.Add(entity);
-                        population = saveData.Population;
+                        population.Current = saveData.Population.Current;
+                        population.TimeFromLastTick = saveData.Population.TimeFromLastTick;
+                        population.ProgressToNewPop = saveData.Population.ProgressToNewPop;
                     }
 
                     _fogChangedPool.Add(entity);
