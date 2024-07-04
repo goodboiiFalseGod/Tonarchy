@@ -39,6 +39,7 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<ApplyFogAfterPauseSystem>().AsSingle();
 			Container.Bind<ApplyPopulationAfterPauseSystem>().AsSingle();
 			Container.Bind<ClearAverageFogSystem>().AsSingle();
+			Container.Bind<BuildingsInitSystem>().AsSingle();
 			// Container.Bind<HttpApiTest>().AsSingle();
 		}
 	}
