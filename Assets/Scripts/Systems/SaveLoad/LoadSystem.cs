@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -13,7 +14,12 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
         private EcsPool<FogChanged> _fogChangedPool;
+        private PopGrowthCongif _popGrowthCongif;
 
+        public LoadSystem(PopGrowthCongif popGrowthCongif)
+        {
+            _popGrowthCongif = popGrowthCongif;
+        }
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -62,6 +68,7 @@ namespace Tonarchy.MiniGame.Systems
                         population.Current = saveData.Population.Current;
                         population.TimeFromLastTick = saveData.Population.TimeFromLastTick;
                         population.ProgressToNewPop = saveData.Population.ProgressToNewPop;
+                        population.Max = _popGrowthCongif.MaxPopCount;
                     }
 
                     _fogChangedPool.Add(entity);
