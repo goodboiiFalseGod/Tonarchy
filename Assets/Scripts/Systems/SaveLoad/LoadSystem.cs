@@ -46,8 +46,9 @@ namespace Tonarchy.MiniGame.Systems
                 foreach (HexagonSaveData saveData in playerSave.HexagonsSaveData)
                 {
                     if (saveData.Position != hex.Position) continue;
-                    
-                    fog = saveData.Health;
+
+                    fog.Current = saveData.Health.Current;
+                    fog.Progress = saveData.Health.Progress;
 
                     ref Cooldown cooldown = ref _cooldownPool.Add(entity);
                     cooldown = saveData.Cooldown;
