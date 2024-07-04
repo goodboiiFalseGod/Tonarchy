@@ -13,19 +13,45 @@ MonoBehaviour:
   m_Name: BiomeAssets
   m_EditorClassIdentifier: Assembly-CSharp:Tonarchy.MiniGame.Constants:BiomeAssetsSO
   biomes:
-  - Type: 2
+  - Type: 1
     GroundAssets:
     - {fileID: 21300000, guid: bec6dfa32b2644e6fa2ba4f451166500, type: 3}
     - {fileID: 21300000, guid: 62ea66ac085f74287bcd00fa0109f5d7, type: 3}
     - {fileID: 21300000, guid: 407ba02c1e3ec4aa8b1cc767c062f06a, type: 3}
     SpawnAssets: []
-  - Type: 1
+  - Type: 3
     GroundAssets:
     - {fileID: 21300000, guid: fcb5ac1d3d13746868bd949ab795316f, type: 3}
     - {fileID: 21300000, guid: 61d62740d7f764bdb9cf9ea40524995e, type: 3}
-    SpawnAssets: []
-  - Type: 3
+    - {fileID: 21300000, guid: 9803c519b66f34ff38f6f47a60769829, type: 3}
+    SpawnAssets:
+    - Level: 1
+      Assets:
+      - {fileID: 21300000, guid: 3a8fb0dcbeb13426680b766a940594e6, type: 3}
+      - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
+      - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
+      - {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
+    - Level: 2
+      Assets:
+      - {fileID: 21300000, guid: 8cead913774ff45aca0305b0a6199892, type: 3}
+      - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
+      - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
+      - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+  - Type: 2
     GroundAssets:
     - {fileID: 21300000, guid: a9ac9e581c50043e69e4a5fac5fe74eb, type: 3}
     - {fileID: 21300000, guid: 7c3f81930adf648cba3d3a46733a20ee, type: 3}
-    SpawnAssets: []
+    - {fileID: 21300000, guid: 2e863f828efbb4fec8ad64cbcf6b5746, type: 3}
+    SpawnAssets:
+    - Level: 1
+      Assets:
+      - {fileID: 21300000, guid: 3a8fb0dcbeb13426680b766a940594e6, type: 3}
+      - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
+      - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
+      - {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
+    - Level: 2
+      Assets:
+      - {fileID: 21300000, guid: 8cead913774ff45aca0305b0a6199892, type: 3}
+      - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
+      - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
+      - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}

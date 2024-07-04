@@ -39,6 +39,7 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<HeroesInitializeSystem>().AsSingle();
 			Container.Bind<UpdateHeroView>().AsSingle();
 			Container.Bind<UpdateDTOInfo>().AsSingle();
+			Container.Bind<BuildingsInitSystem>().AsSingle();
 		}
 	}
 }

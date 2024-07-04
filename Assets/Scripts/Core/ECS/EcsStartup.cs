@@ -47,6 +47,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly HeroesInitializeSystem _heroesInitialize;
 		private readonly UpdateHeroView _updateHeroView;
 		private readonly UpdateDTOInfo _updateDTOInfo;
+		private readonly BuildingsInitSystem _buildingsInitSystem;
 
         public EcsStartup(
             PauseDetector pauseDetector,
@@ -82,7 +83,8 @@ namespace Tonarchy.MiniGame.Core.ECS
             ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
             HeroesInitializeSystem heroesInitialize,
             UpdateHeroView updateHeroView,
-			UpdateDTOInfo updateDTOInfo
+			UpdateDTOInfo updateDTOInfo,
+			BuildingsInitSystem buildingsInitSystem
             )
         {
             _pauseDetector = pauseDetector;
@@ -119,6 +121,7 @@ namespace Tonarchy.MiniGame.Core.ECS
             _heroesInitialize = heroesInitialize;
             _updateHeroView = updateHeroView;
 			_updateDTOInfo = updateDTOInfo;
+			_buildingsInitSystem = buildingsInitSystem;
         }
 
         public void Initialize()
@@ -143,6 +146,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
+				.Add(_buildingsInitSystem)
 				
 				.Add(_cameraInitiateSystem)
 				.Add(_cameraFocusOffsetSystem)

@@ -14,10 +14,15 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		[JsonProperty(PropertyName = "type")]
 		public BiomeType Type { get; set; }
 		[JsonProperty(PropertyName = "population")]
-		public byte Population;
+		public byte Population { get; set; }
 		[JsonProperty(PropertyName = "mistRate")]
-		public byte MistRate;
+		public byte MistRate { get; set; }
+		[JsonProperty(PropertyName = "level")]
+		public byte Level { get; set; }
 		[JsonProperty(PropertyName = "chip")]
-		public string Chip;
+		public string Chip { get; set; }
+		[JsonProperty(PropertyName = "seed")]
+		public byte Seed { get; set; }
+		
 	}
 }
