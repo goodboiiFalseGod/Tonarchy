@@ -55,14 +55,14 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int heroesEntity in _filter)
             {
                 ref AvailableHeroes heroes = ref _heroesPool.Get(heroesEntity);
-                heroes.Value.Remove(hero);
+                //heroes.Value.Remove(hero);
 
                 foreach(int hexEntity in _hexFilter)
                 {
                     if(_installedHeroPool.Has(hexEntity))
                     {
                         ref InstalledHero heroYet = ref _installedHeroPool.Get(hexEntity);
-                        heroes.Value.Add(heroYet.Hero);
+                        //heroes.Value.Add(heroYet.Hero);
                         heroYet.Hero = hero;
                         continue;
                     }
