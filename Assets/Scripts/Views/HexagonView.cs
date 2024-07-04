@@ -13,6 +13,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private HealthTextView _fogTextView;
 		[SerializeField] private SpriteRenderer _selection;
 		[SerializeField] private PopulationCountView _populationCountView;
+		[SerializeField] private GameObject _spawnDirectory;
 		[SerializeField] private GameObject[] _buildingsSpawnPoints;
 		[SerializeField] private GameObject[] _envSpawnPoints;
 
@@ -43,6 +44,17 @@ namespace Tonarchy.MiniGame.Views
 		public void SetSelection(bool enabled)
 		{
 			_selection.gameObject.SetActive(enabled);
+		}
+
+		public void SpawnMapAsset(Vector3 position, Sprite asset, string name = "asset")
+		{
+			var mapAsset = new GameObject();
+			mapAsset.transform.parent = _spawnDirectory.transform;
+			mapAsset.transform.position = position;
+			mapAsset.name = name;
+			var spriteRenderer = mapAsset.AddComponent<SpriteRenderer>();
+			spriteRenderer.sprite = asset;
+			spriteRenderer.sortingOrder = 1;
 		}
     }
 }

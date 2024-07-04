@@ -51,6 +51,7 @@ namespace Tonarchy.MiniGame.Systems
 				var hexagonViewScript = hexView.GetComponent<HexagonView>();
 				var hexSprite = GetHexAsset(hexagon.Coordinates, biome.GroundAssets);
 				hexagonViewScript.SetBackground(hexSprite);
+				hex.Id = hexagon.Id;
 				hex.View = hexagonViewScript;
 				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 			}
@@ -58,7 +59,7 @@ namespace Tonarchy.MiniGame.Systems
 
 		private Sprite GetHexAsset(byte[] position, Sprite[] assets)
 		{
-			var seed = position[0] * position[1] * 7;
+			var seed = (position[0] + 1) * (position[1] + 1);
 			var index = Convert.ToInt16(Mathf.Floor((float)seed % assets.Length));
 			return assets[index];
 		}

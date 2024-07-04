@@ -187,6 +187,37 @@ MonoBehaviour:
   _positiveColor: {r: 0.020915031, g: 1, b: 0, a: 0}
   _negativeColor: {r: 1, g: 0, b: 0, a: 0}
   _text: {fileID: 8716803547926210530}
+--- !u!1 &1730136451057511747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1149098195552722994}
+  m_Layer: 0
+  m_Name: Buildings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1149098195552722994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730136451057511747}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2140273843819237073}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2901519252920930196
 GameObject:
   m_ObjectHideFlags: 0
@@ -457,7 +488,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4625365043688589652
 Transform:
   m_ObjectHideFlags: 0
@@ -523,6 +554,7 @@ Transform:
   - {fileID: 732360910184991932}
   - {fileID: 4625365043688589652}
   - {fileID: 7593274112277873383}
+  - {fileID: 1149098195552722994}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1807232335071333713
@@ -640,6 +672,7 @@ MonoBehaviour:
   _fogTextView: {fileID: 5440416918244276884}
   _selection: {fileID: 7254364325430344771}
   _populationCountView: {fileID: 2759159293199675537}
+  _spawnDirectory: {fileID: 1730136451057511747}
   _buildingsSpawnPoints:
   - {fileID: 1709809752069835255}
   - {fileID: 5938489617613840045}
@@ -1118,7 +1151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1703702030388464666, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
       propertyPath: m_SortingOrder
-      value: 0
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3629025165390344406, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
       propertyPath: m_Name
@@ -1130,7 +1163,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3629025165390344406, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7488127715484382524, guid: 77af9fadd2f203c42ba41458a49cc73f, type: 3}
       propertyPath: m_LocalPosition.x

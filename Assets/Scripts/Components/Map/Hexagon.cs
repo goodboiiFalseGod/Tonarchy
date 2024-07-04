@@ -5,7 +5,8 @@ namespace Tonarchy.MiniGame.Components
 {
 	public struct Hexagon
 	{
+		public string Id { get; set; }
 		public HexagonView View { get; set; }
-		public Vector2Int Position;
+		public Vector2Int Position { get; set; }
 	}
 }
