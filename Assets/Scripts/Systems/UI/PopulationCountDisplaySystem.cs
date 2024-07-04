@@ -25,6 +25,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Population population = ref _populationsPool.Get(entity);
+
+                hex.View.PopulationCountView.SetValue(population.Current, population.Current > 0);
             }
         }
     }
