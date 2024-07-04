@@ -22,14 +22,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly MapBoundsInitializeSystem _mapBoundsInitializeSystem;
 		private readonly ClickInitializeSystem _clickInitializeSystem;
 		private readonly AnimateHexClickSystem _animateHexClick;
-		private readonly ClearClickedSystem _clearClicked;
 		private readonly HexFogInitializeSystem _hexHeathInitialize;
 		private readonly RaiseHexClearLevelSystem _raiseHexClearLevel;
 		private readonly UpdateFogTransparency _changeFogTransparency;
 		private readonly AnimateClickProgressSystem _fogAnimateHexClick;
 		private readonly CameraCentralizeSystem _cameraCentralizeSystem;
 		private readonly HexSelectionOnClickSystem _hexSelectionOnClickSystem;
-		private readonly ClearFogChangedSystem _clearHealthChangedSystem;
 		private readonly SetFogCooldownSystem _setFogCooldownSystem;
 		private readonly UpdateCooldownSystem _updateCooldownSystem;
 		private readonly FogGrowthSystem _fogGrowthSystem;
@@ -46,13 +44,14 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ApplyFogAfterPauseSystem _applyFogAfterPauseSystem;
 		private readonly ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
 		private readonly PauseDetector _pauseDetector;
-		private readonly ClearAverageFogSystem _clearAverageFogSystem;
+		private readonly HeroesInitializeSystem _heroesInitialize;
+		private readonly UpdateHeroView _updateHeroView;
+		private readonly UpdateDTOInfo _updateDTOInfo;
 		private readonly BuildingsInitSystem _buildingsInitSystem;
-		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(
-	        PauseDetector pauseDetector,
-	        MapInitializationSystem mapInitializationSystem, 
+            PauseDetector pauseDetector,
+            MapInitializationSystem mapInitializationSystem,
             FingerPinchSystem fingerPinchSystem,
             FingerZoomSystem fingerZoomSystem,
             FingerDragSystem fingerDragSystem,
@@ -61,14 +60,12 @@ namespace Tonarchy.MiniGame.Core.ECS
             MapBoundsInitializeSystem mapBoundsInitializeSystem,
             ClickInitializeSystem clickInitializeSystem,
             AnimateHexClickSystem animateHexClick,
-            ClearClickedSystem clearClicked,
             HexFogInitializeSystem hexHealthInitialize,
             RaiseHexClearLevelSystem raiseHexClearLevelSystem,
             UpdateFogTransparency changeFogTransparency,
             AnimateClickProgressSystem fogAnimateHexClickSystem,
             CameraCentralizeSystem cameraCentralizeSystem,
             HexSelectionOnClickSystem hexSelectionOnClickSystem,
-            ClearFogChangedSystem clearHealthChangedSystem,
             FogGrowthSystem fogGrowthSystem,
             UpdateCooldownSystem updateCooldownSystem,
             SetFogCooldownSystem setFogCooldownSystem,
@@ -84,16 +81,16 @@ namespace Tonarchy.MiniGame.Core.ECS
             CameraUnfocusSystem cameraUnfocusSystme,
             ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
             ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
-	        ClearAverageFogSystem clearAverageFogSystem,
-	        BuildingsInitSystem buildingsInitSystem
-            // HttpApiTest httpApiTest
+            HeroesInitializeSystem heroesInitialize,
+            UpdateHeroView updateHeroView,
+			UpdateDTOInfo updateDTOInfo,
+			BuildingsInitSystem buildingsInitSystem
             )
         {
-	        _clearAverageFogSystem = clearAverageFogSystem;
-	        _pauseDetector = pauseDetector;
-	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
-	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
-	        _mapInitializationSystem = mapInitializationSystem;
+            _pauseDetector = pauseDetector;
+            _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
+            _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
+            _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
             _fingerZoomSystem = fingerZoomSystem;
             _fingerDragSystem = fingerDragSystem;
@@ -102,14 +99,12 @@ namespace Tonarchy.MiniGame.Core.ECS
             _mapBoundsInitializeSystem = mapBoundsInitializeSystem;
             _clickInitializeSystem = clickInitializeSystem;
             _animateHexClick = animateHexClick;
-            _clearClicked = clearClicked;
             _hexHeathInitialize = hexHealthInitialize;
             _raiseHexClearLevel = raiseHexClearLevelSystem;
             _changeFogTransparency = changeFogTransparency;
             _fogAnimateHexClick = fogAnimateHexClickSystem;
             _cameraCentralizeSystem = cameraCentralizeSystem;
             _hexSelectionOnClickSystem = hexSelectionOnClickSystem;
-            _clearHealthChangedSystem = clearHealthChangedSystem;
             _setFogCooldownSystem = setFogCooldownSystem;
             _updateCooldownSystem = updateCooldownSystem;
             _fogGrowthSystem = fogGrowthSystem;
@@ -123,8 +118,10 @@ namespace Tonarchy.MiniGame.Core.ECS
             _cameraFocusSystem = cameraFocusSystem;
             _cameraFocusOffsetSystem = cameraFocusOffsetSystem;
             _cameraUnfocusSystem = cameraUnfocusSystme;
-            _buildingsInitSystem = buildingsInitSystem;
-            // _httpApiTest = httpApiTest;
+            _heroesInitialize = heroesInitialize;
+            _updateHeroView = updateHeroView;
+			_updateDTOInfo = updateDTOInfo;
+			_buildingsInitSystem = buildingsInitSystem;
         }
 
         public void Initialize()
@@ -145,6 +142,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_mapInitializationSystem)
+				.Add(_heroesInitialize)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
@@ -183,13 +181,17 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraUnfocusSystem)
                 .Add(_cameraFocusSystem)
 
+				.Add(_updateHeroView)
+
 				.Add(_updateCooldownSystem)
 
+				.Add(_updateDTOInfo)
 				.Add(_saveSystem)
 				
-				.Add(_clearClicked)
-				.Add(_clearHealthChangedSystem)
-				.Add(_clearAverageFogSystem)
+				.Add(new CleanUpSystem<Clicked>())
+				.Add(new CleanUpSystem<FogChanged>())
+				.Add(new CleanUpSystem<AverageFog>())
+				.Add(new CleanUpSystem<AvailableHeroClicked>())
 				
 				// .Add(_httpApiTest)
 				

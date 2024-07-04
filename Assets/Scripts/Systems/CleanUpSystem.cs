@@ -1,25 +1,24 @@
 ﻿using Leopotam.EcsLite;
-using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ClearAverageFogSystem : IEcsInitSystem, IEcsRunSystem
+    public class CleanUpSystem<T> : IEcsInitSystem, IEcsRunSystem where T : struct
     {
         private EcsFilter _filter;
-        private EcsPool<AverageFog> _averageFogPool;
+        private EcsPool<T> _pool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _averageFogPool = world.GetPool<AverageFog>();
-            _filter = world.Filter<AverageFog>().End();
+            _pool = world.GetPool<T>();
+            _filter = world.Filter<T>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach(int entity in _filter)
             {
-                _averageFogPool.Del(entity);
+                _pool.Del(entity);
             }
         }
     }
