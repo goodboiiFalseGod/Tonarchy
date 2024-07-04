@@ -36,15 +36,14 @@ namespace Tonarchy.MiniGame.Systems
         private void Load()
         {
             string json = PlayerPrefs.GetString("Save");
-            string lastDate = PlayerPrefs.GetString("LastEnter");
 
-            PlayerSave saveStruct = JsonUtility.FromJson<PlayerSave>(json);
+            PlayerSave playerSave = JsonUtility.FromJson<PlayerSave>(json);
 
             foreach (int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Fog fog = ref _fogPool.Get(entity);
-                foreach (var saveData in saveStruct.HexagonsSaveData)
+                foreach (HexagonSaveData saveData in playerSave.HexagonsSaveData)
                 {
                     if (saveData.Position != hex.Position) continue;
                     
@@ -52,6 +51,7 @@ namespace Tonarchy.MiniGame.Systems
 
                     ref Cooldown cooldown = ref _cooldownPool.Add(entity);
                     cooldown = saveData.Cooldown;
+                    
                     ref FogGrowthData fogGrowth = ref _fogGrowthDataPool.Add(entity);
                     fogGrowth = saveData.FogGrowthData;
 

@@ -36,6 +36,9 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<CameraFocusSystem>().AsSingle();
 			Container.Bind<CameraFocusOffsetSystem>().AsSingle();
 			Container.Bind<CameraUnfocusSystem>().AsSingle();
+			Container.Bind<ApplyFogAfterPauseSystem>().AsSingle();
+			Container.Bind<ApplyPopulationAfterPauseSystem>().AsSingle();
+			Container.Bind<ClearAverageFogSystem>().AsSingle();
 			Container.Bind<BuildingsInitSystem>().AsSingle();
 			// Container.Bind<HttpApiTest>().AsSingle();
 		}

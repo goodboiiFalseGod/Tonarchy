@@ -38,7 +38,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (!CheckAvailability(entity))
                 {
-                    fogGrowthData.TimeFromLastTick += UnityEngine.Time.deltaTime;
+                    fogGrowthData.TimeFromLastTick += Time.deltaTime;
                     continue;
                 }
 
@@ -57,8 +57,6 @@ namespace Tonarchy.MiniGame.Systems
 
 
                 fogGrowthData.TimeFromLastTick = 0;
-
-                ref Cooldown cooldown = ref _cooldownPool.Get(entity);
             }
         }
 
@@ -74,9 +72,7 @@ namespace Tonarchy.MiniGame.Systems
 
             ref Fog fog = ref _fogPool.Get(entity);
 
-            if (fog.Current >= fog.Max) return false;
-
-            return true;
+            return fog.Current < fog.Max;
         }
     }
 }
