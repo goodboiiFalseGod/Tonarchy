@@ -32,8 +32,6 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Fog fog = ref _fogPool.Get(entity);
 
-                Debug.Log(fog.Current);
-
                 if (fog.Current > 0 || _popsPool.Has(entity)) continue;
 
                 ref Population pops = ref _popsPool.Add(entity);

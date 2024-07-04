@@ -1,21 +1,22 @@
-using Tonarchy.MiniGame.Api.Telegram.DTO;
-using Tonarchy.MiniGame.Core.ECS;
+using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
-using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States
 {
-	public class MainState : IMainState
+    public class MainState : IMainState
 	{
-		public MainState()
+		private UserRequests _userRequests;
+
+		public MainState(UserRequests userRequests, DiContainer diContainer, HeroesRequests heroesRequests)
 		{
+			_userRequests = userRequests;
 		}
 
-		public void OnStateEntered()
+        public async void OnStateEntered()
 		{
-			
-		}
+			await _userRequests.GetUserInfo();
+        }
 
 		public void OnStateExit()
 		{
