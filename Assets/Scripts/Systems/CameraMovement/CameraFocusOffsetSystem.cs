@@ -5,7 +5,7 @@ using Unity.Collections.LowLevel.Unsafe;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class CameraFocusOffsetSystem : IEcsInitSystem, IEcsRunSystem
+    public class CameraFocusOffsetSystem : IEcsInitSystem
     {
         private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<CameraFocusOffset> _cameraFocusOffsetPool;
@@ -42,7 +42,7 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        public void Run(IEcsSystems systems) 
+        /*public void Run(IEcsSystems systems) 
         {
             foreach (int cameraEntity in _cameraFilter)
             {
@@ -60,6 +60,6 @@ namespace Tonarchy.MiniGame.Systems
                 }
             }
 
-        }
+        }*/
     }
 }

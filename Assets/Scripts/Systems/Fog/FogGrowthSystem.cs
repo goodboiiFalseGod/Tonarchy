@@ -47,12 +47,15 @@ namespace Tonarchy.MiniGame.Systems
                 ref Fog fog = ref _fogPool.Get(entity);
                 fog.Progress += _fogGrowthConfig.GrowthPerTick;
 
-                if (fog.Progress >= 1)
+                while(fog.Progress >= 1)
                 {
-                    fog.Current++;
-                    fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
+                    if (fog.Progress >= 1)
+                    {
+                        fog.Current++;
+                        fog.Current = Mathf.Clamp(fog.Current, 0, fog.Max);
 
-                    fog.Progress--;
+                        fog.Progress--;
+                    }
                 }
 
 
