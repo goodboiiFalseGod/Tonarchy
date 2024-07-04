@@ -13,6 +13,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private HealthTextView _fogTextView;
 		[SerializeField] private SpriteRenderer _selection;
 		[SerializeField] private PopulationCountView _populationCountView;
+		[SerializeField] private GameObject _heroView;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
@@ -39,6 +40,11 @@ namespace Tonarchy.MiniGame.Views
 		public void SetSelection(bool enabled)
 		{
 			_selection.gameObject.SetActive(enabled);
+		}
+		
+		public void ToggleHeroView(bool enabled)
+		{
+			_heroView.gameObject.SetActive(enabled);
 		}
     }
 }

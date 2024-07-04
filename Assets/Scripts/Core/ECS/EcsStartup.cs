@@ -47,11 +47,15 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly ApplyPopulationAfterPauseSystem _applyPopulationAfterPauseSystem;
 		private readonly PauseDetector _pauseDetector;
 		private readonly ClearAverageFogSystem _clearAverageFogSystem;
+		private readonly HeroesInitializeSystem _heroesInitialize;
+		private readonly ClearAvailableHeroClicked _clearAvailableHeroClicked;
+		private readonly UpdateHeroView _updateHeroView;
+		private readonly UpdateDTOInfo _updateDTOInfo;
 		// private readonly HttpApiTest _httpApiTest;
 
         public EcsStartup(
-	        PauseDetector pauseDetector,
-	        MapInitializationSystem mapInitializationSystem, 
+            PauseDetector pauseDetector,
+            MapInitializationSystem mapInitializationSystem,
             FingerPinchSystem fingerPinchSystem,
             FingerZoomSystem fingerZoomSystem,
             FingerDragSystem fingerDragSystem,
@@ -83,15 +87,20 @@ namespace Tonarchy.MiniGame.Core.ECS
             CameraUnfocusSystem cameraUnfocusSystme,
             ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
             ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
-	        ClearAverageFogSystem clearAverageFogSystem
+            ClearAverageFogSystem clearAverageFogSystem
+,			HeroesInitializeSystem heroesInitialize,
+            ClearAvailableHeroClicked clearAvailableHeroClicked,
+            UpdateHeroView updateHeroView,
+			UpdateDTOInfo updateDTOInfo
+
             // HttpApiTest httpApiTest
             )
         {
-	        _clearAverageFogSystem = clearAverageFogSystem;
-	        _pauseDetector = pauseDetector;
-	        _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
-	        _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
-	        _mapInitializationSystem = mapInitializationSystem;
+            _clearAverageFogSystem = clearAverageFogSystem;
+            _pauseDetector = pauseDetector;
+            _applyPopulationAfterPauseSystem = applyPopulationAfterPauseSystem;
+            _applyFogAfterPauseSystem = applyFogAfterPauseSystem;
+            _mapInitializationSystem = mapInitializationSystem;
             _fingerPinchSystem = fingerPinchSystem;
             _fingerZoomSystem = fingerZoomSystem;
             _fingerDragSystem = fingerDragSystem;
@@ -121,6 +130,10 @@ namespace Tonarchy.MiniGame.Core.ECS
             _cameraFocusSystem = cameraFocusSystem;
             _cameraFocusOffsetSystem = cameraFocusOffsetSystem;
             _cameraUnfocusSystem = cameraUnfocusSystme;
+            _heroesInitialize = heroesInitialize;
+            _clearAvailableHeroClicked = clearAvailableHeroClicked;
+            _updateHeroView = updateHeroView;
+			_updateDTOInfo = updateDTOInfo;
             // _httpApiTest = httpApiTest;
         }
 
@@ -142,6 +155,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_mapInitializationSystem)
+				.Add(_heroesInitialize)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
@@ -179,13 +193,17 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraUnfocusSystem)
                 .Add(_cameraFocusSystem)
 
+				.Add(_updateHeroView)
+
 				.Add(_updateCooldownSystem)
 
+				.Add(_updateDTOInfo)
 				.Add(_saveSystem)
 				
 				.Add(_clearClicked)
 				.Add(_clearHealthChangedSystem)
 				.Add(_clearAverageFogSystem)
+				.Add(_clearAvailableHeroClicked)
 				
 				// .Add(_httpApiTest)
 				

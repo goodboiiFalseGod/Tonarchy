@@ -1,7 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using UnityEngine;
-using Zenject;
 
 namespace Tonarchy.MiniGame.UI
 {
@@ -14,6 +14,7 @@ namespace Tonarchy.MiniGame.UI
         private List<HeroView> _heroViewsInstances;
         private Queue<HeroView> _heroViewPool;
 
+        public event Action<HeroDTO> OnHeroClick;
         public GameObject Target => _target;
 
         public HeroesWindow()
@@ -42,6 +43,7 @@ namespace Tonarchy.MiniGame.UI
                 else
                 {
                     instance = Instantiate(_heroViewPrefab, _heroesContent.transform);
+                    instance.Clicked += (x) => OnHeroClick?.Invoke(x);
                 }
 
                 instance.UpdateView(hero);
