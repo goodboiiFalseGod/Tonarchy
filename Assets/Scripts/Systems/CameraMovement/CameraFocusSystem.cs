@@ -35,7 +35,7 @@ namespace Tonarchy.MiniGame.Systems
             _focusedPool = world.GetPool<Focused>();
 
             _cameraFilter = world.Filter<CameraComponent>().Exc<Focused>().End();
-            _hexagonFilter = world.Filter<Hexagon>().Inc<Clicked>().Inc<Population>().Exc<FogChanged>().End();
+            _hexagonFilter = world.Filter<Hexagon>().Inc<Held>().End();
             _cameraOffsetFilter = world.Filter<CameraFocusOffset>().End();
         }
 
@@ -62,6 +62,7 @@ namespace Tonarchy.MiniGame.Systems
                        _stateRequester.GoToState(StateTrigger.HexagonData);
 
                         _focusedPool.Add(cameraEntity);
+                        _focusedPool.Add(hexEntity);
                     }
                 }
 

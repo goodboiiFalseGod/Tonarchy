@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8716803547926210530}
   - component: {fileID: 2759159293199675537}
   m_Layer: 0
-  m_Name: PopText
+  m_Name: PopualtionText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78,7 +78,7 @@ MeshRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8716803547926210530
 MonoBehaviour:
@@ -230,7 +230,7 @@ GameObject:
   - component: {fileID: 1796846453598532776}
   - component: {fileID: 7066750938200639677}
   m_Layer: 0
-  m_Name: HelathText
+  m_Name: FogText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -295,7 +295,7 @@ MeshRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &7066750938200639677
 MonoBehaviour:
@@ -1340,7 +1340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7609647093803831999, guid: 8e9121548f11f19438c339dbb56c8a6a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 7609647093803831999, guid: 8e9121548f11f19438c339dbb56c8a6a, type: 3}
       propertyPath: m_LocalRotation.w

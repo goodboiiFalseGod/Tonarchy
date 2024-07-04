@@ -11,7 +11,7 @@ namespace Tonarchy.MiniGame.Views
 
         public void SetValue(float counter, bool active)
         {
-            _text.text = "population " + counter;
+            _text.text = "<sprite=\"EmojiOne\" index=7> " + counter;
 
             gameObject.SetActive(active);
         }
