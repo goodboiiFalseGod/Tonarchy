@@ -15,14 +15,12 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<MapBoundsInitializeSystem>().AsSingle();
 			Container.Bind<ClickInitializeSystem>().AsSingle();
 			Container.Bind<AnimateHexClickSystem>().AsSingle();
-			Container.Bind<ClearClickedSystem>().AsSingle();
 			Container.Bind<HexFogInitializeSystem>().AsSingle();
 			Container.Bind<RaiseHexClearLevelSystem>().AsSingle();
 			Container.Bind<UpdateFogTransparency>().AsSingle();
 			Container.Bind<AnimateClickProgressSystem>().AsSingle();
 			Container.Bind<CameraCentralizeSystem>().AsSingle();
 			Container.Bind<HexSelectionOnClickSystem>().AsSingle();
-			Container.Bind<ClearFogChangedSystem>().AsSingle();
 			Container.Bind<FogGrowthSystem>().AsSingle();
 			Container.Bind<UpdateCooldownSystem>().AsSingle();
 			Container.Bind<SetFogCooldownSystem>().AsSingle();
@@ -38,8 +36,9 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<CameraUnfocusSystem>().AsSingle();
 			Container.Bind<ApplyFogAfterPauseSystem>().AsSingle();
 			Container.Bind<ApplyPopulationAfterPauseSystem>().AsSingle();
-			Container.Bind<ClearAverageFogSystem>().AsSingle();
-			// Container.Bind<HttpApiTest>().AsSingle();
+			Container.Bind<HeroesInitializeSystem>().AsSingle();
+			Container.Bind<UpdateHeroView>().AsSingle();
+			Container.Bind<UpdateDTOInfo>().AsSingle();
 		}
 	}
 }
