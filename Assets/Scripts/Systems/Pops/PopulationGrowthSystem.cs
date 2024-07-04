@@ -45,20 +45,21 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                float fogPercent = fog.Current / fog.Max;
+                float fogPercent = fog.Current / (float)fog.Max;
 
                 population.ProgressToNewPop += _populationConfig.BaseGrowthPerTick - _populationConfig.BaseGrowthPerTick * fogPercent * 2;
                 population.TimeFromLastTick = 0;
 
-                if(population.ProgressToNewPop >= 1)
+                switch (population.ProgressToNewPop)
                 {
-                    population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
-                    population.ProgressToNewPop--;
-                }
-                else if(population.ProgressToNewPop <= -1)
-                {
-                    population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
-                    population.ProgressToNewPop--;
+                    case >= 1:
+                        population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
+                        population.ProgressToNewPop--;
+                        break;
+                    case <= -1:
+                        population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
+                        population.ProgressToNewPop--;
+                        break;
                 }
             }
         }
@@ -67,9 +68,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             ref Population population = ref _populationPool.Get(entity);
 
-            if (population.TimeFromLastTick < _populationConfig.BaseGrowthPerTick) return false;
-
-            return true;
+            return !(population.TimeFromLastTick < _populationConfig.BaseGrowthPerTick);
         }
     }
 }
