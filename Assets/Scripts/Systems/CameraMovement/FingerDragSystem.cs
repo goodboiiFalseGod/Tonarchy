@@ -24,7 +24,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _mapBoundsFilter = world.Filter<MapBounds>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Movable>().End();
+            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Movable>().Exc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)

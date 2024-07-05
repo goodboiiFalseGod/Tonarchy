@@ -29,7 +29,7 @@ namespace Tonarchy.MiniGame.Systems
             _cameraPool = world.GetPool<Components.CameraComponent>();
 
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Zoomable>().End();
+            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Zoomable>().Exc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)

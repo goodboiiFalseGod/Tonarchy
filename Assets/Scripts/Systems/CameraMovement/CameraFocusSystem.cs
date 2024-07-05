@@ -58,7 +58,7 @@ namespace Tonarchy.MiniGame.Systems
 
                         Vector3 worldPosition = camera.CameraView.ScreenToWorldPoint(_uiView.HeroesWindow.Target.transform.position);
                         Vector3 offset = camera.CameraView.transform.localPosition - worldPosition;
-                        Vector3 result = new Vector3(offset.x, offset.y, camera.CameraView.transform.localPosition.z);
+                        Vector3 result = new Vector3(offset.x, offset.y, 0);
 
                         cameraOffset.Value = result;
 
