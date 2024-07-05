@@ -1,10 +1,6 @@
 using Leopotam.EcsLite;
-using System.Linq;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
-using Tonarchy.MiniGame.Services.Infrastructure;
-using Tonarchy.MiniGame.Views;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
