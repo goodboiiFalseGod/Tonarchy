@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Leopotam.EcsLite;
@@ -15,7 +16,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _filter;
         private EcsFilter _hexFilter;
         private EcsWorld _world;
-        private Task<HeroesContainer> _getHeroesTask;
+        private Task<List<HeroDTO>> _getHeroesTask;
 
         private bool _stop;
         
@@ -52,11 +53,11 @@ namespace Tonarchy.MiniGame.Systems
             _stop = true;
         }
 
-        private void InitHeroes(HeroesContainer heroesContainer)
+        private void InitHeroes(List<HeroDTO> heroesList)
         {
             int entity = _world.NewEntity();
             ref AvailableHeroes heroesComponent = ref _heroesPool.Add(entity);
-            heroesComponent.Value = heroesContainer.Heroes;
+            heroesComponent.Value = heroesList;
             _hexagonDataUIView.HeroesWindow.UpdateHeroesContent(heroesComponent.Value);
 
             _hexagonDataUIView.HeroesWindow.OnHeroClick += (x) => 
@@ -93,10 +94,10 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        private async UniTask<HeroesContainer> GetHeroesContainer()
+        private async UniTask<List<HeroDTO>> GetHeroesContainer()
         {
             await _userRequests.GetUserInfo();
-            return new HeroesContainer(await _heroesRequests.GetHeroes());
+            return await _heroesRequests.GetHeroes();
         }
     }
 }
