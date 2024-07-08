@@ -56,6 +56,12 @@ namespace Tonarchy.MiniGame.Systems
                 }
                 else
                 {
+                    if (timePassed < _fogGrowthConfig.GrowthTickTime)
+                    {
+                        growthData.TimeFromLastTick += timePassed;
+                        continue;
+                    }
+                    
                     float growthTickRemains = buff;
                     float fogSum = 0;
 
