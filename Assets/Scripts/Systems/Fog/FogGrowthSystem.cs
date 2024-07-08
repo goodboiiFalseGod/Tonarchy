@@ -45,7 +45,7 @@ namespace Tonarchy.MiniGame.Systems
                 _fogChangedPool.Add(entity);
 
                 ref Fog fog = ref _fogPool.Get(entity);
-                fog.Progress += _fogGrowthConfig.GrowthPerTick;
+                fog.Progress += _fogGrowthConfig.GrowthPerTick - fog.Defence;
 
                 while(fog.Progress >= 1)
                 {

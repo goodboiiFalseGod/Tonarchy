@@ -63,7 +63,7 @@ namespace Tonarchy.MiniGame.Systems
                     {
                         growthTickRemains -= _fogGrowthConfig.GrowthTickTime;
 
-                        fog.Progress += _fogGrowthConfig.GrowthPerTick;
+                        fog.Progress += _fogGrowthConfig.GrowthPerTick - fog.Defence;
 
                         if (fog.Progress >= 1)
                         {

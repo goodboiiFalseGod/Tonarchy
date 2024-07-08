@@ -9,7 +9,8 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<InstalledHero> _installedHeroPool;
         private EcsPool<HeroStatsTable> _heroStatsPool;
         private EcsPool<Fog> _fogPool;
-        private EcsFilter _clickedHexFilter;
+        private EcsFilter _heroedHexFilter;
+        private EcsFilter _emptyHexFilter;
         private EcsFilter _clickedHeroFilter;
         private EcsFilter _heroStatsFilter;
         
@@ -22,7 +23,8 @@ namespace Tonarchy.MiniGame.Systems
             _heroStatsPool = world.GetPool<HeroStatsTable>();
             _fogPool = world.GetPool<Fog>();
             _clickedHeroFilter = world.Filter<AvailableHeroClicked>().End();
-            _clickedHexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<InstalledHero>().Inc<Fog>().End();
+            _heroedHexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<InstalledHero>().Inc<Fog>().End();
+            _emptyHexFilter = world.Filter<Hexagon>().Inc<Population>().Exc<InstalledHero>().Inc<Fog>().End();
             _heroStatsFilter = world.Filter<HeroStatsTable>().End();
         }
 
@@ -34,7 +36,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref HeroStatsTable heroStats = ref _heroStatsPool.Get(heroStatsEntity);
                     
-                    foreach (int hexEntity in _clickedHexFilter)
+                    foreach (int hexEntity in _heroedHexFilter)
                     {
                         ref InstalledHero hero = ref _installedHeroPool.Get(hexEntity);
                         
@@ -46,7 +48,17 @@ namespace Tonarchy.MiniGame.Systems
                         //fog.Defence = heroStats.HeroStats[hero.Hero.Resources.Defence - 1].Defence;
                         fog.Defence = heroStats.HeroStats[0].Defence;
                     }
+                    
+                    foreach (int hexEntity in _emptyHexFilter)
+                    {
+                        ref Population population = ref _populationPool.Get(hexEntity);
+                        population.Enlightment = 0;
+
+                        ref Fog fog = ref _fogPool.Get(hexEntity);
+                        fog.Defence = 0;
+                    }
                 }
+                
             }
         }
     }
