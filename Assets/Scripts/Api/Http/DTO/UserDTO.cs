@@ -14,5 +14,7 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		public string Hash { get; set; }
 		[JsonProperty(PropertyName = "isSetaped")]
 		public bool IsSetaped { get; set; }
+		[JsonProperty(PropertyName = "wallet")]
+		public long Wallet { get; set; }
 	}
 }
