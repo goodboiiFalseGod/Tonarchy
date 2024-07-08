@@ -55,11 +55,11 @@ namespace Tonarchy.MiniGame.Systems
                     switch (population.ProgressToNewPop)
                     {
                         case >= 1:
-                            population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max);
+                            population.Current = Mathf.Clamp(population.Current + 1, 0, population.Max + population.Enlightment);
                             population.ProgressToNewPop--;
                             break;
                         case <= -1:
-                            population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max);
+                            population.Current = Mathf.Clamp(population.Current - 1, 0, population.Max + population.Enlightment);
                             population.ProgressToNewPop++;
                             break;
                     }

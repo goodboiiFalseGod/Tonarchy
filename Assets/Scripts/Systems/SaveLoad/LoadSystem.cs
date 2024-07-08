@@ -69,6 +69,7 @@ namespace Tonarchy.MiniGame.Systems
                         population.TimeFromLastTick = saveData.Population.TimeFromLastTick;
                         population.ProgressToNewPop = saveData.Population.ProgressToNewPop;
                         population.Max = _popGrowthCongif.MaxPopCount;
+                        population.Enlightment = 0;
                     }
 
                     _fogChangedPool.Add(entity);

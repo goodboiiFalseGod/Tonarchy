@@ -8,5 +8,6 @@ namespace Tonarchy.MiniGame.Components
         public int Current;
         public int Max;
         public float Progress;
+        public float Defence;
     }
 }

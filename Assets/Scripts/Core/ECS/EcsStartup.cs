@@ -51,6 +51,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly FogIncomeDisplay _fogIncomeDisplay;
 		private readonly PopulationIncomeDisplay _populationIncomeDisplay;
 		private readonly HexUnfocusSystem _hexUnfocusSystem;
+		private readonly StatsInitializeSystem _statsInitializeSystem;
+		private readonly ApplyHeroStats _applyHeroStats;
 
 		public EcsStartup(
 			PauseDetector pauseDetector,
@@ -90,7 +92,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 			BuildingsInitSystem buildingsInitSystem,
 			PopulationIncomeDisplay populationIncomeDisplay,
 			FogIncomeDisplay fogIncomeDisplay,
-			HexUnfocusSystem hexUnfocusSystem
+			HexUnfocusSystem hexUnfocusSystem,
+			StatsInitializeSystem statsInitializeSystem,
+			ApplyHeroStats applyHeroStats
             )
         {
             _pauseDetector = pauseDetector;
@@ -131,6 +135,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_populationIncomeDisplay = populationIncomeDisplay;
 			_fogIncomeDisplay = fogIncomeDisplay;
 			_hexUnfocusSystem = hexUnfocusSystem;
+			_statsInitializeSystem = statsInitializeSystem;
+			_applyHeroStats = applyHeroStats;
         }
 
         public void Initialize()
@@ -152,6 +158,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_systems
 				.Add(_mapInitializationSystem)
 				.Add(_heroesInitialize)
+				.Add(_statsInitializeSystem)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
@@ -181,6 +188,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_fogAnimateHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
+				.Add(_applyHeroStats)
+				
 				.Add(_fogGrowthSystem)
                 .Add(_changeFogTransparency)
 

@@ -10,6 +10,7 @@ namespace Tonarchy.MiniGame.Views
         public event Action<LeanFinger> Tapped;
 
         private bool _fingerDown;
+        private bool _held;
         private float _holdTime = 0f;
 
         private LeanFinger _lastFinger;
@@ -23,7 +24,11 @@ namespace Tonarchy.MiniGame.Views
                 _fingerDown = true;
                 _lastFinger = x;
             };
-            LeanTouch.OnFingerUp += _ => _fingerDown = false;
+            LeanTouch.OnFingerUp += _ =>
+            {
+                _held = false;
+                _fingerDown = false;
+            };
         }
 
         private void Update()
@@ -36,9 +41,10 @@ namespace Tonarchy.MiniGame.Views
             
             _holdTime += Time.deltaTime;
 
-            if (_lastFinger.Age >= 1f)
+            if (_lastFinger.Age >= 1f && !_held)
             {
                 OnHexagonHold(_lastFinger);
+                _held = true;
             }
         }
 

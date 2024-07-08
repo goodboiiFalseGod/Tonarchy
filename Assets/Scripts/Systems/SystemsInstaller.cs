@@ -43,6 +43,8 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<PopulationIncomeDisplay>().AsSingle();
 			Container.Bind<FogIncomeDisplay>().AsSingle();
 			Container.Bind<HexUnfocusSystem>().AsSingle();
+			Container.Bind<StatsInitializeSystem>().AsSingle();
+			Container.Bind<ApplyHeroStats>().AsSingle();
 		}
 	}
 }
