@@ -40,6 +40,7 @@ namespace Tonarchy.MiniGame.Systems
                 pops.Max = _popGrowthCongif.MaxPopCount;
                 pops.ProgressToNewPop = _popGrowthCongif.BaseGrowthPerTick;
                 pops.TimeFromLastTick = 0;
+                pops.Enlightment = 0;
             }
         }
     }

@@ -44,6 +44,7 @@ namespace Tonarchy.MiniGame.Systems
 
                     ref Hexagon hex = ref _hexPool.Get(entity);
                     hex.View.ToggleHeroView(false);
+                    _installedHeroPool.Del(entity);
                 }
             }
         }

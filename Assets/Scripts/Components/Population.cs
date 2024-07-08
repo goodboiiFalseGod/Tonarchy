@@ -7,6 +7,7 @@ namespace Tonarchy.MiniGame.Components
     {
         public int Current;
         public int Max;
+        public int Enlightment;
 
         public float TimeFromLastTick;
         public float ProgressToNewPop;

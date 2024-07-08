@@ -6,6 +6,7 @@ namespace Tonarchy.MiniGame.Systems
     public class HexSelectionOnClickSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _clickedFilter;
+        private EcsFilter _heldFilter;
         private EcsFilter _selectedFilter;
         
         private EcsPool<Hexagon> _hexagonPool;
@@ -15,6 +16,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _clickedFilter = world.Filter<Hexagon>().Inc<Clicked>().End();
+            _heldFilter = world.Filter<Hexagon>().Inc<Held>().End();
             _selectedFilter = world.Filter<Hexagon>().Inc<Selected>().End();
             
             _hexagonPool = world.GetPool<Hexagon>();
@@ -23,7 +25,7 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (_clickedFilter.GetEntitiesCount() < 1) return;
+            if (_clickedFilter.GetEntitiesCount() < 1 && _heldFilter.GetEntitiesCount() < 1) return;
             RemoveSelection();
             AddSelection();
         }
@@ -31,6 +33,11 @@ namespace Tonarchy.MiniGame.Systems
         private void AddSelection()
         {
             foreach (int entity in _clickedFilter)
+            {
+                _hexagonPool.Get(entity).View.SetSelection(true);
+                _selectedPool.Add(entity);
+            }
+            foreach (int entity in _heldFilter)
             {
                 _hexagonPool.Get(entity).View.SetSelection(true);
                 _selectedPool.Add(entity);

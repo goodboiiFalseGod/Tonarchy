@@ -31,9 +31,9 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
-                ref Fog population = ref _fogPool.Get(entity);
+                ref Fog fog = ref _fogPool.Get(entity);
 
-                _dataUIView.IncomeWindow.FogIncomeView.SetValue(population.Current, population.Max);
+                _dataUIView.IncomeWindow.FogIncomeView.SetValue(fog.Current, fog.Max);
             }
         }
     }

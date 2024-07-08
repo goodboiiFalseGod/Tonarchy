@@ -33,7 +33,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Population population = ref _populationsPool.Get(entity);
 
-                _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(population.Current, population.Max);
+                _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(population.Current, population.Max + population.Enlightment);
             }
         }
     }
