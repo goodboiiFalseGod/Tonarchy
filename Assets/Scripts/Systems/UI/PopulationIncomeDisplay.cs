@@ -23,7 +23,7 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPool = world.GetPool<Hexagon>();
             _populationsPool = world.GetPool<Population>();
 
-            _filter = world.Filter<Population>().Inc<Hexagon>().Inc<Focused>().End();
+            _filter = world.Filter<Hexagon>().Inc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -31,6 +31,13 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int entity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
+
+                if (!_populationsPool.Has(entity))
+                {
+                    _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(0, 0);
+                    continue;
+                }
+                
                 ref Population population = ref _populationsPool.Get(entity);
 
                 _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(population.Current, population.Max + population.Enlightment);
