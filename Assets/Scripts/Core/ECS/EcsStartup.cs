@@ -59,6 +59,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly AOIncomeFromSubjectsSystem _aoIncomeFromSubjectsSystem;
 		private readonly InitializeAOComponents _initializeAOComponents;
 		private readonly GetSubjectsToAoInitializeSystem _getSubjectsToAoInitializeSystem;
+		private readonly GetMaxAOPerHexLvlInitializeSystem _getMaxAOPerHexLvlInitializeSystem;
+		private readonly DisplayCurrencyOnHexSystem _displayCurrencyOnHexSystem;
+		private readonly CollectAoCurrencyByClick _collectAoCurrencyByClick;
+		private readonly InitializeWallet _initializeWallet;
+		private readonly DisplayAOCurrencyMain _displayAOCurrencyMain;
 		
 		public EcsStartup(
 			PauseDetector pauseDetector,
@@ -106,7 +111,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 			LevelUpButtonText updateLevelupButtonText,
 			AOIncomeFromSubjectsSystem aoIncomeFromSubjectsSystem,
 			GetSubjectsToAoInitializeSystem getSubjectsToAoInitializeSystem,
-			InitializeAOComponents initializeAOComponents
+			InitializeAOComponents initializeAOComponents,
+			GetMaxAOPerHexLvlInitializeSystem getMaxAOPerHexLvlInitializeSystem,
+			DisplayCurrencyOnHexSystem displayCurrencyOnHexSystem,
+			CollectAoCurrencyByClick collectAoCurrencyByClick,
+			InitializeWallet initializeWallet,
+			DisplayAOCurrencyMain displayAOCurrencyMain
             )
         {
             _pauseDetector = pauseDetector;
@@ -155,6 +165,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_aoIncomeFromSubjectsSystem = aoIncomeFromSubjectsSystem;
 			_initializeAOComponents = initializeAOComponents;
 			_getSubjectsToAoInitializeSystem = getSubjectsToAoInitializeSystem;
+			_getMaxAOPerHexLvlInitializeSystem = getMaxAOPerHexLvlInitializeSystem;
+			_displayCurrencyOnHexSystem = displayCurrencyOnHexSystem;
+			_collectAoCurrencyByClick = collectAoCurrencyByClick;
+			_initializeWallet = initializeWallet;
+			_displayAOCurrencyMain = displayAOCurrencyMain;
         }
 
         public void Initialize()
@@ -175,9 +190,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_mapInitializationSystem)
+				.Add(_initializeWallet)
 				.Add(_levelInitializeSystem)
 				.Add(_heroesInitialize)
 				.Add(_getSubjectsToAoInitializeSystem)
+				.Add(_getMaxAOPerHexLvlInitializeSystem)
 				.Add(_statsInitializeSystem)
 				.Add(_levelTableInitializeSystem)
 				.Add(_mapBoundsInitializeSystem)
@@ -230,7 +247,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_updateCooldownSystem)
 				
+				.Add(_collectAoCurrencyByClick)
 				.Add(_aoIncomeFromSubjectsSystem)
+				.Add(_displayCurrencyOnHexSystem)
+				.Add(_displayAOCurrencyMain)
 				
 				.Add(_updateDTOInfo)
 				.Add(_saveSystem)

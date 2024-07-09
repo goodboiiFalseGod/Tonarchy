@@ -18,8 +18,9 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
+            _balancePool = world.GetPool<AOBalance>();
 
-            _walletFilter = world.Filter<Wallet>().Inc<AOBalance>().Inc<WalletTransacted>().End();
+            _walletFilter = world.Filter<Wallet>().Inc<AOBalance>().End();
         }
 
         public void Run(IEcsSystems systems)

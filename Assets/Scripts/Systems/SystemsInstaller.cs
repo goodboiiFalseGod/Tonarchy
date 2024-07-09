@@ -51,6 +51,11 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<AOIncomeFromSubjectsSystem>().AsSingle();
 			Container.Bind<GetSubjectsToAoInitializeSystem>().AsSingle();
 			Container.Bind<InitializeAOComponents>().AsSingle();
+			Container.Bind<GetMaxAOPerHexLvlInitializeSystem>().AsSingle();
+			Container.Bind<DisplayCurrencyOnHexSystem>().AsSingle();
+			Container.Bind<CollectAoCurrencyByClick>().AsSingle();
+			Container.Bind<InitializeWallet>().AsSingle();
+			Container.Bind<DisplayAOCurrencyMain>().AsSingle();
 		}
 	}
 }

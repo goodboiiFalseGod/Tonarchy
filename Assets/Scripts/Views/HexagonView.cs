@@ -18,6 +18,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private GameObject _spawnDirectory;
 		[SerializeField] private GameObject[] _buildingsSpawnPoints;
 		[SerializeField] private GameObject[] _envSpawnPoints;
+		[SerializeField] private AoCurrencyHexView _currencyView;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
@@ -27,6 +28,7 @@ namespace Tonarchy.MiniGame.Views
 		public GameObject[] BuildingsSpawnPoints => _buildingsSpawnPoints;
 		public GameObject[] EnvSpawnPoints => _envSpawnPoints;
 		public PopulationCountView PopulationCountView => _populationCountView;
+		public AoCurrencyHexView CurrencyView => _currencyView;
 
 		private void Awake()
 		{
