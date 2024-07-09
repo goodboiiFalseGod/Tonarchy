@@ -5,7 +5,7 @@ using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class LevelUpButtonText : IEcsInitSystem, IEcsRunSystem
+    public class UpdaLevelUpButtonTextSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsPool<Level> _levelPool;
         private EcsPool<HexLevelTable> _levelTable;
@@ -15,7 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _walletFilter;
         private IncomeWindow _incomeWindow;
 
-        public LevelUpButtonText(IncomeWindow incomeWindow)
+        public UpdaLevelUpButtonTextSystem(IncomeWindow incomeWindow)
         {
             _incomeWindow = incomeWindow;
         }

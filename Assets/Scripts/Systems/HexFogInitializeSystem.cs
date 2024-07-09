@@ -6,13 +6,11 @@ namespace Tonarchy.MiniGame.Systems
     public class HexFogInitializeSystem : IEcsInitSystem
     {
         private EcsFilter _filter;
-        private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Fog> _fogPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _hexagonPool = world.GetPool<Hexagon>();
             _fogPool = world.GetPool<Fog>();
 
             _filter = world.Filter<Hexagon>().End();

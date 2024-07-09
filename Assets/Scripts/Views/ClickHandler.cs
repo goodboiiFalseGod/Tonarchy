@@ -1,7 +1,6 @@
 using UnityEngine;
 using Lean.Touch;
 using System;
-using System.Linq;
 
 namespace Tonarchy.MiniGame.Views
 {

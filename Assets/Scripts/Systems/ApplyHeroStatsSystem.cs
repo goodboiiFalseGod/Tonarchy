@@ -3,7 +3,7 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ApplyHeroStats : IEcsInitSystem, IEcsRunSystem
+    public class ApplyHeroStatsSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsPool<Population> _populationPool;
         private EcsPool<InstalledHero> _installedHeroPool;

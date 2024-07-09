@@ -3,7 +3,7 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class CollectAoCurrencyByClick : IEcsInitSystem, IEcsRunSystem
+    public class CollectAoCurrencyByClickSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _clickedHexFilter;
         private EcsPool<AOBalance> _balancePool;

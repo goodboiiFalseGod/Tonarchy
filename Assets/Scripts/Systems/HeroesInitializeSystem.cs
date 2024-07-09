@@ -84,7 +84,6 @@ namespace Tonarchy.MiniGame.Systems
                     if(_installedHeroPool.Has(hexEntity))
                     {
                         ref InstalledHero heroYet = ref _installedHeroPool.Get(hexEntity);
-                        //heroes.Value.Add(heroYet.Hero);
                         heroYet.Hero = hero;
                         continue;
                     }

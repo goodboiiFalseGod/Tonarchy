@@ -4,7 +4,7 @@ using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class LevelUpHexagon : IEcsInitSystem
+    public class LevelUpHexagonSystem : IEcsInitSystem
     {
         private EcsFilter _hexFilter;
         private EcsFilter _levelUpTable;
@@ -15,7 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<HexLevelTable> _levelTablePool;
         private IncomeWindow _incomeWindw;
 
-        public LevelUpHexagon(IncomeWindow incomeWindow)
+        public LevelUpHexagonSystem(IncomeWindow incomeWindow)
         {
             _incomeWindw = incomeWindow;
         }

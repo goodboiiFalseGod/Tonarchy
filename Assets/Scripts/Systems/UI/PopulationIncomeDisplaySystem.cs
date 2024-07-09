@@ -1,11 +1,10 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.UI;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class PopulationIncomeDisplay : IEcsInitSystem, IEcsRunSystem
+    public class PopulationIncomeDisplaySystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
         private EcsPool<Hexagon> _hexagonPool;
@@ -13,7 +12,7 @@ namespace Tonarchy.MiniGame.Systems
 
         private IncomeWindow _incomeWindow;
 
-        public PopulationIncomeDisplay(IncomeWindow incomeWindow)
+        public PopulationIncomeDisplaySystem(IncomeWindow incomeWindow)
         {
             _incomeWindow = incomeWindow;
         }

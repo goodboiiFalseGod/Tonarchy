@@ -1,7 +1,5 @@
 using TMPro;
-using Tonarchy.MiniGame.Components;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Tonarchy.MiniGame.UI
 {

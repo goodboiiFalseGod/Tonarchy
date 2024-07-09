@@ -40,23 +40,23 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<UpdateHeroView>().AsSingle();
 			Container.Bind<UpdateDTOInfo>().AsSingle();
 			Container.Bind<BuildingsInitSystem>().AsSingle();
-			Container.Bind<PopulationIncomeDisplay>().AsSingle();
-			Container.Bind<FogIncomeDisplay>().AsSingle();
+			Container.Bind<PopulationIncomeDisplaySystem>().AsSingle();
+			Container.Bind<FogIncomeDisplaySystem>().AsSingle();
 			Container.Bind<HexUnfocusSystem>().AsSingle();
 			Container.Bind<StatsInitializeSystem>().AsSingle();
-			Container.Bind<ApplyHeroStats>().AsSingle();
+			Container.Bind<ApplyHeroStatsSystem>().AsSingle();
 			Container.Bind<LevelInitializeSystem>().AsSingle();
-			Container.Bind<LevelUpButtonText>().AsSingle();
+			Container.Bind<UpdaLevelUpButtonTextSystem>().AsSingle();
 			Container.Bind<AOToLvlUpInitializeSystem>().AsSingle();
 			Container.Bind<AOIncomeFromSubjectsSystem>().AsSingle();
 			Container.Bind<GetSubjectsToAoInitializeSystem>().AsSingle();
-			Container.Bind<InitializeAOComponents>().AsSingle();
+			Container.Bind<InitializeAOComponentsSystem>().AsSingle();
 			Container.Bind<GetMaxAOPerHexLvlInitializeSystem>().AsSingle();
 			Container.Bind<DisplayCurrencyOnHexSystem>().AsSingle();
-			Container.Bind<CollectAoCurrencyByClick>().AsSingle();
-			Container.Bind<InitializeWallet>().AsSingle();
-			Container.Bind<DisplayAOCurrencyMain>().AsSingle();
-			Container.Bind<LevelUpHexagon>().AsSingle();
+			Container.Bind<CollectAoCurrencyByClickSystem>().AsSingle();
+			Container.Bind<InitializeWalletSystem>().AsSingle();
+			Container.Bind<DisplayAOWalletSystem>().AsSingle();
+			Container.Bind<LevelUpHexagonSystem>().AsSingle();
 		}
 	}
 }

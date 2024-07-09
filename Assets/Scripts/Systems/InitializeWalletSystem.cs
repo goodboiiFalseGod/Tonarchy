@@ -3,7 +3,7 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class InitializeWallet : IEcsInitSystem
+    public class InitializeWalletSystem : IEcsInitSystem
     {
         private EcsPool<Wallet> _walletPool;
         private EcsPool<AOBalance> _balancePool;

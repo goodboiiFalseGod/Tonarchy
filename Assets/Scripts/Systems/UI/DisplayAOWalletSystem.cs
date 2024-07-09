@@ -4,13 +4,13 @@ using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class DisplayAOCurrencyMain : IEcsInitSystem, IEcsRunSystem
+    public class DisplayAOWalletSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _walletFilter;
         private EcsPool<AOBalance> _balancePool;
         private readonly AOCurrencyView _aoCurrencyView;
         
-        public DisplayAOCurrencyMain(AOCurrencyView currencyView)
+        public DisplayAOWalletSystem(AOCurrencyView currencyView)
         {
             _aoCurrencyView = currencyView;
         }

@@ -25,8 +25,6 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Fog fog = ref _fogPool.Get(entity);
 
-                //if (fog.Current <= 0) continue;
-
                 hex.View.LightningView.PlayLightning(0.1f);
             }
         }
