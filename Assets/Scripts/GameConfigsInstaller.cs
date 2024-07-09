@@ -1,4 +1,3 @@
-using System;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
 using Zenject;

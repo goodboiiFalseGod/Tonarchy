@@ -910,6 +910,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _text: {fileID: 7700007851932964940}
   _button: {fileID: 1048340126102930535}
+  _image: {fileID: 8188783683811930838}
 --- !u!1 &2251922413372109663
 GameObject:
   m_ObjectHideFlags: 0

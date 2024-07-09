@@ -48,17 +48,23 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly UpdateHeroView _updateHeroView;
 		private readonly UpdateDTOInfo _updateDTOInfo;
 		private readonly BuildingsInitSystem _buildingsInitSystem;
-		private readonly FogIncomeDisplay _fogIncomeDisplay;
-		private readonly PopulationIncomeDisplay _populationIncomeDisplay;
+		private readonly FogIncomeDisplaySystem _fogIncomeDisplaySystem;
+		private readonly PopulationIncomeDisplaySystem _populationIncomeDisplaySystem;
 		private readonly HexUnfocusSystem _hexUnfocusSystem;
 		private readonly StatsInitializeSystem _statsInitializeSystem;
-		private readonly ApplyHeroStats _applyHeroStats;
+		private readonly ApplyHeroStatsSystem _applyHeroStatsSystem;
 		private readonly AOToLvlUpInitializeSystem _levelTableInitializeSystem;
 		private readonly LevelInitializeSystem _levelInitializeSystem;
-		private readonly LevelUpButtonText _updateLevelupButtonTextSystem;
+		private readonly UpdaLevelUpButtonTextSystem _updateLevelupButtonTextSystemSystem;
 		private readonly AOIncomeFromSubjectsSystem _aoIncomeFromSubjectsSystem;
-		private readonly InitializeAOComponents _initializeAOComponents;
+		private readonly InitializeAOComponentsSystem _initializeAOComponentsSystem;
 		private readonly GetSubjectsToAoInitializeSystem _getSubjectsToAoInitializeSystem;
+		private readonly GetMaxAOPerHexLvlInitializeSystem _getMaxAOPerHexLvlInitializeSystem;
+		private readonly DisplayCurrencyOnHexSystem _displayCurrencyOnHexSystem;
+		private readonly CollectAoCurrencyByClickSystem _collectAoCurrencyByClickSystem;
+		private readonly InitializeWalletSystem _initializeWalletSystem;
+		private readonly DisplayAOWalletSystem _displayAOWalletSystem;
+		private readonly LevelUpHexagonSystem _levelUpHexagonSystem;
 		
 		public EcsStartup(
 			PauseDetector pauseDetector,
@@ -89,24 +95,30 @@ namespace Tonarchy.MiniGame.Core.ECS
 			PopulationLoadSystem populationLoadSystem,
 			CameraFocusSystem cameraFocusSystem,
 			CameraFocusOffsetSystem cameraFocusOffsetSystem,
-			CameraUnfocusSystem cameraUnfocusSystme,
+			CameraUnfocusSystem cameraUnfocusSystem,
 			ApplyFogAfterPauseSystem applyFogAfterPauseSystem,
 			ApplyPopulationAfterPauseSystem applyPopulationAfterPauseSystem,
 			HeroesInitializeSystem heroesInitialize,
 			UpdateHeroView updateHeroView,
 			UpdateDTOInfo updateDTOInfo,
 			BuildingsInitSystem buildingsInitSystem,
-			PopulationIncomeDisplay populationIncomeDisplay,
-			FogIncomeDisplay fogIncomeDisplay,
+			PopulationIncomeDisplaySystem populationIncomeDisplaySystem,
+			FogIncomeDisplaySystem fogIncomeDisplaySystem,
 			HexUnfocusSystem hexUnfocusSystem,
 			StatsInitializeSystem statsInitializeSystem,
-			ApplyHeroStats applyHeroStats,
+			ApplyHeroStatsSystem applyHeroStatsSystem,
 			LevelInitializeSystem levelInitializeSystem,
 			AOToLvlUpInitializeSystem levelTableInitializeSystem,
-			LevelUpButtonText updateLevelupButtonText,
+			UpdaLevelUpButtonTextSystem updateLevelupButtonTextSystem,
 			AOIncomeFromSubjectsSystem aoIncomeFromSubjectsSystem,
 			GetSubjectsToAoInitializeSystem getSubjectsToAoInitializeSystem,
-			InitializeAOComponents initializeAOComponents
+			InitializeAOComponentsSystem initializeAOComponentsSystem,
+			GetMaxAOPerHexLvlInitializeSystem getMaxAOPerHexLvlInitializeSystem,
+			DisplayCurrencyOnHexSystem displayCurrencyOnHexSystem,
+			CollectAoCurrencyByClickSystem collectAoCurrencyByClickSystem,
+			InitializeWalletSystem initializeWalletSystem,
+			DisplayAOWalletSystem displayAOWalletSystem,
+			LevelUpHexagonSystem levelUpHexagonSystem
             )
         {
             _pauseDetector = pauseDetector;
@@ -139,22 +151,28 @@ namespace Tonarchy.MiniGame.Core.ECS
             _populationLoadSystem = populationLoadSystem;
             _cameraFocusSystem = cameraFocusSystem;
             _cameraFocusOffsetSystem = cameraFocusOffsetSystem;
-            _cameraUnfocusSystem = cameraUnfocusSystme;
+            _cameraUnfocusSystem = cameraUnfocusSystem;
             _heroesInitialize = heroesInitialize;
             _updateHeroView = updateHeroView;
 			_updateDTOInfo = updateDTOInfo;
 			_buildingsInitSystem = buildingsInitSystem;
-			_populationIncomeDisplay = populationIncomeDisplay;
-			_fogIncomeDisplay = fogIncomeDisplay;
+			_populationIncomeDisplaySystem = populationIncomeDisplaySystem;
+			_fogIncomeDisplaySystem = fogIncomeDisplaySystem;
 			_hexUnfocusSystem = hexUnfocusSystem;
 			_statsInitializeSystem = statsInitializeSystem;
-			_applyHeroStats = applyHeroStats;
+			_applyHeroStatsSystem = applyHeroStatsSystem;
 			_levelInitializeSystem = levelInitializeSystem;
-			_updateLevelupButtonTextSystem = updateLevelupButtonText;
+			_updateLevelupButtonTextSystemSystem = updateLevelupButtonTextSystem;
 			_levelTableInitializeSystem = levelTableInitializeSystem;
 			_aoIncomeFromSubjectsSystem = aoIncomeFromSubjectsSystem;
-			_initializeAOComponents = initializeAOComponents;
+			_initializeAOComponentsSystem = initializeAOComponentsSystem;
 			_getSubjectsToAoInitializeSystem = getSubjectsToAoInitializeSystem;
+			_getMaxAOPerHexLvlInitializeSystem = getMaxAOPerHexLvlInitializeSystem;
+			_displayCurrencyOnHexSystem = displayCurrencyOnHexSystem;
+			_collectAoCurrencyByClickSystem = collectAoCurrencyByClickSystem;
+			_initializeWalletSystem = initializeWalletSystem;
+			_displayAOWalletSystem = displayAOWalletSystem;
+			_levelUpHexagonSystem = levelUpHexagonSystem;
         }
 
         public void Initialize()
@@ -175,16 +193,18 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_mapInitializationSystem)
+				.Add(_initializeWalletSystem)
 				.Add(_levelInitializeSystem)
 				.Add(_heroesInitialize)
 				.Add(_getSubjectsToAoInitializeSystem)
+				.Add(_getMaxAOPerHexLvlInitializeSystem)
 				.Add(_statsInitializeSystem)
 				.Add(_levelTableInitializeSystem)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
 				.Add(_buildingsInitSystem)
-				.Add(_initializeAOComponents)
+				.Add(_initializeAOComponentsSystem)
 				
 				.Add(_cameraInitiateSystem)
 				.Add(_cameraFocusOffsetSystem)
@@ -210,7 +230,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_fogAnimateHexClick)
 				.Add(_hexSelectionOnClickSystem)
 
-				.Add(_applyHeroStats)
+				.Add(_applyHeroStatsSystem)
 				
 				.Add(_fogGrowthSystem)
                 .Add(_changeFogTransparency)
@@ -223,14 +243,18 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraFocusSystem)
 
 				.Add(_updateHeroView)
-				.Add(_updateLevelupButtonTextSystem)
+				.Add(_updateLevelupButtonTextSystemSystem)
 
-				.Add(_populationIncomeDisplay)
-				.Add(_fogIncomeDisplay)
+				.Add(_populationIncomeDisplaySystem)
+				.Add(_fogIncomeDisplaySystem)
 
 				.Add(_updateCooldownSystem)
 				
+				.Add(_collectAoCurrencyByClickSystem)
 				.Add(_aoIncomeFromSubjectsSystem)
+				.Add(_displayCurrencyOnHexSystem)
+				.Add(_displayAOWalletSystem)
+				.Add(_levelUpHexagonSystem)
 				
 				.Add(_updateDTOInfo)
 				.Add(_saveSystem)

@@ -1,7 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace Tonarchy.MiniGame.Systems
 {

@@ -9,11 +9,11 @@ namespace Tonarchy.MiniGame.Views
         [SerializeField] private Color _negativeColor;
         [SerializeField] private TextMeshPro _text;
 
-        public void SetValue(float counter, bool active)
+        public void SetValue(float counter)
         {
             _text.text = "<sprite=\"EmojiOne\" index=7> " + counter;
 
-            gameObject.SetActive(active);
+            gameObject.SetActive(counter > 0);
         }
     }
 }

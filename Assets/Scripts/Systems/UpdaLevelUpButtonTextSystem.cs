@@ -5,7 +5,7 @@ using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class LevelUpButtonText : IEcsInitSystem, IEcsRunSystem
+    public class UpdaLevelUpButtonTextSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsPool<Level> _levelPool;
         private EcsPool<HexLevelTable> _levelTable;
@@ -15,7 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _walletFilter;
         private IncomeWindow _incomeWindow;
 
-        public LevelUpButtonText(IncomeWindow incomeWindow)
+        public UpdaLevelUpButtonTextSystem(IncomeWindow incomeWindow)
         {
             _incomeWindow = incomeWindow;
         }
@@ -47,8 +47,15 @@ namespace Tonarchy.MiniGame.Systems
                     foreach (int walletEntity in _walletFilter)
                     {
                         ref AOBalance wallet = ref _balancePool.Get(walletEntity);
-                        
-                        _incomeWindow.LevelUpButtonView.gameObject.SetActive(wallet.Currency < table.Value[level.Value - 1].AoNeeded);
+
+                        if (wallet.Currency > table.Value[level.Value - 1].AoNeeded)
+                        {
+                            _incomeWindow.LevelUpButtonView.SetTransparency(1);
+                        }
+                        else
+                        {
+                            _incomeWindow.LevelUpButtonView.SetTransparency(0.25f);
+                        }
                     }
                 }
             }

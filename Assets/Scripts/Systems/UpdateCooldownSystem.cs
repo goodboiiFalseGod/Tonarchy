@@ -23,7 +23,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
 
-                cooldown.Current += UnityEngine.Time.deltaTime;
+                cooldown.Current += Time.deltaTime;
                 cooldown.Current = Mathf.Clamp(cooldown.Current, 0, cooldown.Max);      
             }
         }

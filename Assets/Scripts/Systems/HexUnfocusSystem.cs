@@ -1,8 +1,6 @@
 using Lean.Touch;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
-using Tonarchy.MiniGame.Constants;
-using Tonarchy.MiniGame.Core.StateMachine;
 using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
