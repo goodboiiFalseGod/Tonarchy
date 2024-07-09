@@ -1,6 +1,7 @@
 using System;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using Leopotam.EcsLite.ExtendedSystems;
 using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Systems;
@@ -259,11 +260,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_updateDTOInfo)
 				.Add(_saveSystem)
 				
-				.Add(new CleanUpSystem<Clicked>())
-				.Add(new CleanUpSystem<Held>())
-				.Add(new CleanUpSystem<FogChanged>())
-				.Add(new CleanUpSystem<AverageFog>())
-				.Add(new CleanUpSystem<AvailableHeroClicked>())
+				.DelHere<Clicked>()
+				.DelHere<Held>()
+				.DelHere<FogChanged>()
+				.DelHere<AverageFog>()
+				.DelHere<AvailableHeroClicked>()
 				
 				// .Add(_httpApiTest)
 				
