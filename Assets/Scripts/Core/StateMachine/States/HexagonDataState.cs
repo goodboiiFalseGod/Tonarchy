@@ -1,26 +1,29 @@
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
+using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States
 {
 	public class HexagonDataState : IHexagonDataState
 	{
-		private HexagonDataUIView _uiView;
+		private HeroesWindow _heroesWindow;
+		private IncomeWindow _incomeWindow;
 
-		public HexagonDataState(HexagonDataUIView uiView)
+		public HexagonDataState(HeroesWindow heroesWindow, IncomeWindow incomeWindow)
 		{
-			_uiView = uiView;
+			_incomeWindow = incomeWindow;
+			_heroesWindow = heroesWindow;
 		}
 
 		public void OnStateEntered()
 		{
-			_uiView.HeroesWindow.gameObject.SetActive(true);
-			_uiView.IncomeWindow.gameObject.SetActive(true);
+			_heroesWindow.gameObject.SetActive(true);
+			_incomeWindow.gameObject.SetActive(true);
 		}
 
 		public void OnStateExit()
 		{
-            _uiView.HeroesWindow.gameObject.SetActive(false);
-            _uiView.IncomeWindow.gameObject.SetActive(false);
+			_heroesWindow.gameObject.SetActive(false);
+            _incomeWindow.gameObject.SetActive(false);
         }
 	}
 }

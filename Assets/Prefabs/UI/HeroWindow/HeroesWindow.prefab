@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 7480654300374637317}
   - component: {fileID: 1655786787653379218}
   - component: {fileID: 7391911523931454393}
+  - component: {fileID: 8078055660959166945}
   m_Layer: 5
   m_Name: HeroesWindow
   m_TagString: Untagged
@@ -427,7 +428,24 @@ MonoBehaviour:
   _target: {fileID: 3602497513684844351}
   _heroViewPrefab: {fileID: 4594597609040695971, guid: 2626817719dc7b745abf456df174cda5, type: 3}
   _heroesContent: {fileID: 8016758737607112895}
-  _heroViewsInstances: []
+--- !u!114 &8078055660959166945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8532850221667868354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0166d8ff8d905b048b2448179e1f5d11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _components:
+  - {fileID: 7391911523931454393}
+  _identifier: 
+  _useSceneContext: 0
+  _context: {fileID: 0}
+  _bindType: 0
 --- !u!1 &9138033820273882184
 GameObject:
   m_ObjectHideFlags: 0

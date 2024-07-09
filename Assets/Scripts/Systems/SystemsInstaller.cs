@@ -45,6 +45,12 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<HexUnfocusSystem>().AsSingle();
 			Container.Bind<StatsInitializeSystem>().AsSingle();
 			Container.Bind<ApplyHeroStats>().AsSingle();
+			Container.Bind<LevelInitializeSystem>().AsSingle();
+			Container.Bind<LevelUpButtonText>().AsSingle();
+			Container.Bind<AOToLvlUpInitializeSystem>().AsSingle();
+			Container.Bind<AOIncomeFromSubjectsSystem>().AsSingle();
+			Container.Bind<GetSubjectsToAoInitializeSystem>().AsSingle();
+			Container.Bind<InitializeAOComponents>().AsSingle();
 		}
 	}
 }

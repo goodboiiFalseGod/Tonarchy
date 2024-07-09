@@ -5,6 +5,7 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -20,13 +21,13 @@ namespace Tonarchy.MiniGame.Systems
 
         private bool _stop;
         
-        private readonly HexagonDataUIView _hexagonDataUIView;
+        private readonly HeroesWindow _heroesWindow;
         private readonly UserRequests _userRequests;
         private readonly HeroesRequests _heroesRequests;
 
-        public HeroesInitializeSystem(HexagonDataUIView hexagonDataUIView, UserRequests userRequests, HeroesRequests heroesRequests)
+        public HeroesInitializeSystem(HeroesWindow heroesWindow, UserRequests userRequests, HeroesRequests heroesRequests)
         {
-            _hexagonDataUIView = hexagonDataUIView;
+            _heroesWindow = heroesWindow;
             _heroesRequests = heroesRequests;
             _userRequests = userRequests;
         }
@@ -43,6 +44,8 @@ namespace Tonarchy.MiniGame.Systems
             _hexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
 
             _getHeroesTask = GetHeroesContainer().AsTask();
+            
+            _heroesWindow.gameObject.SetActive(false);
         }
 
         public void Run(IEcsSystems systems)
@@ -58,9 +61,9 @@ namespace Tonarchy.MiniGame.Systems
             int entity = _world.NewEntity();
             ref AvailableHeroes heroesComponent = ref _heroesPool.Add(entity);
             heroesComponent.Value = heroesList;
-            _hexagonDataUIView.HeroesWindow.UpdateHeroesContent(heroesComponent.Value);
+            _heroesWindow.UpdateHeroesContent(heroesComponent.Value);
 
-            _hexagonDataUIView.HeroesWindow.OnHeroClick += (x) => 
+            _heroesWindow.OnHeroClick += (x) => 
             {
                 int newEntity = _world.NewEntity();
                 ref AvailableHeroClicked heroClicked = ref _availableHeroClickedPool.Add(newEntity);
@@ -90,7 +93,7 @@ namespace Tonarchy.MiniGame.Systems
                     installedHero.Hero = hero;
                 }
 
-                _hexagonDataUIView.HeroesWindow.UpdateHeroesContent(heroes.Value);
+                _heroesWindow.UpdateHeroesContent(heroes.Value);
             }
         }
 

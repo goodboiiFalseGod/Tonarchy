@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.UI;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -10,11 +11,11 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Population> _populationsPool;
 
-        private HexagonDataUIView _dataUIView;
+        private IncomeWindow _incomeWindow;
 
-        public PopulationIncomeDisplay(HexagonDataUIView hexagonDataUIView)
+        public PopulationIncomeDisplay(IncomeWindow incomeWindow)
         {
-            _dataUIView = hexagonDataUIView;
+            _incomeWindow = incomeWindow;
         }
 
         public void Init(IEcsSystems systems)
@@ -24,6 +25,8 @@ namespace Tonarchy.MiniGame.Systems
             _populationsPool = world.GetPool<Population>();
 
             _filter = world.Filter<Hexagon>().Inc<Focused>().End();
+
+            _incomeWindow.gameObject.SetActive(false);
         }
 
         public void Run(IEcsSystems systems)
@@ -34,13 +37,13 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (!_populationsPool.Has(entity))
                 {
-                    _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(0, 0);
+                    _incomeWindow.PopulationIncomeView.SetValue(0, 0);
                     continue;
                 }
                 
                 ref Population population = ref _populationsPool.Get(entity);
 
-                _dataUIView.IncomeWindow.PopulationIncomeView.SetValue(population.Current, population.Max + population.Enlightment);
+                _incomeWindow.PopulationIncomeView.SetValue(population.Current, population.Max + population.Enlightment);
             }
         }
     }
