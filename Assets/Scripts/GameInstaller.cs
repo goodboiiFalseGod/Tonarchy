@@ -16,7 +16,6 @@ namespace Tonarchy.MiniGame
 			TelegramApiInstaller.Install(Container);
 			HttpApiInstaller.Install(Container);
 			ServicesInstaller.Install(Container);
-			SystemsInstaller.Install(Container);
 			EcsInstaller.Install(Container);
 		}
 	}
