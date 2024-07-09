@@ -64,6 +64,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly CollectAoCurrencyByClick _collectAoCurrencyByClick;
 		private readonly InitializeWallet _initializeWallet;
 		private readonly DisplayAOCurrencyMain _displayAOCurrencyMain;
+		private readonly LevelUpHexagon _levelUpHexagon;
 		
 		public EcsStartup(
 			PauseDetector pauseDetector,
@@ -116,7 +117,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 			DisplayCurrencyOnHexSystem displayCurrencyOnHexSystem,
 			CollectAoCurrencyByClick collectAoCurrencyByClick,
 			InitializeWallet initializeWallet,
-			DisplayAOCurrencyMain displayAOCurrencyMain
+			DisplayAOCurrencyMain displayAOCurrencyMain,
+			LevelUpHexagon levelUpHexagon
             )
         {
             _pauseDetector = pauseDetector;
@@ -170,6 +172,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_collectAoCurrencyByClick = collectAoCurrencyByClick;
 			_initializeWallet = initializeWallet;
 			_displayAOCurrencyMain = displayAOCurrencyMain;
+			_levelUpHexagon = levelUpHexagon;
         }
 
         public void Initialize()
@@ -251,6 +254,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_aoIncomeFromSubjectsSystem)
 				.Add(_displayCurrencyOnHexSystem)
 				.Add(_displayAOCurrencyMain)
+				.Add(_levelUpHexagon)
 				
 				.Add(_updateDTOInfo)
 				.Add(_saveSystem)

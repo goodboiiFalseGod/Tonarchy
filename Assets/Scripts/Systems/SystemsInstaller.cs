@@ -56,6 +56,7 @@ namespace Tonarchy.MiniGame.Systems
 			Container.Bind<CollectAoCurrencyByClick>().AsSingle();
 			Container.Bind<InitializeWallet>().AsSingle();
 			Container.Bind<DisplayAOCurrencyMain>().AsSingle();
+			Container.Bind<LevelUpHexagon>().AsSingle();
 		}
 	}
 }
