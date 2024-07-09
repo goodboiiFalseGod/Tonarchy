@@ -3,6 +3,7 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Core.StateMachine;
+using Tonarchy.MiniGame.UI;
 using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
@@ -17,16 +18,16 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _cameraFilter;
         private EcsFilter _hexagonFilter;
         private EcsFilter _cameraOffsetFilter;
-        private HexagonDataUIView _uiView;
+        private HeroesWindow _heroesWindow;
 
         private MapConfig _mapConfig;
         private StateRequester _stateRequester;
 
-        public CameraFocusSystem(MapConfig mapConfig, StateRequester stateRequester, HexagonDataUIView uiView)
+        public CameraFocusSystem(MapConfig mapConfig, StateRequester stateRequester, HeroesWindow heroesWindow)
         {
             _mapConfig = mapConfig;
             _stateRequester = stateRequester;
-            _uiView = uiView;
+            _heroesWindow = heroesWindow;
         }
 
         public void Init(IEcsSystems systems)
@@ -56,7 +57,7 @@ namespace Tonarchy.MiniGame.Systems
                     {
                         ref CameraComponent camera = ref _cameraPool.Get(cameraEntity);
 
-                        Vector3 worldPosition = camera.CameraView.ScreenToWorldPoint(_uiView.HeroesWindow.Target.transform.position);
+                        Vector3 worldPosition = camera.CameraView.ScreenToWorldPoint(_heroesWindow.Target.transform.position);
                         Vector3 offset = camera.CameraView.transform.localPosition - worldPosition;
                         Vector3 result = new Vector3(offset.x, offset.y, 0);
 

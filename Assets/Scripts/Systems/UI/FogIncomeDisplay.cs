@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.UI;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -10,11 +11,11 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Fog> _fogPool;
 
-        private HexagonDataUIView _dataUIView;
+        private IncomeWindow _incomeWindow;
 
-        public FogIncomeDisplay(HexagonDataUIView hexagonDataUIView)
+        public FogIncomeDisplay(IncomeWindow incomeWindow)
         {
-            _dataUIView = hexagonDataUIView;
+            _incomeWindow = incomeWindow;
         }
 
         public void Init(IEcsSystems systems)
@@ -33,7 +34,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(entity);
                 ref Fog fog = ref _fogPool.Get(entity);
 
-                _dataUIView.IncomeWindow.FogIncomeView.SetValue(fog.Current, fog.Max);
+                _incomeWindow.FogIncomeView.SetValue(fog.Current, fog.Max);
             }
         }
     }

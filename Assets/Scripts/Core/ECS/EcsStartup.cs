@@ -53,7 +53,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 		private readonly HexUnfocusSystem _hexUnfocusSystem;
 		private readonly StatsInitializeSystem _statsInitializeSystem;
 		private readonly ApplyHeroStats _applyHeroStats;
-
+		private readonly AOToLvlUpInitializeSystem _levelTableInitializeSystem;
+		private readonly LevelInitializeSystem _levelInitializeSystem;
+		private readonly LevelUpButtonText _updateLevelupButtonTextSystem;
+		private readonly AOIncomeFromSubjectsSystem _aoIncomeFromSubjectsSystem;
+		private readonly InitializeAOComponents _initializeAOComponents;
+		private readonly GetSubjectsToAoInitializeSystem _getSubjectsToAoInitializeSystem;
+		
 		public EcsStartup(
 			PauseDetector pauseDetector,
 			MapInitializationSystem mapInitializationSystem,
@@ -94,7 +100,13 @@ namespace Tonarchy.MiniGame.Core.ECS
 			FogIncomeDisplay fogIncomeDisplay,
 			HexUnfocusSystem hexUnfocusSystem,
 			StatsInitializeSystem statsInitializeSystem,
-			ApplyHeroStats applyHeroStats
+			ApplyHeroStats applyHeroStats,
+			LevelInitializeSystem levelInitializeSystem,
+			AOToLvlUpInitializeSystem levelTableInitializeSystem,
+			LevelUpButtonText updateLevelupButtonText,
+			AOIncomeFromSubjectsSystem aoIncomeFromSubjectsSystem,
+			GetSubjectsToAoInitializeSystem getSubjectsToAoInitializeSystem,
+			InitializeAOComponents initializeAOComponents
             )
         {
             _pauseDetector = pauseDetector;
@@ -137,6 +149,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_hexUnfocusSystem = hexUnfocusSystem;
 			_statsInitializeSystem = statsInitializeSystem;
 			_applyHeroStats = applyHeroStats;
+			_levelInitializeSystem = levelInitializeSystem;
+			_updateLevelupButtonTextSystem = updateLevelupButtonText;
+			_levelTableInitializeSystem = levelTableInitializeSystem;
+			_aoIncomeFromSubjectsSystem = aoIncomeFromSubjectsSystem;
+			_initializeAOComponents = initializeAOComponents;
+			_getSubjectsToAoInitializeSystem = getSubjectsToAoInitializeSystem;
         }
 
         public void Initialize()
@@ -157,12 +175,16 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_mapInitializationSystem)
+				.Add(_levelInitializeSystem)
 				.Add(_heroesInitialize)
+				.Add(_getSubjectsToAoInitializeSystem)
 				.Add(_statsInitializeSystem)
+				.Add(_levelTableInitializeSystem)
 				.Add(_mapBoundsInitializeSystem)
 				.Add(_hexHeathInitialize)
 				.Add(_clickInitializeSystem)
 				.Add(_buildingsInitSystem)
+				.Add(_initializeAOComponents)
 				
 				.Add(_cameraInitiateSystem)
 				.Add(_cameraFocusOffsetSystem)
@@ -201,12 +223,15 @@ namespace Tonarchy.MiniGame.Core.ECS
                 .Add(_cameraFocusSystem)
 
 				.Add(_updateHeroView)
+				.Add(_updateLevelupButtonTextSystem)
 
 				.Add(_populationIncomeDisplay)
 				.Add(_fogIncomeDisplay)
 
 				.Add(_updateCooldownSystem)
-
+				
+				.Add(_aoIncomeFromSubjectsSystem)
+				
 				.Add(_updateDTOInfo)
 				.Add(_saveSystem)
 				
