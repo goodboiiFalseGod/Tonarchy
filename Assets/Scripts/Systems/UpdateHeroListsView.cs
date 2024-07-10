@@ -10,10 +10,12 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<UnavailableHero> _unavailableHeroPool;
         private EcsPool<AvailableHeroes> _availableHeroesPool;
+        private EcsPool<InstalledHero> _installedHeroPool;
 
         private EcsFilter _unavailableHeroFilter;
         private EcsFilter _availableHeroesFilter;
         private EcsFilter _heroLocationChangedFilter;
+        private EcsFilter _installedHeroFilter;
 
         private HeroesWindow _heroesWindow;
 
@@ -28,10 +30,12 @@ namespace Tonarchy.MiniGame.Systems
 
             _unavailableHeroPool = world.GetPool<UnavailableHero>();
             _availableHeroesPool = world.GetPool<AvailableHeroes>();
+            _installedHeroPool = world.GetPool<InstalledHero>();
 
             _heroLocationChangedFilter = world.Filter<HeroLocationChanged>().End();
             _availableHeroesFilter = world.Filter<AvailableHeroes>().End();
             _unavailableHeroFilter = world.Filter<UnavailableHero>().End();
+            _installedHeroFilter = world.Filter<InstalledHero>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -49,9 +53,16 @@ namespace Tonarchy.MiniGame.Systems
                 
                 foreach (int unavailableHeroEntity in _unavailableHeroFilter)
                 {
-                    ref UnavailableHero availableHeroes = ref _unavailableHeroPool.Get(unavailableHeroEntity);
+                    ref UnavailableHero unavailableHero = ref _unavailableHeroPool.Get(unavailableHeroEntity);
                     
-                    unavailableHeroes.Add(availableHeroes.Hero);
+                    unavailableHeroes.Add(unavailableHero.Hero);
+                }
+
+                foreach (int installedHeroEntity in _installedHeroFilter)
+                {
+                    ref InstalledHero installedHero = ref _installedHeroPool.Get(installedHeroEntity);
+
+                    unavailableHeroes.Add(installedHero.Hero);
                 }
 
                 _heroesWindow.UpdateUnavailableHeroesContent(unavailableHeroes);
