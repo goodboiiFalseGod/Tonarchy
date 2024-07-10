@@ -80,21 +80,16 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int heroesEntity in _filter)
             {
                 ref AvailableHeroes heroes = ref _heroesPool.Get(heroesEntity);
-                heroes.Value.Remove(hero);
 
                 foreach(int hexEntity in _hexFilter)
                 {
-                    if(_installedHeroPool.Has(hexEntity))
+                    if(!_installedHeroPool.Has(hexEntity))
                     {
-                        ref InstalledHero heroYet = ref _installedHeroPool.Get(hexEntity);
-                        heroYet.Hero = hero;
-                        heroYet.ActiveTime = 0;
-                        continue;
+                        ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
+                        installedHero.Hero = hero;
+                        installedHero.ActiveTime = 0;
+                        heroes.Value.Remove(hero);
                     }
-
-                    ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
-                    installedHero.Hero = hero;
-                    installedHero.ActiveTime = 0;
                 }
 
                 _heroesWindow.UpdateHeroesContent(heroes.Value);
