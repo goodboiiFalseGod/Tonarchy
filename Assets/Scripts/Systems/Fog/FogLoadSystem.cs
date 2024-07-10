@@ -19,7 +19,10 @@ namespace Tonarchy.MiniGame.Systems
 
         protected override float GetTimePassed()
         {
-            if (!PlayerPrefs.HasKey("LastEnter")) return 0f;
+            if (!PlayerPrefs.HasKey("LastEnter"))
+            {
+                return 0f;
+            }
 
             long lastTime = long.Parse(PlayerPrefs.GetString("LastEnter"));
             return (float) TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;

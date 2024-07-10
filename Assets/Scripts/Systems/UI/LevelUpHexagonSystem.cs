@@ -50,8 +50,11 @@ namespace Tonarchy.MiniGame.Systems
 
                         int price = table.Value[level.Value].AoNeeded;
 
-                        if (balance.Currency < price || level.Value == 4) continue;
-                        
+                        if (balance.Currency < price || level.Value == 4)
+                        {
+                            continue;
+                        }
+
                         level.Value += 1;
                         balance.Currency -= price;
                     }

@@ -55,17 +55,26 @@ namespace Tonarchy.MiniGame.Systems
                         int maxAOBalance = 0;
                         foreach (var table in aoLimitsPerHexLevel.Value)
                         {
-                            if (table.HexLevel != level.Value) continue;
-                            
+                            if (table.HexLevel != level.Value)
+                            {
+                                continue;
+                            }
+
                             maxAOBalance = table.MaxAo;
 
                             if (table.HeroLvl > 0)
                             {
-                                if (!_heroPool.Has(hexEntity)) continue;
-                                
+                                if (!_heroPool.Has(hexEntity))
+                                {
+                                    continue;
+                                }
+
                                 ref InstalledHero hero = ref _heroPool.Get(hexEntity);
 
-                                if (hero.Hero.Resources.Enlightenment < table.HeroLvl) continue;
+                                if (hero.Hero.Resources.Enlightenment < table.HeroLvl)
+                                {
+                                    continue;
+                                }
 
                                 maxAOBalance = table.MaxAo;
                             }
@@ -86,7 +95,10 @@ namespace Tonarchy.MiniGame.Systems
                     
                         foreach (SubjectsToAoDTO table in incomeTable.Value)
                         {
-                            if (population.Current < table.Subjects) break;
+                            if (population.Current < table.Subjects)
+                            {
+                                break;
+                            }
 
                             income = table.AoPerSec;
                         }

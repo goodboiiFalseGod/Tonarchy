@@ -16,7 +16,10 @@ namespace Tonarchy.MiniGame.Systems
 
         protected override float GetTimePassed()
         {
-            if (!PlayerPrefs.HasKey("LastEnter")) return 0f;
+            if (!PlayerPrefs.HasKey("LastEnter"))
+            {
+                return 0f;
+            }
 
             long lastTime = long.Parse(PlayerPrefs.GetString("LastEnter"));
             return (float) TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;
@@ -26,9 +29,16 @@ namespace Tonarchy.MiniGame.Systems
         {
             EventsBus eventsBus = systems.GetShared<SharedData>().EventsBus;
             
-            if (!eventsBus.HasEventSingleton(out ApplicationPaused eventBody)) return;
-            if (eventBody.Paused) return;
-            
+            if (!eventsBus.HasEventSingleton(out ApplicationPaused eventBody))
+            {
+                return;
+            }
+
+            if (eventBody.Paused)
+            {
+                return;
+            }
+
             ApplyPopulation();
         }
     }

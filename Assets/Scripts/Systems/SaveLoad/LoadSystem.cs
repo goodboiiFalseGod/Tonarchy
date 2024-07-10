@@ -51,7 +51,10 @@ namespace Tonarchy.MiniGame.Systems
                 ref Fog fog = ref _fogPool.Get(entity);
                 foreach (HexagonSaveData saveData in playerSave.HexagonsSaveData)
                 {
-                    if (saveData.Position != hex.Position) continue;
+                    if (saveData.Position != hex.Position)
+                    {
+                        continue;
+                    }
 
                     fog.Current = saveData.Health.Current;
                     fog.Progress = saveData.Health.Progress;

@@ -11,8 +11,12 @@ namespace Tonarchy.MiniGame.UI
 
         [SerializeField] private HeroView _heroViewPrefab;
         [SerializeField] private GameObject _heroesContent;
+        [SerializeField] private GameObject _unavailableHeroesContent;
         private List<HeroView> _heroViewsInstances;
         private Queue<HeroView> _heroViewPool;
+        
+        private List<HeroView> _unavailableHeroViewsInstances;
+        private Queue<HeroView> _unavailableHeroViewPool;
 
         public event Action<HeroDTO> OnHeroClick;
         public GameObject Target => _target;
@@ -21,6 +25,9 @@ namespace Tonarchy.MiniGame.UI
         {
             _heroViewsInstances = new List<HeroView>();
             _heroViewPool = new Queue<HeroView>();
+            
+            _unavailableHeroViewsInstances = new List<HeroView>();
+            _unavailableHeroViewPool = new Queue<HeroView>();
         }
 
         public void UpdateHeroesContent(IEnumerable<HeroDTO> heroes)
@@ -29,6 +36,7 @@ namespace Tonarchy.MiniGame.UI
             {
                 heroView.gameObject.SetActive(false);
                 _heroViewPool.Enqueue(heroView);
+                //OnHeroClick = null;
             }
             _heroViewsInstances.Clear();
 
@@ -48,6 +56,33 @@ namespace Tonarchy.MiniGame.UI
 
                 instance.UpdateView(hero);
                 _heroViewsInstances.Add(instance);
+            }
+        }
+        
+        public void UpdateUnavailableHeroesContent(IEnumerable<HeroDTO> heroes)
+        {
+            foreach (var heroView in _unavailableHeroViewsInstances)
+            {
+                heroView.gameObject.SetActive(false);
+                _unavailableHeroViewPool.Enqueue(heroView);
+            }
+            _unavailableHeroViewsInstances.Clear();
+
+            foreach (var hero in heroes)
+            {
+                HeroView instance;
+                if (_unavailableHeroViewPool.Count > 0)
+                {
+                    instance = _unavailableHeroViewPool.Dequeue();
+                    instance.gameObject.SetActive(true);
+                }
+                else
+                {
+                    instance = Instantiate(_heroViewPrefab, _unavailableHeroesContent.transform);
+                }
+
+                instance.UpdateView(hero);
+                _unavailableHeroViewsInstances.Add(instance);
             }
         }
     }

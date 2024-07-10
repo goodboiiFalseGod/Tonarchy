@@ -9,7 +9,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AOBalance> _balancePool;
         private EcsFilter _walletFilter;
 
-
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -29,7 +28,10 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref AOBalance hexBalance = ref _balancePool.Get(hexEntity);
 
-                    if (hexBalance.Currency <= 0) return;
+                    if (hexBalance.Currency <= 0)
+                    {
+                        return;
+                    }
 
                     walletBalance.Currency += hexBalance.Currency;
                     hexBalance.Currency = 0;

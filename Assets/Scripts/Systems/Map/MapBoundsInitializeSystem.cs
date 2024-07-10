@@ -40,13 +40,24 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
                 
                 if (hex.Position.y * _mapConfig.OffsetY < mapBounds.minY)
+                {
                     mapBounds.minY = hex.Position.y * _mapConfig.OffsetY;
+                }
+
                 if(hex.Position.y * _mapConfig.OffsetY > mapBounds.maxY)
+                {
                     mapBounds.maxY = hex.Position.y * _mapConfig.OffsetY;
+                }
+
                 if(hex.Position.x * _mapConfig.OffsetX < mapBounds.minX)
+                {
                     mapBounds.minX  = hex.Position.x * _mapConfig.OffsetX;
+                }
+
                 if(hex.Position.x * _mapConfig.OffsetX > mapBounds.maxX)
+                {
                     mapBounds.maxX = hex.Position.x * _mapConfig.OffsetX;
+                }
             }
         }
     }

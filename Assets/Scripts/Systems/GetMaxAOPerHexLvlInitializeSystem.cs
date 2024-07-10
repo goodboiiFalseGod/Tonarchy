@@ -34,7 +34,10 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (!_getTableTask.IsCompleted || _stop) return;
+            if (!_getTableTask.IsCompleted || _stop)
+            {
+                return;
+            }
 
             InitTable(_getTableTask.Result);
             _stop = true;
