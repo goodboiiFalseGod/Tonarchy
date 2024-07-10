@@ -36,6 +36,11 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     continue;
                 }
+                else if (fog.Current >= fog.Max && _popsPool.Has(entity))
+                {
+                    _popsPool.Del(entity);
+                    continue;
+                }
 
                 ref Population pops = ref _popsPool.Add(entity);
 

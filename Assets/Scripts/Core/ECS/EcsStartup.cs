@@ -46,6 +46,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
 				.Add(_systemFactory.Create<GetSubjectsToAoInitializeSystem>())
 				.Add(_systemFactory.Create<GetMaxAOPerHexLvlInitializeSystem>())
+				.Add(_systemFactory.Create<GetAOIncomeCoefficientSystem>())
 				.Add(_systemFactory.Create<StatsInitializeSystem>())
 				.Add(_systemFactory.Create<AOToLvlUpInitializeSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
@@ -53,6 +54,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
+				.Add(_systemFactory.Create<GetFilthCooldownSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
