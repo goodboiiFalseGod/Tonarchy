@@ -46,7 +46,10 @@ namespace Tonarchy.MiniGame.Systems
 
                     if(pinchData.screenDelta.magnitude > 0)
                     {
-                        if (_movablePool.Has(cameraEntity)) continue;
+                        if (_movablePool.Has(cameraEntity))
+                        {
+                            continue;
+                        }
 
                         _movablePool.Add(cameraEntity);
                     }
@@ -58,7 +61,11 @@ namespace Tonarchy.MiniGame.Systems
                     //default pinch scale value = 1
                     if (!(UnityEngine.Mathf.Abs(1 - pinchData.pinchScale) <= .005))
                     {
-                        if (_zoomablePool.Has(cameraEntity)) continue;
+                        if (_zoomablePool.Has(cameraEntity))
+                        {
+                            continue;
+                        }
+
                         _zoomablePool.Add(cameraEntity);
                     }
                     else

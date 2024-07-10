@@ -41,8 +41,11 @@ namespace Tonarchy.MiniGame.Systems
 
                     installedHero.ActiveTime += Time.deltaTime;
 
-                    if (installedHero.ActiveTime < statsTable.HeroStats[installedHero.Hero.Resources.Vivacity].Vivacity * 60) continue;
-                    
+                    if (installedHero.ActiveTime < statsTable.HeroStats[installedHero.Hero.Resources.Vivacity].Vivacity * 60)
+                    {
+                        continue;
+                    }
+
                     int unavailableHeroEntity = systems.GetWorld().NewEntity();
                     ref UnavailableHero unavailableHero = ref _unavailableHeroPool.Add(unavailableHeroEntity);
 

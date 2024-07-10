@@ -34,7 +34,10 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (!_getStatsTask.IsCompleted || _stop) return;
+            if (!_getStatsTask.IsCompleted || _stop)
+            {
+                return;
+            }
 
             InitHeroes(_getStatsTask.Result);
             _stop = true;

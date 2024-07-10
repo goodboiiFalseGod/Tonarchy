@@ -50,8 +50,11 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (!_getHeroesTask.IsCompleted || _stop) return;
-            
+            if (!_getHeroesTask.IsCompleted || _stop)
+            {
+                return;
+            }
+
             InitHeroes(_getHeroesTask.Result);
             _stop = true;
         }

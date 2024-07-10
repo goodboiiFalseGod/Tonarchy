@@ -29,7 +29,10 @@ namespace Tonarchy.MiniGame.Systems
 
                 fog.Current = Mathf.Clamp(fog.Current - 1, 0, fog.Max);
 
-                if (previousHealth == fog.Current) continue;
+                if (previousHealth == fog.Current)
+                {
+                    continue;
+                }
 
                 _fogChangedPool.Add(entity);
             }

@@ -33,7 +33,10 @@ namespace Tonarchy.MiniGame.Systems
 
                 unavailableHero.UnavailableTime += Time.deltaTime;
                 
-                if (unavailableHero.UnavailableTime < 60 * 60) continue;
+                if (unavailableHero.UnavailableTime < 60 * 60)
+                {
+                    continue;
+                }
 
                 foreach (int availableHeroEntity in _availableHeroesFilter)
                 {

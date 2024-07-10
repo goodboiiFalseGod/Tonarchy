@@ -44,7 +44,11 @@ namespace Tonarchy.MiniGame.Systems
 
                     Vector3 oldScale = camera.CameraView.transform.localPosition;
 
-                    if (!(Math.Abs(pinchData.pinchScale - 1.0f) > 0.001f)) continue;
+                    if (!(Math.Abs(pinchData.pinchScale - 1.0f) > 0.001f))
+                    {
+                        continue;
+                    }
+
                     pinchData.pinchScale = Mathf.Pow(pinchData.pinchScale, 1);
 
                     camera.CameraView.orthographicSize = Mathf.Clamp(

@@ -28,7 +28,10 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref AOBalance hexBalance = ref _balancePool.Get(hexEntity);
 
-                    if (hexBalance.Currency <= 0) return;
+                    if (hexBalance.Currency <= 0)
+                    {
+                        return;
+                    }
 
                     walletBalance.Currency += hexBalance.Currency;
                     hexBalance.Currency = 0;
