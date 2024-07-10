@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _filter;
         private EcsFilter _heroClickedFilter;
         private EcsPool<Hexagon> _hexPool;
-        private EcsPool<AvailableHeroClicked> _availableHeroClickedPool;
+        private EcsPool<HeroLocationChanged> _availableHeroClickedPool;
 
         private HeroesRequests _heroesRequests;
         private MapRequests _mapRequests;
@@ -24,9 +24,9 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _hexPool = world.GetPool<Hexagon>();
-            _availableHeroClickedPool = world.GetPool<AvailableHeroClicked>();
+            _availableHeroClickedPool = world.GetPool<HeroLocationChanged>();
 
-            _heroClickedFilter = world.Filter<AvailableHeroClicked>().End();
+            _heroClickedFilter = world.Filter<HeroLocationChanged>().End();
             _filter = world.Filter<Hexagon>().Inc<InstalledHero>().Inc<Selected>().End();
         }
 
@@ -34,7 +34,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach(var heroClicked in _heroClickedFilter)
             {
-                ref AvailableHeroClicked avaiableHeroClicked = ref _availableHeroClickedPool.Get(heroClicked);
+                ref HeroLocationChanged avaiableHeroLocationChanged = ref _availableHeroClickedPool.Get(heroClicked);
                
                 foreach (int entity in _filter)
                 {

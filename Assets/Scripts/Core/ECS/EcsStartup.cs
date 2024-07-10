@@ -79,6 +79,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
 
 				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
+				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
+				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
+				.Add(_systemFactory.Create<UpdateHeroListsView>())
 
 				.Add(_systemFactory.Create<FogGrowthSystem>())
 				.Add(_systemFactory.Create<UpdateFogTransparency>())
@@ -111,7 +114,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<Held>()
 				.DelHere<FogChanged>()
 				.DelHere<AverageFog>()
-				.DelHere<AvailableHeroClicked>()
+				.DelHere<HeroLocationChanged>()
 				
 				// .Add(_httpApiTest)
 				

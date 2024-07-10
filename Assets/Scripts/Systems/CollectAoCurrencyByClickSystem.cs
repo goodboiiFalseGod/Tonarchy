@@ -9,7 +9,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AOBalance> _balancePool;
         private EcsFilter _walletFilter;
 
-
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
