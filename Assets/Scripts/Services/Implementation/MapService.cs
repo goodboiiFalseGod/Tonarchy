@@ -36,7 +36,6 @@ namespace Tonarchy.MiniGame.Services.Implementation
 		private List<HexagonDTO> MapToHexos(int[,] map)
 		{
 			var hexos = new List<HexagonDTO>();
-			var rand = new Random();
 			for (byte i = 0; i < 8; i++)
 			{
 				for (byte j = 0; j < 11; j++)
@@ -53,7 +52,6 @@ namespace Tonarchy.MiniGame.Services.Implementation
 							MistRate = 100,
 							Level = 1,
 							Population = 0,
-							Seed = (byte)rand.Next(byte.MaxValue)
 						});
 					}
 				}

@@ -70,5 +70,5 @@ namespace Tonarchy.MiniGame.Views
 			spriteRenderer.sprite = asset;
 			spriteRenderer.sortingOrder = 1;
 		}
-    }
+	}
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Services.Infrastructure;
 using Tonarchy.MiniGame.Utils;
@@ -20,8 +21,11 @@ namespace Tonarchy.MiniGame.Systems
 		private readonly List<BiomeAssets> _biomeAssets;
 		private EcsFilter _hexagonFilter;
 		private EcsPool<MapBounds> _mapBoundsPool;
-		private EcsPool<Hexagon> _hexagonPool;
-		private EcsPool<Population> _populationPool;
+		private EcsPoolInject<Hexagon> _hexagonPool;
+		private EcsPoolInject<Population> _populationPool;
+		private EcsPoolInject<Buildings> _buildingsPool = default;
+		private EcsPoolInject<HexLevelUpdated> _hexLevelUpdatePool = default;
+		
 
 		public BuildingsInitSystem(
 			IMapService mapService,
@@ -39,39 +43,30 @@ namespace Tonarchy.MiniGame.Systems
 		public void Init(IEcsSystems systems)
 		{
 			EcsWorld world = systems.GetWorld();
-			_hexagonPool = world.GetPool<Hexagon>();
-
 			_hexagonFilter = world.Filter<Hexagon>().End();
 			
 			foreach(var hexagonEntity in _hexagonFilter)
 			{
-				ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
+				ref var hex = ref _hexagonPool.Value.Get(hexagonEntity);
 				var hexDto = _mapService.FindHex(hex.Id);
 				if (hexDto.Type != BiomeType.Mountains)
 				{
+					ref var buildings = ref _buildingsPool.Value.Add(hexagonEntity);
 					var spawnPoints = hex.View.BuildingsSpawnPoints;
-					var biome = MapUtils.FindBiomeByType(hexDto.Type, _biomeAssets);
-					var assetsSet = biome.SpawnAssets.ToList().Find(spawnAsset => spawnAsset.Level == hexDto.Level);
-					var asset = GetBuildingAsset(hexDto.Coordinates, hexDto.Type, hexDto.Seed, assetsSet.Assets);
-					var spawnPoint = GetSpawnPoint(hexDto.Coordinates, hexDto.Seed, spawnPoints);
-					hex.View.SpawnMapAsset(spawnPoint.transform.position, asset, "building");
-					// ref Population population = ref _populationPool.Get(hexagonEntity);
+					buildings.Order = GenerateBuildingsOrder(hexDto.Coordinates, spawnPoints).ToArray();
+					buildings.Types = GenerateBuildingsOrder(hexDto.Coordinates, spawnPoints).ToArray();
+					_hexLevelUpdatePool.Value.Add(hexagonEntity);
 				}
 			}
 		}
 
-		private Sprite GetBuildingAsset(byte[] position, BiomeType type, byte dtoSeed, Sprite[] assets)
+		private IEnumerable<byte> GenerateBuildingsOrder(byte[] position, GameObject[] spawnPoints)
 		{
-			var seed = (position[0] + 1) * (position[1] + 1) * (int)type * dtoSeed;
-			var index = Convert.ToInt16(Mathf.Floor((float)seed % assets.Length));
-			return assets[index];
-		}
-		
-		private GameObject GetSpawnPoint(byte[] position, byte dtoSeed, GameObject[] spawnPoints)
-		{
-			var seed = (position[0] + 1) * (position[1] + 1) * dtoSeed;
-			var index = Convert.ToInt16(Mathf.Floor((float)seed % spawnPoints.Length));
-			return spawnPoints[index];
+			var seed = Math.Pow(position[0] + 1, 2) * (position[1] + 3);
+			for (byte i = 0; i < spawnPoints.Length ; i++)
+			{
+				yield return Convert.ToByte(Mathf.Floor((float)((seed + i) % spawnPoints.Length)));
+			}
 		}
 	}
 }
