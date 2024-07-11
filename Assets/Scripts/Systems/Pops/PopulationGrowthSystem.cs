@@ -33,9 +33,9 @@ namespace Tonarchy.MiniGame.Systems
                 ref Fog fog = ref _fogPool.Get(entity);
                 ref Population population = ref _populationPool.Get(entity);
 
-                if (fog.Current >= fog.Max && population.Current <= 0)
+                if (fog.Current >= fog.Max)
                 {
-                    _populationPool.Del(entity);
+                    population.Current = 0;
                     continue;
                 }
 
