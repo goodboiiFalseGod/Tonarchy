@@ -41,9 +41,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<MapInitializationSystem>())
-				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<LevelInitializeSystem>())
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
+				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<GetSubjectsToAoInitializeSystem>())
 				.Add(_systemFactory.Create<GetMaxAOPerHexLvlInitializeSystem>())
 				.Add(_systemFactory.Create<GetAOIncomeCoefficientSystem>())
