@@ -108,6 +108,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayCurrencyOnHexSystem>())
 				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
 				.Add(_systemFactory.Create<LevelUpHexagonSystem>())
+				
+				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
 
 				.Add(_systemFactory.Create<UpdateDTOInfo>())
 				.Add(_systemFactory.Create<SaveSystem>())
@@ -117,6 +119,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<FogChanged>()
 				.DelHere<AverageFog>()
 				.DelHere<HeroLocationChanged>()
+				.DelHere<LastAOIncome>()
 				
 				// .Add(_httpApiTest)
 				

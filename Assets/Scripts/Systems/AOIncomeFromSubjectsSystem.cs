@@ -1,6 +1,7 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.UI;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -19,6 +20,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Level> _levelPool;
         private EcsPool<InstalledHero> _heroPool;
         private EcsPool<AOIncomeCoeffecientTable> _incomeCoefficientTablePool;
+        private EcsPool<LastAOIncome> _lastIncomePool;
         
         public void Init(IEcsSystems systems)
         {
@@ -31,6 +33,7 @@ namespace Tonarchy.MiniGame.Systems
             _aoLimitsPerHexLevelTablePool = world.GetPool<AOLimitsPerHexLevelTable>();
             _levelPool = world.GetPool<Level>();
             _incomeCoefficientTablePool = world.GetPool<AOIncomeCoeffecientTable>();
+            _lastIncomePool = world.GetPool<LastAOIncome>();
 
             _hexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
             _subjectsIncomeTableFilter = world.Filter<SubjectsIncomeTable>().End();
@@ -112,7 +115,11 @@ namespace Tonarchy.MiniGame.Systems
                                 income = table.AoPerSec;
                             }
 
-                            incomeProgress.Progress += income * coeffecientTable.Value[level.Value - 1].Coeff;
+                            income = income * coeffecientTable.Value[level.Value - 1].Coeff;
+                            
+                            incomeProgress.Progress += income;
+                            ref LastAOIncome lastIncome = ref _lastIncomePool.Add(hexEntity);
+                            lastIncome.Value = income;
 
                             while (incomeProgress.Progress > 1)
                             {
