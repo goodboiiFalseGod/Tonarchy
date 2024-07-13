@@ -6,25 +6,27 @@ using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Systems;
+using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.ECS
 {
-	public class EcsStartup : IInitializable, ITickable, IDisposable
+	public class EcsStartup : MonoBehaviour
 	{
 		private EcsWorld _world;
 		private EcsSystems _systems;
 		
-		private readonly PauseDetector _pauseDetector;
-		private readonly SystemFactory _systemFactory;
+		private PauseDetector _pauseDetector;
+		private SystemFactory _systemFactory;
 
-		public EcsStartup(PauseDetector pauseDetector, SystemFactory systemFactory)
+		[Inject]
+		private void Construct(PauseDetector pauseDetector, SystemFactory systemFactory)
 		{
 			_systemFactory = systemFactory;
 			_pauseDetector = pauseDetector;
 		}
 
-        public void Initialize()
+        private void Awake()
         {
 	        
 	        SharedData sharedData = new()
@@ -138,12 +140,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Init();
 		}
 
-		public void Tick()
+        private void Update()
 		{
 			_systems.Run();
 		}
 
-		public void Dispose()
+		private void OnDestroy()
 		{
 			if (_systems == null) return;
 			_systems.Destroy ();

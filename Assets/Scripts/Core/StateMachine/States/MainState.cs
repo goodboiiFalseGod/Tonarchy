@@ -24,8 +24,9 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			
 			await _userRequests.GetUserInfo();
 			await _servicesInitializer.InitializeServices(subContainer);
-			
+
 			EcsInstaller.Install(subContainer);
+			subContainer.Resolve<EcsStartup>();
 		}
 
 		public void OnStateExit()
