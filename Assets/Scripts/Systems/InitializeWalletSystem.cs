@@ -53,7 +53,7 @@ namespace Tonarchy.MiniGame.Systems
             _walletPool.Add(newEntity);
 
             ref AOBalance aoBalance = ref _balancePool.Add(newEntity);
-            aoBalance.Currency = 0;
+            aoBalance.Currency = (int) userDto.Wallet;
         }
         
         private async UniTask<UserDTO> GetUserInfo()

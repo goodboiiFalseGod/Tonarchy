@@ -12,12 +12,6 @@ namespace Tonarchy.MiniGame.Api.Telegram.Implementation
 		public string InitData => WebGLInterlayer.GetInitData();
 		public IMiniAppButton SettingsButton { get; }
 
-		public MiniApp()
-		{
-			Debug.Log(WebGLInterlayer.ApiIsAvailable());
-			Debug.Log(Convert.ToBoolean(WebGLInterlayer.ApiIsAvailable()));
-		}
-
 		public void SetHeaderColor(string color)
 		{
 			WebGLInterlayer.SetHeaderColor(color);

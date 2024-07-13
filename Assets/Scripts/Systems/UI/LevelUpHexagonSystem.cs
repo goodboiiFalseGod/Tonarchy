@@ -1,5 +1,7 @@
 using Leopotam.EcsLite;
+using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
@@ -13,11 +15,12 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Level> _levelPool;
         private EcsPool<AOBalance> _balancePool;
         private EcsPool<HexLevelTable> _levelTablePool;
-        private IncomeWindow _incomeWindw;
+        private EcsPoolInject<HexLevelUpdated> _hexLevelUpdatePool;
+        private IncomeWindow _incomeWindow;
 
         public LevelUpHexagonSystem(IncomeWindow incomeWindow)
         {
-            _incomeWindw = incomeWindow;
+            _incomeWindow = incomeWindow;
         }
         
         public void Init(IEcsSystems systems)
@@ -31,10 +34,10 @@ namespace Tonarchy.MiniGame.Systems
             _levelUpTable = world.Filter<HexLevelTable>().End();
             _hexFilter = world.Filter<Hexagon>().Inc<Level>().Inc<Selected>().End();
 
-            _incomeWindw.LevelUpButtonView.Clicked += OnButtonClick;
+            _incomeWindow.ButtonBarView.OnLevelUp += HandleLevelUp;
         }
 
-        private void OnButtonClick()
+        private void HandleLevelUp()
         {
             foreach (int talbeEntity in _levelUpTable)
             {
@@ -50,13 +53,12 @@ namespace Tonarchy.MiniGame.Systems
 
                         int price = table.Value[level.Value].AoNeeded;
 
-                        if (balance.Currency < price || level.Value == 4)
+                        if (!(balance.Currency < price || level.Value == 4))
                         {
-                            continue;
+                            level.Value += 1;
+                            balance.Currency -= price;
+                            _hexLevelUpdatePool.Value.Add(hexEntity);
                         }
-
-                        level.Value += 1;
-                        balance.Currency -= price;
                     }
                 }
             }

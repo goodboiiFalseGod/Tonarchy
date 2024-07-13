@@ -4,6 +4,7 @@ using Leopotam.EcsLite.Di;
 using Leopotam.EcsLite.ExtendedSystems;
 using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Systems;
 using Zenject;
 
@@ -97,6 +98,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_systemFactory.Create<UpdateHeroView>())
 				.Add(_systemFactory.Create<UpdaLevelUpButtonTextSystem>())
+				
+				.Add(_systemFactory.Create<BuildingsUpdateSystem>())
 
 				.Add(_systemFactory.Create<PopulationIncomeDisplaySystem>())
 				.Add(_systemFactory.Create<FogIncomeDisplaySystem>())
@@ -119,6 +122,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<FogChanged>()
 				.DelHere<AverageFog>()
 				.DelHere<HeroLocationChanged>()
+				.DelHere<HexLevelUpdated>()
+				.DelHere<PopulationChanged>()
 				.DelHere<LastAOIncome>()
 				
 				// .Add(_httpApiTest)

@@ -21,8 +21,5 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		public byte Level { get; set; }
 		[JsonProperty(PropertyName = "chip")]
 		public string Chip { get; set; }
-		[JsonProperty(PropertyName = "seed")]
-		public byte Seed { get; set; }
-		
 	}
 }

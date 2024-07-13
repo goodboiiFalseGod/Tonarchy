@@ -28,11 +28,11 @@ mergeInto(LibraryManager.library, {
         window.Telegram.WebApp.close();
     },
     SetHeaderColor: function (color) {
-        const encodedColor = Pointer_stringify(color)
+        const encodedColor = UTF8ToString(color)
         window.Telegram.WebApp.setHeaderColor(encodedColor);
     },
     SendMessageToBot: function (message) {
-        const encodedMessage = Pointer_stringify(message);
+        const encodedMessage = UTF8ToString(message);
         window.Telegram.WebApp.sendData(encodedMessage);
     },
     EncodeString: function (str) {

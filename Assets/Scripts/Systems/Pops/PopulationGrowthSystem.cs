@@ -1,5 +1,7 @@
 using Leopotam.EcsLite;
+using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
 
@@ -11,6 +13,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _filter;
         private EcsPool<Fog> _fogPool;
         private EcsPool<Population> _populationPool;
+        private EcsPoolInject<PopulationChanged> _populationChangedPool;
 
         public PopulationGrowthSystem(PopGrowthCongif populationConfig)
         {
@@ -63,6 +66,7 @@ namespace Tonarchy.MiniGame.Systems
                             population.ProgressToNewPop++;
                             break;
                     }
+                    _populationChangedPool.Value.Add(entity);
                 }
             }
         }
