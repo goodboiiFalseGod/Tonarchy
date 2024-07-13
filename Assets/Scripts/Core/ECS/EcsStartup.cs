@@ -47,6 +47,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
 				.Add(_systemFactory.Create<GetSubjectsToAoInitializeSystem>())
 				.Add(_systemFactory.Create<GetMaxAOPerHexLvlInitializeSystem>())
+				.Add(_systemFactory.Create<GetAOIncomeCoefficientSystem>())
 				.Add(_systemFactory.Create<StatsInitializeSystem>())
 				.Add(_systemFactory.Create<AOToLvlUpInitializeSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
@@ -54,6 +55,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
+				.Add(_systemFactory.Create<GetFilthCooldownSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
@@ -80,6 +82,9 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
 
 				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
+				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
+				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
+				.Add(_systemFactory.Create<UpdateHeroListsView>())
 
 				.Add(_systemFactory.Create<FogGrowthSystem>())
 				.Add(_systemFactory.Create<UpdateFogTransparency>())
@@ -114,7 +119,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<Held>()
 				.DelHere<FogChanged>()
 				.DelHere<AverageFog>()
-				.DelHere<AvailableHeroClicked>()
+				.DelHere<HeroLocationChanged>()
 				.DelHere<HexLevelUpdated>()
 				.DelHere<PopulationChanged>()
 				

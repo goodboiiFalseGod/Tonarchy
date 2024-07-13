@@ -33,7 +33,10 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref PinchData pinchData = ref _pinchDataPool.Get(pinchDataEntity);
 
-                if (pinchData.Fingers.Count != 2) continue;
+                if (pinchData.Fingers.Count != 2)
+                {
+                    continue;
+                }
 
                 foreach(int mapBoundsEntity in  _mapBoundsFilter)
                 {

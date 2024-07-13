@@ -8,17 +8,17 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class GetSubjectsToAoInitializeSystem : IEcsInitSystem, IEcsRunSystem
+    public class GetAOIncomeCoefficientSystem : IEcsInitSystem, IEcsRunSystem
     {
-        private EcsPool<SubjectsIncomeTable> _hexLevelTablePool;
+        private EcsPool<AOIncomeCoeffecientTable> _incomeCoefficientTablePool;
         private EcsWorld _world;
-        private Task<List<SubjectsToAoDTO>> _getTableTask;
+        private Task<List<AoIncomeCoefficientDTO>> _getTableTask;
 
         private bool _stop;
         
         private readonly BalanceRequests _balanceRequests;
 
-        public GetSubjectsToAoInitializeSystem(BalanceRequests balanceRequests)
+        public GetAOIncomeCoefficientSystem(BalanceRequests balanceRequests)
         {
             _balanceRequests = balanceRequests;
         }
@@ -27,29 +27,32 @@ namespace Tonarchy.MiniGame.Systems
         {
             _world = systems.GetWorld();
 
-            _hexLevelTablePool = _world.GetPool<SubjectsIncomeTable>();
+            _incomeCoefficientTablePool = _world.GetPool<AOIncomeCoeffecientTable>();
 
             _getTableTask = GetSubjectsIncomeTable().AsTask();
         }
 
         public void Run(IEcsSystems systems)
         {
-            if (!_getTableTask.IsCompleted || _stop) return;
+            if (!_getTableTask.IsCompleted || _stop)
+            {
+                return;
+            }
 
             InitTable(_getTableTask.Result);
             _stop = true;
         }
 
-        private void InitTable(List<SubjectsToAoDTO> stats)
+        private void InitTable(List<AoIncomeCoefficientDTO> stats)
         {
             int entity = _world.NewEntity();
-            ref SubjectsIncomeTable subjectsIncomeTable = ref _hexLevelTablePool.Add(entity);
+            ref AOIncomeCoeffecientTable subjectsIncomeTable = ref _incomeCoefficientTablePool.Add(entity);
             subjectsIncomeTable.Value = stats;
         }
 
-        private async UniTask<List<SubjectsToAoDTO>> GetSubjectsIncomeTable()
+        private async UniTask<List<AoIncomeCoefficientDTO>> GetSubjectsIncomeTable()
         {
-            return await _balanceRequests.GetSubjectsToAo();
+            return await _balanceRequests.GetAoIncomeCoefficient();
         }
     }
 }

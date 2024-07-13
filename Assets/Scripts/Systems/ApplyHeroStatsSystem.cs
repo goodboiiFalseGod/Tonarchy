@@ -22,7 +22,7 @@ namespace Tonarchy.MiniGame.Systems
             _installedHeroPool = world.GetPool<InstalledHero>();
             _heroStatsPool = world.GetPool<HeroStatsTable>();
             _fogPool = world.GetPool<Fog>();
-            _clickedHeroFilter = world.Filter<AvailableHeroClicked>().End();
+            _clickedHeroFilter = world.Filter<HeroLocationChanged>().End();
             _heroedHexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<InstalledHero>().Inc<Fog>().End();
             _emptyHexFilter = world.Filter<Hexagon>().Inc<Population>().Exc<InstalledHero>().Inc<Fog>().End();
             _heroStatsFilter = world.Filter<HeroStatsTable>().End();

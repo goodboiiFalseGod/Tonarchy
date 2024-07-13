@@ -6,46 +6,32 @@ namespace Tonarchy.MiniGame.Systems
     public class UpdateHeroView : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
-        private EcsFilter _heroClickedFilter;
-        private EcsFilter _unselectedHexFilter;
+        private EcsFilter _hexWithHeroFilter;
         private EcsPool<Hexagon> _hexPool;
-        private EcsPool<AvailableHeroClicked> _availableHeroClickedPool;
         private EcsPool<InstalledHero> _installedHeroPool;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _hexPool = world.GetPool<Hexagon>();
-            _availableHeroClickedPool = world.GetPool<AvailableHeroClicked>();
             _installedHeroPool = world.GetPool<InstalledHero>();
-
-            _heroClickedFilter = world.Filter<AvailableHeroClicked>().End();
-            _filter = world.Filter<Hexagon>().Inc<InstalledHero>().Inc<Selected>().End();
-            _unselectedHexFilter = world.Filter<Hexagon>().Inc<InstalledHero>().Exc<Selected>().End();
+            
+            _filter = world.Filter<Hexagon>().End();
+            _hexWithHeroFilter = world.Filter<Hexagon>().Inc<InstalledHero>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
-            foreach(var heroClickedEntity in _heroClickedFilter)
+            foreach(var hexEntity in _filter)
             {
-                ref AvailableHeroClicked heroClicked = ref _availableHeroClickedPool.Get(heroClickedEntity);
+                ref Hexagon hex = ref _hexPool.Get(hexEntity);
+                hex.View.ToggleHeroView(false);
+            }
 
-                foreach (int entity in _filter)
-                {
-                    ref Hexagon hex = ref _hexPool.Get(entity);
-                    hex.View.ToggleHeroView(true);
-                }
-
-                foreach(int entity in _unselectedHexFilter)
-                {
-                    ref InstalledHero installedHero = ref _installedHeroPool.Get(entity);
-
-                    if (heroClicked.Hero != installedHero.Hero) continue;
-
-                    ref Hexagon hex = ref _hexPool.Get(entity);
-                    hex.View.ToggleHeroView(false);
-                    _installedHeroPool.Del(entity);
-                }
+            foreach (int hexWithHeroEntity in _hexWithHeroFilter)
+            {
+                ref Hexagon hex = ref _hexPool.Get(hexWithHeroEntity);
+                hex.View.ToggleHeroView(true);
             }
         }
     }

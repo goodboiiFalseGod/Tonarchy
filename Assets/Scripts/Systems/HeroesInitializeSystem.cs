@@ -13,7 +13,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<AvailableHeroes> _heroesPool;
         private EcsPool<InstalledHero> _installedHeroPool;
-        private EcsPool<AvailableHeroClicked> _availableHeroClickedPool;
+        private EcsPool<HeroLocationChanged> _availableHeroClickedPool;
         private EcsFilter _filter;
         private EcsFilter _hexFilter;
         private EcsWorld _world;
@@ -38,7 +38,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _heroesPool = _world.GetPool<AvailableHeroes>();
             _installedHeroPool = _world.GetPool<InstalledHero>();
-            _availableHeroClickedPool = _world.GetPool<AvailableHeroClicked>();
+            _availableHeroClickedPool = _world.GetPool<HeroLocationChanged>();
 
             _filter = _world.Filter<AvailableHeroes>().End();
             _hexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
@@ -50,8 +50,11 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (!_getHeroesTask.IsCompleted || _stop) return;
-            
+            if (!_getHeroesTask.IsCompleted || _stop)
+            {
+                return;
+            }
+
             InitHeroes(_getHeroesTask.Result);
             _stop = true;
         }
@@ -66,8 +69,8 @@ namespace Tonarchy.MiniGame.Systems
             _heroesWindow.OnHeroClick += (x) => 
             {
                 int newEntity = _world.NewEntity();
-                ref AvailableHeroClicked heroClicked = ref _availableHeroClickedPool.Add(newEntity);
-                heroClicked.Hero = x;
+                ref HeroLocationChanged heroLocationChanged = ref _availableHeroClickedPool.Add(newEntity);
+                heroLocationChanged.Hero = x;
                 OnHeroClick(x); 
             };
         }
@@ -77,19 +80,16 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int heroesEntity in _filter)
             {
                 ref AvailableHeroes heroes = ref _heroesPool.Get(heroesEntity);
-                //heroes.Value.Remove(hero);
 
                 foreach(int hexEntity in _hexFilter)
                 {
-                    if(_installedHeroPool.Has(hexEntity))
+                    if(!_installedHeroPool.Has(hexEntity))
                     {
-                        ref InstalledHero heroYet = ref _installedHeroPool.Get(hexEntity);
-                        heroYet.Hero = hero;
-                        continue;
+                        ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
+                        installedHero.Hero = hero;
+                        installedHero.ActiveTime = 0;
+                        heroes.Value.Remove(hero);
                     }
-
-                    ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
-                    installedHero.Hero = hero;
                 }
 
                 _heroesWindow.UpdateHeroesContent(heroes.Value);

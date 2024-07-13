@@ -28,7 +28,10 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if(_filter.GetEntitiesCount() < 1 ) return;
+            if(_filter.GetEntitiesCount() < 1 )
+            {
+                return;
+            }
 
             PlayerSave saveStruct = new()
             {

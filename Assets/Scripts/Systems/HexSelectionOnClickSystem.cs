@@ -25,7 +25,11 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
-            if (_clickedFilter.GetEntitiesCount() < 1 && _heldFilter.GetEntitiesCount() < 1) return;
+            if (_clickedFilter.GetEntitiesCount() < 1 && _heldFilter.GetEntitiesCount() < 1)
+            {
+                return;
+            }
+
             RemoveSelection();
             AddSelection();
         }

@@ -7,5 +7,6 @@ namespace Tonarchy.MiniGame.Components
     public struct InstalledHero
     {
         public HeroDTO Hero;
+        public float ActiveTime;
     }
 }

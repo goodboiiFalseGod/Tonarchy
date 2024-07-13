@@ -67,11 +67,17 @@ namespace Tonarchy.MiniGame.Systems
         {
             ref Cooldown cooldown = ref _cooldownPool.Get(entity);
 
-            if (cooldown.Current < cooldown.Max) return false;
+            if (cooldown.Current < cooldown.Max)
+            {
+                return false;
+            }
 
             ref FogGrowthData fogGrowthData = ref _fogGrowthDataPool.Get(entity);
 
-            if (fogGrowthData.TimeFromLastTick < _fogGrowthConfig.GrowthTickTime) return false;
+            if (fogGrowthData.TimeFromLastTick < _fogGrowthConfig.GrowthTickTime)
+            {
+                return false;
+            }
 
             ref Fog fog = ref _fogPool.Get(entity);
 

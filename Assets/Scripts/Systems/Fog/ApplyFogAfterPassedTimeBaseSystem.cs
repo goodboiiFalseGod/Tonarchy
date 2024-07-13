@@ -33,7 +33,10 @@ namespace Tonarchy.MiniGame.Systems
         protected void ApplyFog()
         {
             float timePassed = GetTimePassed();
-            if (timePassed == 0) return;
+            if (timePassed == 0)
+            {
+                return;
+            }
 
             foreach (int entity in _filter)
             {
