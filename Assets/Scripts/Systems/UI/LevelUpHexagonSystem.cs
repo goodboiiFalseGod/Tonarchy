@@ -16,11 +16,11 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AOBalance> _balancePool;
         private EcsPool<HexLevelTable> _levelTablePool;
         private EcsPoolInject<HexLevelUpdated> _hexLevelUpdatePool;
-        private IncomeWindow _incomeWindw;
+        private IncomeWindow _incomeWindow;
 
         public LevelUpHexagonSystem(IncomeWindow incomeWindow)
         {
-            _incomeWindw = incomeWindow;
+            _incomeWindow = incomeWindow;
         }
         
         public void Init(IEcsSystems systems)
@@ -34,10 +34,10 @@ namespace Tonarchy.MiniGame.Systems
             _levelUpTable = world.Filter<HexLevelTable>().End();
             _hexFilter = world.Filter<Hexagon>().Inc<Level>().Inc<Selected>().End();
 
-            _incomeWindw.LevelUpButtonView.Clicked += OnButtonClick;
+            _incomeWindow.ButtonBarView.OnLevelUp += HandleLevelUp;
         }
 
-        private void OnButtonClick()
+        private void HandleLevelUp()
         {
             foreach (int talbeEntity in _levelUpTable)
             {

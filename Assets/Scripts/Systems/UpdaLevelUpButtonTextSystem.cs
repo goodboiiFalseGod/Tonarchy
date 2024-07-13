@@ -42,7 +42,6 @@ namespace Tonarchy.MiniGame.Systems
                 foreach (int hexEntity in _hexFilter)
                 {
                     ref Level level = ref _levelPool.Get(hexEntity);
-                    _incomeWindow.LevelUpButtonView.SetText(table.Value[level.Value - 1].HexLvl, table.Value[level.Value - 1].AoNeeded);
 
                     foreach (int walletEntity in _walletFilter)
                     {
@@ -50,11 +49,11 @@ namespace Tonarchy.MiniGame.Systems
 
                         if (wallet.Currency > table.Value[level.Value - 1].AoNeeded)
                         {
-                            _incomeWindow.LevelUpButtonView.SetTransparency(1);
+                            _incomeWindow.ButtonBarView.ToggleLevelUpButton(true);
                         }
                         else
                         {
-                            _incomeWindow.LevelUpButtonView.SetTransparency(0.25f);
+                            _incomeWindow.ButtonBarView.ToggleLevelUpButton(false);
                         }
                     }
                 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Leopotam.EcsLite;
@@ -7,7 +8,6 @@ using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Services.Infrastructure;
 using Tonarchy.MiniGame.Utils;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -70,24 +70,35 @@ namespace Tonarchy.MiniGame.Systems
 			ref var level = ref _levelPool.Value.Get(hexagonEntity);
 			ref var population = ref _populationPool.Value.Get(hexagonEntity);
 			ref var buildings = ref _buildingsPool.Value.Get(hexagonEntity);
-			
-			var hexDto = _mapService.FindHex(hexagon.Id);
-			var spawnPoints = hexagon.View.BuildingsSpawnPoints;
-			var biome = MapUtils.FindBiomeByType(hexDto.Type, _biomeAssets);
-			var assetsSet = MapUtils.FindAssetsByLevel(level.Value, biome.SpawnAssets);
-			var asset = assetsSet.Assets[buildings.Types[0]];
-			var spawnPoint = spawnPoints[buildings.Order[0]];
-			hexagon.View.SpawnMapAsset(spawnPoint.transform.position, asset, "building");
+
+			ClearPlaces(ref buildings);
+			PlaceBuildings(ref hexagon, ref population, ref level, ref buildings);
 		}
 
-		private void GetBuildingsCount(ref Level level)
+		private void ClearPlaces(ref Buildings buildings)
 		{
-			
+			for (int i = 0; i < BuildingMaxCount; i++)
+			{
+				buildings.Places[i].sprite = null;
+			}
 		}
 
-		// private byte GetPopulationLevel()
-		// {
-		// 	
-		// }
+		private void PlaceBuildings(ref Hexagon hexagon, ref Population population, ref Level level, ref Buildings buildings)
+		{
+			var hexDto = _mapService.FindHex(hexagon.Id);
+			var biome = MapUtils.FindBiomeByType(hexDto.Type, _biomeAssets);
+			var buildingsCount = GetBuildingsCount(ref population);
+			var assetsSet = MapUtils.FindAssetsByLevel(level.Value, biome.SpawnAssets);
+			for (int i = 0; i < buildingsCount; i++)
+			{
+				var asset = assetsSet.Assets[buildings.Types[i]];
+				buildings.Places[buildings.Order[i]].sprite = asset;
+			}
+		}
+
+		private int GetBuildingsCount(ref Population population)
+		{
+			return Convert.ToInt16(Math.Ceiling((double)population.Current / ((float)population.Max / BuildingMaxCount)));
+		}
 	}
 }

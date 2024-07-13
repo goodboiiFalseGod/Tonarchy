@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3763bbdd7634f0680c4a2ba71b9e52b, type: 3}
   m_Name: PlayerInputConfig
   m_EditorClassIdentifier: 
-  MinCameraOrthographicSize: 2.5
-  MaxCameraOrthographicSize: 15
+  MinCameraOrthographicSize: 4
+  MaxCameraOrthographicSize: 4
