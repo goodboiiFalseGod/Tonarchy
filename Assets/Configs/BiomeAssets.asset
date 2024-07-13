@@ -37,6 +37,18 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
       - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
       - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+    - Level: 3
+      Assets:
+      - {fileID: 21300000, guid: 0748ac01492f648cfaa8894769ede943, type: 3}
+      - {fileID: 21300000, guid: 258db9d76294c439ebf7b9f9691a35db, type: 3}
+      - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
+      - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
+    - Level: 4
+      Assets:
+      - {fileID: 21300000, guid: 98cddc7f9ee44475ab7d156638ef3c88, type: 3}
+      - {fileID: 21300000, guid: 799c2b78156dc4ca3b75000f22b31143, type: 3}
+      - {fileID: 21300000, guid: be8249042d6044afbbee67bd25340204, type: 3}
+      - {fileID: 21300000, guid: 797eb01ee0dc4ee4ab22c177fda1110d, type: 3}
   - Type: 2
     GroundAssets:
     - {fileID: 21300000, guid: a9ac9e581c50043e69e4a5fac5fe74eb, type: 3}
@@ -55,3 +67,15 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
       - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
       - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+    - Level: 3
+      Assets:
+      - {fileID: 21300000, guid: 0748ac01492f648cfaa8894769ede943, type: 3}
+      - {fileID: 21300000, guid: 258db9d76294c439ebf7b9f9691a35db, type: 3}
+      - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
+      - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
+    - Level: 4
+      Assets:
+      - {fileID: 21300000, guid: 98cddc7f9ee44475ab7d156638ef3c88, type: 3}
+      - {fileID: 21300000, guid: 799c2b78156dc4ca3b75000f22b31143, type: 3}
+      - {fileID: 21300000, guid: be8249042d6044afbbee67bd25340204, type: 3}
+      - {fileID: 21300000, guid: 797eb01ee0dc4ee4ab22c177fda1110d, type: 3}

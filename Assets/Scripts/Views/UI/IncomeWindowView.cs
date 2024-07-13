@@ -6,10 +6,12 @@ namespace Tonarchy.MiniGame.UI
     {
         [SerializeField] private FogIncomeView _fogIncomeView;
         [SerializeField] private PopulationIncomeView _populationIncomeView;
-        [SerializeField] private LevelUpButtonView _levelUpButtonView;
+        [SerializeField] private ButtonBarView _buttonBarView;
+        [SerializeField] private IncomeCounter _incomeCounter;
 
         public FogIncomeView FogIncomeView => _fogIncomeView;
         public PopulationIncomeView PopulationIncomeView => _populationIncomeView;
-        public LevelUpButtonView LevelUpButtonView => _levelUpButtonView;
+        public ButtonBarView ButtonBarView => _buttonBarView;
+        public IncomeCounter IncomeCounter => _incomeCounter;
     }
 }

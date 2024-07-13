@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
@@ -16,9 +18,9 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private PopulationCountView _populationCountView;
 		[SerializeField] private GameObject _heroView;
 		[SerializeField] private GameObject _spawnDirectory;
+		[SerializeField] private AoCurrencyHexView _currencyView;
 		[SerializeField] private GameObject[] _buildingsSpawnPoints;
 		[SerializeField] private GameObject[] _envSpawnPoints;
-		[SerializeField] private AoCurrencyHexView _currencyView;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
@@ -60,15 +62,19 @@ namespace Tonarchy.MiniGame.Views
 			_heroView.gameObject.SetActive(enabled);
 		}
 
-		public void SpawnMapAsset(Vector3 position, Sprite asset, string name = "asset")
+		public IEnumerable<SpriteRenderer> PresetBuildings()
 		{
-			var mapAsset = new GameObject();
-			mapAsset.transform.parent = _spawnDirectory.transform;
-			mapAsset.transform.position = position;
-			mapAsset.name = name;
-			var spriteRenderer = mapAsset.AddComponent<SpriteRenderer>();
-			spriteRenderer.sprite = asset;
-			spriteRenderer.sortingOrder = 1;
+			foreach (var spawnPoint in _buildingsSpawnPoints)
+			{
+				var position = spawnPoint.transform.position;
+				var mapAsset = new GameObject();
+				mapAsset.transform.parent = _spawnDirectory.transform;
+				mapAsset.transform.position = position;
+				mapAsset.name = "building_on_" + spawnPoint.name;
+				var spriteRenderer = mapAsset.AddComponent<SpriteRenderer>();
+				spriteRenderer.sortingOrder = 1;
+				yield return spriteRenderer;
+			}
 		}
-    }
+	}
 }
