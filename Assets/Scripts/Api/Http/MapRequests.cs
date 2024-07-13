@@ -13,6 +13,8 @@ namespace Tonarchy.MiniGame.Api.Http
         private readonly string _uri = UrlBuilder.GetURL();
         private readonly string _getMapByUser = $"{Root}/";
         private readonly string _updateHexagon = $@"{Root}/{{0}}";
+        private readonly string _getHexagon = $@"{Root}/{{0}}";
+        private readonly string _withdrawIncome = $@"{Root}/withdraw/{{0}}";
 
         public MapRequests(IMiniAppApi miniApp)
             : base(miniApp) { }
@@ -27,9 +29,17 @@ namespace Tonarchy.MiniGame.Api.Http
 
         public async UniTask<HexagonDTO> GetMapById(string hexId)
         {
-            var url = _uri + _getMapByUser + $"/{hexId}";
+            var url = _uri + string.Format(_getHexagon, hexId);
             var headers = GetAuthHeader();
             var answer = await Request.Get<HexagonDTO>(url, headers);
+            return answer;
+        }
+        
+        public async UniTask<HexagonDTO> WithdrawIncome(string hexId)
+        {
+            var url = _uri + string.Format(_withdrawIncome, hexId);
+            var headers = GetAuthHeader();
+            var answer = await Request.Post<HexagonDTO>(url, headers);
             return answer;
         }
 
