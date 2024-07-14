@@ -47,17 +47,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<LevelInitializeSystem>())
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
 				.Add(_systemFactory.Create<InitializeWalletSystem>())
-				.Add(_systemFactory.Create<GetSubjectsToAoInitializeSystem>())
-				.Add(_systemFactory.Create<GetMaxAOPerHexLvlInitializeSystem>())
-				.Add(_systemFactory.Create<GetAOIncomeCoefficientSystem>())
-				.Add(_systemFactory.Create<StatsInitializeSystem>())
-				.Add(_systemFactory.Create<AOToLvlUpInitializeSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
 				.Add(_systemFactory.Create<HexFogInitializeSystem>())
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
-				.Add(_systemFactory.Create<GetFilthCooldownSystem>())
+				.Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
@@ -74,7 +69,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
-
+		
 				.Add(_systemFactory.Create<RaiseHexClearLevelSystem>())
 				.Add(_systemFactory.Create<SetFogCooldownSystem>())
 				.Add(_systemFactory.Create<PopulationInitializeSystem>())
@@ -113,8 +108,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayCurrencyOnHexSystem>())
 				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
 				.Add(_systemFactory.Create<LevelUpHexagonSystem>())
-
-				.Add(_systemFactory.Create<UpdateDTOInfo>())
+				
+				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
+				
+				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
 				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
