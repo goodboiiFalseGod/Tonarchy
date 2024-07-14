@@ -1,64 +1,30 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Http.DTO;
-using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Services.Infrastructure;
 
 namespace Tonarchy.MiniGame.Services.Implementation
 {
-	public class MapService : IMapService
-	{
-		public List<HexagonDTO> Hexagons => _hexagons;
-		private List<HexagonDTO> _hexagons;
-		private readonly int[,] _map = {
-			{0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0},
-			{1, 0, 4, 0, 4, 0, 4, 0, 4, 0, 3, 0, 3, 0, 2, 0, 2, 0, 2, 0, 1, 0, 0},
-			{0, 0, 0, 4, 0, 4, 0, 4, 0, 3, 0, 5, 0, 3, 0, 2, 0, 2, 0, 2, 0, 1, 0},
-			{0, 0, 1, 0, 4, 0, 4, 0, 4, 0, 3, 0, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 1},
-			{0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0}
-		};
+    public class MapService : IMapService
+    {
+        private readonly MapRequests _mapRequests;
+        public List<HexagonDTO> Hexagons { get; }
 
-		public MapService()
-		{
-			_hexagons = MapToHexos(_map);
-		}
+        public MapService(List<HexagonDTO> hexagons, MapRequests mapRequests)
+        {
+            _mapRequests = mapRequests;
+            Hexagons = hexagons;
+        }
 
-		public UniTask Update(HexagonDTO updatedHexagon)
-		{
-			return UniTask.CompletedTask;
-		}
+        public UniTask Update(HexagonDTO updatedHexagon)
+        {
+            return _mapRequests.UpdateHexagon(updatedHexagon);
+        }
 
-		// TODO Remove it when hexagons will come from backend
-		private List<HexagonDTO> MapToHexos(int[,] map)
-		{
-			var hexos = new List<HexagonDTO>();
-			for (byte i = 0; i < 5; i++)
-			{
-				for (byte j = 0; j < 23; j++)
-				{
-					var value = map[i, j];
-					if (value > 0)
-					{
-						hexos.Add(new HexagonDTO
-						{
-							Id = Guid.NewGuid().ToString(),
-							Coordinates = new[] { j, i },
-							Type = (BiomeType) map[i, j],
-							Chip = null,
-							MistRate = 100,
-							Level = 1,
-							Population = 0,
-						});
-					}
-				}
-			}
-			return hexos;
-		}
-
-		public HexagonDTO FindHex(string id)
-		{
-			return _hexagons.Find(hex => hex.Id == id);
-		}
-	}
+        public HexagonDTO FindHex(string id)
+        {
+            return Hexagons.Find(hex => hex.Id == id);
+        }
+    }
 }

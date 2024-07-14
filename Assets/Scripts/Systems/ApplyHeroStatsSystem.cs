@@ -1,5 +1,7 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Services.Implementation;
+using Tonarchy.MiniGame.Services.Infrastructure;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -7,12 +9,17 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<Population> _populationPool;
         private EcsPool<InstalledHero> _installedHeroPool;
-        private EcsPool<HeroStatsTable> _heroStatsPool;
         private EcsPool<Fog> _fogPool;
         private EcsFilter _heroedHexFilter;
         private EcsFilter _emptyHexFilter;
         private EcsFilter _clickedHeroFilter;
         private EcsFilter _heroStatsFilter;
+
+        private IBalanceService _balanceService;
+        public ApplyHeroStatsSystem(IBalanceService balanceService)
+        {
+            _balanceService = balanceService;
+        }
         
         public void Init(IEcsSystems systems)
         {
@@ -20,21 +27,16 @@ namespace Tonarchy.MiniGame.Systems
 
             _populationPool = world.GetPool<Population>();
             _installedHeroPool = world.GetPool<InstalledHero>();
-            _heroStatsPool = world.GetPool<HeroStatsTable>();
             _fogPool = world.GetPool<Fog>();
             _clickedHeroFilter = world.Filter<HeroLocationChanged>().End();
             _heroedHexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<InstalledHero>().Inc<Fog>().End();
             _emptyHexFilter = world.Filter<Hexagon>().Inc<Population>().Exc<InstalledHero>().Inc<Fog>().End();
-            _heroStatsFilter = world.Filter<HeroStatsTable>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach (int heroEntity in _clickedHeroFilter)
             {
-                foreach (int heroStatsEntity in _heroStatsFilter)
-                {
-                    ref HeroStatsTable heroStats = ref _heroStatsPool.Get(heroStatsEntity);
                     
                     foreach (int hexEntity in _heroedHexFilter)
                     {
@@ -42,11 +44,11 @@ namespace Tonarchy.MiniGame.Systems
                         
                         ref Population population = ref _populationPool.Get(hexEntity);
                         //population.Enlightment = heroStats.HeroStats[hero.Hero.Resources.Enlightenment - 1].Enlightenment;
-                        population.Enlightment = heroStats.HeroStats[0].Enlightenment;
+                        population.Enlightment = _balanceService.HeroStats[0].Enlightenment;
 
                         ref Fog fog = ref _fogPool.Get(hexEntity);
                         //fog.Defence = heroStats.HeroStats[hero.Hero.Resources.Defence - 1].Defence;
-                        fog.Defence = heroStats.HeroStats[0].Defence;
+                        fog.Defence = _balanceService.HeroStats[0].Defence;
                     }
                     
                     foreach (int hexEntity in _emptyHexFilter)
@@ -57,7 +59,7 @@ namespace Tonarchy.MiniGame.Systems
                         ref Fog fog = ref _fogPool.Get(hexEntity);
                         fog.Defence = 0;
                     }
-                }
+                
                 
             }
         }

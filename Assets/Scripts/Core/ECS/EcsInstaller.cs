@@ -13,7 +13,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 		{
 			Container.Bind<PauseDetector>().FromFactory<PauseDetectorFactory>();
 			Container.Bind<SystemFactory>().AsSingle();
-			Container.BindInterfacesTo<EcsStartup>().AsSingle();
+			Container.Bind<EcsStartup>().FromNewComponentOnNewGameObject().AsSingle();
 		}
 	}
 
