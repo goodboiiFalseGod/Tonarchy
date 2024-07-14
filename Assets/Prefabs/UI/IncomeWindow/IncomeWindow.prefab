@@ -650,7 +650,6 @@ GameObject:
   - component: {fileID: 629342589648904123}
   - component: {fileID: 8188783683811930838}
   - component: {fileID: 1048340126102930535}
-  - component: {fileID: 5063351084633483563}
   m_Layer: 5
   m_Name: LevelUpButton
   m_TagString: Untagged
@@ -759,20 +758,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5063351084633483563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2043676139899323432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3ddaab9290742f68fb6885455a9dcc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _levelUpButton: {fileID: 1048340126102930535}
-  _withdrawButton: {fileID: 6408735773487971745}
 --- !u!1 &2251922413372109663
 GameObject:
   m_ObjectHideFlags: 0
@@ -860,7 +845,6 @@ GameObject:
   - component: {fileID: 2787385175125930333}
   - component: {fileID: 5443914207954083974}
   - component: {fileID: 6408735773487971745}
-  - component: {fileID: 607370094097335418}
   m_Layer: 5
   m_Name: WithdrawButton
   m_TagString: Untagged
@@ -969,20 +953,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &607370094097335418
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3919610636093487260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3ddaab9290742f68fb6885455a9dcc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _levelUpButton: {fileID: 0}
-  _withdrawButton: {fileID: 0}
 --- !u!1 &5118705626004966841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,6 +1018,8 @@ GameObject:
   - component: {fileID: 8353893582930954226}
   - component: {fileID: 5898275856372235585}
   - component: {fileID: 4218224813990920129}
+  - component: {fileID: 288054240340391546}
+  - component: {fileID: 38623477314140196}
   m_Layer: 5
   m_Name: Counter
   m_TagString: Untagged
@@ -1123,6 +1095,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _counter: {fileID: 0}
+--- !u!114 &288054240340391546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5517544982620509352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6c13e31a86d4650b29a2250113ef844, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _text: {fileID: 414960636822465597}
+--- !u!114 &38623477314140196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5517544982620509352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0166d8ff8d905b048b2448179e1f5d11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _components:
+  - {fileID: 288054240340391546}
+  _identifier: 
+  _useSceneContext: 0
+  _context: {fileID: 0}
+  _bindType: 0
 --- !u!1 &5567648913597166389
 GameObject:
   m_ObjectHideFlags: 0

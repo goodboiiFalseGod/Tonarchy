@@ -6,25 +6,27 @@ using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Systems;
+using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.ECS
 {
-	public class EcsStartup : IInitializable, ITickable, IDisposable
+	public class EcsStartup : MonoBehaviour
 	{
 		private EcsWorld _world;
 		private EcsSystems _systems;
 		
-		private readonly PauseDetector _pauseDetector;
-		private readonly SystemFactory _systemFactory;
+		private PauseDetector _pauseDetector;
+		private SystemFactory _systemFactory;
 
-		public EcsStartup(PauseDetector pauseDetector, SystemFactory systemFactory)
+		[Inject]
+		private void Construct(PauseDetector pauseDetector, SystemFactory systemFactory)
 		{
 			_systemFactory = systemFactory;
 			_pauseDetector = pauseDetector;
 		}
 
-        public void Initialize()
+        private void Awake()
         {
 	        
 	        SharedData sharedData = new()
@@ -42,20 +44,15 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<MapInitializationSystem>())
-				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<LevelInitializeSystem>())
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
-				.Add(_systemFactory.Create<GetSubjectsToAoInitializeSystem>())
-				.Add(_systemFactory.Create<GetMaxAOPerHexLvlInitializeSystem>())
-				.Add(_systemFactory.Create<GetAOIncomeCoefficientSystem>())
-				.Add(_systemFactory.Create<StatsInitializeSystem>())
-				.Add(_systemFactory.Create<AOToLvlUpInitializeSystem>())
+				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
 				.Add(_systemFactory.Create<HexFogInitializeSystem>())
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
-				.Add(_systemFactory.Create<GetFilthCooldownSystem>())
+				.Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
@@ -72,7 +69,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
-
+		
 				.Add(_systemFactory.Create<RaiseHexClearLevelSystem>())
 				.Add(_systemFactory.Create<SetFogCooldownSystem>())
 				.Add(_systemFactory.Create<PopulationInitializeSystem>())
@@ -111,8 +108,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayCurrencyOnHexSystem>())
 				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
 				.Add(_systemFactory.Create<LevelUpHexagonSystem>())
-
-				.Add(_systemFactory.Create<UpdateDTOInfo>())
+				
+				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
+				
+				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
 				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
@@ -122,6 +121,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<HeroLocationChanged>()
 				.DelHere<HexLevelUpdated>()
 				.DelHere<PopulationChanged>()
+				.DelHere<LastAOIncome>()
 				
 				// .Add(_httpApiTest)
 				
@@ -135,12 +135,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Init();
 		}
 
-		public void Tick()
+        private void Update()
 		{
 			_systems.Run();
 		}
 
-		public void Dispose()
+		private void OnDestroy()
 		{
 			if (_systems == null) return;
 			_systems.Destroy ();

@@ -7,7 +7,7 @@ namespace Tonarchy.MiniGame.Services
 	{
 		public override void InstallBindings()
 		{
-			Container.BindInterfacesTo<MapService>().AsSingle();
+			Container.Bind<ServicesInitializer>().AsSingle();
 		}
 	}
 }
