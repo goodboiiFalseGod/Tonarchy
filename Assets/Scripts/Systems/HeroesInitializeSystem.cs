@@ -1,11 +1,7 @@
 using System.Collections.Generic;
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
 using Leopotam.EcsLite;
-using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
-using Tonarchy.MiniGame.Services.Implementation;
 using Tonarchy.MiniGame.Services.Infrastructure;
 using Tonarchy.MiniGame.UI;
 

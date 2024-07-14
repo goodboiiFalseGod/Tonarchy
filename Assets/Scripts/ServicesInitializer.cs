@@ -57,8 +57,7 @@ namespace Tonarchy.MiniGame
             container.BindInstance<IHeroesService>(new HeroesService(whenAll.heroes, _heroesRequests));
             container.BindInstance<IBalanceService>(new BalanceService(whenAllBalance.maxAo,
                 whenAllBalance.aoIncomeCoefficient, whenAllBalance.FilthCooldown,
-                whenAllBalance.aoToLvlUpDtos, whenAllBalance.subjectsToAoDtos, whenAllBalance.heroStatsDtos,
-                _balanceRequests));
+                whenAllBalance.aoToLvlUpDtos, whenAllBalance.subjectsToAoDtos, whenAllBalance.heroStatsDtos));
         }
     }
 }
