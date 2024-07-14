@@ -13,14 +13,15 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<InstalledHero> _installedHeroPool;
         private EcsPool<Hexagon> _hexPool;
         private EcsPool<HeroLocationChanged> _availableHeroClickedPool;
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsPool;
         private EcsFilter _filter;
+        private EcsFilter _dirtyHexagonsFilter;
         private EcsFilter _hexFilter;
+        
         private EcsWorld _world;
 
         private IHeroesService _heroesService;
         private IMapService _mapService;
-
-        private bool _stop;
         
         private readonly HeroesWindow _heroesWindow;
 
@@ -42,6 +43,8 @@ namespace Tonarchy.MiniGame.Systems
 
             _filter = _world.Filter<AvailableHeroes>().End();
             _hexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
+            _dirtyHexagonsFilter = _world.Filter<DirtyHexagonsComponent>().End();
+            _dirtyHexagonsPool = _world.GetPool<DirtyHexagonsComponent>();
             
             _heroesWindow.gameObject.SetActive(false);
             
@@ -98,11 +101,16 @@ namespace Tonarchy.MiniGame.Systems
                         installedHero.ActiveTime = 0;
                         heroes.Value.Remove(hero);
                         ref Hexagon hexagon = ref _hexPool.Get(hexEntity);
-                        HexagonDTO hexDTO = _mapService.FindHex(hexagon.Id);
-                        hexDTO.Chip = installedHero.Hero.Id;
-                        _mapService.Update(hexDTO);
+                        foreach (int dirtyHexagonEntity in _dirtyHexagonsFilter)
+                        {
+                            ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonsPool.Get(dirtyHexagonEntity);
+                            dirtyHexagonsComponent.IsDirty = true;
+                            HexagonDTO hexDTO = _mapService.FindHex(hexagon.Id);
+                            hexDTO.Chip = installedHero.Hero.Id;
+                            dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexDTO;
+                        }
                         HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);
-                        heroDto.HexagonId = hexDTO.Id;
+                        heroDto.HexagonId = hexagon.Id;
                         _heroesService.Update(heroDto);
                     }
                 }

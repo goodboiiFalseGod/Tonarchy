@@ -13,10 +13,12 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<HeroLocationChanged> _heroLocationChangedPool;
         private EcsPool<UnavailableHero> _unavailableHeroPool;
         private EcsPool<Hexagon> _hexagonPool;
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsPool;
 
         private EcsFilter _heroStatsFilter;
         private EcsFilter _installedHeroFilter;
         private EcsFilter _unavailableHeroFilter;
+        private EcsFilter _dirtyHexagonsFilter;
 
         private IMapService _mapService;
         private IHeroesService _heroesService;
@@ -40,6 +42,7 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPool = world.GetPool<Hexagon>();
             
             _installedHeroFilter = world.Filter<Hexagon>().Inc<InstalledHero>().End();
+            _dirtyHexagonsFilter = world.Filter<DirtyHexagonsComponent>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -68,9 +71,14 @@ namespace Tonarchy.MiniGame.Systems
                 ref HeroLocationChanged heroLocationChanged =
                     ref _heroLocationChangedPool.Add(heroLocationChangedEntity);
 
-                HexagonDTO hexDTO = _mapService.FindHex(hex.Id);
-                hexDTO.Chip = null;
-                _mapService.Update(hexDTO);
+                foreach (int dirtyHexagonEntity in _dirtyHexagonsFilter)
+                {
+                    ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonsPool.Get(dirtyHexagonEntity);
+                    dirtyHexagonsComponent.IsDirty = true;
+                    HexagonDTO hexDTO = _mapService.FindHex(hex.Id);
+                    hexDTO.Chip = null;
+                    dirtyHexagonsComponent.UpdatedHexagons[hex.Id] = hexDTO;
+                }
                     
                 HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);
                 heroDto.HexagonId = null;

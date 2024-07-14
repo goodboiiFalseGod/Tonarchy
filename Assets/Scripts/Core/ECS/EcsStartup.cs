@@ -52,6 +52,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
+				.Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
@@ -110,6 +111,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
 				
+				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
 				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
