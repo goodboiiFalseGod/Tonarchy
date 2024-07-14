@@ -19,7 +19,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Level> _levelPool;
         private EcsPool<InstalledHero> _heroPool;
         private EcsPool<LastAOIncome> _lastIncomePool;
-        private EcsPool<MaxAoBalance> _maxAoBalancePool;
 
         private IBalanceService _balanceService;
 
@@ -37,9 +36,8 @@ namespace Tonarchy.MiniGame.Systems
             _populationPool = world.GetPool<Population>();
             _levelPool = world.GetPool<Level>();
             _lastIncomePool = world.GetPool<LastAOIncome>();
-            _maxAoBalancePool = world.GetPool<MaxAoBalance>();
 
-            _hexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().Inc<MaxAoBalance>().End();
+            _hexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -50,9 +48,8 @@ namespace Tonarchy.MiniGame.Systems
                             ref AOBalance aoBalance = ref _aoBalance.Get(hexEntity);
                             ref Population population = ref _populationPool.Get(hexEntity);
                             ref Level level = ref _levelPool.Get(hexEntity);
-                            ref MaxAoBalance maxAoBalance = ref _maxAoBalancePool.Get(hexEntity);
-                            
-                            maxAoBalance.Value = 0;
+
+                            int maxAoBalance = 0;
                             foreach (var table in _balanceService.MaxAoPerHexLvl)
                             {
                                 if (table.HexLevel != level.Value)
@@ -60,7 +57,7 @@ namespace Tonarchy.MiniGame.Systems
                                     continue;
                                 }
 
-                                maxAoBalance.Value = table.MaxAo;
+                                maxAoBalance = table.MaxAo;
 
                                 if (table.HeroLvl > 0)
                                 {
@@ -76,7 +73,7 @@ namespace Tonarchy.MiniGame.Systems
                                         continue;
                                     }
 
-                                    maxAoBalance.Value = table.MaxAo;
+                                    maxAoBalance = table.MaxAo;
                                 }
                             }
 
@@ -114,7 +111,7 @@ namespace Tonarchy.MiniGame.Systems
                                 aoBalance.Currency += 1;
                                 incomeProgress.Progress -= 1;
 
-                                aoBalance.Currency = Mathf.Clamp(aoBalance.Currency, 0, maxAoBalance.Value);
+                                aoBalance.Currency = Mathf.Clamp(aoBalance.Currency, 0, maxAoBalance);
                             }
                        }
         }
