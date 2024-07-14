@@ -5,31 +5,34 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Services.Implementation;
+using Tonarchy.MiniGame.Services.Infrastructure;
 using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class HeroesInitializeSystem : IEcsInitSystem, IEcsRunSystem
+    public class HeroesInitializeSystem : IEcsInitSystem
     {
         private EcsPool<AvailableHeroes> _heroesPool;
         private EcsPool<InstalledHero> _installedHeroPool;
+        private EcsPool<Hexagon> _hexPool;
         private EcsPool<HeroLocationChanged> _availableHeroClickedPool;
         private EcsFilter _filter;
         private EcsFilter _hexFilter;
         private EcsWorld _world;
-        private Task<List<HeroDTO>> _getHeroesTask;
+
+        private IHeroesService _heroesService;
+        private IMapService _mapService;
 
         private bool _stop;
         
         private readonly HeroesWindow _heroesWindow;
-        private readonly UserRequests _userRequests;
-        private readonly HeroesRequests _heroesRequests;
 
-        public HeroesInitializeSystem(HeroesWindow heroesWindow, UserRequests userRequests, HeroesRequests heroesRequests)
+        public HeroesInitializeSystem(HeroesWindow heroesWindow, IHeroesService heroesService, IMapService mapService)
         {
             _heroesWindow = heroesWindow;
-            _heroesRequests = heroesRequests;
-            _userRequests = userRequests;
+            _heroesService = heroesService;
+            _mapService = mapService;
         }
 
         public void Init(IEcsSystems systems)
@@ -39,32 +42,41 @@ namespace Tonarchy.MiniGame.Systems
             _heroesPool = _world.GetPool<AvailableHeroes>();
             _installedHeroPool = _world.GetPool<InstalledHero>();
             _availableHeroClickedPool = _world.GetPool<HeroLocationChanged>();
+            _hexPool = _world.GetPool<Hexagon>();
 
             _filter = _world.Filter<AvailableHeroes>().End();
             _hexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
-
-            _getHeroesTask = GetHeroesContainer().AsTask();
             
             _heroesWindow.gameObject.SetActive(false);
-        }
-
-        public void Run(IEcsSystems systems)
-        {
-            if (!_getHeroesTask.IsCompleted || _stop)
-            {
-                return;
-            }
-
-            InitHeroes(_getHeroesTask.Result);
-            _stop = true;
+            
+            InitHeroes(_heroesService.Heroes);
         }
 
         private void InitHeroes(List<HeroDTO> heroesList)
         {
             int entity = _world.NewEntity();
             ref AvailableHeroes heroesComponent = ref _heroesPool.Add(entity);
-            heroesComponent.Value = heroesList;
+            heroesComponent.Value = heroesList.FindAll(hero => hero.HexagonId == null);
             _heroesWindow.UpdateHeroesContent(heroesComponent.Value);
+
+            List<HeroDTO> installedHeroes = heroesList.FindAll(hero => hero.HexagonId != null);
+
+            foreach (var hero in installedHeroes)
+            {
+                string hexId = hero.HexagonId;
+                
+                foreach(int hexEntity in _hexFilter)
+                {
+                    ref Hexagon hex = ref _hexPool.Get(hexEntity);
+                    
+                    if (hex.Id == hexId)
+                    {
+                        ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
+                        installedHero.Hero = hero;
+                        installedHero.ActiveTime = 0;
+                    }
+                }
+            }
 
             _heroesWindow.OnHeroClick += (x) => 
             {
@@ -89,17 +101,18 @@ namespace Tonarchy.MiniGame.Systems
                         installedHero.Hero = hero;
                         installedHero.ActiveTime = 0;
                         heroes.Value.Remove(hero);
+                        ref Hexagon hexagon = ref _hexPool.Get(hexEntity);
+                        HexagonDTO hexDTO = _mapService.FindHex(hexagon.Id);
+                        hexDTO.Chip = installedHero.Hero.Id;
+                        _mapService.Update(hexDTO);
+                        HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);
+                        heroDto.HexagonId = hexDTO.Id;
+                        _heroesService.Update(heroDto);
                     }
                 }
 
                 _heroesWindow.UpdateHeroesContent(heroes.Value);
             }
-        }
-
-        private async UniTask<List<HeroDTO>> GetHeroesContainer()
-        {
-            await _userRequests.GetUserInfo();
-            return await _heroesRequests.GetHeroes();
         }
     }
 }
