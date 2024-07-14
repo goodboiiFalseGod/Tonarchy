@@ -13,7 +13,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<DirtyHexagonsComponent> _dirtyHexagonPool;
         private EcsFilter _dirtyHexagonFilter;
 
-        private IMapService _mapService;
+        private readonly IMapService _mapService;
 
         public SendHexagonsUpdatesSystem(IMapService mapService)
         {
@@ -34,23 +34,24 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonPool.Get(dirtyHexEntity);
 
-                if (!dirtyHexagonsComponent.IsDirty)
+                if (dirtyHexagonsComponent.IsDirty)
                 {
-                    continue;
-                }
-                
-                dirtyHexagonsComponent.LastChangeTime += Time.deltaTime;
-
-                if (dirtyHexagonsComponent.LastChangeTime >= 1f)
-                {
-                    foreach (KeyValuePair<string,HexagonDTO> updatedHexagon in dirtyHexagonsComponent.UpdatedHexagons)
-                    {
-                        _mapService.Update(updatedHexagon.Value);
-                    }
-
                     dirtyHexagonsComponent.IsDirty = false;
                     dirtyHexagonsComponent.LastChangeTime = 0;
+                    continue;
                 }
+
+                dirtyHexagonsComponent.LastChangeTime += Time.deltaTime;
+
+                if (dirtyHexagonsComponent.LastChangeTime < 1f) continue;
+                
+                foreach (KeyValuePair<string,HexagonDTO> updatedHexagon in dirtyHexagonsComponent.UpdatedHexagons)
+                {
+                    _mapService.Update(updatedHexagon.Value);
+                }
+
+                dirtyHexagonsComponent.UpdatedHexagons.Clear();
+                dirtyHexagonsComponent.LastChangeTime = 0;
             }
         }
     }
