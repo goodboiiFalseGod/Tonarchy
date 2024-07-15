@@ -48,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
 			foreach(var hexagonEntity in _hexagonFilter)
 			{
 				ref var hex = ref _hexagonPool.Value.Get(hexagonEntity);
-				var hexDto = _mapService.FindHex(hex.Id);
+				var hexDto = hex.HexagonDto;
 				if (hexDto.Type != BiomeType.Mountains)
 				{
 					ref var buildings = ref _buildingsPool.Value.Add(hexagonEntity);

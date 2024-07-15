@@ -37,7 +37,10 @@ namespace Tonarchy.MiniGame.Systems
 
                 dirtyHexagonsComponent.LastChangeTime += Time.deltaTime;
 
-                if (dirtyHexagonsComponent.LastChangeTime < 1f) continue;
+                if (dirtyHexagonsComponent.LastChangeTime < 1f || dirtyHexagonsComponent.UpdatedHexagons.Count == 0)
+                {
+                    continue;
+                }
                 
                 _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToList());
 

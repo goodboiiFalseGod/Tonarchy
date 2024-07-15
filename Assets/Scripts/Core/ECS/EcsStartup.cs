@@ -47,7 +47,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<HeroesInitializeSystem>())
 				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
-				.Add(_systemFactory.Create<HexFogInitializeSystem>())
+				.Add(_systemFactory.Create<FogInitializeSystem>())
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
@@ -57,12 +57,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 
-				.Add(_systemFactory.Create<LoadSystem>())
-				.Add(_systemFactory.Create<FogLoadSystem>())
-				.Add(_systemFactory.Create<PopulationLoadSystem>())
+				//.Add(_systemFactory.Create<LoadSystem>())
+				//.Add(_systemFactory.Create<FogLoadSystem>())
+				//.Add(_systemFactory.Create<PopulationLoadSystem>())
 
-				.Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
-				.Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
+				//.Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
+				//.Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
@@ -112,7 +112,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
 				
 				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
-				.Add(_systemFactory.Create<SaveSystem>())
+				//.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()

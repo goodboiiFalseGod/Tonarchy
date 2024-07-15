@@ -53,6 +53,7 @@ namespace Tonarchy.MiniGame.Systems
 				hex.View = hexagonViewScript;
 				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 				hex.Type = hexagon.Type;
+				hex.HexagonDto = hexagon;
 
 				if (hex.Type == BiomeType.Statue)
 				{
