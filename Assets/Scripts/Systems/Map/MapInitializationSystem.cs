@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Services.Infrastructure;
@@ -14,6 +15,7 @@ namespace Tonarchy.MiniGame.Systems
 {
 	public class MapInitializationSystem : IEcsInitSystem
 	{
+		private const int StatueLayerOrder = 20;
 		private readonly IMapService _mapService;
 		private readonly MapView _mapView;
 		private readonly MapConfig _mapConfig;
@@ -45,16 +47,29 @@ namespace Tonarchy.MiniGame.Systems
 			{
 				var hexEntity = _ecsWorld.Value.NewEntity();
 				ref var hex = ref _hexPool.Value.Add(hexEntity);
-				var hexPosition = new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
-				var hexView = _mapView.InstantiateHexagon(hexPosition);
-				var biome = MapUtils.FindBiomeByType(hexagon.Type, _biomeAssets);
-				var hexagonViewScript = hexView.GetComponent<HexagonView>();
-				var hexSprite = GetHexAsset(hexagon.Coordinates, biome.GroundAssets);
-				hexagonViewScript.SetBackground(hexSprite);
+				var hexagonViewScript = SetupUnderlay(hexagon);
+				
 				hex.Id = hexagon.Id;
 				hex.View = hexagonViewScript;
 				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
+				hex.Type = hexagon.Type;
+
+				if (hex.Type == BiomeType.Statue)
+				{
+					hexagonViewScript.SetLayer(StatueLayerOrder);
+				}
 			}
+		}
+
+		private HexagonView SetupUnderlay(HexagonDTO hexagon)
+		{
+			var hexPosition = new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
+			var hexView = _mapView.InstantiateHexagon(hexPosition);
+			var hexagonViewScript = hexView.GetComponent<HexagonView>();
+			var biome = MapUtils.FindBiomeByType(hexagon.Type, _biomeAssets);
+			var hexSprite = GetHexAsset(hexagon.Coordinates, biome.GroundAssets);
+			hexagonViewScript.SetBackground(hexSprite);
+			return hexagonViewScript;
 		}
 
 		private Sprite GetHexAsset(byte[] position, Sprite[] assets)

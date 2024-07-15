@@ -6,5 +6,7 @@ namespace Tonarchy.MiniGame.Constants
 		Mountains,
 		Garden,
 		Forest,
+		Desert,
+		Statue
 	}
 }

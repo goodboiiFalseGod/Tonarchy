@@ -1,5 +1,7 @@
 using Leopotam.EcsLite;
+using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -7,6 +9,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsFilter _filter;
         private EcsPool<Fog> _fogPool;
+        private EcsPoolInject<Hexagon> _hexPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -17,6 +20,13 @@ namespace Tonarchy.MiniGame.Systems
 
             foreach(int hexEntity in _filter)
             {
+                ref var hex = ref _hexPool.Value.Get(hexEntity);
+                if (hex.Type == BiomeType.Statue)
+                {
+                    hex.View.FogView.Disable();
+                    continue;
+                }
+                
                 _fogPool.Add(hexEntity);
 
                 ref Fog fog = ref _fogPool.Get(hexEntity);

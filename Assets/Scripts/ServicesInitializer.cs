@@ -26,11 +26,10 @@ namespace Tonarchy.MiniGame
             UniTask<List<HexagonDTO>> getMapTask = _mapRequests.GetMap();
             UniTask<List<HeroDTO>> getHeroesTask = _heroesRequests.GetHeroes();
 
-            (List<HexagonDTO> map, 
-            List<HeroDTO> heroes) 
-            whenAll = await UniTask.WhenAll(
-            getMapTask,
-            getHeroesTask);
+            (List<HexagonDTO> map, List<HeroDTO> heroes) whenAll = await UniTask.WhenAll(
+                getMapTask,
+                getHeroesTask
+            );
 
             UniTask<List<MaxAoPerHexLvlDTO>> getMaxAoPerHexLvlTask = _balanceRequests.GetMaxAoPerHexLvl();
             UniTask<List<AoIncomeCoefficientDTO>> AoIncomeCoefficient = _balanceRequests.GetAoIncomeCoefficient();
