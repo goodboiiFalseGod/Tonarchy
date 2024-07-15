@@ -7,6 +7,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<AOBalance> _balancePool;
         private EcsPool<AOIncomeProgress> _progressPool;
+        private EcsPool<MaxAoBalance> _maxAoBalancePool;
         private EcsFilter _hexFilter;
         
         public void Init(IEcsSystems systems)
@@ -14,6 +15,7 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             _balancePool = world.GetPool<AOBalance>();
             _progressPool = world.GetPool<AOIncomeProgress>();
+            _maxAoBalancePool = world.GetPool<MaxAoBalance>();
 
             _hexFilter = world.Filter<Hexagon>().End();
 
@@ -21,7 +23,9 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AOBalance balance = ref _balancePool.Add(hexEntity);
                 ref AOIncomeProgress progress = ref _progressPool.Add(hexEntity);
+                ref MaxAoBalance maxAoBalance = ref _maxAoBalancePool.Add(hexEntity);
 
+                maxAoBalance.Value = 0;
                 balance.Currency = 0;
                 progress.Progress = 0;
                 progress.Cooldown = 0;

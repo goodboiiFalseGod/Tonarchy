@@ -2,6 +2,7 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Services.Infrastructure;
+using Tonarchy.MiniGame.UI;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -25,6 +26,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             _balanceService = balanceService;
         }
+        private EcsPool<MaxAoBalance> _maxAoBalancePool;
         
         public void Init(IEcsSystems systems)
         {
@@ -35,6 +37,7 @@ namespace Tonarchy.MiniGame.Systems
             _populationPool = world.GetPool<Population>();
             _levelPool = world.GetPool<Level>();
             _lastIncomePool = world.GetPool<LastAOIncome>();
+            _maxAoBalancePool = world.GetPool<MaxAoBalance>();
 
             _hexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
         }
