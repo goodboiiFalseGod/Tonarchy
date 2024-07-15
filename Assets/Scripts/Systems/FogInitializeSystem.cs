@@ -32,7 +32,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 ref Fog fog = ref _fogPool.Get(hexEntity);
                 fog.Max = int.Parse(hex.HexagonDto.Clicks);
-                fog.Current = fog.Max;
+                fog.Current = int.Parse(hex.HexagonDto.RemainingClicks);
                 
                 hex.HexagonDto.RemainingClicks = fog.Current.ToString();
             }

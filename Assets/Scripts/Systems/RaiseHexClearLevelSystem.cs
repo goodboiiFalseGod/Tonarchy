@@ -1,4 +1,5 @@
 using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
 
@@ -48,7 +49,9 @@ namespace Tonarchy.MiniGame.Systems
                     ref DirtyHexagonsComponent dirtyHexagonsComponent =
                         ref _dirtyHexagonsComponentPool.Get(dirtyHexagonsEntity);
 
-                    dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagon.HexagonDto;
+                    HexagonDTO hexagonDto = hexagon.HexagonDto;
+                    hexagonDto.RemainingClicks = fog.Current.ToString();
+                    dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagonDto;
                 }
                 
                 _fogChangedPool.Add(entity);
