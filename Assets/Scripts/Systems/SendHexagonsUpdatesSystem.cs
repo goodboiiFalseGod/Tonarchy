@@ -34,13 +34,6 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonPool.Get(dirtyHexEntity);
 
-                if (dirtyHexagonsComponent.IsDirty)
-                {
-                    dirtyHexagonsComponent.IsDirty = false;
-                    dirtyHexagonsComponent.LastChangeTime = 0;
-                    continue;
-                }
-
                 dirtyHexagonsComponent.LastChangeTime += Time.deltaTime;
 
                 if (dirtyHexagonsComponent.LastChangeTime < 1f) continue;

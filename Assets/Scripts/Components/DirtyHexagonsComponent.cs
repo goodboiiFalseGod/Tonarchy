@@ -7,6 +7,5 @@ namespace Tonarchy.MiniGame.Components
     {
         public Dictionary<string, HexagonDTO> UpdatedHexagons;
         public float LastChangeTime;
-        public bool IsDirty;
     }
 }

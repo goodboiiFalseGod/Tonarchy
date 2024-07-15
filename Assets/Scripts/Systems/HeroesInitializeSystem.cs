@@ -104,7 +104,6 @@ namespace Tonarchy.MiniGame.Systems
                         foreach (int dirtyHexagonEntity in _dirtyHexagonsFilter)
                         {
                             ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonsPool.Get(dirtyHexagonEntity);
-                            dirtyHexagonsComponent.IsDirty = true;
                             HexagonDTO hexDTO = _mapService.FindHex(hexagon.Id);
                             hexDTO.Chip = installedHero.Hero.Id;
                             dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexDTO;
