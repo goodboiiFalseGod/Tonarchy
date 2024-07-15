@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http;
+using Tonarchy.MiniGame.Api.Http.DTO;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -45,7 +47,7 @@ namespace Tonarchy.MiniGame.Systems
             firstHero.HexagonId = firstHex.Id;
             firstHex.UserId = firstHero.Id;
             await _heroesRequests.Update(firstHero);
-            await _mapRequests.UpdateHexagon(firstHex);
+            await _mapRequests.UpdateHexagons(new [] {firstHex});
 
             // Balance tests
             var tapsToOpen = await _balanceRequests.GetTapsToOpen();

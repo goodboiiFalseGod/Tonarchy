@@ -17,9 +17,9 @@ namespace Tonarchy.MiniGame.Services.Implementation
             Hexagons = hexagons;
         }
 
-        public UniTask Update(HexagonDTO updatedHexagon)
+        public UniTask Update(List<HexagonDTO> updatedHexagons)
         {
-            return _mapRequests.UpdateHexagon(updatedHexagon);
+            return _mapRequests.UpdateHexagons(updatedHexagons.ToArray());
         }
 
         public HexagonDTO FindHex(string id)

@@ -27,11 +27,6 @@ namespace Tonarchy.MiniGame.Services.Implementation
 			_hexagons = MapToHexos(_map);
 		}
 
-		public UniTask Update(HexagonDTO updatedHexagon)
-		{
-			return UniTask.CompletedTask;
-		}
-
 		// TODO Remove it when hexagons will come from backend
 		private List<HexagonDTO> MapToHexos(int[,] map)
 		{
@@ -57,6 +52,11 @@ namespace Tonarchy.MiniGame.Services.Implementation
 				}
 			}
 			return hexos;
+		}
+
+		public UniTask Update(List<HexagonDTO> updatedHexagons)
+		{
+			return UniTask.CompletedTask;
 		}
 
 		public HexagonDTO FindHex(string id)

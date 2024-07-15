@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Http.DTO;
@@ -38,10 +39,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (dirtyHexagonsComponent.LastChangeTime < 1f) continue;
                 
-                foreach (KeyValuePair<string,HexagonDTO> updatedHexagon in dirtyHexagonsComponent.UpdatedHexagons)
-                {
-                    _mapService.Update(updatedHexagon.Value);
-                }
+                _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToList());
 
                 dirtyHexagonsComponent.UpdatedHexagons.Clear();
                 dirtyHexagonsComponent.LastChangeTime = 0;
