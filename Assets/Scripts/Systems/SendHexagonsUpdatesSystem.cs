@@ -42,7 +42,10 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
                 
-                _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToList());
+                if (dirtyHexagonsComponent.UpdatedHexagons.Count > 1)
+                {
+                    _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToArray());
+                }
 
                 dirtyHexagonsComponent.UpdatedHexagons.Clear();
                 dirtyHexagonsComponent.LastChangeTime = 0;
