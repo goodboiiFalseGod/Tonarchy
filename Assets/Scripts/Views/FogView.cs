@@ -15,4 +15,9 @@ public class FogView : MonoBehaviour
         
         _fogRenderer.color = color;
     }
+
+    public void Disable()
+    {
+        _fogRenderer.gameObject.SetActive(false);
+    }
 }

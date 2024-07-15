@@ -105,6 +105,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 				.Add(_systemFactory.Create<CollectAoCurrencyByClickSystem>())
 				.Add(_systemFactory.Create<AOIncomeFromSubjectsSystem>())
+				.Add(_systemFactory.Create<AddIncomeByStatueClickSystem>())
 				.Add(_systemFactory.Create<DisplayCurrencyOnHexSystem>())
 				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
 				.Add(_systemFactory.Create<LevelUpHexagonSystem>())
