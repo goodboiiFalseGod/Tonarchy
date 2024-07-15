@@ -14,7 +14,7 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		[JsonProperty(PropertyName = "type")]
 		public BiomeType Type { get; set; }
 		[JsonProperty(PropertyName = "population")]
-		public byte Population { get; set; }
+		public int Population { get; set; }
 		[JsonProperty(PropertyName = "mistRate")]
 		public byte MistRate { get; set; }
 		[JsonProperty(PropertyName = "level")]
