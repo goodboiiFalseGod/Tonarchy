@@ -1,3 +1,4 @@
+using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
@@ -11,7 +12,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _hexFilter;
         private EcsFilter _limitsLevelTableFilter;
         private EcsFilter _subjectsIncomeTableFilter;
-        private EcsFilter _aoCoeffecientTableFilter;
+        private EcsFilter _aoCoefficientTableFilter;
         private EcsPool<AOIncomeProgress> _aoIncomeProgress;
         private EcsPool<AOBalance> _aoBalance;
         private EcsPool<Population> _populationPool;
@@ -20,7 +21,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<LastAOIncome> _lastIncomePool;
         private EcsPool<MaxAoBalance> _maxAoBalancePool;
 
-        private IBalanceService _balanceService;
+        private readonly IBalanceService _balanceService;
 
         public AOIncomeFromSubjectsSystem(IBalanceService balanceService)
         {
@@ -35,10 +36,12 @@ namespace Tonarchy.MiniGame.Systems
             _aoBalance = world.GetPool<AOBalance>();
             _populationPool = world.GetPool<Population>();
             _levelPool = world.GetPool<Level>();
+            _heroPool = world.GetPool<InstalledHero>();
             _lastIncomePool = world.GetPool<LastAOIncome>();
             _maxAoBalancePool = world.GetPool<MaxAoBalance>();
 
-            _hexFilter = world.Filter<Hexagon>().Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
+            _hexFilter = world.Filter<Hexagon>()
+                .Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -55,14 +58,12 @@ namespace Tonarchy.MiniGame.Systems
 
                 incomeProgress.Cooldown += Time.deltaTime;
 
-                if (incomeProgress.Cooldown >= 1)
-                {
-                    incomeProgress.Cooldown -= 1;
-                }
-                else
+                if (incomeProgress.Cooldown < 1)
                 {
                     continue;
                 }
+
+                incomeProgress.Cooldown -= 1;
 
                 float income = FindIncomeValue(ref population, level.Value);
                 
@@ -83,31 +84,28 @@ namespace Tonarchy.MiniGame.Systems
         private void FindAOLimits(ref MaxAoBalance maxAoBalanceComponent, int level, int hexEntity)
         {
             maxAoBalanceComponent.Value = 0;
-            foreach (var table in _balanceService.MaxAoPerHexLvl)
+            foreach (MaxAoPerHexLvlDTO table in _balanceService.MaxAoPerHexLvl.Where(table => table.HexLevel == level))
             {
-                if (table.HexLevel != level)
+                maxAoBalanceComponent.Value = table.MaxAo;
+
+                if (table.HeroLvl <= 0)
+                {
+                    continue;
+                }
+                
+                if (!_heroPool.Has(hexEntity))
+                {
+                    continue;
+                }
+
+                ref InstalledHero hero = ref _heroPool.Get(hexEntity);
+
+                if (hero.Hero.Resources.Enlightenment < table.HeroLvl)
                 {
                     continue;
                 }
 
                 maxAoBalanceComponent.Value = table.MaxAo;
-
-                if (table.HeroLvl > 0)
-                {
-                    if (!_heroPool.Has(hexEntity))
-                    {
-                        continue;
-                    }
-
-                    ref InstalledHero hero = ref _heroPool.Get(hexEntity);
-
-                    if (hero.Hero.Resources.Enlightenment < table.HeroLvl)
-                    {
-                        continue;
-                    }
-
-                    maxAoBalanceComponent.Value = table.MaxAo;
-                }
             }
         }
 
@@ -125,7 +123,7 @@ namespace Tonarchy.MiniGame.Systems
                 income = table.AoPerSec;
             }
 
-            income = income * _balanceService.AoIncomeCoefficient[level - 1].Coeff;
+            income *= _balanceService.AoIncomeCoefficient[level - 1].Coeff;
 
             return income;
         }
