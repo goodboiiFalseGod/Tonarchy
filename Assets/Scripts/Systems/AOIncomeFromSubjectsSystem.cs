@@ -2,7 +2,6 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Services.Infrastructure;
-using Tonarchy.MiniGame.UI;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -19,6 +18,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Level> _levelPool;
         private EcsPool<InstalledHero> _heroPool;
         private EcsPool<LastAOIncome> _lastIncomePool;
+        private EcsPool<MaxAoBalance> _maxAoBalancePool;
 
         private IBalanceService _balanceService;
 
@@ -26,7 +26,6 @@ namespace Tonarchy.MiniGame.Systems
         {
             _balanceService = balanceService;
         }
-        private EcsPool<MaxAoBalance> _maxAoBalancePool;
         
         public void Init(IEcsSystems systems)
         {
@@ -49,35 +48,10 @@ namespace Tonarchy.MiniGame.Systems
                 ref AOIncomeProgress incomeProgress = ref _aoIncomeProgress.Get(hexEntity);
                 ref AOBalance aoBalance = ref _aoBalance.Get(hexEntity);
                 ref Population population = ref _populationPool.Get(hexEntity);
+                ref MaxAoBalance maxAoBalance = ref _maxAoBalancePool.Get(hexEntity);
                 ref Level level = ref _levelPool.Get(hexEntity);
 
-                int maxAoBalance = 0;
-                foreach (var table in _balanceService.MaxAoPerHexLvl)
-                {
-                    if (table.HexLevel != level.Value)
-                    {
-                        continue;
-                    }
-
-                    maxAoBalance = table.MaxAo;
-
-                    if (table.HeroLvl > 0)
-                    {
-                        if (!_heroPool.Has(hexEntity))
-                        {
-                            continue;
-                        }
-
-                        ref InstalledHero hero = ref _heroPool.Get(hexEntity);
-
-                        if (hero.Hero.Resources.Enlightenment < table.HeroLvl)
-                        {
-                            continue;
-                        }
-
-                        maxAoBalance = table.MaxAo;
-                    }
-                }
+                FindAOLimits(ref maxAoBalance, level.Value, hexEntity);
 
                 incomeProgress.Cooldown += Time.deltaTime;
 
@@ -90,20 +64,8 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                float income = 0;
-
-                foreach (SubjectsToAoDTO table in _balanceService.SubjectsToAo)
-                {
-                    if (population.Current < table.Subjects)
-                    {
-                        break;
-                    }
-
-                    income = table.AoPerSec;
-                }
-
-                income = income * _balanceService.AoIncomeCoefficient[level.Value - 1].Coeff;
-
+                float income = FindIncomeValue(ref population, level.Value);
+                
                 incomeProgress.Progress += income;
                 ref LastAOIncome lastIncome = ref _lastIncomePool.Add(hexEntity);
                 lastIncome.Value = income;
@@ -113,9 +75,59 @@ namespace Tonarchy.MiniGame.Systems
                     aoBalance.Currency += 1;
                     incomeProgress.Progress -= 1;
 
-                    aoBalance.Currency = Mathf.Clamp(aoBalance.Currency, 0, maxAoBalance);
+                    aoBalance.Currency = Mathf.Clamp(aoBalance.Currency, 0, maxAoBalance.Value);
                 }
             }
+        }
+
+        private void FindAOLimits(ref MaxAoBalance maxAoBalanceComponent, int level, int hexEntity)
+        {
+            maxAoBalanceComponent.Value = 0;
+            foreach (var table in _balanceService.MaxAoPerHexLvl)
+            {
+                if (table.HexLevel != level)
+                {
+                    continue;
+                }
+
+                maxAoBalanceComponent.Value = table.MaxAo;
+
+                if (table.HeroLvl > 0)
+                {
+                    if (!_heroPool.Has(hexEntity))
+                    {
+                        continue;
+                    }
+
+                    ref InstalledHero hero = ref _heroPool.Get(hexEntity);
+
+                    if (hero.Hero.Resources.Enlightenment < table.HeroLvl)
+                    {
+                        continue;
+                    }
+
+                    maxAoBalanceComponent.Value = table.MaxAo;
+                }
+            }
+        }
+
+        private float FindIncomeValue(ref Population population, int level)
+        {
+            float income = 0;
+
+            foreach (SubjectsToAoDTO table in _balanceService.SubjectsToAo)
+            {
+                if (population.Current < table.Subjects)
+                {
+                    break;
+                }
+
+                income = table.AoPerSec;
+            }
+
+            income = income * _balanceService.AoIncomeCoefficient[level - 1].Coeff;
+
+            return income;
         }
     }
 }
