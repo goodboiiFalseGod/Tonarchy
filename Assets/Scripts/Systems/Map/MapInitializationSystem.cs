@@ -73,7 +73,7 @@ namespace Tonarchy.MiniGame.Systems
 			return hexagonViewScript;
 		}
 
-		private Sprite GetHexAsset(byte[] position, Sprite[] assets)
+		private Sprite GetHexAsset(int[] position, Sprite[] assets)
 		{
 			var seed = (position[0] + 1) * (position[1] + 1);
 			var index = Convert.ToInt16(Mathf.Floor((float)seed % assets.Length));

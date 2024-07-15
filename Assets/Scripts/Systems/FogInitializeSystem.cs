@@ -10,13 +10,14 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _filter;
         private EcsPool<Fog> _fogPool;
         private EcsPoolInject<Hexagon> _hexPool;
+        private EcsPool<FogChanged> _fogChangedPool;
         private EcsPool<DirtyHexagonsComponent> _dirtyHexComponent;
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
             _fogPool = world.GetPool<Fog>();
-
+            _fogChangedPool = world.GetPool<FogChanged>();
             _filter = world.Filter<Hexagon>().End();
 
             foreach(int hexEntity in _filter)
@@ -35,6 +36,8 @@ namespace Tonarchy.MiniGame.Systems
                 fog.Current = int.Parse(hex.HexagonDto.RemainingClicks);
                 
                 hex.HexagonDto.RemainingClicks = fog.Current.ToString();
+
+                _fogChangedPool.Add(hexEntity);
             }
         }
     }
