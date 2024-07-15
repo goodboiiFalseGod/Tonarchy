@@ -41,9 +41,10 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int entity in _filter)
             {
                 ref Fog fog = ref _fogPool.Get(entity);
-                ref AverageFog averageFog = ref _averageFogPool.Add(entity);
                 ref Cooldown cooldown = ref _cooldownPool.Get(entity);
                 ref FogGrowthData growthData = ref _fogGrowthDataPool.Get(entity);
+                ref AverageFog averageFog = ref _averageFogPool.Has(entity) ? 
+                    ref _averageFogPool.Get(entity) : ref _averageFogPool.Add(entity);
 
                 if (fog.Current >= fog.Max)
                 {
