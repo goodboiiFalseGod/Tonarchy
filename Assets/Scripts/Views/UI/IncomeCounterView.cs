@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.UI
 
 		public void SetCount(int count)
 		{
-			_counter.text = $"{count} AO";
+			_counter.text = $"{count}/m";
 		}
 	}
 }
