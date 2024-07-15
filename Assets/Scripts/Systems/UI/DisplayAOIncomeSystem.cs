@@ -9,9 +9,9 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<LastAOIncome> _lastAoIncomePool;
         private EcsFilter _selectedHexFilter;
             
-        private AOIncomeView _incomeView;
+        private IncomeCounter _incomeView;
 
-        public DisplayAOIncomeSystem(AOIncomeView incomeView)
+        public DisplayAOIncomeSystem(IncomeCounter incomeView)
         {
             _incomeView = incomeView;
         }
@@ -24,7 +24,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _selectedHexFilter = world.Filter<Selected>().Inc<LastAOIncome>().End();
             
-            _incomeView.SetIncome(0);
+            _incomeView.SetCount(0);
         }
 
         public void Run(IEcsSystems systems)
@@ -32,7 +32,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int hexEntity in _selectedHexFilter)
             {
                 ref LastAOIncome lastAOIncome = ref _lastAoIncomePool.Get(hexEntity);
-                _incomeView.SetIncome(lastAOIncome.Value * 60f);
+                _incomeView.SetCount((int) (lastAOIncome.Value * 60f));
             }
         }
     }
