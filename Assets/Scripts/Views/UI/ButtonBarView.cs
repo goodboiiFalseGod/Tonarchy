@@ -18,7 +18,6 @@ namespace Tonarchy.MiniGame.UI
 
         private void Start()
         {
-            Debug.Log(_levelUpButton);
             _levelUpButton.onClick.AddListener(HandleLevelUpClick);
             _withdrawButton.onClick.AddListener(HandleWithdrawClick);
         }

@@ -13,6 +13,7 @@ namespace Tonarchy.MiniGame.Api.Http
         private readonly string _uri = UrlBuilder.GetURL();
         private readonly string _getHeroesListByUser = $"{Root}/";
         private readonly string _updateHero = $@"{Root}/{{0}}";
+        private readonly string _getHero = $@"{Root}/{{0}}";
 
         public HeroesRequests(IMiniAppApi miniApp)
             : base(miniApp) { }
@@ -27,7 +28,7 @@ namespace Tonarchy.MiniGame.Api.Http
 
         public async UniTask<HeroDTO> GetHeroById(string heroId)
         {
-            var url = _uri + _getHeroesListByUser + $"/{heroId}";
+            var url = _uri + string.Format(_getHero, heroId);
             var headers = GetAuthHeader();
             var answer = await Request.Get<HeroDTO>(url, headers);
             return answer;

@@ -62,6 +62,11 @@ namespace Tonarchy.MiniGame.Views
 			_heroView.gameObject.SetActive(enabled);
 		}
 
+		public void SetLayer(int layer)
+		{
+			_bgSpriteRenderer.sortingOrder = layer;
+		}
+
 		public IEnumerable<SpriteRenderer> PresetBuildings()
 		{
 			foreach (var spawnPoint in _buildingsSpawnPoints)
