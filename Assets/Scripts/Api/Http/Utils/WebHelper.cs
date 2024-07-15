@@ -38,7 +38,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			string url,
 			TPayloadType payload,
 			Dictionary<string, string> headers = null
-		) where TResultType : new()
+		)
 		{
 			var payloadJson = JsonConvert.SerializeObject(payload);
 			var webRequest = UnityWebRequest.Put(url, payloadJson);
@@ -78,7 +78,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 			UnityWebRequest request,
 			string payloadJson = null,
 			Dictionary<string, string> headers = null
-		) where TResultType : new()
+		)
 		{
 			using (request)
 			{
@@ -104,7 +104,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 		}
 
 		private static TResultType ParseJsonResponse<TResultType>(UnityWebRequest.Result answer, string json,
-			UnityWebRequest request) where TResultType : new()
+			UnityWebRequest request)
 		{
 			switch (answer)
 			{

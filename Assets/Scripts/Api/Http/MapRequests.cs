@@ -43,11 +43,11 @@ namespace Tonarchy.MiniGame.Api.Http
             return answer;
         }
 
-        public async UniTask<HexagonDTO> UpdateHexagon(HexagonDTO updatedHex)
+        public async UniTask<HexagonDTO[]> UpdateHexagons(HexagonDTO[] updatedHexagons)
         {
-            var url = _uri + string.Format(_updateHexagon, updatedHex.Id);
+            var url = _uri + _getMapByUser;
             var headers = GetAuthHeader();
-            var answer = await Request.Put<HexagonDTO, HexagonDTO>(url, updatedHex, headers);
+            var answer = await Request.Put<HexagonDTO[], HexagonDTO[]>(url, updatedHexagons, headers);
             return answer;
         }
     }

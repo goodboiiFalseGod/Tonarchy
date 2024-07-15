@@ -7,7 +7,7 @@ namespace Tonarchy.MiniGame.Services.Infrastructure
 	public interface IMapService
 	{
 		List<HexagonDTO> Hexagons { get; }
-		UniTask Update(HexagonDTO updatedHexagon);
+		UniTask Update(List<HexagonDTO> updatedHexagons);
 		HexagonDTO FindHex(string id);
 	}
 }
