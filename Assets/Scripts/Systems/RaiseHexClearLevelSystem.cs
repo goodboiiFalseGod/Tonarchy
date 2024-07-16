@@ -52,6 +52,7 @@ namespace Tonarchy.MiniGame.Systems
                     HexagonDTO hexagonDto = hexagon.HexagonDto;
                     hexagonDto.RemainingClicks = fog.Current.ToString();
                     dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagonDto;
+                    dirtyHexagonsComponent.LastChangeTime = 0;
                 }
                 
                 _fogChangedPool.Add(entity);

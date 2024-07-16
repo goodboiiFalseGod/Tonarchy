@@ -8,7 +8,9 @@ namespace Tonarchy.MiniGame.Services.Infrastructure
 	{
 		List<HexagonDTO> Hexagons { get; }
 		UniTask Update(List<HexagonDTO> updatedHexagons);
-		HexagonDTO FindHex(string id);
+		HexagonDTO FindHex(string id);		
 		UniTask Update(HexagonDTO[] updatedHexagons);
+		UniTask<HexagonDTO> WithdrawIncome(string hexId);
+		UniTask<HexagonDTO> LevelUp(string hexId);
 	}
 }

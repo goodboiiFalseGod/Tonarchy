@@ -45,6 +45,12 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref AOBalance wallet = ref _balancePool.Get(walletEntity);
 
+                    if (level.Value == 4)
+                    {
+                        _incomeWindow.ButtonBarView.ToggleLevelUpButton(false);
+                        continue;
+                    }
+                    
                     if (wallet.Currency > _balanceService.AoToLvlUp[level.Value - 1].AoNeeded)
                     {
                         _incomeWindow.ButtonBarView.ToggleLevelUpButton(true);

@@ -26,6 +26,16 @@ namespace Tonarchy.MiniGame.Services.Implementation
             return _mapRequests.UpdateHexagons(updatedHexagons);
         }
 
+        public UniTask<HexagonDTO> WithdrawIncome(string hexId)
+        {
+            return _mapRequests.WithdrawIncome(hexId);
+        }
+
+        public UniTask<HexagonDTO> LevelUp(string hexId)
+        {
+            return _mapRequests.LevelUp(hexId);
+        }
+
         public HexagonDTO FindHex(string id)
         {
             return Hexagons.Find(hex => hex.Id == id);

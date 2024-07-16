@@ -64,6 +64,16 @@ namespace Tonarchy.MiniGame.Services.Implementation
 			return UniTask.CompletedTask; 
 		}
 
+		public UniTask<HexagonDTO> WithdrawIncome(string hexId)
+		{
+			throw new NotImplementedException();
+		}
+
+		public UniTask<HexagonDTO> LevelUp(string hexId)
+		{
+			throw new NotImplementedException();
+		}
+
 		public HexagonDTO FindHex(string id)
 		{
 			return _hexagons.Find(hex => hex.Id == id);

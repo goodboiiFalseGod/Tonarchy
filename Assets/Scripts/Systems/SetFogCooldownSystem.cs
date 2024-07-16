@@ -48,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Cooldown cooldown = ref _cooldownPool.Get(hexEntity);
 
                 cooldown.Current = 0;
-                cooldown.Max = _balanceService.FilthCooldown[level.Value].Sec;
+                cooldown.Max = _balanceService.FilthCooldown[level.Value - 1].Sec;
             }
         }
 
