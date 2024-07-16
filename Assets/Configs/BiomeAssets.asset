@@ -23,84 +23,48 @@ MonoBehaviour:
     SpawnAssets:
     - Level: 1
       Assets:
-      - {fileID: 21300000, guid: 3a8fb0dcbeb13426680b766a940594e6, type: 3}
-      - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
-      - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
-      - {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
+      - {fileID: 21300000, guid: 3f24ae3c4a95548f2a4857ba2817291c, type: 3}
     - Level: 2
       Assets:
-      - {fileID: 21300000, guid: 8cead913774ff45aca0305b0a6199892, type: 3}
-      - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
-      - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
-      - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+      - {fileID: 21300000, guid: 00e1d8e8fc66f44f98f0a1dc3737f90a, type: 3}
     - Level: 3
       Assets:
-      - {fileID: 21300000, guid: 0748ac01492f648cfaa8894769ede943, type: 3}
-      - {fileID: 21300000, guid: 258db9d76294c439ebf7b9f9691a35db, type: 3}
-      - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
-      - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
+      - {fileID: 21300000, guid: 6e51b1aa551de44bda6744ec82a3f7c1, type: 3}
     - Level: 4
       Assets:
-      - {fileID: 21300000, guid: 98cddc7f9ee44475ab7d156638ef3c88, type: 3}
-      - {fileID: 21300000, guid: 799c2b78156dc4ca3b75000f22b31143, type: 3}
-      - {fileID: 21300000, guid: be8249042d6044afbbee67bd25340204, type: 3}
-      - {fileID: 21300000, guid: 797eb01ee0dc4ee4ab22c177fda1110d, type: 3}
+      - {fileID: 21300000, guid: b44f01f1a07664218b0eca1f07b76ad1, type: 3}
   - Type: 2
     GroundAssets:
     - {fileID: 21300000, guid: a9ac9e581c50043e69e4a5fac5fe74eb, type: 3}
     SpawnAssets:
     - Level: 1
       Assets:
-      - {fileID: 21300000, guid: 3a8fb0dcbeb13426680b766a940594e6, type: 3}
-      - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
-      - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
-      - {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
+      - {fileID: 21300000, guid: 3f24ae3c4a95548f2a4857ba2817291c, type: 3}
     - Level: 2
       Assets:
-      - {fileID: 21300000, guid: 8cead913774ff45aca0305b0a6199892, type: 3}
-      - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
-      - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
-      - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+      - {fileID: 21300000, guid: 00e1d8e8fc66f44f98f0a1dc3737f90a, type: 3}
     - Level: 3
       Assets:
-      - {fileID: 21300000, guid: 0748ac01492f648cfaa8894769ede943, type: 3}
-      - {fileID: 21300000, guid: 258db9d76294c439ebf7b9f9691a35db, type: 3}
-      - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
-      - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
+      - {fileID: 21300000, guid: 6e51b1aa551de44bda6744ec82a3f7c1, type: 3}
     - Level: 4
       Assets:
-      - {fileID: 21300000, guid: 98cddc7f9ee44475ab7d156638ef3c88, type: 3}
-      - {fileID: 21300000, guid: 799c2b78156dc4ca3b75000f22b31143, type: 3}
-      - {fileID: 21300000, guid: be8249042d6044afbbee67bd25340204, type: 3}
-      - {fileID: 21300000, guid: 797eb01ee0dc4ee4ab22c177fda1110d, type: 3}
+      - {fileID: 21300000, guid: b44f01f1a07664218b0eca1f07b76ad1, type: 3}
   - Type: 4
     GroundAssets:
     - {fileID: 21300000, guid: 7c5766c7c2570451dbaf8f106e11af5a, type: 3}
     SpawnAssets:
     - Level: 1
       Assets:
-      - {fileID: 21300000, guid: 3a8fb0dcbeb13426680b766a940594e6, type: 3}
-      - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
-      - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
-      - {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
+      - {fileID: 21300000, guid: 3f24ae3c4a95548f2a4857ba2817291c, type: 3}
     - Level: 2
       Assets:
-      - {fileID: 21300000, guid: 8cead913774ff45aca0305b0a6199892, type: 3}
-      - {fileID: 21300000, guid: 21f662bc41d5e4cc1a6a12f692f5daa0, type: 3}
-      - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
-      - {fileID: 21300000, guid: 401ae988218304ef281ad1a0b3b7f655, type: 3}
+      - {fileID: 21300000, guid: 00e1d8e8fc66f44f98f0a1dc3737f90a, type: 3}
     - Level: 3
       Assets:
-      - {fileID: 21300000, guid: 0748ac01492f648cfaa8894769ede943, type: 3}
-      - {fileID: 21300000, guid: 258db9d76294c439ebf7b9f9691a35db, type: 3}
-      - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
-      - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
+      - {fileID: 21300000, guid: 6e51b1aa551de44bda6744ec82a3f7c1, type: 3}
     - Level: 4
       Assets:
-      - {fileID: 21300000, guid: 98cddc7f9ee44475ab7d156638ef3c88, type: 3}
-      - {fileID: 21300000, guid: 799c2b78156dc4ca3b75000f22b31143, type: 3}
-      - {fileID: 21300000, guid: be8249042d6044afbbee67bd25340204, type: 3}
-      - {fileID: 21300000, guid: 797eb01ee0dc4ee4ab22c177fda1110d, type: 3}
+      - {fileID: 21300000, guid: b44f01f1a07664218b0eca1f07b76ad1, type: 3}
   - Type: 5
     GroundAssets:
     - {fileID: 21300000, guid: 1278a7cb2db1440d3a8702b7798369ee, type: 3}

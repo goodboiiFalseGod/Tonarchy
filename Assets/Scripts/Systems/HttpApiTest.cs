@@ -49,6 +49,8 @@ namespace Tonarchy.MiniGame.Systems
             await _heroesRequests.Update(firstHero);
             await _mapRequests.UpdateHexagons(new [] {firstHex});
 
+            await _userRequests.AddIncome(1000000);
+
             // Balance tests
             var tapsToOpen = await _balanceRequests.GetTapsToOpen();
             var filthCooldown = await _balanceRequests.GetFilthCooldown();

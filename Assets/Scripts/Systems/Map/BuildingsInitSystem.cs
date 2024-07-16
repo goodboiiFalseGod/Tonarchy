@@ -6,40 +6,19 @@ using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
-using Tonarchy.MiniGame.Services.Infrastructure;
-using Tonarchy.MiniGame.Utils;
-using Tonarchy.MiniGame.Views;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
 	public class BuildingsInitSystem : IEcsInitSystem
 	{
-		private readonly IMapService _mapService;
-		private readonly MapView _mapView;
-		private readonly MapConfig _mapConfig;
-		private readonly List<BiomeAssets> _biomeAssets;
 		private EcsFilter _hexagonFilter;
 		private EcsPool<MapBounds> _mapBoundsPool;
 		private EcsPoolInject<Hexagon> _hexagonPool;
 		private EcsPoolInject<Population> _populationPool;
 		private EcsPoolInject<Buildings> _buildingsPool = default;
 		private EcsPoolInject<HexLevelUpdated> _hexLevelUpdatePool = default;
-		
 
-		public BuildingsInitSystem(
-			IMapService mapService,
-			MapView mapView,
-			BiomeAssetsSO biomeAssets,
-			MapConfig mapConfig
-			)
-		{
-			_mapService = mapService;
-			_mapView = mapView;
-			_biomeAssets = biomeAssets.biomes.ToList();
-			_mapConfig = mapConfig;
-		}
-		
 		public void Init(IEcsSystems systems)
 		{
 			EcsWorld world = systems.GetWorld();
