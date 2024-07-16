@@ -48,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
 			foreach(var hexagonEntity in _hexagonFilter)
 			{
 				ref var hex = ref _hexagonPool.Value.Get(hexagonEntity);
-				var hexDto = _mapService.FindHex(hex.Id);
+				var hexDto = hex.HexagonDto;
 				if (hexDto.Type != BiomeType.Mountains)
 				{
 					ref var buildings = ref _buildingsPool.Value.Add(hexagonEntity);
@@ -62,7 +62,7 @@ namespace Tonarchy.MiniGame.Systems
 			}
 		}
 
-		private IEnumerable<byte> GenerateBuildingsOrder(byte[] position, GameObject[] spawnPoints)
+		private IEnumerable<byte> GenerateBuildingsOrder(int[] position, GameObject[] spawnPoints)
 		{
 			var seed = Math.Pow(position[0] + 1, 2) * (position[1] + 3);
 			for (byte i = 0; i < spawnPoints.Length ; i++)

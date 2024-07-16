@@ -11,9 +11,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly ServicesInitializer _servicesInitializer;
 		private readonly DiContainer _diContainer;
 
-		//mock
-		private bool _firstLaunch = true;
-
 		public MainState(DiContainer diContainer, UserRequests userRequests, ServicesInitializer servicesInitializer)
 		{
 			_diContainer = diContainer;
@@ -23,18 +20,13 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 
         public async void OnStateEntered()
 		{
-			if (_firstLaunch)
-			{
-				DiContainer subContainer = _diContainer.CreateSubContainer();
+			DiContainer subContainer = _diContainer.CreateSubContainer();
 			
-				await _userRequests.GetUserInfo();
-				await _servicesInitializer.InitializeServices(subContainer);
+			await _userRequests.GetUserInfo();
+			await _servicesInitializer.InitializeServices(subContainer);
 
-				EcsInstaller.Install(subContainer);
-				subContainer.Resolve<EcsStartup>();
-
-				_firstLaunch = false;
-			}
+			EcsInstaller.Install(subContainer);
+			subContainer.Resolve<EcsStartup>();
 		}
 
 		public void OnStateExit()

@@ -13,6 +13,9 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
         private EcsPool<FogChanged> _fogChangedPool;
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsComponentPool;
+        private EcsPool<Hexagon> _hexagonPool;
+        private EcsFilter _dirtyHexagonsComponentFilter;
 
         public FogGrowthSystem(FogGrowthConfig fogGrowthConfig)
         {
@@ -26,8 +29,12 @@ namespace Tonarchy.MiniGame.Systems
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
             _fogChangedPool = world.GetPool<FogChanged>();
+            _hexagonPool = world.GetPool<Hexagon>();
 
-            _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().End();
+            _filter = world.Filter<Fog>().Inc<Hexagon>().Inc<Cooldown>().Inc<FogGrowthData>().End();
+            
+            _dirtyHexagonsComponentPool = world.GetPool<DirtyHexagonsComponent>();
+            _dirtyHexagonsComponentFilter = world.Filter<DirtyHexagonsComponent>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -58,6 +65,15 @@ namespace Tonarchy.MiniGame.Systems
                     }
                 }
 
+                ref Hexagon hexagon = ref _hexagonPool.Get(entity);
+                
+                foreach (int dirtyHexagonsEntity in _dirtyHexagonsComponentFilter)
+                {
+                    ref DirtyHexagonsComponent dirtyHexagonsComponent =
+                        ref _dirtyHexagonsComponentPool.Get(dirtyHexagonsEntity);
+
+                    dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagon.HexagonDto;
+                }
 
                 fogGrowthData.TimeFromLastTick = 0;
             }

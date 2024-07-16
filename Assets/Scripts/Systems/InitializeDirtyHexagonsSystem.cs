@@ -18,7 +18,6 @@ namespace Tonarchy.MiniGame.Systems
             int entity = world.NewEntity();
 
             ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonPool.Add(entity);
-            dirtyHexagonsComponent.IsDirty = false;
             dirtyHexagonsComponent.LastChangeTime = 0;
             dirtyHexagonsComponent.UpdatedHexagons = new Dictionary<string, HexagonDTO>();
         }

@@ -10,11 +10,11 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		[JsonProperty(PropertyName = "userId")]
 		public string UserId { get; set; }
 		[JsonProperty(PropertyName = "coordinates")]
-		public byte[] Coordinates { get; set; }
+		public int[] Coordinates { get; set; }
 		[JsonProperty(PropertyName = "type")]
 		public BiomeType Type { get; set; }
 		[JsonProperty(PropertyName = "population")]
-		public byte Population { get; set; }
+		public int Population { get; set; }
 		[JsonProperty(PropertyName = "mistRate")]
 		public byte MistRate { get; set; }
 		[JsonProperty(PropertyName = "level")]
