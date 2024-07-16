@@ -12,9 +12,10 @@ namespace Tonarchy.MiniGame.Services.Implementation
         public List<AoToLvlUpDTO> AoToLvlUp { get; }
         public List<SubjectsToAoDTO> SubjectsToAo { get; }
         public List<HeroStatsDTO> HeroStats { get; }
+        public List<MaxSubjectsPerHexLvlDTO> MaxSubjectsPerHexLvl { get; }
 
         public BalanceService(List<MaxAoPerHexLvlDTO> maxAoPerHexLvl, List<AoIncomeCoefficientDTO> aoIncomeCoefficient, List<FilthCooldownDTO> filthCooldown,
-            List<AoToLvlUpDTO> aoToLvlUp, List<SubjectsToAoDTO> subjectsToAo, List<HeroStatsDTO> heroStats)
+            List<AoToLvlUpDTO> aoToLvlUp, List<SubjectsToAoDTO> subjectsToAo, List<MaxSubjectsPerHexLvlDTO> maxSubjectsPerHexLvl, List<HeroStatsDTO> heroStats)
         {
             MaxAoPerHexLvl = maxAoPerHexLvl;
             AoIncomeCoefficient = aoIncomeCoefficient;
@@ -22,6 +23,7 @@ namespace Tonarchy.MiniGame.Services.Implementation
             AoToLvlUp = aoToLvlUp;
             SubjectsToAo = subjectsToAo;
             HeroStats = heroStats;
+            MaxSubjectsPerHexLvl = maxSubjectsPerHexLvl;
         }
     }
 }

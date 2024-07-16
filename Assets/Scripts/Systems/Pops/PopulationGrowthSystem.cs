@@ -4,6 +4,7 @@ using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Services.Infrastructure;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -18,10 +19,13 @@ namespace Tonarchy.MiniGame.Systems
         
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsPool;
+        private EcsPool<Level> _levelPool;
         private EcsFilter _dirtyHexagonFilter;
+        private IBalanceService _balanceService;
 
-        public PopulationGrowthSystem(PopGrowthCongif populationConfig)
+        public PopulationGrowthSystem(PopGrowthCongif populationConfig, IBalanceService balanceService)
         {
+            _balanceService = balanceService;
             _populationConfig = populationConfig;
         }
 
@@ -32,9 +36,10 @@ namespace Tonarchy.MiniGame.Systems
             _populationPool = world.GetPool<Population>();
             _hexagonPool = world.GetPool<Hexagon>();
             _dirtyHexagonsPool = world.GetPool<DirtyHexagonsComponent>();
+            _levelPool = world.GetPool<Level>();
 
             _dirtyHexagonFilter = world.Filter<DirtyHexagonsComponent>().End();
-            _filter = world.Filter<Population>().Inc<Fog>().Inc<Hexagon>().End();
+            _filter = world.Filter<Population>().Inc<Fog>().Inc<Hexagon>().Inc<Level>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -43,6 +48,9 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Fog fog = ref _fogPool.Get(entity);
                 ref Population population = ref _populationPool.Get(entity);
+                ref Level level = ref _levelPool.Get(entity);
+
+                population.Max = _balanceService.MaxSubjectsPerHexLvl[level.Value - 1].MaxSubjects;
 
                 if (fog.Current >= fog.Max)
                 {
