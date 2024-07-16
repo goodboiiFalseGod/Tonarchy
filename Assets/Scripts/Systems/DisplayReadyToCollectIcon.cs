@@ -30,7 +30,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref MaxAoBalance maxBalance = ref _maxAoBalance.Get(hexEntity);
                 ref Hexagon hexagon = ref _hexPool.Get(hexEntity);
                 
-                hexagon.View.CurrencyView.ToggleView(balance.Currency/maxBalance.Value >= 0.7);
+                hexagon.View.CurrencyView.ToggleView(balance.Currency >= 100);
             }
         }
     }

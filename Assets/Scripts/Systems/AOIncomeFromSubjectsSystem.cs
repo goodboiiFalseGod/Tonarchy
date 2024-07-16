@@ -14,6 +14,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _subjectsIncomeTableFilter;
         private EcsFilter _aoCoefficientTableFilter;
         private EcsPool<AOIncomeProgress> _aoIncomeProgress;
+        private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<AOBalance> _aoBalance;
         private EcsPool<Population> _populationPool;
         private EcsPool<Level> _levelPool;
@@ -23,9 +24,14 @@ namespace Tonarchy.MiniGame.Systems
 
         private readonly IBalanceService _balanceService;
 
-        public AOIncomeFromSubjectsSystem(IBalanceService balanceService)
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexPool;
+        private readonly IMapService _mapService;
+        private EcsFilter _dirtyHexFilter;
+
+        public AOIncomeFromSubjectsSystem(IBalanceService balanceService, IMapService mapService)
         {
             _balanceService = balanceService;
+            _mapService = mapService;
         }
         
         public void Init(IEcsSystems systems)
@@ -39,6 +45,10 @@ namespace Tonarchy.MiniGame.Systems
             _heroPool = world.GetPool<InstalledHero>();
             _lastIncomePool = world.GetPool<LastAOIncome>();
             _maxAoBalancePool = world.GetPool<MaxAoBalance>();
+            _hexagonPool = world.GetPool<Hexagon>();
+
+            _dirtyHexPool = world.GetPool<DirtyHexagonsComponent>();
+            _dirtyHexFilter = world.Filter<DirtyHexagonsComponent>().End();
 
             _hexFilter = world.Filter<Hexagon>()
                 .Inc<Population>().Inc<AOIncomeProgress>().Inc<AOBalance>().Inc<Level>().End();
@@ -77,6 +87,17 @@ namespace Tonarchy.MiniGame.Systems
                     incomeProgress.Progress -= 1;
 
                     aoBalance.Currency = Mathf.Clamp(aoBalance.Currency, 0, maxAoBalance.Value);
+                    
+                    ref Hexagon hexagon = ref _hexagonPool.Get(hexEntity);
+                    HexagonDTO hexagonDto = hexagon.HexagonDto;
+                    hexagonDto.Income = aoBalance.Currency;
+
+                    foreach (int dirtyHexEntity in _dirtyHexFilter)
+                    {
+                        ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexPool.Get(dirtyHexEntity);
+                        dirtyHexagonsComponent.UpdatedHexagons[hexagonDto.Id] = hexagonDto;
+                        dirtyHexagonsComponent.LastChangeTime = 0;
+                    }
                 }
             }
         }
