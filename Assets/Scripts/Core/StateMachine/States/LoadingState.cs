@@ -28,17 +28,17 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_miniAppApi.Expand();
 			_miniAppApi.SetHeaderColor(HeaderColor);
 
-			var isFirstEnter = Convert.ToBoolean(PlayerPrefs.GetInt(FirstEnterStoreName, 1));
-			if (isFirstEnter)
-			{
+			// var isFirstEnter = Convert.ToBoolean(PlayerPrefs.GetInt(FirstEnterStoreName, 1));
+			// if (isFirstEnter)
+			// {
 				_tutorialPanel.Toggle(true);
 				_tutorialPanel.CloseButton.onClick.AddListener(HandleCloseButtonClick);
-				PlayerPrefs.SetInt(FirstEnterStoreName, 0);
-			}
-			else
-			{
-				_stateRequester.GoToState(StateTrigger.Main);
-			}
+				// PlayerPrefs.SetInt(FirstEnterStoreName, 0);
+			// }
+			// else
+			// {
+			// 	_stateRequester.GoToState(StateTrigger.Main);
+			// }
 		}
 
 		public void OnStateExit()

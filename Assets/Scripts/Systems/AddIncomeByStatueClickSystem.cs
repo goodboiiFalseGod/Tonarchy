@@ -29,6 +29,8 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     continue;
                 }
+                
+                hex.View.StatueView.ShowIncomeEffect();
 
                 foreach (var walletEntity in _walletFilter)
                 {

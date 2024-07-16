@@ -47,30 +47,39 @@ namespace Tonarchy.MiniGame.Systems
 			{
 				var hexEntity = _ecsWorld.Value.NewEntity();
 				ref var hex = ref _hexPool.Value.Add(hexEntity);
-				var hexagonViewScript = SetupUnderlay(hexagon);
+
+				var hexagonViewScript = hexagon.Type == BiomeType.Statue ? SetupStatue(hexagon) : SetupUnderlay(hexagon);
 				
 				hex.Id = hexagon.Id;
 				hex.View = hexagonViewScript;
 				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 				hex.Type = hexagon.Type;
 				hex.HexagonDto = hexagon;
-
-				if (hex.Type == BiomeType.Statue)
-				{
-					hexagonViewScript.SetLayer(StatueLayerOrder);
-				}
 			}
+		}
+
+		private HexagonView SetupStatue(HexagonDTO hexagon)
+		{
+			var hexPosition = CalculatePosition(hexagon);
+			var hexView = _mapView.InstantiateStatue(hexPosition);
+			var hexagonViewScript = hexView.GetComponent<HexagonView>();
+			return hexagonViewScript;
 		}
 
 		private HexagonView SetupUnderlay(HexagonDTO hexagon)
 		{
-			var hexPosition = new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
+			var hexPosition = CalculatePosition(hexagon);
 			var hexView = _mapView.InstantiateHexagon(hexPosition);
 			var hexagonViewScript = hexView.GetComponent<HexagonView>();
 			var biome = MapUtils.FindBiomeByType(hexagon.Type, _biomeAssets);
 			var hexSprite = GetHexAsset(hexagon.Coordinates, biome.GroundAssets);
 			hexagonViewScript.SetBackground(hexSprite);
 			return hexagonViewScript;
+		}
+
+		private Vector2 CalculatePosition(HexagonDTO hexagon)
+		{
+			return new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
 		}
 
 		private Sprite GetHexAsset(int[] position, Sprite[] assets)
