@@ -19,6 +19,8 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 		public byte MistRate { get; set; }
 		[JsonProperty(PropertyName = "level")]
 		public byte Level { get; set; }
+		[JsonProperty(PropertyName = "income")]
+		public int Income { get; set; }
 		[JsonProperty(PropertyName = "chip")]
 		public string Chip { get; set; }
 		[JsonProperty(PropertyName = "clicks")]
