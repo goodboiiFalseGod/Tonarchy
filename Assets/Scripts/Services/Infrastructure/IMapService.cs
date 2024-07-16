@@ -9,5 +9,6 @@ namespace Tonarchy.MiniGame.Services.Infrastructure
 		List<HexagonDTO> Hexagons { get; }
 		UniTask Update(List<HexagonDTO> updatedHexagons);
 		HexagonDTO FindHex(string id);
+		UniTask Update(HexagonDTO[] updatedHexagons);
 	}
 }

@@ -31,9 +31,9 @@ namespace Tonarchy.MiniGame.Services.Implementation
 		private List<HexagonDTO> MapToHexos(int[,] map)
 		{
 			var hexos = new List<HexagonDTO>();
-			for (byte i = 0; i < 8; i++)
+			for (int i = 0; i < 8; i++)
 			{
-				for (byte j = 0; j < 11; j++)
+				for (int j = 0; j < 11; j++)
 				{
 					var value = map[i, j];
 					if (value > 0)
@@ -57,6 +57,11 @@ namespace Tonarchy.MiniGame.Services.Implementation
 		public UniTask Update(List<HexagonDTO> updatedHexagons)
 		{
 			return UniTask.CompletedTask;
+		}
+
+		public UniTask Update(HexagonDTO[] updatedHexagons)
+		{
+			return UniTask.CompletedTask; 
 		}
 
 		public HexagonDTO FindHex(string id)

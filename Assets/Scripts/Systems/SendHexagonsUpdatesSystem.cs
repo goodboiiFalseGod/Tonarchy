@@ -35,19 +35,15 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonPool.Get(dirtyHexEntity);
 
-                if (dirtyHexagonsComponent.IsDirty)
-                {
-                    dirtyHexagonsComponent.IsDirty = false;
-                    dirtyHexagonsComponent.LastChangeTime = 0;
-                    continue;
-                }
-
                 dirtyHexagonsComponent.LastChangeTime += Time.deltaTime;
 
-                if (dirtyHexagonsComponent.LastChangeTime < 1f) continue;
+                if (dirtyHexagonsComponent.LastChangeTime < 1f || dirtyHexagonsComponent.UpdatedHexagons.Count == 0)
+                {
+                    continue;
+                }
                 
-                _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToList());
-
+                _mapService.Update(dirtyHexagonsComponent.UpdatedHexagons.Values.ToArray());
+                
                 dirtyHexagonsComponent.UpdatedHexagons.Clear();
                 dirtyHexagonsComponent.LastChangeTime = 0;
             }

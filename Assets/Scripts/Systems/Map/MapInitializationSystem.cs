@@ -54,6 +54,7 @@ namespace Tonarchy.MiniGame.Systems
 				hex.View = hexagonViewScript;
 				hex.Position = new Vector2Int(hexagon.Coordinates[0], hexagon.Coordinates[1]);
 				hex.Type = hexagon.Type;
+				hex.HexagonDto = hexagon;
 			}
 		}
 
@@ -81,7 +82,7 @@ namespace Tonarchy.MiniGame.Systems
 			return new Vector2(hexagon.Coordinates[0] * _mapConfig.OffsetX, hexagon.Coordinates[1] * _mapConfig.OffsetY);
 		}
 
-		private Sprite GetHexAsset(byte[] position, Sprite[] assets)
+		private Sprite GetHexAsset(int[] position, Sprite[] assets)
 		{
 			var seed = (position[0] + 1) * (position[1] + 1);
 			var index = Convert.ToInt16(Mathf.Floor((float)seed % assets.Length));

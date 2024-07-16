@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
+using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
@@ -14,6 +15,10 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Fog> _fogPool;
         private EcsPool<Population> _populationPool;
         private EcsPoolInject<PopulationChanged> _populationChangedPool;
+        
+        private EcsPool<Hexagon> _hexagonPool;
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsPool;
+        private EcsFilter _dirtyHexagonFilter;
 
         public PopulationGrowthSystem(PopGrowthCongif populationConfig)
         {
@@ -25,7 +30,10 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             _fogPool = world.GetPool<Fog>();
             _populationPool = world.GetPool<Population>();
+            _hexagonPool = world.GetPool<Hexagon>();
+            _dirtyHexagonsPool = world.GetPool<DirtyHexagonsComponent>();
 
+            _dirtyHexagonFilter = world.Filter<DirtyHexagonsComponent>().End();
             _filter = world.Filter<Population>().Inc<Fog>().Inc<Hexagon>().End();
         }
 
@@ -39,6 +47,7 @@ namespace Tonarchy.MiniGame.Systems
                 if (fog.Current >= fog.Max)
                 {
                     population.Current = 0;
+                    SetDirty(entity, ref population);
                     continue;
                 }
 
@@ -68,6 +77,22 @@ namespace Tonarchy.MiniGame.Systems
                     }
                     _populationChangedPool.Value.Add(entity);
                 }
+                
+                SetDirty(entity, ref population);
+            }
+        }
+
+        private void SetDirty(int entity, ref Population population)
+        {
+            ref Hexagon hexagon = ref _hexagonPool.Get(entity);
+                
+            foreach (int hexEntity in _dirtyHexagonFilter)
+            {
+                ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonsPool.Get(hexEntity);
+
+                HexagonDTO hexagonDto = hexagon.HexagonDto;
+                hexagonDto.Population = population.Current;
+                dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagonDto;
             }
         }
 

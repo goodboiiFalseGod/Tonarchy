@@ -56,6 +56,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 				.Permit(StateTrigger.HexagonData, _hexagonDataState);
 
 			_machine.Configure(_hexagonDataState)
+				.SubstateOf(_mainState)
 				.Permit(StateTrigger.Main, _mainState);
 
 		}

@@ -85,7 +85,7 @@ namespace Tonarchy.MiniGame.Systems
 
 		private void PlaceBuildings(ref Hexagon hexagon, ref Population population, ref Level level, ref Buildings buildings)
 		{
-			var hexDto = _mapService.FindHex(hexagon.Id);
+			var hexDto = hexagon.HexagonDto;
 			var biome = MapUtils.FindBiomeByType(hexDto.Type, _biomeAssets);
 			var buildingsCount = GetBuildingsCount(ref population);
 			var assetsSet = MapUtils.FindAssetsByLevel(level.Value, biome.SpawnAssets);
