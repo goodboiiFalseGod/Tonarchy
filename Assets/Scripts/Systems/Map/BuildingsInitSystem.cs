@@ -54,7 +54,7 @@ namespace Tonarchy.MiniGame.Systems
 					ref var buildings = ref _buildingsPool.Value.Add(hexagonEntity);
 					var spawnPoints = hex.View.BuildingsSpawnPoints;
 					buildings.Order = GenerateBuildingsOrder(hexDto.Coordinates, spawnPoints).ToArray();
-					buildings.Types = buildings.Order.Reverse().ToArray();
+					buildings.Types = new byte[] { 0, 0, 0, 0 };
 					buildings.Places = hex.View.PresetBuildings().ToArray();
 					
 					_hexLevelUpdatePool.Value.Add(hexagonEntity);
