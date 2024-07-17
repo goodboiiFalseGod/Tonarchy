@@ -2,6 +2,7 @@
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Services.Infrastructure;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -13,6 +14,13 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPoolInject<Hexagon> _hexagonPool;
         private EcsPoolInject<AOBalance> _balancePool;
 
+        private IUserService _userService;
+
+        public AddIncomeByStatueClickSystem(IUserService userService)
+        {
+            _userService = userService;
+        }
+        
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -36,6 +44,8 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref AOBalance walletBalance = ref _balancePool.Value.Get(walletEntity);
                     walletBalance.Currency += ClickIncomeBalance;
+
+                    _userService.AddIncome(ClickIncomeBalance);
                 }
             }
         }

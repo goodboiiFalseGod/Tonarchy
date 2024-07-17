@@ -69,6 +69,7 @@ namespace Tonarchy.MiniGame.Systems
 
                         ref Hexagon hexagon = ref _hexagonPool.Get(hexEntity);
                         HexagonDTO hexagonDto = hexagon.HexagonDto;
+                        hexagonDto.Level = level.Value;
 
                         _mapService.LevelUp(hexagonDto.Id);
                     }

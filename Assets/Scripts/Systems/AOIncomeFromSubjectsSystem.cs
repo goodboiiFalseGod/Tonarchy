@@ -25,13 +25,11 @@ namespace Tonarchy.MiniGame.Systems
         private readonly IBalanceService _balanceService;
 
         private EcsPool<DirtyHexagonsComponent> _dirtyHexPool;
-        private readonly IMapService _mapService;
         private EcsFilter _dirtyHexFilter;
 
-        public AOIncomeFromSubjectsSystem(IBalanceService balanceService, IMapService mapService)
+        public AOIncomeFromSubjectsSystem(IBalanceService balanceService)
         {
             _balanceService = balanceService;
-            _mapService = mapService;
         }
         
         public void Init(IEcsSystems systems)

@@ -11,5 +11,7 @@ namespace Tonarchy.MiniGame.Services.Infrastructure
         List<AoToLvlUpDTO> AoToLvlUp { get; }
         List<SubjectsToAoDTO> SubjectsToAo { get; }
         List<HeroStatsDTO> HeroStats { get; }
+        List<MaxSubjectsPerHexLvlDTO> MaxSubjectsPerHexLvl { get; }
+        
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
@@ -16,7 +17,8 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<DirtyHexagonsComponent> _dirtyHexagonsPool;
         private EcsFilter _filter;
         private EcsFilter _dirtyHexagonsFilter;
-        private EcsFilter _hexFilter;
+        private EcsFilter _selectedHexFilter;
+        private EcsFilter _hexagonFilter;
         
         private EcsWorld _world;
 
@@ -42,9 +44,10 @@ namespace Tonarchy.MiniGame.Systems
             _hexPool = _world.GetPool<Hexagon>();
 
             _filter = _world.Filter<AvailableHeroes>().End();
-            _hexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
+            _selectedHexFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
             _dirtyHexagonsFilter = _world.Filter<DirtyHexagonsComponent>().End();
             _dirtyHexagonsPool = _world.GetPool<DirtyHexagonsComponent>();
+            _hexagonFilter = _world.Filter<Hexagon>().End();
             
             _heroesWindow.gameObject.SetActive(false);
             
@@ -55,24 +58,38 @@ namespace Tonarchy.MiniGame.Systems
         {
             int entity = _world.NewEntity();
             ref AvailableHeroes heroesComponent = ref _heroesPool.Add(entity);
-            heroesComponent.Value = heroesList.FindAll(hero => hero.HexagonId == null);
-            _heroesWindow.UpdateHeroesContent(heroesComponent.Value);
 
-            List<HeroDTO> installedHeroes = heroesList.FindAll(hero => hero.HexagonId != null);
+            List<string> installedHeroesIds = new List<string>();
 
+            foreach (int hexEntity in _hexagonFilter)
+            {
+                ref Hexagon hexagon = ref _hexPool.Get(hexEntity);
+
+                if (hexagon.HexagonDto.Chip != null)
+                {
+                    installedHeroesIds.Add(hexagon.HexagonDto.Chip);
+                }
+            }
+            
+            List<HeroDTO> installedHeroes = heroesList.Where(hero => installedHeroesIds.Contains(hero.Id)).ToList();
+            List<HeroDTO> availableHeroes = heroesList.Where(hero => !installedHeroesIds.Contains(hero.Id)).ToList();
+            heroesComponent.Value = availableHeroes;
+            _heroesWindow.UpdateHeroesContent(availableHeroes);
+            
             foreach (var hero in installedHeroes)
             {
-                string hexId = hero.HexagonId;
-                
-                foreach(int hexEntity in _hexFilter)
+                foreach(int hexEntity in _hexagonFilter)
                 {
                     ref Hexagon hex = ref _hexPool.Get(hexEntity);
                     
-                    if (hex.Id == hexId)
+                    if (hex.HexagonDto.Chip == hero.Id)
                     {
                         ref InstalledHero installedHero = ref _installedHeroPool.Add(hexEntity);
                         installedHero.Hero = hero;
                         installedHero.ActiveTime = 0;
+                        int newEntity = _world.NewEntity();
+                        ref HeroLocationChanged heroLocationChanged = ref _availableHeroClickedPool.Add(newEntity);
+                        heroLocationChanged.Hero = hero;
                     }
                 }
             }
@@ -92,7 +109,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableHeroes heroes = ref _heroesPool.Get(heroesEntity);
 
-                foreach(int hexEntity in _hexFilter)
+                foreach(int hexEntity in _selectedHexFilter)
                 {
                     if(!_installedHeroPool.Has(hexEntity))
                     {

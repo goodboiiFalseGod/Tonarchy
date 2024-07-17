@@ -52,17 +52,25 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
 				.Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
+				.Add(_systemFactory.Create<PopulationInitializeSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 
-				//.Add(_systemFactory.Create<LoadSystem>())
-				//.Add(_systemFactory.Create<FogLoadSystem>())
-				//.Add(_systemFactory.Create<PopulationLoadSystem>())
+				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
+				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
+				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
+				.Add(_systemFactory.Create<UpdateHeroListsView>())
+				
+				.Add(_systemFactory.Create<LoadSystem>())
+				.Add(_systemFactory.Create<FogLoadSystem>())
+				.Add(_systemFactory.Create<PopulationLoadSystem>())
+				.Add(_systemFactory.Create<IncomeLoadSystem>())
 
-				//.Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
-				//.Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
+				.Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
+				.Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
+				.Add(_systemFactory.Create<CalculateIncomeAfterPause>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
@@ -71,16 +79,10 @@ namespace Tonarchy.MiniGame.Core.ECS
 		
 				.Add(_systemFactory.Create<RaiseHexClearLevelSystem>())
 				.Add(_systemFactory.Create<SetFogCooldownSystem>())
-				.Add(_systemFactory.Create<PopulationInitializeSystem>())
 
 				.Add(_systemFactory.Create<AnimateHexClickSystem>())
 				.Add(_systemFactory.Create<AnimateClickProgressSystem>())
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
-
-				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
-				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
-				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
-				.Add(_systemFactory.Create<UpdateHeroListsView>())
 
 				.Add(_systemFactory.Create<FogGrowthSystem>())
 				.Add(_systemFactory.Create<UpdateFogTransparency>())
@@ -112,7 +114,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
 				
 				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
-				//.Add(_systemFactory.Create<SaveSystem>())
+				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()
