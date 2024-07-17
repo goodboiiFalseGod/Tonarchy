@@ -1,6 +1,7 @@
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Core.ECS;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
+using Tonarchy.MiniGame.UI;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States

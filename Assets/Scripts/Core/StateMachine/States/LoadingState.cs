@@ -14,16 +14,28 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly IMiniAppApi _miniAppApi;
 		private readonly StateRequester _stateRequester;
 		private readonly TutorialWindow _tutorialPanel;
+		private readonly HeroesWindow _heroesWindow;
+		private readonly IncomeWindow _incomeWindow;
 
-		public LoadingState(StateRequester stateRequester, TutorialWindow tutorialPanel)
+		public LoadingState(
+			StateRequester stateRequester,
+			TutorialWindow tutorialPanel,
+			HeroesWindow heroesWindow,
+			IncomeWindow incomeWindow
+			)
 		{
 			_miniAppApi = MiniAppApiProvider.Create();
 			_stateRequester = stateRequester;
 			_tutorialPanel = tutorialPanel;
+			_heroesWindow = heroesWindow;
+			_incomeWindow = incomeWindow;
 		}
 		
 		public void OnStateEntered()
 		{
+			_heroesWindow.gameObject.SetActive(false);
+			_incomeWindow.gameObject.SetActive(false);
+			
 			_miniAppApi.Ready();
 			_miniAppApi.Expand();
 			_miniAppApi.SetHeaderColor(HeaderColor);
