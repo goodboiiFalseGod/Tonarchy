@@ -11,6 +11,11 @@ namespace Tonarchy.MiniGame.UI
         [SerializeField] private TextMeshProUGUI _textMeshPro;
         [SerializeField] private Button _button;
         [SerializeField] private HeroDTO _heroDTO;
+        // TODO Remove after fix bug with TextMeshPro on iOS
+        [SerializeField] private Text _heroName;
+        [SerializeField] private Text _stat1;
+        [SerializeField] private Text _stat2;
+        [SerializeField] private Text _stat3;
 
         public event Action<HeroDTO> Clicked;
 
@@ -26,8 +31,14 @@ namespace Tonarchy.MiniGame.UI
                 + hero.Resources.Protection + "<sprite=1>"
                 + hero.Resources.Enlightenment + "<sprite=2>"
                 + hero.Resources.Vivacity;
-
+            
             _textMeshPro.text = text;
+            
+            // TODO Remove after fix bug with TextMeshPro on iOS
+            _heroName.text = hero.Name;
+            _stat1.text = hero.Resources.Protection.ToString();
+            _stat2.text = hero.Resources.Enlightenment.ToString();
+            _stat3.text = hero.Resources.Vivacity.ToString();
         }
     }
 }

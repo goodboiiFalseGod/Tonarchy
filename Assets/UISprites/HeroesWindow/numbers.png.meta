@@ -113,9 +113,9 @@ TextureImporter:
       name: numbers_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 7
         y: 0
-        width: 57
+        width: 38
         height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -134,9 +134,9 @@ TextureImporter:
       name: numbers_1
       rect:
         serializedVersion: 2
-        x: 58
+        x: 63
         y: 0
-        width: 57
+        width: 46
         height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -155,9 +155,9 @@ TextureImporter:
       name: numbers_2
       rect:
         serializedVersion: 2
-        x: 115
+        x: 129
         y: 0
-        width: 57
+        width: 34
         height: 52
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
