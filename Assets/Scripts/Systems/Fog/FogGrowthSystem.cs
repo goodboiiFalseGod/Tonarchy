@@ -73,6 +73,7 @@ namespace Tonarchy.MiniGame.Systems
                         ref _dirtyHexagonsComponentPool.Get(dirtyHexagonsEntity);
 
                     dirtyHexagonsComponent.UpdatedHexagons[hexagon.Id] = hexagon.HexagonDto;
+                    dirtyHexagonsComponent.LastChangeTime = 0;
                 }
 
                 fogGrowthData.TimeFromLastTick = 0;

@@ -77,6 +77,7 @@ namespace Tonarchy.MiniGame.Systems
                     HexagonDTO hexDTO = hex.HexagonDto;
                     hexDTO.Chip = null;
                     dirtyHexagonsComponent.UpdatedHexagons[hex.Id] = hexDTO;
+                    dirtyHexagonsComponent.LastChangeTime = 0;
                 }
                     
                 HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);

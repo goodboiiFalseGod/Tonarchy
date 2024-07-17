@@ -1,5 +1,6 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Services.Infrastructure;
 using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
@@ -9,10 +10,14 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _focusedHexFilter;
         private EcsPool<AOBalance> _balancePool;
         private EcsFilter _walletFilter;
-        private IncomeWindow _incomeWindow;
+        private readonly IncomeWindow _incomeWindow;
+        private EcsPool<Hexagon> _hexPool;
+            
+        private readonly IMapService _mapService;
 
-        public CollectAoCurrencyByClickSystem(IncomeWindow incomeWindow)
+        public CollectAoCurrencyByClickSystem(IncomeWindow incomeWindow, IMapService mapService)
         {
+            _mapService = mapService;
             _incomeWindow = incomeWindow;
         }
 
@@ -20,6 +25,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _balancePool = world.GetPool<AOBalance>();
+            _hexPool = world.GetPool<Hexagon>();
 
             _focusedHexFilter = world.Filter<Focused>().Inc<Hexagon>().Inc<AOBalance>().End();
             _walletFilter = world.Filter<Wallet>().Inc<AOBalance>().End();
@@ -42,6 +48,9 @@ namespace Tonarchy.MiniGame.Systems
                         return;
                     }
 
+                    ref Hexagon hexagon = ref _hexPool.Get(hexEntity);
+
+                    _mapService.WithdrawIncome(hexagon.Id);
                     walletBalance.Currency += hexBalance.Currency;
                     hexBalance.Currency = 0;
                 }
