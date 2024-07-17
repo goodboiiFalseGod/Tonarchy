@@ -49,7 +49,10 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                _fogChangedPool.Add(entity);
+                if (!_fogChangedPool.Has(entity))
+                {
+                    _fogChangedPool.Add(entity);
+                }
 
                 ref Fog fog = ref _fogPool.Get(entity);
                 fog.Progress += _fogGrowthConfig.GrowthPerTick - fog.Defence;

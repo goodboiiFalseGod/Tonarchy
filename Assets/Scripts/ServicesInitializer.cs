@@ -13,12 +13,13 @@ namespace Tonarchy.MiniGame
         private readonly MapRequests _mapRequests;
         private readonly HeroesRequests _heroesRequests;
         private readonly BalanceRequests _balanceRequests;
-
-        public ServicesInitializer(MapRequests mapRequests, HeroesRequests heroesRequests, BalanceRequests balanceRequests)
+        private readonly UserRequests _userRequests;
+        public ServicesInitializer(MapRequests mapRequests, HeroesRequests heroesRequests, BalanceRequests balanceRequests, UserRequests userRequests)
         {
             _heroesRequests = heroesRequests;
             _mapRequests = mapRequests;
             _balanceRequests = balanceRequests;
+            _userRequests = userRequests;
         }
 
         public async UniTask InitializeServices(DiContainer container)
@@ -60,6 +61,7 @@ namespace Tonarchy.MiniGame
             container.BindInstance<IBalanceService>(new BalanceService(whenAllBalance.maxAo,
                 whenAllBalance.aoIncomeCoefficient, whenAllBalance.FilthCooldown,
                 whenAllBalance.aoToLvlUpDtos, whenAllBalance.subjectsToAoDtos, whenAllBalance.maxSubjectsPerHexLvlDtos, whenAllBalance.heroStatsDtos));
+            container.BindInstance<IUserService>(new UserService(_userRequests));
         }
     }
 }

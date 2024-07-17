@@ -55,8 +55,7 @@ namespace Tonarchy.MiniGame.Systems
                     {
                         continue;
                     }
-
-                    fog.Current = saveData.Health.Current;
+                    
                     fog.Progress = saveData.Health.Progress;
 
                     ref Cooldown cooldown = ref _cooldownPool.Add(entity);
@@ -67,15 +66,18 @@ namespace Tonarchy.MiniGame.Systems
 
                     if(saveData.Population.Max != 0 && saveData.Population.Current != 0)
                     {
-                        ref Population population = ref _populationPool.Add(entity);
-                        population.Current = saveData.Population.Current;
-                        population.TimeFromLastTick = saveData.Population.TimeFromLastTick;
-                        population.ProgressToNewPop = saveData.Population.ProgressToNewPop;
-                        population.Max = _popGrowthCongif.MaxPopCount;
-                        population.Enlightment = 0;
+                        if (_populationPool.Has(entity))
+                        {
+                            ref Population population = ref _populationPool.Get(entity);
+                            population.TimeFromLastTick = saveData.Population.TimeFromLastTick;
+                            population.ProgressToNewPop = saveData.Population.ProgressToNewPop;
+                            continue;
+                        }
+                        
+                        ref Population population1 = ref _populationPool.Add(entity);
+                        population1.TimeFromLastTick = saveData.Population.TimeFromLastTick;
+                        population1.ProgressToNewPop = saveData.Population.ProgressToNewPop;
                     }
-
-                    _fogChangedPool.Add(entity);
                 }
             }
         }

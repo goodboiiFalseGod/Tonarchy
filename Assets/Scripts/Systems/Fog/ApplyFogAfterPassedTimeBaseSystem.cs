@@ -1,4 +1,5 @@
 ﻿using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
@@ -12,6 +13,9 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Cooldown> _cooldownPool;
         private EcsPool<FogGrowthData> _fogGrowthDataPool;
         private EcsPool<AverageFog> _averageFogPool;
+        private EcsPool<DirtyHexagonsComponent> _dirtyHexPool;
+        private EcsFilter _dirtyHexFilter;
+        private EcsPool<Hexagon> _hexPool;
 
         protected ApplyFogAfterPassedTimeBaseSystem(FogGrowthConfig fogGrowthConfig)
         {
@@ -26,8 +30,11 @@ namespace Tonarchy.MiniGame.Systems
             _fogGrowthDataPool = world.GetPool<FogGrowthData>();
             _cooldownPool = world.GetPool<Cooldown>();
             _averageFogPool = world.GetPool<AverageFog>();
+            _dirtyHexPool = world.GetPool<DirtyHexagonsComponent>();
+            _hexPool = world.GetPool<Hexagon>();
 
-            _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().End();
+            _dirtyHexFilter = world.Filter<DirtyHexagonsComponent>().End();
+            _filter = world.Filter<Fog>().Inc<Cooldown>().Inc<FogGrowthData>().Inc<Hexagon>().End();
         }
 
         protected void ApplyFog()
@@ -88,6 +95,19 @@ namespace Tonarchy.MiniGame.Systems
 
                     growthData.TimeFromLastTick = growthTickRemains;
                     averageFog.Value = fogSum / (buff / _fogGrowthConfig.GrowthTickTime);
+                }
+
+                foreach (int dirtyHexEntity in _dirtyHexFilter)
+                {
+                    ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexPool.Get(dirtyHexEntity);
+
+                    ref Hexagon hexagon = ref _hexPool.Get(entity);
+                    HexagonDTO hexagonDto = hexagon.HexagonDto;
+
+                    hexagonDto.RemainingClicks = fog.Current.ToString();
+
+                    dirtyHexagonsComponent.UpdatedHexagons[hexagonDto.Id] = hexagonDto;
+                    dirtyHexagonsComponent.LastChangeTime = 0;
                 }
             }
         }
