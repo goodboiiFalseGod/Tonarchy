@@ -41,6 +41,7 @@ namespace Tonarchy.MiniGame.Systems
             _heroLocationChangedPool = world.GetPool<HeroLocationChanged>();
             _unavailableHeroPool = world.GetPool<UnavailableHero>();
             _hexagonPool = world.GetPool<Hexagon>();
+            _dirtyHexagonsPool = world.GetPool<DirtyHexagonsComponent>();
             
             _installedHeroFilter = world.Filter<Hexagon>().Inc<InstalledHero>().End();
             _dirtyHexagonsFilter = world.Filter<DirtyHexagonsComponent>().End();
