@@ -50,7 +50,7 @@ namespace Tonarchy.MiniGame.Views
 			var moveUp = indicator.transform.DOMoveY(postition.y + MoveDistance, TimeFadeIndicator);
 			sequence.Append(fadeIn);
 			sequence.Join(moveUp);
-			sequence.OnComplete(() => _indicatorsPool.Release(indicatorSprite));
+			sequence.OnComplete(() => _indicatorsPool?.Release(indicatorSprite));
 		}
 
 		private Vector3 MakeRandomPosition()
