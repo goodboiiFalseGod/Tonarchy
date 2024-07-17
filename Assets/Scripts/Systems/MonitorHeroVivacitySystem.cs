@@ -1,3 +1,4 @@
+using System;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Components;
@@ -43,6 +44,54 @@ namespace Tonarchy.MiniGame.Systems
             
             _installedHeroFilter = world.Filter<Hexagon>().Inc<InstalledHero>().End();
             _dirtyHexagonsFilter = world.Filter<DirtyHexagonsComponent>().End();
+
+            float passedTime;
+            
+            if (!PlayerPrefs.HasKey("LastEnter"))
+            {
+                passedTime = 0f;
+                return;
+            }
+
+            long lastTime = long.Parse(PlayerPrefs.GetString("LastEnter"));
+            passedTime =  (float) TimeSpan.FromTicks(DateTime.Now.Ticks - lastTime).TotalSeconds;
+            
+            foreach (int installedHeroEntity in _installedHeroFilter)
+            {
+                ref InstalledHero installedHero = ref _installedHeroesPool.Get(installedHeroEntity);
+                ref Hexagon hex = ref _hexagonPool.Get(installedHeroEntity);
+
+                if (passedTime < _balanceService.HeroStats[installedHero.Hero.Resources.Vivacity].Vivacity * 60)
+                {
+                    installedHero.ActiveTime += passedTime;
+                    continue;
+                }
+
+                int unavailableHeroEntity = systems.GetWorld().NewEntity();
+                ref UnavailableHero unavailableHero = ref _unavailableHeroPool.Add(unavailableHeroEntity);
+
+                unavailableHero.Hero = installedHero.Hero;
+                unavailableHero.UnavailableTime = passedTime - _balanceService.HeroStats[installedHero.Hero.Resources.Vivacity].Vivacity * 60;
+
+                _installedHeroesPool.Del(installedHeroEntity);
+                    
+                int heroLocationChangedEntity = systems.GetWorld().NewEntity();
+                ref HeroLocationChanged heroLocationChanged =
+                    ref _heroLocationChangedPool.Add(heroLocationChangedEntity);
+
+                foreach (int dirtyHexagonEntity in _dirtyHexagonsFilter)
+                {
+                    ref DirtyHexagonsComponent dirtyHexagonsComponent = ref _dirtyHexagonsPool.Get(dirtyHexagonEntity);
+                    HexagonDTO hexDTO = hex.HexagonDto;
+                    hexDTO.Chip = null;
+                    dirtyHexagonsComponent.UpdatedHexagons[hex.Id] = hexDTO;
+                    dirtyHexagonsComponent.LastChangeTime = 0;
+                }
+                    
+                HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);
+                heroDto.HexagonId = null;
+                _heroesService.Update(heroDto);
+            }
         }
 
         public void Run(IEcsSystems systems)
