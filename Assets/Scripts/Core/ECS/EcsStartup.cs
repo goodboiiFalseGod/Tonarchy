@@ -58,6 +58,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 
+				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
+				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
+				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
+				.Add(_systemFactory.Create<UpdateHeroListsView>())
+				
 				.Add(_systemFactory.Create<LoadSystem>())
 				.Add(_systemFactory.Create<FogLoadSystem>())
 				.Add(_systemFactory.Create<PopulationLoadSystem>())
@@ -78,11 +83,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<AnimateHexClickSystem>())
 				.Add(_systemFactory.Create<AnimateClickProgressSystem>())
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
-
-				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
-				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
-				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
-				.Add(_systemFactory.Create<UpdateHeroListsView>())
 
 				.Add(_systemFactory.Create<FogGrowthSystem>())
 				.Add(_systemFactory.Create<UpdateFogTransparency>())
