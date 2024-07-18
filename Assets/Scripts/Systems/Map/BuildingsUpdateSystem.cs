@@ -98,7 +98,7 @@ namespace Tonarchy.MiniGame.Systems
 
 		private int GetBuildingsCount(ref Population population)
 		{
-			return Convert.ToInt16(Math.Ceiling((double)population.Current / ((float)population.Max /*+ population.Enlightment*/ / BuildingMaxCount)));
+			return Convert.ToInt16(Math.Ceiling((double)population.Current / ((float)population.Max + population.Enlightment) / BuildingMaxCount));
 		}
 	}
 }
