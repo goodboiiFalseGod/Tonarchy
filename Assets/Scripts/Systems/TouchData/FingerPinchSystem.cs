@@ -1,6 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using Lean.Touch;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -9,6 +12,8 @@ namespace Tonarchy.MiniGame.Systems
         private LeanFingerFilter Use = new LeanFingerFilter(true);
         private EcsFilter _filter;
         private EcsPool<PinchData> _pinchDataPool;
+
+        private readonly Dictionary<LeanFinger, float> _fingersInactiveTime = new();
 
         public void Init(IEcsSystems systems)
         {
@@ -29,9 +34,37 @@ namespace Tonarchy.MiniGame.Systems
                 ref PinchData pinchData = ref _pinchDataPool.Get(entity);
 
                 pinchData.Fingers = Use.UpdateAndGetFingers();
+
+                RemovePhantomFinger(ref pinchData);
+                
                 pinchData.pinchScale = LeanGesture.GetPinchScale(pinchData.Fingers);
                 pinchData.pinchScreenCenter = LeanGesture.GetScreenCenter(pinchData.Fingers);
                 pinchData.screenDelta = LeanGesture.GetScreenDelta(pinchData.Fingers);
+
+                CalculateFingersInactiveTime(ref pinchData);
+            }
+        }
+
+        private void RemovePhantomFinger(ref PinchData pinchData)
+        {
+            foreach (KeyValuePair<LeanFinger, float> pair in _fingersInactiveTime.Where(pair => pair.Value >= 2f))
+            {
+                pinchData.Fingers.Remove(pair.Key);
+            }
+        }
+
+        private void CalculateFingersInactiveTime(ref PinchData pinchData)
+        {
+            foreach (LeanFinger leanFinger in pinchData.Fingers)
+            {
+                if (leanFinger.ScreenDelta.sqrMagnitude > 0f)
+                {
+                    _fingersInactiveTime[leanFinger] = 0f;
+                    continue;
+                }
+
+                _fingersInactiveTime.TryAdd(leanFinger, 0f);
+                _fingersInactiveTime[leanFinger] += Time.deltaTime;
             }
         }
     }
