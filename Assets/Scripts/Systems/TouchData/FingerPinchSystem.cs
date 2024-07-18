@@ -63,6 +63,7 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
+                _fingersInactiveTime.TryAdd(leanFinger, 0f);
                 _fingersInactiveTime[leanFinger] += Time.deltaTime;
             }
         }
