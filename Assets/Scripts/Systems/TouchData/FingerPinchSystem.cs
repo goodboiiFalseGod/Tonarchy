@@ -35,13 +35,13 @@ namespace Tonarchy.MiniGame.Systems
 
                 pinchData.Fingers = Use.UpdateAndGetFingers();
 
+                CalculateFingersInactiveTime(ref pinchData);
                 RemovePhantomFinger(ref pinchData);
                 
                 pinchData.pinchScale = LeanGesture.GetPinchScale(pinchData.Fingers);
                 pinchData.pinchScreenCenter = LeanGesture.GetScreenCenter(pinchData.Fingers);
                 pinchData.screenDelta = LeanGesture.GetScreenDelta(pinchData.Fingers);
 
-                CalculateFingersInactiveTime(ref pinchData);
             }
         }
 
