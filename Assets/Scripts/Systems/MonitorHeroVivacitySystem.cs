@@ -114,8 +114,6 @@ namespace Tonarchy.MiniGame.Systems
 
                 unavailableHero.Hero = installedHero.Hero;
                 unavailableHero.UnavailableTime = 0;
-
-                _installedHeroesPool.Del(installedHeroEntity);
                     
                 int heroLocationChangedEntity = systems.GetWorld().NewEntity();
                 ref HeroLocationChanged heroLocationChanged =
@@ -133,6 +131,8 @@ namespace Tonarchy.MiniGame.Systems
                 HeroDTO heroDto = _heroesService.FindHero(installedHero.Hero.Id);
                 heroDto.HexagonId = null;
                 _heroesService.Update(heroDto);
+                
+                _installedHeroesPool.Del(installedHeroEntity);
             }
         }
     }
