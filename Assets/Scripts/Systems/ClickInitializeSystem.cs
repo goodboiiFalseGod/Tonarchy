@@ -1,3 +1,4 @@
+using Lean.Touch;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 
@@ -6,9 +7,11 @@ namespace Tonarchy.MiniGame.Systems
     public class ClickInitializeSystem : IEcsInitSystem
     {
         private EcsFilter _filter;
+        private EcsFilter _pinchDataFilter;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Clicked> _clickedPool;
         private EcsPool<Held> _heldPool;
+        private EcsPool<PinchData> _pinchDataPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -16,22 +19,47 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPool = world.GetPool<Hexagon>();
             _clickedPool = world.GetPool<Clicked>();
             _heldPool = world.GetPool<Held>();
+            _pinchDataPool = world.GetPool<PinchData>();
 
             _filter = world.Filter<Hexagon>().End();
+            _pinchDataFilter = world.Filter<PinchData>().End();
 
             foreach(int hexEntity in _filter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(hexEntity);
 
-                hex.View.Clicked += () =>
-                {
-                    _clickedPool.Add(hexEntity);
-                };
+                hex.View.Clicked += (finger) => OnClick(finger, hexEntity);
+                hex.View.Held += (finger) => OnHeld(finger, hexEntity);
+            }
+        }
 
-                hex.View.Held += () =>
+        private void OnClick(LeanFinger leanFinger, int hexagonEntity)
+        {
+            foreach (int pinchDataEntity in _pinchDataFilter)
+            {
+                ref PinchData pinchData = ref _pinchDataPool.Get(pinchDataEntity);
+
+                if (!pinchData.Fingers.Contains(leanFinger)  || _clickedPool.Has(hexagonEntity))
                 {
-                    _heldPool.Add(hexEntity);
-                };
+                    return;
+                }
+                
+                _clickedPool.Add(hexagonEntity);
+            }
+        }
+
+        private void OnHeld(LeanFinger leanFinger, int hexagonEntity)
+        {
+            foreach (int pinchDataEntity in _pinchDataFilter)
+            {
+                ref PinchData pinchData = ref _pinchDataPool.Get(pinchDataEntity);
+
+                if (!pinchData.Fingers.Contains(leanFinger) || _heldPool.Has(hexagonEntity))
+                {
+                    return;
+                }
+                
+                _heldPool.Add(hexagonEntity);
             }
         }
     }

@@ -65,7 +65,7 @@ namespace Tonarchy.MiniGame.Views
 
             if (hit.collider != true) return;
             IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
-            clickable?.OnClick();
+            clickable?.OnClick(finger);
         }
 
         private static void OnHexagonHold(LeanFinger finger)
@@ -81,7 +81,7 @@ namespace Tonarchy.MiniGame.Views
 
             if (hit.collider != true) return;
             IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
-            clickable?.OnHold();
+            clickable?.OnHold(finger);
         }
     }
 }
