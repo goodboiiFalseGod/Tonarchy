@@ -1,4 +1,6 @@
+using Lean.Touch;
+
 public interface IClickable
 {
-    public void OnClick();
+    public void OnClick(LeanFinger leanFinger);
 }

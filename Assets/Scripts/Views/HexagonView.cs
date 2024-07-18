@@ -1,14 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Lean.Touch;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
 {
 	public class HexagonView : MonoBehaviour, IClickable, IHoldable
 	{
-		public event Action Clicked;
-		public event Action Held;
+		public event Action<LeanFinger> Clicked;
+		public event Action<LeanFinger> Held;
 
 		[SerializeField] private GameObject _background;
 		[SerializeField] private LightningView _lightningView;
@@ -39,14 +40,14 @@ namespace Tonarchy.MiniGame.Views
 			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
 		}
 
-        public void OnClick()
+        public void OnClick(LeanFinger leanFinger)
         {
-			Clicked?.Invoke();
+			Clicked?.Invoke(leanFinger);
         }
 
-        public void OnHold()
+        public void OnHold(LeanFinger leanFinger)
         {
-	        Held?.Invoke();
+	        Held?.Invoke(leanFinger);
         }
 
         public void SetBackground(Sprite newBackgroundSprite)
