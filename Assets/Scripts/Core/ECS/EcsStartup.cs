@@ -43,78 +43,33 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<MapInitializationSystem>())
-				.Add(_systemFactory.Create<LevelInitializeSystem>())
-				.Add(_systemFactory.Create<HeroesInitializeSystem>())
 				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
-				.Add(_systemFactory.Create<FogInitializeSystem>())
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
-				.Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
-				.Add(_systemFactory.Create<PopulationInitializeSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
-
-				.Add(_systemFactory.Create<ApplyHeroStatsSystem>())
-				.Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
-				.Add(_systemFactory.Create<MonitorUnavailableHeroes>())
-				.Add(_systemFactory.Create<UpdateHeroListsView>())
 				
-				.Add(_systemFactory.Create<LoadSystem>())
-				.Add(_systemFactory.Create<FogLoadSystem>())
-				.Add(_systemFactory.Create<PopulationLoadSystem>())
-				.Add(_systemFactory.Create<IncomeLoadSystem>())
-
-				.Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
-				.Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
-				.Add(_systemFactory.Create<CalculateIncomeAfterPause>())
-
 				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
-		
-				.Add(_systemFactory.Create<RaiseHexClearLevelSystem>())
-				.Add(_systemFactory.Create<SetFogCooldownSystem>())
 
-				.Add(_systemFactory.Create<AnimateHexClickSystem>())
-				.Add(_systemFactory.Create<AnimateClickProgressSystem>())
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
-
-				.Add(_systemFactory.Create<FogGrowthSystem>())
-				.Add(_systemFactory.Create<UpdateFogTransparency>())
-
-				.Add(_systemFactory.Create<PopulationGrowthSystem>())
-				.Add(_systemFactory.Create<PopulationCountDisplaySystem>())
-
-				.Add(_systemFactory.Create<HexUnfocusSystem>())
-				.Add(_systemFactory.Create<CameraUnfocusSystem>())
-				.Add(_systemFactory.Create<CameraFocusSystem>())
-
-				.Add(_systemFactory.Create<UpdateHeroView>())
-				.Add(_systemFactory.Create<UpdaLevelUpButtonTextSystem>())
-				
-				.Add(_systemFactory.Create<BuildingsUpdateSystem>())
-
-				.Add(_systemFactory.Create<PopulationIncomeDisplaySystem>())
-				.Add(_systemFactory.Create<FogIncomeDisplaySystem>())
 
 				.Add(_systemFactory.Create<UpdateCooldownSystem>())
 
 				.Add(_systemFactory.Create<CollectAoCurrencyByClickSystem>())
-				.Add(_systemFactory.Create<AOIncomeFromSubjectsSystem>())
 				.Add(_systemFactory.Create<AddIncomeByStatueClickSystem>())
 				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
-				.Add(_systemFactory.Create<LevelUpHexagonSystem>())
 				
 				.Add(_systemFactory.Create<DisplayReadyToCollectIcon>())
 				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
 				
 				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
-				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()
@@ -124,12 +79,49 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<HexLevelUpdated>()
 				.DelHere<PopulationChanged>()
 				.DelHere<LastAOIncome>()
-				
-				// .Add(_httpApiTest)
-				
 				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
 					.IncSingleton<ApplicationPaused>()
 				)
+
+			#region DisabledSystems
+
+			// .Add(_systemFactory.Create<LevelInitializeSystem>())
+			// .Add(_systemFactory.Create<HeroesInitializeSystem>())
+			// .Add(_systemFactory.Create<FogInitializeSystem>())
+			// .Add(_systemFactory.Create<InitializeDirtyHexagonsSystem>())
+			// .Add(_systemFactory.Create<PopulationInitializeSystem>())
+			// .Add(_systemFactory.Create<ApplyHeroStatsSystem>())
+			// .Add(_systemFactory.Create<MonitorHeroVivacitySystem>())
+			// .Add(_systemFactory.Create<MonitorUnavailableHeroes>())
+			// .Add(_systemFactory.Create<UpdateHeroListsView>())
+			// .Add(_systemFactory.Create<LoadSystem>())
+			// .Add(_systemFactory.Create<FogLoadSystem>())
+			// .Add(_systemFactory.Create<PopulationLoadSystem>())
+			// .Add(_systemFactory.Create<IncomeLoadSystem>())
+			// .Add(_systemFactory.Create<ApplyFogAfterPauseSystem>())
+			// .Add(_systemFactory.Create<ApplyPopulationAfterPauseSystem>())
+			// .Add(_systemFactory.Create<CalculateIncomeAfterPause>())
+			// .Add(_systemFactory.Create<RaiseHexClearLevelSystem>())
+			// .Add(_systemFactory.Create<SetFogCooldownSystem>())
+			// .Add(_systemFactory.Create<AnimateHexClickSystem>())
+			// .Add(_systemFactory.Create<AnimateClickProgressSystem>())
+			// .Add(_systemFactory.Create<FogGrowthSystem>())
+			// .Add(_systemFactory.Create<UpdateFogTransparency>())
+			// .Add(_systemFactory.Create<PopulationGrowthSystem>())
+			// .Add(_systemFactory.Create<PopulationCountDisplaySystem>())
+			// .Add(_systemFactory.Create<HexUnfocusSystem>())
+			// .Add(_systemFactory.Create<CameraUnfocusSystem>())
+			// .Add(_systemFactory.Create<CameraFocusSystem>())
+			// .Add(_systemFactory.Create<UpdateHeroView>())
+			// .Add(_systemFactory.Create<UpdaLevelUpButtonTextSystem>())
+			// .Add(_systemFactory.Create<BuildingsUpdateSystem>())
+			// .Add(_systemFactory.Create<PopulationIncomeDisplaySystem>())
+			// .Add(_systemFactory.Create<FogIncomeDisplaySystem>())
+			// .Add(_systemFactory.Create<AOIncomeFromSubjectsSystem>())
+			// .Add(_systemFactory.Create<LevelUpHexagonSystem>())
+			// .Add(_systemFactory.Create<SaveSystem>())
+
+			#endregion
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
