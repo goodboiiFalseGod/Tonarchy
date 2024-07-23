@@ -1,8 +1,6 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using Tonarchy.MiniGame.Constants;
 using UnityEngine;
-using Zenject;
 
 namespace Tonarchy.MiniGame.UI
 {
@@ -13,6 +11,8 @@ namespace Tonarchy.MiniGame.UI
         [SerializeField] private List<Sprite> _sprites;
         
         private List<HexagonBarElement> _instances;
+
+        public Action<Sprite> ElementClicked;
         
         private void Awake()
         {
@@ -21,9 +21,15 @@ namespace Tonarchy.MiniGame.UI
             foreach (Sprite sprite in _sprites)
             {
                 HexagonBarElement barElement = Instantiate(_elementPrefab, _content.transform);
-                barElement.UpdateSprite(sprite);
+                barElement.Initialize(sprite);
                 _instances.Add(barElement);
+                barElement.Clicked += OnElementClicked;
             }
+        }
+
+        private void OnElementClicked(Sprite sprite)
+        {
+            ElementClicked?.Invoke(sprite);
         }
     }
 }

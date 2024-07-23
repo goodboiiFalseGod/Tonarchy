@@ -38,7 +38,7 @@ namespace Tonarchy.MiniGame.Systems
 		
 		public void Init(IEcsSystems systems)
 		{
-			MapHexagonsToEntities();
+			//MapHexagonsToEntities();
 		}
 
 		private void MapHexagonsToEntities()

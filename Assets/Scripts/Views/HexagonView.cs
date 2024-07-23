@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Lean.Touch;
 using UnityEngine;
 
@@ -58,6 +59,11 @@ namespace Tonarchy.MiniGame.Views
 		public void SetSelection(bool enabled)
 		{
 			_selection.gameObject.SetActive(enabled);
+		}
+
+		public void SetTransparency(float value)
+		{
+			_bgSpriteRenderer.DOFade(value, 0f);
 		}
 		
 		public void ToggleHeroView(bool enabled)

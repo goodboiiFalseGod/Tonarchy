@@ -27,10 +27,14 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonFilter = world.Filter<Hexagon>().End();
 
             int entity = world.NewEntity();
-            _mapBoundsPool.Add(entity);
-
-            ref var mapBounds = ref _mapBoundsPool.Get(entity);
-            mapBounds.minX = float.MaxValue;
+            ref var mapBounds = ref _mapBoundsPool.Add(entity);
+            
+            mapBounds.minX = float.MinValue;
+            mapBounds.maxX = float.MaxValue;
+            mapBounds.minY = float.MinValue;
+            mapBounds.maxY = float.MaxValue;
+            
+            /*mapBounds.minX = float.MaxValue;
             mapBounds.maxX = float.MinValue;
             mapBounds.minY = float.MaxValue;
             mapBounds.maxY = float.MinValue;
@@ -38,7 +42,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach(var hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hex = ref _hexagonPool.Get(hexagonEntity);
-                
+
                 if (hex.Position.y * _mapConfig.OffsetY < mapBounds.minY)
                 {
                     mapBounds.minY = hex.Position.y * _mapConfig.OffsetY;
@@ -58,7 +62,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     mapBounds.maxX = hex.Position.x * _mapConfig.OffsetX;
                 }
-            }
+            }*/
         }
     }
 }

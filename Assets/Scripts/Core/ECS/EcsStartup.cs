@@ -47,13 +47,15 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
 				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
-				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<ClickInitializeSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
+				
+				.Add(_systemFactory.Create<GridInitializeSystem>())
 
+				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
