@@ -77,7 +77,8 @@ namespace Tonarchy.MiniGame.Systems
                         
                         HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
                         hexagonView.SetBackground(sprite);
-                        hexagonView.SetTransparency(0.2f);
+                        hexagonView.SetTransparency(0f);
+                        hexagonView.SetSelection(true);
                         
                         _hexagonViewList.Add(hexagonView);
 

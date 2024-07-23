@@ -30,15 +30,15 @@ namespace Tonarchy.MiniGame.Systems
                 foreach (int selectedEnity in _selectedPreviewFilter)
                 {
                     ref HexagonPreview selectedHexagonPreview = ref _hexagonPreviewPool.Get(selectedEnity);
-                    
-                    selectedHexagonPreview.View.SetTransparency(0.2f);
+
+                    selectedHexagonPreview.View.SetTransparency(0f);
 
                     _selectedPool.Del(selectedEnity);
                 }
 
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(clickedPreviewEntity);
                 
-                hexagonPreview.View.SetTransparency(1f);
+                hexagonPreview.View.SetTransparency(0.2f);
 
                 _selectedPool.Add(clickedPreviewEntity);
 
