@@ -1,27 +1,30 @@
+using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
-using Unity.VisualScripting;
 using UnityEngine;
-using HexagonBarElement = Tonarchy.MiniGame.Components.HexagonBarElement;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class GridInitializeSystem : IEcsInitSystem
+    public class GridInitializeSystem : IEcsInitSystem, IEcsRunSystem
     {
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
-        
-        private EcsPool<GridPoint> _gridPointPool;
-        private EcsPool<HexagonBarElement> _hexagonBarElementPool;
-        
+
+        private EcsPool<HexagonPreview> _hexagonPreviewPool;
+        private EcsPool<New> _newPool;
         private EcsPool<CameraComponent> _cameraComponentPool;
 
+        private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
+        private EcsFilter _selectedClickedFilter;
+        private List<HexagonView> _hexagonViewList;
 
+        private EcsWorld _world;
+        
         public GridInitializeSystem(MapConfig mapConfig, MapView mapView, HexagonScrollbar hexagonScrollbar)
         {
             _mapConfig = mapConfig;
@@ -31,19 +34,25 @@ namespace Tonarchy.MiniGame.Systems
         
         public void Init(IEcsSystems systems)
         {
-            EcsWorld world = systems.GetWorld();
+            _world = systems.GetWorld();
 
-            _gridPointPool = world.GetPool<GridPoint>();
-            _hexagonBarElementPool = world.GetPool<HexagonBarElement>();
-            _cameraComponentPool = world.GetPool<CameraComponent>();
+            _hexagonViewList = new List<HexagonView>();
 
-            _cameraFilter = world.Filter<CameraComponent>().End();
+            _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
+            _newPool = _world.GetPool<New>();
+            _cameraComponentPool = _world.GetPool<CameraComponent>();
+
+            _previewFilter = _world.Filter<HexagonPreview>().End();
+            _cameraFilter = _world.Filter<CameraComponent>().End();
+            _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
 
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
         }
 
         private void OnPaletteClick(Sprite sprite)
         {
+            Clear();
+            
             foreach (int cameraEntity in _cameraFilter)
             {
                 ref CameraComponent cameraComponent = ref _cameraComponentPool.Get(cameraEntity);
@@ -54,21 +63,45 @@ namespace Tonarchy.MiniGame.Systems
                 
                 Vector2Int bottomLeftLogical = RealToLogical(bottomLeft);
                 Vector2Int topRightLogical = RealToLogical(topRight);
-                
-                for (int i = bottomLeftLogical.x - 2; i < topRightLogical.x + 2; i += 2)
-                {
-                    for (int j = bottomLeftLogical.y - 2; j < topRightLogical.y + 2; j += 2)
-                    {
-                        int add = Mathf.Abs((j / 2) % 2);
 
-                        Debug.Log(j + " " + add);
+                int xOffset = 2;
+                int yOffset = 2;
+                
+                for (int i = bottomLeftLogical.x - xOffset * _mapConfig.LogicalXSize; i < topRightLogical.x + xOffset * _mapConfig.LogicalXSize; i += _mapConfig.LogicalXSize)
+                {
+                    for (int j = bottomLeftLogical.y - yOffset * _mapConfig.LogicalYSize; j < topRightLogical.y + yOffset * _mapConfig.LogicalYSize; j += _mapConfig.LogicalYSize)
+                    {
+                        int add = Mathf.Abs((j / _mapConfig.LogicalYSize) % 2);
+
+                        Vector2Int position = new Vector2Int(i + add, j);
                         
-                        HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(new Vector2Int(i + add, j)));
+                        HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
                         hexagonView.SetBackground(sprite);
                         hexagonView.SetTransparency(0.2f);
+                        
+                        _hexagonViewList.Add(hexagonView);
+
+                        int newEntity = _world.NewEntity();
+                        ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
+                        hexagonPreview.View = hexagonView;
+                        hexagonPreview.Position = position;
+                        _newPool.Add(newEntity);
                     }
                 }
             }
+        }
+
+        private void Clear()
+        {
+            foreach (HexagonView hexagonView in _hexagonViewList)
+            {
+                _mapView.DestroyHexagon(hexagonView);
+            }
+            foreach (int previewEntity in _previewFilter)
+            {
+                _hexagonPreviewPool.Del(previewEntity);
+            }
+            _hexagonViewList.Clear();
         }
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord)
@@ -93,12 +126,13 @@ namespace Tonarchy.MiniGame.Systems
             
             return new Vector2Int(x, y);
         }
-        
-        public Vector2 FindClosestRealCoord(Vector2 realCoord)
-        {
-            Vector2Int logicalCoord = RealToLogical(realCoord);
-            return LogicalToReal(logicalCoord);
-        }
 
+        public void Run(IEcsSystems systems)
+        {
+            foreach (int selClickedEntity in _selectedClickedFilter)
+            {
+                Clear();
+            }
+        }
     }
 }

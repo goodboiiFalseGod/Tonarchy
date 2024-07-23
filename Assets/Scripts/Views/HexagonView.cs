@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Lean.Touch;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Views
 {
@@ -63,7 +64,8 @@ namespace Tonarchy.MiniGame.Views
 
 		public void SetTransparency(float value)
 		{
-			_bgSpriteRenderer.DOFade(value, 0f);
+			_bgSpriteRenderer.color = new Color(_bgSpriteRenderer.color.r, _bgSpriteRenderer.color.g,
+				_bgSpriteRenderer.color.b, value);
 		}
 		
 		public void ToggleHeroView(bool enabled)

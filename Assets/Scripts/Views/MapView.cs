@@ -20,5 +20,10 @@ namespace Tonarchy.MiniGame.Views
 		{
 			return Instantiate(_statueHex, position, Quaternion.identity, _map.transform);
 		}
+
+		public void DestroyHexagon(HexagonView hexagonView)
+		{
+			Destroy(hexagonView.gameObject);
+		}
 	}
 }
