@@ -22,7 +22,8 @@ namespace Tonarchy.MiniGame.Systems
 
             int entity = world.NewEntity();
 
-            _pinchDataPool.Add(entity);
+            ref PinchData pinchData = ref _pinchDataPool.Add(entity);
+            UpdatePinchData(ref pinchData);
 
             _filter = world.Filter<PinchData>().End();
         }
@@ -33,16 +34,20 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref PinchData pinchData = ref _pinchDataPool.Get(entity);
 
-                pinchData.Fingers = Use.UpdateAndGetFingers();
-
-                CalculateFingersInactiveTime(ref pinchData);
-                RemovePhantomFinger(ref pinchData);
-                
-                pinchData.pinchScale = LeanGesture.GetPinchScale(pinchData.Fingers);
-                pinchData.pinchScreenCenter = LeanGesture.GetScreenCenter(pinchData.Fingers);
-                pinchData.screenDelta = LeanGesture.GetScreenDelta(pinchData.Fingers);
-
+                UpdatePinchData(ref pinchData);
             }
+        }
+
+        private void UpdatePinchData(ref PinchData pinchData)
+        {
+            pinchData.Fingers = Use.UpdateAndGetFingers();
+
+            CalculateFingersInactiveTime(ref pinchData);
+            RemovePhantomFinger(ref pinchData);
+                
+            pinchData.pinchScale = LeanGesture.GetPinchScale(pinchData.Fingers);
+            pinchData.pinchScreenCenter = LeanGesture.GetScreenCenter(pinchData.Fingers);
+            pinchData.screenDelta = LeanGesture.GetScreenDelta(pinchData.Fingers);
         }
 
         private void RemovePhantomFinger(ref PinchData pinchData)
