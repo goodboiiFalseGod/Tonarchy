@@ -1,0 +1,139 @@
+using System.Collections.Generic;
+using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.UI;
+using Tonarchy.MiniGame.Views;
+using UnityEngine;
+
+namespace Tonarchy.MiniGame.Systems
+{
+    public class GridInitializeSystem : IEcsInitSystem, IEcsRunSystem
+    {
+        private readonly MapConfig _mapConfig;
+        private readonly MapView _mapView;
+        private readonly HexagonScrollbar _hexagonScrollbar;
+
+        private EcsPool<HexagonPreview> _hexagonPreviewPool;
+        private EcsPool<New> _newPool;
+        private EcsPool<CameraComponent> _cameraComponentPool;
+
+        private EcsFilter _previewFilter;
+        private EcsFilter _cameraFilter;
+        private EcsFilter _selectedClickedFilter;
+        private List<HexagonView> _hexagonViewList;
+
+        private EcsWorld _world;
+        
+        public GridInitializeSystem(MapConfig mapConfig, MapView mapView, HexagonScrollbar hexagonScrollbar)
+        {
+            _mapConfig = mapConfig;
+            _mapView = mapView;
+            _hexagonScrollbar = hexagonScrollbar;
+        }
+        
+        public void Init(IEcsSystems systems)
+        {
+            _world = systems.GetWorld();
+
+            _hexagonViewList = new List<HexagonView>();
+
+            _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
+            _newPool = _world.GetPool<New>();
+            _cameraComponentPool = _world.GetPool<CameraComponent>();
+
+            _previewFilter = _world.Filter<HexagonPreview>().End();
+            _cameraFilter = _world.Filter<CameraComponent>().End();
+            _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
+
+            _hexagonScrollbar.ElementClicked += OnPaletteClick;
+        }
+
+        private void OnPaletteClick(Sprite sprite)
+        {
+            Clear();
+            
+            foreach (int cameraEntity in _cameraFilter)
+            {
+                ref CameraComponent cameraComponent = ref _cameraComponentPool.Get(cameraEntity);
+                float width = cameraComponent.CameraView.pixelWidth;
+                float height = cameraComponent.CameraView.pixelHeight;
+                Vector2 bottomLeft = cameraComponent.CameraView.ScreenToWorldPoint(new Vector2 (0, 0));
+                Vector2 topRight = cameraComponent.CameraView.ScreenToWorldPoint(new Vector2 (width, height));
+                
+                Vector2Int bottomLeftLogical = RealToLogical(bottomLeft);
+                Vector2Int topRightLogical = RealToLogical(topRight);
+
+                int xOffset = 2;
+                int yOffset = 2;
+                
+                for (int i = bottomLeftLogical.x - xOffset * _mapConfig.LogicalXSize; i < topRightLogical.x + xOffset * _mapConfig.LogicalXSize; i += _mapConfig.LogicalXSize)
+                {
+                    for (int j = bottomLeftLogical.y - yOffset * _mapConfig.LogicalYSize; j < topRightLogical.y + yOffset * _mapConfig.LogicalYSize; j += _mapConfig.LogicalYSize)
+                    {
+                        int add = Mathf.Abs((j / _mapConfig.LogicalYSize) % 2);
+
+                        Vector2Int position = new Vector2Int(i + add, j);
+                        
+                        HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
+                        hexagonView.SetBackground(sprite);
+                        hexagonView.SetTransparency(0f);
+                        hexagonView.SetSelection(true);
+                        
+                        _hexagonViewList.Add(hexagonView);
+
+                        int newEntity = _world.NewEntity();
+                        ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
+                        hexagonPreview.View = hexagonView;
+                        hexagonPreview.Position = position;
+                        _newPool.Add(newEntity);
+                    }
+                }
+            }
+        }
+
+        private void Clear()
+        {
+            foreach (HexagonView hexagonView in _hexagonViewList)
+            {
+                _mapView.DestroyHexagon(hexagonView);
+            }
+            foreach (int previewEntity in _previewFilter)
+            {
+                _hexagonPreviewPool.Del(previewEntity);
+            }
+            _hexagonViewList.Clear();
+        }
+        
+        public Vector2 LogicalToReal(Vector2Int logicalCoord)
+        {
+            return new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
+        }
+        
+        public Vector2Int RealToLogical(Vector2 realCoord)
+        {
+            int x = Mathf.RoundToInt(realCoord.x / _mapConfig.OffsetX);
+            int y = Mathf.RoundToInt(realCoord.y / _mapConfig.OffsetY);
+
+            if (x % 2 != 0)
+            {
+                x--;
+            }
+
+            if (y % 2 != 0)
+            {
+                y--;
+            }
+            
+            return new Vector2Int(x, y);
+        }
+
+        public void Run(IEcsSystems systems)
+        {
+            foreach (int selClickedEntity in _selectedClickedFilter)
+            {
+                Clear();
+            }
+        }
+    }
+}

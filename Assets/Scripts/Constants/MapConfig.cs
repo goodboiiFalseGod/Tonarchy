@@ -10,5 +10,8 @@ namespace Tonarchy.MiniGame.Constants
 		public float OffsetX;
 		[SerializeField]
 		public float OffsetY;
+
+		[SerializeField] public int LogicalXSize = 2;
+		[SerializeField] public int LogicalYSize = 2;
 	}
 }

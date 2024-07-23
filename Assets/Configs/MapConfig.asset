@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: MapConfig
   m_EditorClassIdentifier: 
   OffsetX: 1.275
-  OffsetY: -2.2
+  OffsetY: 1.1

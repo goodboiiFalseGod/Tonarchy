@@ -4,11 +4,12 @@ using Tonarchy.MiniGame.Components;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ClickInitializeSystem : IEcsInitSystem
+    public class HexagonPreviwClickInitializeSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _filter;
+        private EcsFilter _newHexFilter;
         private EcsFilter _pinchDataFilter;
-        private EcsPool<Hexagon> _hexagonPool;
+        private EcsPool<HexagonPreview> _hexagonPool;
         private EcsPool<Clicked> _clickedPool;
         private EcsPool<Held> _heldPool;
         private EcsPool<PinchData> _pinchDataPool;
@@ -16,17 +17,28 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _hexagonPool = world.GetPool<Hexagon>();
+            _hexagonPool = world.GetPool<HexagonPreview>();
             _clickedPool = world.GetPool<Clicked>();
             _heldPool = world.GetPool<Held>();
             _pinchDataPool = world.GetPool<PinchData>();
 
-            _filter = world.Filter<Hexagon>().End();
+            _filter = world.Filter<HexagonPreview>().End();
+            _newHexFilter = world.Filter<New>().Inc<HexagonPreview>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
 
-            foreach(int hexEntity in _filter)
+            InitializeClicks(_filter);
+        }
+        
+        public void Run(IEcsSystems systems)
+        {
+            InitializeClicks(_newHexFilter);
+        }
+
+        private void InitializeClicks(EcsFilter filter)
+        {
+            foreach(int hexEntity in filter)
             {
-                ref Hexagon hex = ref _hexagonPool.Get(hexEntity);
+                ref HexagonPreview hex = ref _hexagonPool.Get(hexEntity);
 
                 hex.View.Clicked += (finger) => OnClick(finger, hexEntity);
                 hex.View.Held += (finger) => OnHeld(finger, hexEntity);
@@ -62,5 +74,6 @@ namespace Tonarchy.MiniGame.Systems
                 _heldPool.Add(hexagonEntity);
             }
         }
+
     }
 }
