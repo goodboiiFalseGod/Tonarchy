@@ -43,7 +43,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetTransparency(1f);
                 hexagon.View.SetSelection(false);
 
-                hexagonPreview.View = null;
+                _hexagonPreviewPool.Del(selClickedEntity);
             }
         }
     }

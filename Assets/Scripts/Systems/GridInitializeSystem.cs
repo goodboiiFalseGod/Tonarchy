@@ -23,7 +23,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _selectedClickedFilter;
-        private EcsFilter _hexagonFilter;
         private List<HexagonView> _hexagonViewList;
 
         private EcsWorld _world;
@@ -50,8 +49,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _previewFilter = _world.Filter<HexagonPreview>().End();
             _cameraFilter = _world.Filter<CameraComponent>().End();
-            _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
-            _hexagonFilter = _world.Filter<Hexagon>().End();
+            _selectedClickedFilter = _world.Filter<Hexagon>().Inc<New>().End();
 
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
         }
