@@ -41,7 +41,6 @@ namespace Tonarchy.MiniGame.Systems
                 hexagonPreview.View.SetTransparency(0.2f);
 
                 _selectedPool.Add(clickedPreviewEntity);
-
             }
         }
     }

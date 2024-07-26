@@ -13,18 +13,19 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Clicked> _clickedPool;
         private EcsPool<Held> _heldPool;
         private EcsPool<PinchData> _pinchDataPool;
+        private EcsWorld _world;
 
         public void Init(IEcsSystems systems)
         {
-            EcsWorld world = systems.GetWorld();
-            _hexagonPool = world.GetPool<HexagonPreview>();
-            _clickedPool = world.GetPool<Clicked>();
-            _heldPool = world.GetPool<Held>();
-            _pinchDataPool = world.GetPool<PinchData>();
+            _world = systems.GetWorld();
+            _hexagonPool = _world.GetPool<HexagonPreview>();
+            _clickedPool = _world.GetPool<Clicked>();
+            _heldPool = _world.GetPool<Held>();
+            _pinchDataPool = _world.GetPool<PinchData>();
 
-            _filter = world.Filter<HexagonPreview>().End();
-            _newHexFilter = world.Filter<New>().Inc<HexagonPreview>().End();
-            _pinchDataFilter = world.Filter<PinchData>().End();
+            _filter = _world.Filter<HexagonPreview>().End();
+            _newHexFilter = _world.Filter<New>().Inc<HexagonPreview>().End();
+            _pinchDataFilter = _world.Filter<PinchData>().End();
 
             InitializeClicks(_filter);
         }

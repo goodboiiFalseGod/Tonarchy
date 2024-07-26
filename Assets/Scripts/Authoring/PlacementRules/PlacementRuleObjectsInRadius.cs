@@ -1,0 +1,62 @@
+using System.Collections.Generic;
+using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Components;
+using UnityEngine;
+
+namespace Tonarchy.MiniGame.Authoring
+{
+    public class PlacementRuleObjectsInRadius : PlacementRule
+    {
+        [SerializeField] private int Radius;
+        [SerializeField] private int CountNeeded;
+
+        private EcsPool<Hexagon> _hexagonPool;
+        private EcsFilter _hexagonFilter;
+        
+        public override bool CanPlace(EcsWorld world, Vector2Int position)
+        {
+            _hexagonPool = world.GetPool<Hexagon>();
+            _hexagonFilter = world.Filter<Hexagon>().End();
+
+            return FindCloseObjects(position);
+        }
+        
+        private bool FindCloseObjects(Vector2Int position)
+        {
+            int radius = Radius * 2;
+
+            Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
+            Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
+
+            List<Vector2Int> _occupiedPositions = new List<Vector2Int>();
+
+            foreach (int hexagonEntity in _hexagonFilter)
+            {
+                ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
+                _occupiedPositions.Add(hexagon.Position);
+            }
+
+            int count = 0;
+            
+            for (int i = bottomLeft.x; i <= topRight.x; i++)
+            {
+                for (int j = bottomLeft.y; j <= topRight.y; j++)
+                {
+                    Vector2Int testPosition = new Vector2Int(i, j);
+                    
+                    if (_occupiedPositions.Contains(testPosition))
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            if (count >= CountNeeded)
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+}
