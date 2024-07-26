@@ -29,10 +29,10 @@ namespace Tonarchy.MiniGame.Systems
             int entity = world.NewEntity();
             ref var mapBounds = ref _mapBoundsPool.Add(entity);
             
-            mapBounds.minX = float.MinValue;
-            mapBounds.maxX = float.MaxValue;
-            mapBounds.minY = float.MinValue;
-            mapBounds.maxY = float.MaxValue;
+            mapBounds.minX = -200;
+            mapBounds.maxX = 200;
+            mapBounds.minY = -200;
+            mapBounds.maxY = 200;
             
             /*mapBounds.minX = float.MaxValue;
             mapBounds.maxX = float.MinValue;

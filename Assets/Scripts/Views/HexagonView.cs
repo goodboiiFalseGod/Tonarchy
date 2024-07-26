@@ -92,5 +92,10 @@ namespace Tonarchy.MiniGame.Views
 				yield return spriteRenderer;
 			}
 		}
+
+		public void ClearOnClick()
+		{
+			Clicked = null;
+		}
 	}
 }

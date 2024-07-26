@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
@@ -14,6 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
 
+        private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
         private EcsPool<CameraComponent> _cameraComponentPool;
@@ -21,9 +23,12 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _selectedClickedFilter;
+        private EcsFilter _hexagonFilter;
         private List<HexagonView> _hexagonViewList;
 
         private EcsWorld _world;
+
+        private HexagonPrefab _currentPrefab;
         
         public GridInitializeSystem(MapConfig mapConfig, MapView mapView, HexagonScrollbar hexagonScrollbar)
         {
@@ -41,17 +46,29 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
             _newPool = _world.GetPool<New>();
             _cameraComponentPool = _world.GetPool<CameraComponent>();
+            _hexagonPool = _world.GetPool<Hexagon>();
 
             _previewFilter = _world.Filter<HexagonPreview>().End();
             _cameraFilter = _world.Filter<CameraComponent>().End();
             _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
+            _hexagonFilter = _world.Filter<Hexagon>().End();
 
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
         }
 
-        private void OnPaletteClick(Sprite sprite)
+        private void OnPaletteClick(HexagonPrefab hexagonPrefab)
         {
             Clear();
+
+            if (_currentPrefab == hexagonPrefab)
+            {
+                Clear();
+                _hexagonScrollbar.ClearSelection();
+                _currentPrefab = null;
+                return;
+            }
+            
+            _currentPrefab = hexagonPrefab;
             
             foreach (int cameraEntity in _cameraFilter)
             {
@@ -74,9 +91,14 @@ namespace Tonarchy.MiniGame.Systems
                         int add = Mathf.Abs((j / _mapConfig.LogicalYSize) % 2);
 
                         Vector2Int position = new Vector2Int(i + add, j);
+
+                        if (!hexagonPrefab.PlacementChecker.CanPlace(_world, position))
+                        {
+                            continue;
+                        }
                         
                         HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
-                        hexagonView.SetBackground(sprite);
+                        hexagonView.SetBackground(hexagonPrefab.Sprite);
                         hexagonView.SetTransparency(0f);
                         hexagonView.SetSelection(true);
                         
@@ -84,6 +106,7 @@ namespace Tonarchy.MiniGame.Systems
 
                         int newEntity = _world.NewEntity();
                         ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
+                        hexagonPreview.Prefab = hexagonPrefab;
                         hexagonPreview.View = hexagonView;
                         hexagonPreview.Position = position;
                         _newPool.Add(newEntity);
@@ -94,14 +117,13 @@ namespace Tonarchy.MiniGame.Systems
 
         private void Clear()
         {
-            foreach (HexagonView hexagonView in _hexagonViewList)
-            {
-                _mapView.DestroyHexagon(hexagonView);
-            }
             foreach (int previewEntity in _previewFilter)
             {
-                _hexagonPreviewPool.Del(previewEntity);
+                ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(previewEntity);
+                _mapView.DestroyHexagon(hexagonPreview.View);
+                _world.DelEntity(previewEntity);
             }
+            
             _hexagonViewList.Clear();
         }
         
@@ -132,6 +154,8 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
+                _hexagonScrollbar.ClearSelection();
+                _currentPrefab = null;
                 Clear();
             }
         }

@@ -23,5 +23,13 @@ namespace Tonarchy.MiniGame.Authoring
 
             return entity;
         }
+        
+        public virtual void InitializeEntity(int entity ,EcsWorld world)
+        {
+            foreach (ComponentAuthoringBase componentAuthoring in ComponentsAuthoring)
+            {
+                componentAuthoring.Process(world, entity);
+            }
+        }
     }
 }

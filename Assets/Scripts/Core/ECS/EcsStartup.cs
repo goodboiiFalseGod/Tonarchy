@@ -43,15 +43,14 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<MapInitializationSystem>())
-				.Add(_systemFactory.Create<InitializeWalletSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
-				.Add(_systemFactory.Create<BuildingsInitSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 				
+				.Add(_systemFactory.Create<SpawnNewHexagon>())
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
@@ -60,20 +59,12 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<FingerDragSystem>())
 
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
-
-				.Add(_systemFactory.Create<UpdateCooldownSystem>())
-
-				.Add(_systemFactory.Create<CollectAoCurrencyByClickSystem>())
-				.Add(_systemFactory.Create<DisplayAOWalletSystem>())
 				
-				.Add(_systemFactory.Create<DisplayReadyToCollectIcon>())
-				.Add(_systemFactory.Create<DisplayAOIncomeSystem>())
-				
-				.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
 				.Add(_systemFactory.Create<SelectHexagonPreview>())
 				
 				.Add(_systemFactory.Create<HexagonClickInitializeSystem>())
 				.Add(_systemFactory.Create<HexagonPreviwClickInitializeSystem>())
+				.Add(_systemFactory.Create<DisplayAdjency>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()
@@ -90,6 +81,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			#region DisabledSystems
 
+				//.Add(_systemFactory.Create<BuildingsInitSystem>())
+				//.Add(_systemFactory.Create<InitializeWalletSystem>())
 			// .Add(_systemFactory.Create<LevelInitializeSystem>())
 			// .Add(_systemFactory.Create<HeroesInitializeSystem>())
 			// .Add(_systemFactory.Create<FogInitializeSystem>())
@@ -125,6 +118,15 @@ namespace Tonarchy.MiniGame.Core.ECS
 			// .Add(_systemFactory.Create<AOIncomeFromSubjectsSystem>())
 			// .Add(_systemFactory.Create<LevelUpHexagonSystem>())
 			// .Add(_systemFactory.Create<SaveSystem>())
+				//.Add(_systemFactory.Create<UpdateCooldownSystem>())
+
+				//.Add(_systemFactory.Create<CollectAoCurrencyByClickSystem>())
+				//.Add(_systemFactory.Create<DisplayAOWalletSystem>())
+				
+				//.Add(_systemFactory.Create<DisplayReadyToCollectIcon>())
+				//
+				
+				//.Add(_systemFactory.Create<SendHexagonsUpdatesSystem>())
 
 			#endregion
 #if UNITY_EDITOR

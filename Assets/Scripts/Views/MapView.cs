@@ -23,7 +23,10 @@ namespace Tonarchy.MiniGame.Views
 
 		public void DestroyHexagon(HexagonView hexagonView)
 		{
-			Destroy(hexagonView.gameObject);
+			if (hexagonView!= null)
+			{
+				Destroy(hexagonView.gameObject);
+			}
 		}
 	}
 }

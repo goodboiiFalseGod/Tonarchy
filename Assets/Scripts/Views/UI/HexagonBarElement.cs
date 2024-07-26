@@ -1,4 +1,5 @@
 using System;
+using Tonarchy.MiniGame.Authoring.TestHexagon;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,19 +9,26 @@ namespace Tonarchy.MiniGame.UI
     {
         [SerializeField] private Image _image;
         [SerializeField] private Button _button;
-        private Sprite _sprite;
-        public event Action<Sprite> Clicked; 
+        [SerializeField] private GameObject _selection;
+        private HexagonPrefab _hexagonPrefab;
+        
+        public event Action<HexagonPrefab, HexagonBarElement> Clicked; 
 
-        public void Initialize(Sprite sprite)
+        public void Initialize(HexagonPrefab hexagonPrefab)
         {
-            _image.sprite = sprite;
-            _sprite = sprite;
+            _image.sprite = hexagonPrefab.Sprite;
+            _hexagonPrefab = hexagonPrefab;
             _button.onClick.AddListener(OnClick);
         }
 
         public void OnClick()
         {
-            Clicked?.Invoke(_sprite);
+            Clicked?.Invoke(_hexagonPrefab, this);
+        }
+
+        public void SetSelection(bool state)
+        {
+            _selection.gameObject.SetActive(state);
         }
     }
 }
