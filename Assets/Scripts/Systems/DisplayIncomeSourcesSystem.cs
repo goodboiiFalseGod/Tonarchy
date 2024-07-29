@@ -10,7 +10,10 @@ namespace Tonarchy.MiniGame.Systems
     public class DisplayIncomeSourcesSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
+        private EcsPool<Hexagon> _hexagonPool;
         private EcsFilter _hexagonPreviewFilter;
+        private EcsFilter _hexagonFilter;
+        private EcsFilter _hexagonPreviewUnselectedFilter;
         private readonly MapConfig _mapConfig;
 
         public DisplayIncomeSourcesSystem(MapConfig mapConfig)
@@ -22,36 +25,61 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _hexagonPreviewPool = world.GetPool<HexagonPreview>();
+            _hexagonPool = world.GetPool<Hexagon>();
+            _hexagonFilter = world.Filter<Hexagon>().End();
             _hexagonPreviewFilter = world.Filter<HexagonPreview>().Inc<Selected>().End();
+            _hexagonPreviewUnselectedFilter = world.Filter<HexagonPreview>().Exc<Selected>().End();
+
         }
 
         public void Run(IEcsSystems systems)
         {
-            foreach (int hexagonEntity in _hexagonPreviewFilter)
+            foreach (int hexagonPreviewEntity in _hexagonPreviewFilter)
             {
-                ref HexagonPreview hexagon = ref _hexagonPreviewPool.Get(hexagonEntity);
+                ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(hexagonPreviewEntity);
 
-                var incomes = hexagon.Prefab.AdjacencyCalculator;
+                var incomes = hexagonPreview.Prefab.AdjacencyCalculator;
 
-                Dictionary<Vector2Int, float> result = incomes.CalculateIncomeSources(systems.GetWorld(), hexagon.Position);
+                Dictionary<Vector2Int, float> result = incomes.CalculateIncomeSources(systems.GetWorld(), hexagonPreview.Position);
                 
-                foreach (var entry in result)
+                hexagonPreview.View.DrawIncomeOneFrame(hexagonPreview.Position, result, _mapConfig);
+
+                if (result.ContainsKey(hexagonPreview.Position))
                 {
-                    using (Draw.ingame.xy.WithLineWidth(5)) 
+                    hexagonPreview.View.DrawIncome(result[hexagonPreview.Position]);
+                }
+
+                foreach (int hexagonEntity in _hexagonFilter)
+                {
+                    ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
+
+                    foreach (var pair in result)
                     {
-                        Draw.ingame.xy.Line(LogicalToReal(hexagon.Position), LogicalToReal(entry.Key), Color.red);
+                        if (pair.Key == hexagon.Position)
+                        {
+                            hexagon.View.DrawIncome(pair.Value);
+                        }
                     }
                 }
             }
-        }
-        
-        public Vector2 LogicalToReal(Vector2Int logicalCoord)
-        {
-            Vector2 result = new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
 
-            result += new Vector2(0, _mapConfig.OffsetY * 1.5f);
+            foreach (int hexagonPreviewEntity in _hexagonPreviewUnselectedFilter)
+            {
+                ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(hexagonPreviewEntity);
+                
+                hexagonPreview.View.DrawIncome(0f);
+            }
+            
+            if (_hexagonPreviewFilter.GetEntitiesCount() == 0f)
+            {
+                foreach (int hexagonEntity in _hexagonFilter)
+                {
+                    ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
 
-            return result;
+                    hexagon.View.DrawIncome(0);
+                }
+            }
         }
+
     }
 }

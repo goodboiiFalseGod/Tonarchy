@@ -2,7 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Drawing;
 using Lean.Touch;
+using TMPro;
+using Tonarchy.MiniGame.Constants;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -25,6 +28,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private StatueView _statueView;
 		[SerializeField] private GameObject[] _buildingsSpawnPoints;
 		[SerializeField] private GameObject[] _envSpawnPoints;
+		[SerializeField] private TextMeshPro _incomeText;
 
 		private SpriteRenderer _bgSpriteRenderer;
 
@@ -96,6 +100,61 @@ namespace Tonarchy.MiniGame.Views
 		public void ClearOnClick()
 		{
 			Clicked = null;
+		}
+
+		private MapConfig _mapConfig;
+		
+		
+		public void DrawIncomeOneFrame(Vector2Int position, Dictionary<Vector2Int, float> incomeSources, MapConfig mapConfig)
+		{
+			_mapConfig = mapConfig;
+			
+			foreach (var entry in incomeSources)
+			{
+				using (Draw.ingame.xy.WithLineWidth(5))
+				{
+					Color color = Color.red;
+
+					if (entry.Value > 0f)
+					{
+						color = Color.green;
+					}
+					
+					Draw.ingame.xy.Line(LogicalToReal(position), LogicalToReal(entry.Key), color);
+				}
+			}
+		}
+
+		public void DrawIncome(float value)
+		{
+			if (value == 0)
+			{
+				_incomeText.gameObject.SetActive(false);
+				return;
+			}
+			else
+			{
+				_incomeText.gameObject.SetActive(true);
+			}
+			
+			Color color = Color.red;
+
+			if (value > 0f)
+			{
+				color = Color.green;
+			}
+			
+			_incomeText.color = color;
+			_incomeText.text = value.ToString();
+		}
+
+		public Vector2 LogicalToReal(Vector2Int logicalCoord)
+		{
+			Vector2 result = new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
+
+			result += new Vector2(0, _mapConfig.OffsetY * 1.5f);
+
+			return result;
 		}
 	}
 }

@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.UI
         [SerializeField]
         private Text _text1;
 
-        public void SetCurrency(int value)
+        public void SetCurrency(float value)
         {
             _text.text = value.ToString();
             // TODO Remove after fix bug with TextMeshPro on iOS
