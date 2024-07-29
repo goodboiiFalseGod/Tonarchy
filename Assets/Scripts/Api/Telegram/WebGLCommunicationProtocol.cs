@@ -10,6 +10,8 @@ namespace Tonarchy.MiniGame.Api.Telegram
 {
 	internal class WebGLCommunicationProtocol
 	{
+		public event EventHandler<WebGLEventDTO> OnEvent;
+		
 		private readonly Dictionary<string, UniTaskCompletionSource<WebGLMessageDTO>> _completionSources = new();
 
 		private CancellationTokenSource _cancellationTokenSource;
@@ -62,15 +64,20 @@ namespace Tonarchy.MiniGame.Api.Telegram
 				return;
 			}
 
-			var messages = JsonConvert.DeserializeObject<WebGLMessageDTO[]>(json);
+			var response = JsonConvert.DeserializeObject<WebGLResponseDTO>(json);
 
-			foreach (var message in messages)
+			foreach (var message in response.Messages)
 			{
-				if (_completionSources.ContainsKey(message.id))
+				if (_completionSources.ContainsKey(message.Id))
 				{
-					var completionSource = _completionSources[message.id];
+					var completionSource = _completionSources[message.Id];
 					completionSource.TrySetResult(message);
 				}
+			}
+
+			foreach (var eventDto in response.Events)
+			{
+				OnEvent?.Invoke(this, eventDto);
 			}
 		}
 
@@ -80,9 +87,9 @@ namespace Tonarchy.MiniGame.Api.Telegram
 			{
 				var answer = new WebGLMessageDTO
 				{
-					id = entry.Key,
-					status = WebGLMessageStatus.Error,
-					payload = "Answer was not received before protocol disconnected"
+					Id = entry.Key,
+					Status = WebGLMessageStatus.Error,
+					Payload = "Answer was not received before protocol disconnected"
 				};
 				entry.Value.TrySetResult(answer);
 			}

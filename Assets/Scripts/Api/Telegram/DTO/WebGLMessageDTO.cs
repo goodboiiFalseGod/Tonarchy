@@ -3,12 +3,15 @@ using Tonarchy.MiniGame.Api.Telegram.Constants;
 
 namespace Tonarchy.MiniGame.Api.Telegram.DTO
 {
-	internal class WebGLMessageDTO
+	public class WebGLMessageDTO
 	{
-		[JsonProperty] internal string id;
+		[JsonProperty(PropertyName = "id")]
+		public string Id { get; set; }
 
-		[JsonProperty] internal WebGLMessageStatus status;
+		[JsonProperty(PropertyName = "status")]
+		public WebGLMessageStatus Status;
 
-		[JsonProperty] internal string payload;
+		[JsonProperty(PropertyName = "payload")]
+		public string Payload;
 	}
 }

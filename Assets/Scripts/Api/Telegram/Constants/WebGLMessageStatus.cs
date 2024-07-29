@@ -1,6 +1,6 @@
 namespace Tonarchy.MiniGame.Api.Telegram.Constants
 {
-	internal enum WebGLMessageStatus
+	public enum WebGLMessageStatus
 	{
 		Success,
 		Error

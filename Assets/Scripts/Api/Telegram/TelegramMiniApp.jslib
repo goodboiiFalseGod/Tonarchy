@@ -1,31 +1,53 @@
 mergeInto(LibraryManager.library, {
-    ApiIsAvailable: function(id) {
+    ApiIsAvailable: function() {
+        let isAvailable = false;
+        if (window.Telegram && window.Telegram.WebApp) {
+            const webApp = window.Telegram.WebApp;
+            isAvailable = webApp.initData !== "";
+        }
+
+        const bufferSize = lengthBytesUTF8(isAvailable.toString()) + 1;
+        let buffer = _malloc(bufferSize);
+        stringToUTF8(isAvailable.toString(), buffer, bufferSize);
+        return buffer;
+    },
+
+    ApiIsAvailableAsync: function(id) {
         window.TelegramProvider.apiIsAvailable(UTF8ToString(id));
     },
-    GetInitData: function (id) {
-        const initData = window.Telegram.WebApp.initData;
-        window.TelegramProvider.getInitData(UTF8ToString(id));
+    
+    GetInitData: function () {
+        return window.TelegramProvider.getInitData();
     },
-    SetReady: function (id) {
-        window.TelegramProvider.setReady(UTF8ToString(id));
+    SetReady: function () {
+        window.TelegramProvider.setReady();
     },
-    ExpandApp: function (id) {
-        window.TelegramProvider.expandApp(UTF8ToString(id));
+    ExpandApp: function () {
+        window.TelegramProvider.expandApp();
     },
-    CloseApp: function (id) {
-        window.TelegramProvider.closeApp(UTF8ToString(id));
+    CloseApp: function () {
+        window.TelegramProvider.closeApp();
     },
-    SetHeaderColor: function (id, color) {
-        window.TelegramProvider.SetHeaderColor(
-            UTF8ToString(id),
-            UTF8ToString(color)
-        );
+    SetHeaderColor: function (color) {
+        window.TelegramProvider.SetHeaderColor(UTF8ToString(color));
     },
-    SendMessageToBot: function (id, message) {
-        window.TelegramProvider.sendMessageToBot(
-            UTF8ToString(id),
-            UTF8ToString(color)
-        );
+    SendMessageToBot: function (message) {
+        window.TelegramProvider.sendMessageToBot(UTF8ToString(message));
+    },
+    SettingsButton_IsVisible: function () {
+        window.TelegramProvider.settingsButton.isVisible();
+    },
+    SettingsButton_OnEvent: function () {
+        window.TelegramProvider.settingsButton.onEvent();
+    },
+    SettingsButton_OffEvent: function () {
+        window.TelegramProvider.settingsButton.offEvent();
+    },
+    SettingsButton_Show: function () {
+        window.TelegramProvider.settingsButton.show();
+    },
+    SettingsButton_Hide: function () {
+        window.TelegramProvider.settingsButton.hide();
     },
     
     GetResponses: function () {

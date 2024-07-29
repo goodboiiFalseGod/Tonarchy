@@ -1,4 +1,4 @@
-import {Status} from "./Statuses";
+import {Status} from "./constants/Statuses";
 
 export function ExternalMethod() {
   return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
