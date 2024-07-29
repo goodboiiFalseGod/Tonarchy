@@ -14,10 +14,15 @@ namespace Tonarchy.MiniGame.Authoring
 
         public override float CalculateAdditionalIncome(EcsWorld world, Vector2Int position)
         {
-            _hexagonPool = world.GetPool<Hexagon>();
-            _hexagonFilter = world.Filter<Hexagon>().End();
-            
             return _baseIncome;
+        }
+
+        public override Dictionary<Vector2Int, float> CalculateIncomeSources(EcsWorld world, Vector2Int position)
+        {
+            Dictionary<Vector2Int, float> result = new Dictionary<Vector2Int, float>();
+            result[position] = _baseIncome;
+            
+            return result;
         }
     }
 }
