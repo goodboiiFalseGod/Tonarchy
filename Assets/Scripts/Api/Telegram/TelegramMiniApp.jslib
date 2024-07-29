@@ -1,44 +1,38 @@
 mergeInto(LibraryManager.library, {
-    ApiIsAvailable: function() {
-        let isAvailable = false;
-        if (window.Telegram && window.Telegram.WebApp) {
-            const webApp = window.Telegram.WebApp;
-            isAvailable = webApp.initData !== "";
-        }
-        const bufferSize = lengthBytesUTF8(isAvailable.toString()) + 1;
-        let buffer = _malloc(bufferSize);
-        stringToUTF8(isAvailable.toString(), buffer, bufferSize);
-        return buffer;
+    ApiIsAvailable: function(id) {
+        window.TelegramProvider.apiIsAvailable(UTF8ToString(id));
     },
-    GetInitData: function () {
+    GetInitData: function (id) {
         const initData = window.Telegram.WebApp.initData;
-
-        const bufferSize = lengthBytesUTF8(initData) + 1;
-        let buffer = _malloc(bufferSize);
-        stringToUTF8(initData, buffer, bufferSize);
-        return buffer;
+        window.TelegramProvider.getInitData(UTF8ToString(id));
     },
-    SetReady: function () {
-        window.Telegram.WebApp.ready();
+    SetReady: function (id) {
+        window.TelegramProvider.setReady(UTF8ToString(id));
     },
-    ExpandApp: function () {
-        window.Telegram.WebApp.expand();
+    ExpandApp: function (id) {
+        window.TelegramProvider.expandApp(UTF8ToString(id));
     },
-    CloseApp: function () {
-        window.Telegram.WebApp.close();
+    CloseApp: function (id) {
+        window.TelegramProvider.closeApp(UTF8ToString(id));
     },
-    SetHeaderColor: function (color) {
-        const encodedColor = UTF8ToString(color)
-        window.Telegram.WebApp.setHeaderColor(encodedColor);
+    SetHeaderColor: function (id, color) {
+        window.TelegramProvider.SetHeaderColor(
+            UTF8ToString(id),
+            UTF8ToString(color)
+        );
     },
-    SendMessageToBot: function (message) {
-        const encodedMessage = UTF8ToString(message);
-        window.Telegram.WebApp.sendData(encodedMessage);
+    SendMessageToBot: function (id, message) {
+        window.TelegramProvider.sendMessageToBot(
+            UTF8ToString(id),
+            UTF8ToString(color)
+        );
     },
-    EncodeString: function (str) {
-        const bufferSize = lengthBytesUTF8(str) + 1;
-        let buffer = _malloc(bufferSize);
-        stringToUTF8(str, buffer, bufferSize);
+    
+    GetResponses: function () {
+        var responses = window.MQ.messages;
+        var bufferSize = lengthBytesUTF8(responses) + 1;
+        var buffer = _malloc(bufferSize);
+        stringToUTF8(responses, buffer, bufferSize);
         return buffer;
     }
 });
