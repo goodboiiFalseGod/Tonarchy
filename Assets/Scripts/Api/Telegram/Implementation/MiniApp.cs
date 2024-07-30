@@ -2,6 +2,7 @@ using System;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Telegram.DTO;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Telegram.Implementation
 {

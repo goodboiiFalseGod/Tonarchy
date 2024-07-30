@@ -1,12 +1,13 @@
 export class TelegramButton
 {
     private buttonApi: any;
-    private clicEvent: string
+    private clickEvent: string
     
-    constructor(buttonApi: any, clicEvent: string)
+    constructor(buttonApi: any, clickEvent: string)
     {
         this.buttonApi = buttonApi;
-        this.clicEvent = clicEvent;
+        this.clickEvent = clickEvent;
+        this.handleClickEvent = this.handleClickEvent.bind(this);
     }
     
     public isVisible() {
@@ -14,23 +15,25 @@ export class TelegramButton
     }
 
     public show() {
-        return this.buttonApi.show();
+        this.buttonApi.show();
+        this.subscribe();
     }
 
     public hide() {
-        return this.buttonApi.hide();
+        this.unsubscribe();
+        this.buttonApi.hide();
     }
 
-    public onClick() {
-        return this.buttonApi.onClick(this.handleClickEvent);
+    public subscribe() {
+        this.buttonApi.onClick(this.handleClickEvent);
     }
 
-    public offClick() {
-        return this.buttonApi.offClick(this.handleClickEvent);
+    public unsubscribe() {
+        this.buttonApi.offClick(this.handleClickEvent);
     }
     
     private handleClickEvent(event: any)
     {
-        window.MQ.addEvent(this.clicEvent, {});
+        window.MQ.addEvent(this.clickEvent, {});
     }
 }

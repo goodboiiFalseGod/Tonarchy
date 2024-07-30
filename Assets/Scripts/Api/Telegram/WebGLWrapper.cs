@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using System;
 using Tonarchy.MiniGame.Api.Telegram.Constants;
 using Tonarchy.MiniGame.Api.Telegram.DTO;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Telegram
 {

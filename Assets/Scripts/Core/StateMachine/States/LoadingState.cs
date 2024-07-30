@@ -3,6 +3,7 @@ using IngameDebugConsole;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
 using Tonarchy.MiniGame.UI;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Core.StateMachine.States
 {
@@ -39,18 +40,24 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_heroesWindow.gameObject.SetActive(false);
 			_incomeWindow.gameObject.SetActive(false);
 			
+			Debug.Log("---------- 1 ----------");
 			_miniAppApi.Ready();
+			Debug.Log("---------- 2 ----------");
 			_miniAppApi.Expand();
+			Debug.Log("---------- 3 ----------");
 			_miniAppApi.SetHeaderColor(HeaderColor);
+			Debug.Log("---------- 4 ----------");
 			_miniAppApi.SettingsButton.Show();
+			Debug.Log("---------- 5 ----------");
+			Debug.Log(_miniAppApi);
 			_miniAppApi.SettingsButton.OnClick += OpenConsole;
+			Debug.Log("---------- 6 ----------");
 			
 			_stateRequester.GoToState(StateTrigger.Main);
 		}
 
 		public void OnStateExit()
 		{
-			_miniAppApi.SettingsButton.OnClick -= OpenConsole;
 		}
 
 		private void HandleCloseButtonClick()
@@ -62,6 +69,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 
 		private void OpenConsole(object sender, EventArgs eventArgs)
 		{
+			Debug.Log("OpenConsole");
 			_debugLogManager.ShowLogWindow();
 		}
 	}

@@ -2,7 +2,7 @@ import {MessagesQueue} from "./MessagesQueue";
 import {TelegramProvider} from "./providers/TelegramProvider";
 
 const messageQueue = new MessagesQueue();
-const providerFabric = new TelegramProvider();
+const telegramProvider = new TelegramProvider();
 
 window.MQ = messageQueue;
-window.TelegramProvider = TelegramProvider;
+window.TelegramProvider = telegramProvider;

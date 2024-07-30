@@ -17,7 +17,7 @@ mergeInto(LibraryManager.library, {
     },
     
     GetInitData: function () {
-        return window.TelegramProvider.getInitData();
+        return unityInstance.Module.ToCsStr(window.TelegramProvider.getInitData());
     },
     SetReady: function () {
         window.TelegramProvider.setReady();
@@ -29,7 +29,7 @@ mergeInto(LibraryManager.library, {
         window.TelegramProvider.closeApp();
     },
     SetHeaderColor: function (color) {
-        window.TelegramProvider.SetHeaderColor(UTF8ToString(color));
+        window.TelegramProvider.setHeaderColor(UTF8ToString(color));
     },
     SendMessageToBot: function (message) {
         window.TelegramProvider.sendMessageToBot(UTF8ToString(message));

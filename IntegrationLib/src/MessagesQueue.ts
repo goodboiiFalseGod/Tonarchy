@@ -29,9 +29,12 @@ export class MessagesQueue implements IMessagesQueue {
   public get messages() {
     if(this.messagesQueue.length > 0 || this.eventsQueue.length > 0) {
       const temp = {
-        messages: this.messagesQueue,
-        events: this.eventsQueue
+        messages: [...this.messagesQueue],
+        events: [...this.eventsQueue]
       }
+      this.messagesQueue = [];
+      this.eventsQueue = [];
+      console.log(temp);
       return JSON.stringify(temp);
     } else {
       return "";
