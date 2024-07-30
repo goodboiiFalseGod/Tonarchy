@@ -1,4 +1,5 @@
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
+using UnityEngine;
 using Zenject;
 
 namespace Tonarchy.MiniGame.Api.Telegram
@@ -7,7 +8,7 @@ namespace Tonarchy.MiniGame.Api.Telegram
 	{
 		public override void InstallBindings()
 		{
-			Container.Bind<IMiniAppApi>().FromMethod(MiniAppApiProvider.Create);
+			Container.Bind<IMiniAppApi>().FromMethod(MiniAppApiProvider.Create).AsSingle();
 		}
 	}
 }

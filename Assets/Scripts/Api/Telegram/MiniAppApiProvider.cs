@@ -1,5 +1,6 @@
 using Tonarchy.MiniGame.Api.Telegram.Implementation;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Api.Telegram
 {
@@ -14,7 +15,7 @@ namespace Tonarchy.MiniGame.Api.Telegram
 			{
 				return new MiniApp();
 			}
-
+			
 			return new MiniAppMock();
 #endif
         }

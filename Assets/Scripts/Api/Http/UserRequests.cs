@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.Api.Http
 {
 	public class UserRequests : RequestsBase
 	{
-		private const string Root = "user";
+		private const string Root = "user1";
 		private readonly string _uri = UrlBuilder.GetURL();
 		private readonly string _getUserInfo = $"{Root}/";
 		private readonly string _postNewAmount = $"{Root}/{{0}}";

@@ -6,6 +6,7 @@ using Tonarchy.MiniGame.Api.Telegram.DTO;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Tonarchy.MiniGame.UI
 {
@@ -20,11 +21,12 @@ namespace Tonarchy.MiniGame.UI
         [SerializeField] private GameObject _unavailableHeroesContent;
         [SerializeField] private Button _inviteButton;
         
+        [Inject]
+        private IMiniAppApi _miniAppApi;
         private List<HeroView> _heroViewsInstances;
         private Queue<HeroView> _heroViewPool;
         private List<HeroView> _unavailableHeroViewsInstances;
         private Queue<HeroView> _unavailableHeroViewPool;
-        private IMiniAppApi _miniAppApi;
 
         public HeroesWindow()
         {
@@ -37,7 +39,6 @@ namespace Tonarchy.MiniGame.UI
 
         private void Awake()
         {
-            _miniAppApi = MiniAppApiProvider.Create();
             _inviteButton.onClick.AddListener(InviteNewUser);
         }
 

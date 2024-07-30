@@ -9,8 +9,21 @@ namespace Tonarchy.MiniGame.Api.Telegram.Implementation
 	public class MiniApp : IMiniAppApi
 	{
 		public static bool Enable => Convert.ToBoolean(WebGLInterlayer.ApiIsAvailable());
-		public string InitData => WebGLInterlayer.GetInitData();
+		
 		public IMiniAppButton SettingsButton { get; }
+
+		private WebGLWrapper _webGLWrapper;
+
+		public MiniApp()
+		{
+			_webGLWrapper = new WebGLWrapper();
+			SettingsButton = new SettingsButton(_webGLWrapper);
+		}
+
+		public string GetInitData()
+		{
+			return WebGLInterlayer.GetInitData();
+		}
 
 		public void SetHeaderColor(string color)
 		{

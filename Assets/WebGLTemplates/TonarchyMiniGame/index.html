@@ -22,6 +22,7 @@
       </div>
       <div id="unity-warning"> </div>
     </div>
+    <script src="js/tonarchy-lib.js"></script>
     <script>
       if(window.Telegram) {
         window.Telegram.WebApp.ready();
@@ -132,6 +133,7 @@
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
               }).then((unityInstance) => {
+                window.unityInstance = unityInstance;
                 loadingBar.style.display = "none";
 #if SHOW_DIAGNOSTICS
                 diagnostics_icon.onclick = () => {

@@ -5,40 +5,56 @@ mergeInto(LibraryManager.library, {
             const webApp = window.Telegram.WebApp;
             isAvailable = webApp.initData !== "";
         }
+
         const bufferSize = lengthBytesUTF8(isAvailable.toString()) + 1;
         let buffer = _malloc(bufferSize);
         stringToUTF8(isAvailable.toString(), buffer, bufferSize);
         return buffer;
     },
-    GetInitData: function () {
-        const initData = window.Telegram.WebApp.initData;
 
-        const bufferSize = lengthBytesUTF8(initData) + 1;
-        let buffer = _malloc(bufferSize);
-        stringToUTF8(initData, buffer, bufferSize);
-        return buffer;
+    ApiIsAvailableAsync: function(id) {
+        window.TelegramProvider.apiIsAvailable(UTF8ToString(id));
+    },
+    
+    GetInitData: function () {
+        return unityInstance.Module.ToCsStr(window.TelegramProvider.getInitData());
     },
     SetReady: function () {
-        window.Telegram.WebApp.ready();
+        window.TelegramProvider.setReady();
     },
     ExpandApp: function () {
-        window.Telegram.WebApp.expand();
+        window.TelegramProvider.expandApp();
     },
     CloseApp: function () {
-        window.Telegram.WebApp.close();
+        window.TelegramProvider.closeApp();
     },
     SetHeaderColor: function (color) {
-        const encodedColor = UTF8ToString(color)
-        window.Telegram.WebApp.setHeaderColor(encodedColor);
+        window.TelegramProvider.setHeaderColor(UTF8ToString(color));
     },
     SendMessageToBot: function (message) {
-        const encodedMessage = UTF8ToString(message);
-        window.Telegram.WebApp.sendData(encodedMessage);
+        window.TelegramProvider.sendMessageToBot(UTF8ToString(message));
     },
-    EncodeString: function (str) {
-        const bufferSize = lengthBytesUTF8(str) + 1;
-        let buffer = _malloc(bufferSize);
-        stringToUTF8(str, buffer, bufferSize);
+    SettingsButton_IsVisible: function () {
+        window.TelegramProvider.settingsButton.isVisible();
+    },
+    SettingsButton_OnEvent: function () {
+        window.TelegramProvider.settingsButton.onEvent();
+    },
+    SettingsButton_OffEvent: function () {
+        window.TelegramProvider.settingsButton.offEvent();
+    },
+    SettingsButton_Show: function () {
+        window.TelegramProvider.settingsButton.show();
+    },
+    SettingsButton_Hide: function () {
+        window.TelegramProvider.settingsButton.hide();
+    },
+    
+    GetResponses: function () {
+        var responses = window.MQ.messages;
+        var bufferSize = lengthBytesUTF8(responses) + 1;
+        var buffer = _malloc(bufferSize);
+        stringToUTF8(responses, buffer, bufferSize);
         return buffer;
     }
 });

@@ -10,9 +10,12 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly IMiniAppApi _miniAppApi;
 		private readonly StateRequester _stateRequester;
 
-		public InitialState(StateRequester stateRequester)
+		public InitialState(
+			StateRequester stateRequester,
+			IMiniAppApi miniAppApi
+			)
 		{
-			_miniAppApi = MiniAppApiProvider.Create();
+			_miniAppApi = miniAppApi;
 			_stateRequester = stateRequester;
 		}
 		

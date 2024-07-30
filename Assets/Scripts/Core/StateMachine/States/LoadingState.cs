@@ -1,5 +1,5 @@
 using System;
-using Tonarchy.MiniGame.Api.Telegram;
+using IngameDebugConsole;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
 using Tonarchy.MiniGame.UI;
@@ -16,19 +16,23 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly TutorialWindow _tutorialPanel;
 		private readonly HeroesWindow _heroesWindow;
 		private readonly IncomeWindow _incomeWindow;
+		private readonly DebugLogManager _debugLogManager;
 
 		public LoadingState(
 			StateRequester stateRequester,
 			TutorialWindow tutorialPanel,
 			HeroesWindow heroesWindow,
-			IncomeWindow incomeWindow
+			IncomeWindow incomeWindow,
+			IMiniAppApi miniAppApi,
+			DebugLogManager debugLogManager
 			)
 		{
-			_miniAppApi = MiniAppApiProvider.Create();
+			_miniAppApi = miniAppApi;
 			_stateRequester = stateRequester;
 			_tutorialPanel = tutorialPanel;
 			_heroesWindow = heroesWindow;
 			_incomeWindow = incomeWindow;
+			_debugLogManager = debugLogManager;
 		}
 		
 		public void OnStateEntered()
@@ -39,18 +43,10 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_miniAppApi.Ready();
 			_miniAppApi.Expand();
 			_miniAppApi.SetHeaderColor(HeaderColor);
-
-			// var isFirstEnter = Convert.ToBoolean(PlayerPrefs.GetInt(FirstEnterStoreName, 1));
-			// if (isFirstEnter)
-			// {
-				_tutorialPanel.Toggle(true);
-				_tutorialPanel.CloseButton.onClick.AddListener(HandleCloseButtonClick);
-				// PlayerPrefs.SetInt(FirstEnterStoreName, 0);
-			// }
-			// else
-			// {
-			// 	_stateRequester.GoToState(StateTrigger.Main);
-			// }
+			_miniAppApi.SettingsButton.Show();
+			_miniAppApi.SettingsButton.OnClick += OpenConsole;
+			
+			_stateRequester.GoToState(StateTrigger.Main);
 		}
 
 		public void OnStateExit()
@@ -62,6 +58,12 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_tutorialPanel.Toggle(false);
 			_stateRequester.GoToState(StateTrigger.Main);
 			_tutorialPanel.CloseButton.onClick.RemoveListener(HandleCloseButtonClick);
+		}
+
+		private void OpenConsole(object sender, EventArgs eventArgs)
+		{
+			Debug.Log("OpenConsole");
+			_debugLogManager.ShowLogWindow();
 		}
 	}
 }
