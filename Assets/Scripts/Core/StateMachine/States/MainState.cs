@@ -23,7 +23,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		{
 			DiContainer subContainer = _diContainer.CreateSubContainer();
 			
-			await _userRequests.GetUserInfo();
+			// await _userRequests.GetUserInfo();
 			await _servicesInitializer.InitializeServices(subContainer);
 
 			EcsInstaller.Install(subContainer);
