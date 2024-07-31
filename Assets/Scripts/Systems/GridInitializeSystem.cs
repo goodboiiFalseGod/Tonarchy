@@ -28,6 +28,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsWorld _world;
 
         private HexagonPrefab _currentPrefab;
+        private HexagonBarElement _currentBarElement;
         
         public GridInitializeSystem(MapConfig mapConfig, MapView mapView, HexagonScrollbar hexagonScrollbar)
         {
@@ -51,10 +52,11 @@ namespace Tonarchy.MiniGame.Systems
             _cameraFilter = _world.Filter<CameraComponent>().End();
             _selectedClickedFilter = _world.Filter<Hexagon>().Inc<New>().End();
 
+            _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
         }
 
-        private void OnPaletteClick(HexagonPrefab hexagonPrefab)
+        private void OnPaletteClick(HexagonPrefab hexagonPrefab, HexagonBarElement barElement)
         {
             Clear();
 
@@ -63,10 +65,12 @@ namespace Tonarchy.MiniGame.Systems
                 Clear();
                 _hexagonScrollbar.ClearSelection();
                 _currentPrefab = null;
+                _currentBarElement = null;
                 return;
             }
             
             _currentPrefab = hexagonPrefab;
+            _currentBarElement = barElement;
             
             foreach (int cameraEntity in _cameraFilter)
             {
@@ -153,7 +157,9 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
                 _hexagonScrollbar.ClearSelection();
+                ref DeckItem deckItem = ref DeckManipulations.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;
+                _currentBarElement = null;
                 Clear();
             }
         }

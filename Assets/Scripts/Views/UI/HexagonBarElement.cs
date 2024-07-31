@@ -10,8 +10,11 @@ namespace Tonarchy.MiniGame.UI
         [SerializeField] private Image _image;
         [SerializeField] private Button _button;
         [SerializeField] private GameObject _selection;
+        [SerializeField] private Text _countText;
         private HexagonPrefab _hexagonPrefab;
-        
+
+        public HexagonPrefab HexagonPrefab => _hexagonPrefab;
+         
         public event Action<HexagonPrefab, HexagonBarElement> Clicked; 
 
         public void Initialize(HexagonPrefab hexagonPrefab)
@@ -29,6 +32,11 @@ namespace Tonarchy.MiniGame.UI
         public void SetSelection(bool state)
         {
             _selection.gameObject.SetActive(state);
+        }
+
+        public void SetCount(int count)
+        {
+            _countText.text = count.ToString();
         }
     }
 }
