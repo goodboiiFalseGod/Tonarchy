@@ -9,11 +9,11 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AOIncome> _aoIncomePool;
         private EcsFilter _aoIncomeFilter;
         
-        private readonly AOCurrencyView _aoCurrencyView;
+        private readonly AOAdjencyView _aoAdjencyView;
 
-        public DisplayAOSum(AOCurrencyView aoCurrencyView)
+        public DisplayAOSum(AOAdjencyView aoAdjencyView)
         {
-            _aoCurrencyView = aoCurrencyView;
+            _aoAdjencyView = aoAdjencyView;
         }
 
         public void Init(IEcsSystems systems)
@@ -35,7 +35,7 @@ namespace Tonarchy.MiniGame.Systems
                 mapIncome += aoIncome.Value;
             }
 
-            _aoCurrencyView.SetCurrency(mapIncome);
+            _aoAdjencyView.SetCurrency(mapIncome);
         }
     }
 }

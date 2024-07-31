@@ -70,6 +70,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<InitializeAdjency>())
 				.Add(_systemFactory.Create<DisplayAOSum>())
 				.Add(_systemFactory.Create<DisplayIncomeSourcesSystem>())
+				.Add(_systemFactory.Create<IncreaseFyreSystem>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()

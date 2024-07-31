@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Tonarchy.MiniGame.UI
 {
-    public class AOCurrencyView : MonoBehaviour
+    public class FyreCurrencyView : MonoBehaviour
     {
         [SerializeField]
         private TextMeshProUGUI _text;

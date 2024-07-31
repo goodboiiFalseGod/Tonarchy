@@ -43,10 +43,11 @@ namespace Tonarchy.MiniGame.Views
                     {
                         _progressBar.gameObject.SetActive(false);
                     }
+                    
+                    _held = false;
                 }
+                
                 return;
-
-                _held = false;
             }
 
             if (_lastFinger.Age >= 0.5f && !_held)
