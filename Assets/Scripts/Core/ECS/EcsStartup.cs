@@ -45,6 +45,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<MapInitializationSystem>())
 				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
 				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
+				.Add(_systemFactory.Create<InitializePrefabsListSystem>())
+				.Add(_systemFactory.Create<DeckInitializer>())
 
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
