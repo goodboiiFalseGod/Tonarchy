@@ -1,5 +1,6 @@
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Authoring;
+using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace Tonarchy.MiniGame.Components
 		public Vector2Int Position { get; set; }
 		public BiomeType Type { get; set; }
 		public HexagonDTO HexagonDto { get; set; }
-
+		public HexagonPrefab HexagonPrefab { get; set; }
 		public AdjacencyCalculator AdjacencyCalculator { get; set; }
 	}
 }

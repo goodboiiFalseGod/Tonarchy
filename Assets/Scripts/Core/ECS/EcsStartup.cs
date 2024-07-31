@@ -61,6 +61,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<FingerDragSystem>())
 
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
+				.Add(_systemFactory.Create<DeleteHexagonOnHeld>())
 				
 				.Add(_systemFactory.Create<SelectHexagonPreview>())
 				
