@@ -66,7 +66,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.Add(_systemFactory.Create<HexagonClickInitializeSystem>())
 				.Add(_systemFactory.Create<HexagonPreviwClickInitializeSystem>())
-				.Add(_systemFactory.Create<DisplayAdjency>())
+				.Add(_systemFactory.Create<InitializeAdjency>())
+				.Add(_systemFactory.Create<DisplayAOSum>())
 				.Add(_systemFactory.Create<DisplayIncomeSourcesSystem>())
 				
 				.DelHere<Clicked>()
