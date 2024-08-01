@@ -5,6 +5,7 @@ using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Systems;
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 using Zenject;
 
@@ -71,6 +72,11 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<DisplayAOSum>())
 				.Add(_systemFactory.Create<DisplayIncomeSourcesSystem>())
 				.Add(_systemFactory.Create<IncreaseFyreSystem>())
+				.Add(_systemFactory.Create<AddDrawsFromTimeSystem>())
+				.Add(_systemFactory.Create<UpdateAORecordSystem>())
+				
+				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
+				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()

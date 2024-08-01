@@ -32,7 +32,7 @@ namespace Tonarchy.MiniGame.Systems
             ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(fyreEntity);
             
             //TODO: get from save
-            _lastIncomeTime = DateTime.Now;
+            _lastIncomeTime = DateTime.Now.AddSeconds(_secordsToEarn);
 
             fyreCurrency.Value = (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _secordsToEarn);
             
