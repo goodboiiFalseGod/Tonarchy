@@ -43,6 +43,8 @@ namespace Tonarchy.MiniGame.Views
 		public AoCurrencyHexView CurrencyView => _currencyView;
 		public StatueView StatueView => _statueView;
 
+		public bool HoldAvailable = false;
+
 		private void Awake()
 		{
 			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
@@ -66,6 +68,11 @@ namespace Tonarchy.MiniGame.Views
         public void OnHoldOvered(LeanFinger leanFinger)
         {
 	        HoldOvered?.Invoke(leanFinger);
+        }
+
+        public bool Available()
+        {
+	        return HoldAvailable;
         }
 
         public void SetBackground(Sprite newBackgroundSprite)

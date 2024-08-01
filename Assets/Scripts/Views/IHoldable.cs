@@ -7,5 +7,7 @@ namespace Tonarchy.MiniGame.Views
         public void OnHoldStarted(LeanFinger leanFinger);
         public void OnHold(LeanFinger leanFinger);
         public void OnHoldOvered(LeanFinger leanFinger);
+        //TODO: better solution needed
+        public bool Available();
     }
 }

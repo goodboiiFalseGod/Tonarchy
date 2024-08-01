@@ -39,6 +39,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.Position = hexagonPreview.Position;
                 hexagon.View = hexagonPreview.View;
                 hexagon.Id = Guid.NewGuid().ToString();
+                hexagon.View.HoldAvailable = true;
                 
                 hexagon.View.ClearOnClick();
                 hexagon.View.SetTransparency(1f);
