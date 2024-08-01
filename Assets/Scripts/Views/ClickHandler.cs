@@ -37,7 +37,7 @@ namespace Tonarchy.MiniGame.Views
 
         private void Update()
         {
-            if (!_fingerDown)
+            if (!_fingerDown || LeanTouch.Fingers.Count > 1)
             {
                 if (_held || _heldStarted)
                 {
@@ -75,6 +75,8 @@ namespace Tonarchy.MiniGame.Views
                 if (OnHoldStarted(_lastFinger))
                 {
                     _progressBar.gameObject.SetActive(true);
+                    _progressBar.SetValue(_lastFinger.Age, 3f);
+                    _progressBar.SetPosition(_lastFinger.ScreenPosition);
 
                     _heldLegal = true;
                 }

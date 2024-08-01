@@ -13,8 +13,8 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AOIncome> _aoIncomePool;
         private EcsFilter _aoIncomeFilter;
 
-        private int _secordsToEarn = 60;
-        private DateTime _nextIncome;
+        private int _secordsToEarn = 5;
+        private DateTime _lastIncomeTime;
         
         public IncreaseFyreSystem(FyreCurrencyView fyreCurrencyView)
         {
@@ -31,41 +31,33 @@ namespace Tonarchy.MiniGame.Systems
             int fyreEntity = world.NewEntity();
             ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(fyreEntity);
             
-            fyreCurrency.Value = (int)CalculateIncomeFromLastEnter(DateTime.Now, CalculateMapIncome());
+            //TODO: get from save
+            _lastIncomeTime = DateTime.Now;
 
-            _nextIncome = DateTime.Now.AddSeconds(_secordsToEarn);
+            fyreCurrency.Value = (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _secordsToEarn);
             
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().End();
         }
         
         public void Run(IEcsSystems systems)
         {
-            if (DateTime.Now > _nextIncome)
+            foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
             {
-                while (DateTime.Now > _nextIncome)
-                {
-                    foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
-                    {
-                        ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
+                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
 
-                        fyreCurrency.Value += (int)CalculateMapIncome();
-                        _fyreCurrencyView.SetCurrency(fyreCurrency.Value);
-                    }
-
-                    _nextIncome.AddSeconds(_secordsToEarn);
-                }
+                fyreCurrency.Value += (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _secordsToEarn);
+                _fyreCurrencyView.SetCurrency(fyreCurrency.Value);
             }
         }
 
-        private float CalculateIncomeFromLastEnter(DateTime lastEnterDate, float income)
+        private float CalculateIncome(ref DateTime fromTime, float income, float timeToEarn)
         {
-            int difference = DateTime.Now.Second - lastEnterDate.Second;
             float result = 0;
             
-            while (difference > _secordsToEarn)
+            while (fromTime < DateTime.Now)
             {
                 result += income;
-                difference -= _secordsToEarn;
+                fromTime = fromTime.AddSeconds(timeToEarn);
             }
 
             return result;
