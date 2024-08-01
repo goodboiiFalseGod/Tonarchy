@@ -67,6 +67,7 @@ namespace Tonarchy.MiniGame.Views
                 }
 
                 _progressBar.SetValue(_lastFinger.Age, 3f);
+                _progressBar.SetPosition(_lastFinger.ScreenPosition);
             }
             
             if (_lastFinger.Age >= 0.1f && !_heldStarted)
@@ -74,7 +75,6 @@ namespace Tonarchy.MiniGame.Views
                 if (OnHoldStarted(_lastFinger))
                 {
                     _progressBar.gameObject.SetActive(true);
-                    _progressBar.SetPosition(_lastFinger.ScreenPosition);
 
                     _heldLegal = true;
                 }
