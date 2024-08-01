@@ -7,13 +7,9 @@ namespace Tonarchy.MiniGame.Views
 {
     public class DrawHexagonsButton : MonoBehaviour
     {
-        [SerializeField] private int _timeToEarn;
-        [SerializeField] private int _recordToEarn;
         [SerializeField] private Button _button;
         [SerializeField] private Text _text;
-
-        public int TimeToEarn => _timeToEarn;
-        public int RecordToEarn => _recordToEarn;
+        
         public event Action Clicked;
 
         private void Start()

@@ -1,6 +1,7 @@
 using System;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Systems
@@ -8,17 +9,18 @@ namespace Tonarchy.MiniGame.Systems
     public class IncreaseFyreSystem : IEcsInitSystem, IEcsRunSystem
     {
         private FyreCurrencyView _fyreCurrencyView;
+        private readonly IncomesSettings _incomesSettings;
         private EcsPool<FyreCurrency> _fyreCurrencyPool;
         private EcsFilter _fyreCurrencyFilter;
         private EcsPool<AOIncome> _aoIncomePool;
         private EcsFilter _aoIncomeFilter;
-
-        private int _secordsToEarn = 5;
+        
         private DateTime _lastIncomeTime;
         
-        public IncreaseFyreSystem(FyreCurrencyView fyreCurrencyView)
+        public IncreaseFyreSystem(FyreCurrencyView fyreCurrencyView, IncomesSettings incomesSettings)
         {
             _fyreCurrencyView = fyreCurrencyView;
+            _incomesSettings = incomesSettings;
         }
 
         public void Init(IEcsSystems systems)
@@ -32,9 +34,9 @@ namespace Tonarchy.MiniGame.Systems
             ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(fyreEntity);
             
             //TODO: get from save
-            _lastIncomeTime = DateTime.Now.AddSeconds(_secordsToEarn);
+            _lastIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
 
-            fyreCurrency.Value = (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _secordsToEarn);
+            fyreCurrency.Value = (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
             
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().End();
         }
@@ -45,7 +47,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
 
-                fyreCurrency.Value += (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _secordsToEarn);
+                fyreCurrency.Value += (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
                 _fyreCurrencyView.SetCurrency(fyreCurrency.Value);
             }
         }

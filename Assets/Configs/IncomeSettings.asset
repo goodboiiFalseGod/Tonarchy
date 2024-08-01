@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bde654750f7b4005942bc24f12472d24, type: 3}
+  m_Name: IncomeSettings
+  m_EditorClassIdentifier: 
+  _newDrawTickTime: 30
+  _newDrawCount: 1
+  _aOToNewRecord: 10
+  _recordDrawReward: 1
+  _fyreIncomeTime: 30

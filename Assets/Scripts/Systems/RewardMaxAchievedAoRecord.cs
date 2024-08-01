@@ -1,12 +1,14 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
 {
     public class RewardMaxAchievedAoRecord : IEcsInitSystem, IEcsRunSystem
     {
+        private readonly IncomesSettings _incomesSettings;
         private EcsPool<MaxAchievedAO> _maxAchievedAoPool;
         private EcsPool<HexagonPrefabsList> _prefabsListPool;
         private EcsFilter _hexagonPrefabsListFilter;
@@ -14,13 +16,12 @@ namespace Tonarchy.MiniGame.Systems
         
         private EcsWorld _world;
         
-        private DrawHexagonsButton _drawHexagonsButton;
         
         private int _lastRecord;
 
-        public RewardMaxAchievedAoRecord(DrawHexagonsButton drawHexagonsButton)
+        public RewardMaxAchievedAoRecord(IncomesSettings incomesSettings)
         {
-            _drawHexagonsButton = drawHexagonsButton;
+            _incomesSettings = incomesSettings;
         }
 
         public void Init(IEcsSystems systems)
@@ -35,7 +36,7 @@ namespace Tonarchy.MiniGame.Systems
             
             //TODO : load from save data
 
-            _lastRecord = _drawHexagonsButton.RecordToEarn;;
+            _lastRecord = _incomesSettings.AoToNewRecord;;
         }
 
         public void Run(IEcsSystems systems)
@@ -48,7 +49,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     Reward();
 
-                    _lastRecord += _drawHexagonsButton.RecordToEarn;
+                    _lastRecord += _incomesSettings.AoToNewRecord;
                 }
             }
         }
@@ -61,8 +62,8 @@ namespace Tonarchy.MiniGame.Systems
                
                 foreach (HexagonPrefab hexagonPrefab in hexagonPrefabsList.Prefabs)
                 {
-                    DeckManipulations.AddToDeck(_world, hexagonPrefab, 1);
-                }
+                    DeckManipulations.AddToDeck(_world, hexagonPrefab, _incomesSettings.RecordDrawReward);
+                }   
             }
         }
     }

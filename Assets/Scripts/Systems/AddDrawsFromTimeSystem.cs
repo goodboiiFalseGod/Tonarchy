@@ -1,20 +1,23 @@
 using System;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
 {
     public class AddDrawsFromTimeSystem : IEcsInitSystem, IEcsRunSystem
     {
-        private DrawHexagonsButton _drawHexagonsButton;
+        private readonly IncomesSettings _incomesSettings;
+        private readonly DrawHexagonsButton _drawHexagonsButton;
         private EcsPool<AvailableDraws> _availableDrawsPool;
         private EcsFilter _availableDrawsFilter;
 
         private DateTime _lastIncomeTime;
 
-        public AddDrawsFromTimeSystem(DrawHexagonsButton drawHexagonsButton)
+        public AddDrawsFromTimeSystem(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton)
         {
+            _incomesSettings = incomesSettings;
             _drawHexagonsButton = drawHexagonsButton;
         }
 
@@ -28,9 +31,9 @@ namespace Tonarchy.MiniGame.Systems
             ref AvailableDraws availableDraws = ref _availableDrawsPool.Add(newEntity);
 
             //TODO: get from save
-            _lastIncomeTime = DateTime.Now.AddSeconds(_drawHexagonsButton.TimeToEarn);
+            _lastIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
             
-            availableDraws.Value = CalculateIncome(ref _lastIncomeTime, 1, _drawHexagonsButton.TimeToEarn);
+            availableDraws.Value = CalculateIncome(ref _lastIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
         }
 
         public void Run(IEcsSystems systems)
@@ -39,7 +42,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                availableDraws.Value += CalculateIncome(ref _lastIncomeTime, 1, _drawHexagonsButton.TimeToEarn);
+                availableDraws.Value += CalculateIncome(ref _lastIncomeTime, 1, _incomesSettings.NewDrawTickTime);
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
             }
         }
