@@ -1,3 +1,4 @@
+using Authoring;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
@@ -16,5 +17,6 @@ namespace Tonarchy.MiniGame.Components
 		public HexagonDTO HexagonDto { get; set; }
 		public HexagonPrefab HexagonPrefab { get; set; }
 		public AdjacencyCalculator AdjacencyCalculator { get; set; }
+		public ApperanceCalculator AppearanceCalculator { get; set; }
 	}
 }

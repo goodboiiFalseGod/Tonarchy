@@ -17,6 +17,9 @@ GameObject:
   - component: {fileID: 4872130654848745218}
   - component: {fileID: 5504165351945898987}
   - component: {fileID: 851350428625974023}
+  - component: {fileID: 4624992001029862724}
+  - component: {fileID: 2844260265220716745}
+  - component: {fileID: 9188952185092325298}
   m_Layer: 0
   m_Name: Mountains
   m_TagString: Untagged
@@ -55,6 +58,7 @@ MonoBehaviour:
   _entityAuthoring: {fileID: 8660858500425043052}
   _placementChecker: {fileID: 2524480810146341952}
   _adjacencyCalculator: {fileID: 5504165351945898987}
+  _apperanceCalculator: {fileID: 4624992001029862724}
   _sprite: {fileID: 21300000, guid: bec6dfa32b2644e6fa2ba4f451166500, type: 3}
 --- !u!114 &8660858500425043052
 MonoBehaviour:
@@ -154,6 +158,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Radius: 1
   AdditionalIncome: 1
+--- !u!114 &4624992001029862724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed49731838c24f938b024666ad498fa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _adjacencyRules:
+  - {fileID: 2844260265220716745}
+  - {fileID: 9188952185092325298}
+--- !u!114 &2844260265220716745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _apperanceModifier:
+    baseChance: 4
+    multiplierChance: 3
+    flatChance: 2
+    totalMultiplierChance: 1
+--- !u!114 &9188952185092325298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba9fd7db4b6c4513b8a2c25c7f1532f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _apperanceModifier:
+    baseChance: 1
+    multiplierChance: 1
+    flatChance: 1
+    totalMultiplierChance: 1
 --- !u!1001 &1347422173126083475
 PrefabInstance:
   m_ObjectHideFlags: 0
