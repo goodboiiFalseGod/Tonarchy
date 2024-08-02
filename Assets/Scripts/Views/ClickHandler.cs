@@ -1,6 +1,7 @@
 using UnityEngine;
 using Lean.Touch;
 using System;
+using Zenject;
 
 namespace Tonarchy.MiniGame.Views
 {
@@ -8,15 +9,19 @@ namespace Tonarchy.MiniGame.Views
     {
         public event Action<LeanFinger> Tapped;
 
+        [Inject]
+        private ProgressBar _progressBar;
+        
         private bool _fingerDown;
         private bool _held;
-        private float _holdTime = 0f;
+        private bool _heldStarted;
+        private bool _heldLegal = true;
 
         private LeanFinger _lastFinger;
 
         private void Start()
         {
-            LeanTouch.OnFingerTap += OnHexagonClick;
+            LeanTouch.OnFingerTap += _ => OnHexagonClick(_);
             LeanTouch.OnFingerTap += OnTap;
             LeanTouch.OnFingerDown += x =>
             {
@@ -32,17 +37,64 @@ namespace Tonarchy.MiniGame.Views
 
         private void Update()
         {
-            if (!_fingerDown)
+            if (!_fingerDown || LeanTouch.Fingers.Count > 1)
             {
-                _holdTime = 0f;
+                if (_held || _heldStarted)
+                {
+                    OnHoldOvered(_lastFinger);
+                    _progressBar.gameObject.SetActive(false);
+                    
+                    _held = false;
+                    _heldStarted = false;
+                    _heldLegal = true;
+                }
+                
                 return;
             }
-            
-            _holdTime += Time.deltaTime;
 
-            if (_lastFinger.Age >= 1f && !_held)
+            if (!_heldLegal)
             {
-                OnHexagonHold(_lastFinger);
+                return;
+            }
+
+            if (_heldLegal && _heldStarted)
+            {
+                if (!IsOverHex(_lastFinger))
+                {
+                    _heldLegal = false;
+                    _progressBar.gameObject.SetActive(false);
+                    return;
+                }
+
+                _progressBar.SetValue(_lastFinger.Age, 3f);
+                _progressBar.SetPosition(_lastFinger.ScreenPosition);
+            }
+            
+            if (_lastFinger.Age >= 0.1f && !_heldStarted)
+            {
+                if (OnHoldStarted(_lastFinger))
+                {
+                    _progressBar.gameObject.SetActive(true);
+                    _progressBar.SetValue(_lastFinger.Age, 3f);
+                    _progressBar.SetPosition(_lastFinger.ScreenPosition);
+
+                    _heldLegal = true;
+                }
+                else
+                {
+                    _heldLegal = false;
+                }
+
+                _heldStarted = true;
+            }
+            
+            if (_lastFinger.Age >= 3f && !_held)
+            {
+                if (OnHexagonHold(_lastFinger))
+                {
+                    _progressBar.gameObject.SetActive(false);
+                }
+                
                 _held = true;
             }
         }
@@ -52,36 +104,88 @@ namespace Tonarchy.MiniGame.Views
             Tapped?.Invoke(lean);
         }
 
-        private static void OnHexagonClick(LeanFinger finger)
+        private static bool IsOverHex(LeanFinger finger)
         {
             if (finger.IsOverGui)
             {
-                return;
+                return false;
             }
 
             Ray ray = finger.GetRay();
 
             RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
 
-            if (hit.collider != true) return;
-            IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
-            clickable?.OnClick(finger);
+            if (hit.collider != true) return false;
+            IHoldable holdable = hit.collider.gameObject.GetComponent<IHoldable>();
+            return holdable.Available();
         }
 
-        private static void OnHexagonHold(LeanFinger finger)
+        private static bool OnHexagonClick(LeanFinger finger)
         {
             if (finger.IsOverGui)
             {
-                return;
+                return false;
             }
 
             Ray ray = finger.GetRay();
 
             RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
 
-            if (hit.collider != true) return;
+            if (hit.collider != true) return false;
+            IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
+            clickable?.OnClick(finger);
+            return true;
+        }
+
+        private static bool OnHoldStarted(LeanFinger finger)
+        {
+            if (finger.IsOverGui)
+            {
+                return false;
+            }
+
+            Ray ray = finger.GetRay();
+
+            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+            if (hit.collider != true) return false;
+            IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
+            clickable?.OnHoldStarted(finger);
+            return clickable.Available();
+        }
+        
+        private static bool OnHoldOvered(LeanFinger finger)
+        {
+            if (finger.IsOverGui)
+            {
+                return false;
+            }
+
+            Ray ray = finger.GetRay();
+
+            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+            if (hit.collider != true) return false;
+            IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
+            clickable?.OnHoldOvered(finger);
+            return clickable.Available();
+        }
+        
+        private static bool OnHexagonHold(LeanFinger finger)
+        {
+            if (finger.IsOverGui)
+            {
+                return false;
+            }
+
+            Ray ray = finger.GetRay();
+
+            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+
+            if (hit.collider != true) return false;
             IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
             clickable?.OnHold(finger);
+            return clickable.Available();
         }
     }
 }

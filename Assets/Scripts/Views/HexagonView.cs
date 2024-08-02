@@ -15,6 +15,8 @@ namespace Tonarchy.MiniGame.Views
 	{
 		public event Action<LeanFinger> Clicked;
 		public event Action<LeanFinger> Held;
+		public event Action<LeanFinger> HoldStarted;
+		public event Action<LeanFinger> HoldOvered; 
 
 		[SerializeField] private GameObject _background;
 		[SerializeField] private LightningView _lightningView;
@@ -41,6 +43,8 @@ namespace Tonarchy.MiniGame.Views
 		public AoCurrencyHexView CurrencyView => _currencyView;
 		public StatueView StatueView => _statueView;
 
+		public bool HoldAvailable = false;
+
 		private void Awake()
 		{
 			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
@@ -51,9 +55,24 @@ namespace Tonarchy.MiniGame.Views
 			Clicked?.Invoke(leanFinger);
         }
 
+        public void OnHoldStarted(LeanFinger leanFinger)
+        {
+	        HoldStarted?.Invoke(leanFinger);
+        }
+
         public void OnHold(LeanFinger leanFinger)
         {
 	        Held?.Invoke(leanFinger);
+        }
+
+        public void OnHoldOvered(LeanFinger leanFinger)
+        {
+	        HoldOvered?.Invoke(leanFinger);
+        }
+
+        public bool Available()
+        {
+	        return HoldAvailable;
         }
 
         public void SetBackground(Sprite newBackgroundSprite)
@@ -155,6 +174,12 @@ namespace Tonarchy.MiniGame.Views
 			result += new Vector2(0, _mapConfig.OffsetY * 1.5f);
 
 			return result;
+		}
+
+		public void DestroySelf()
+		{
+			ClearOnClick();
+			Destroy(gameObject);
 		}
 	}
 }

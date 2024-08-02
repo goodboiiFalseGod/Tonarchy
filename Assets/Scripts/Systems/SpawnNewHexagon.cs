@@ -35,9 +35,11 @@ namespace Tonarchy.MiniGame.Systems
 
                 hexagonPreview.Prefab.EntityAuthoring.InitializeEntity(newHexagonEntity, _world);
                 hexagon.AdjacencyCalculator = hexagonPreview.Prefab.AdjacencyCalculator;
+                hexagon.HexagonPrefab = hexagonPreview.Prefab;
                 hexagon.Position = hexagonPreview.Position;
                 hexagon.View = hexagonPreview.View;
                 hexagon.Id = Guid.NewGuid().ToString();
+                hexagon.View.HoldAvailable = true;
                 
                 hexagon.View.ClearOnClick();
                 hexagon.View.SetTransparency(1f);

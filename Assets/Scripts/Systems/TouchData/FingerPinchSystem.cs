@@ -52,7 +52,7 @@ namespace Tonarchy.MiniGame.Systems
 
         private void RemovePhantomFinger(ref PinchData pinchData)
         {
-            foreach (KeyValuePair<LeanFinger, float> pair in _fingersInactiveTime.Where(pair => pair.Value >= 2f))
+            foreach (KeyValuePair<LeanFinger, float> pair in _fingersInactiveTime.Where(pair => pair.Value >= 4f))
             {
                 pinchData.Fingers.Remove(pair.Key);
             }
@@ -60,6 +60,8 @@ namespace Tonarchy.MiniGame.Systems
 
         private void CalculateFingersInactiveTime(ref PinchData pinchData)
         {
+            List<LeanFinger> fingersToRemove = new List<LeanFinger>();
+            
             foreach (LeanFinger leanFinger in pinchData.Fingers)
             {
                 if (leanFinger.ScreenDelta.sqrMagnitude > 0f)
@@ -68,8 +70,25 @@ namespace Tonarchy.MiniGame.Systems
                     continue;
                 }
 
-                _fingersInactiveTime.TryAdd(leanFinger, 0f);
+                if (!_fingersInactiveTime.ContainsKey(leanFinger))
+                {
+                    _fingersInactiveTime[leanFinger] = 0f;
+                }
+
                 _fingersInactiveTime[leanFinger] += Time.deltaTime;
+            }
+            
+            foreach (var key in _fingersInactiveTime.Keys)
+            {
+                if (!pinchData.Fingers.Contains(key))
+                {
+                    fingersToRemove.Add(key);
+                }
+            }
+            
+            foreach (var finger in fingersToRemove)
+            {
+                _fingersInactiveTime.Remove(finger);
             }
         }
     }
