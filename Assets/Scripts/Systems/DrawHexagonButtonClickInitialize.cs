@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Utils;
 using Tonarchy.MiniGame.Views;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace Tonarchy.MiniGame.Systems
     public class DrawHexagonButtonClickInitialize : IEcsInitSystem
     {
         private DrawHexagonsButton _drawHexagonsButton;
+        private IncomesSettings _incomesSettings;
         private EcsWorld _world;
         private EcsPool<HexagonPrefabsList> _prefabsListPool;
         private EcsPool<AvailableDraws> _availableDrawsPool;
@@ -20,9 +22,13 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _availableDrawsFilter;
         private EcsFilter _hexagonFilter;
 
-        public DrawHexagonButtonClickInitialize(DrawHexagonsButton drawHexagonsButton)
+        public DrawHexagonButtonClickInitialize(
+            DrawHexagonsButton drawHexagonsButton,
+            IncomesSettings incomesSettings
+            )
         {
             _drawHexagonsButton = drawHexagonsButton;
+            _incomesSettings = incomesSettings;
         }
 
         public void Init(IEcsSystems systems)
@@ -43,9 +49,9 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
                 var weights = CalculateWeights();
-                var pack = CreatePack(weights, availableDraws.Value);
+                var pack = CreatePack(weights, _incomesSettings.PackSizeOnOneDraw);
 
                 foreach (var (hexagonPrefab, count) in pack)
                 {
@@ -55,9 +61,9 @@ namespace Tonarchy.MiniGame.Systems
             
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);    
+                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);    
                                     
-                availableDraws.Value = 0;
+                availableDraws.Value =- 1;
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
             }
         }
