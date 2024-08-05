@@ -1,7 +1,17 @@
+using System;
+using UnityEngine;
+using UnityEngine.Serialization;
+
 namespace Tonarchy.MiniGame.Components
 {
-    public struct AOIncome
+    [Serializable]
+    public struct AOIncome : ISavebleComponent
     {
-        public float Value;
+        public float IncomeValue;
+
+        public string GetJson()
+        {
+            return JsonUtility.ToJson(this);
+        }
     }
 }

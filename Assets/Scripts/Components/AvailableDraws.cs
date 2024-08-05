@@ -1,7 +1,17 @@
+using System;
+using Newtonsoft.Json;
+
 namespace Tonarchy.MiniGame.Components
 {
-    public struct AvailableDraws
+    [Serializable]
+    public struct AvailableDraws : ISavebleComponent
     {
-        public int Value;
+        public int AvaialbleDraw;
+        public DateTime NextIncomeTime;
+        
+        public string GetJson()
+        {
+            return JsonConvert.SerializeObject(this);
+        }
     }
 }

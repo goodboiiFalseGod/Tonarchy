@@ -1,7 +1,19 @@
+using System;
+using Newtonsoft.Json;
+using Tonarchy.MiniGame.Components;
+using UnityEngine;
+using UnityEngine.Serialization;
+
 namespace Tonarchy.MiniGame
 {
-    public struct FyreCurrency
+    [Serializable]
+    public struct FyreCurrency : ISavebleComponent
     {
-        public int Value;
+        public int Currency;
+        public DateTime NextIncomeTime;
+        public string GetJson()
+        {
+            return JsonConvert.SerializeObject(this);
+        }
     }
 }

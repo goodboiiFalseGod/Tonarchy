@@ -9,22 +9,19 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsFilter _pinchDataFilter;
         private EcsFilter _cameraFilter;
-        private EcsFilter _mapBoundsFilter;
-        private EcsPool<Components.CameraComponent> _cameraPool;
+        private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<PinchData> _pinchDataPool;
-        private EcsPool<MapBounds> _mapBoundsPool;
+
 
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
 
             _pinchDataPool = world.GetPool<PinchData>();
-            _cameraPool = world.GetPool<Components.CameraComponent>();
-            _mapBoundsPool = world.GetPool<MapBounds>();
+            _cameraPool = world.GetPool<CameraComponent>();
 
-            _mapBoundsFilter = world.Filter<MapBounds>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _cameraFilter = world.Filter<Components.CameraComponent>().Inc<Movable>().Exc<Focused>().End();
+            _cameraFilter = world.Filter<CameraComponent>().Inc<Movable>().Exc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -37,29 +34,25 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     continue;
                 }
-
-                foreach(int mapBoundsEntity in  _mapBoundsFilter)
-                {
-                    ref MapBounds mapBounds = ref _mapBoundsPool.Get(mapBoundsEntity);
                     
-                    foreach (int cameraEntity in _cameraFilter)
+                foreach (int cameraEntity in _cameraFilter)
+                {
+                    ref var camera = ref _cameraPool.Get(cameraEntity);
+
+                    if (pinchData.screenDelta != Vector2.zero)
                     {
-                        ref var camera = ref _cameraPool.Get(cameraEntity);
+                        var screenPoint = camera.CameraView.WorldToScreenPoint(camera.CameraView.transform.position);
+                        screenPoint -= (Vector3)pinchData.screenDelta;
 
-                        if (pinchData.screenDelta != Vector2.zero)
-                        {
-                            var screenPoint = camera.CameraView.WorldToScreenPoint(UnityEngine.Camera.main.transform.position);
-                            screenPoint -= (Vector3)pinchData.screenDelta;
+                        Vector3 newPosition = camera.CameraView.ScreenToWorldPoint(screenPoint);
 
-                            Vector3 newPosition = camera.CameraView.ScreenToWorldPoint(screenPoint);
+                        newPosition.x = newPosition.x;
+                        newPosition.y = newPosition.y;
 
-                            newPosition.x = Mathf.Clamp(newPosition.x, mapBounds.minX, mapBounds.maxX);
-                            newPosition.y = Mathf.Clamp(newPosition.y, mapBounds.minY, mapBounds.maxY);
-
-                            camera.CameraView.transform.position = newPosition;
-                        }
+                        camera.CameraView.transform.position = newPosition;
                     }
                 }
+
 
             }
         }

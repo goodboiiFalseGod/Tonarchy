@@ -29,7 +29,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
 
-                var modifier = hexagon.AppearanceCalculator.Calculate(systems.GetWorld());
+                var modifier = hexagon.AppearanceModifier;
 
                 var result = (modifier.baseChance * (1 + modifier.multiplierChance) + modifier.flatChance) *
                              (1 + modifier.totalMultiplierChance);

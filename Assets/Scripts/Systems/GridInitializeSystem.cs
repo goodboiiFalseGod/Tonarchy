@@ -156,6 +156,11 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
+                if (_currentPrefab == null)
+                {
+                    return;
+                }
+                
                 _hexagonScrollbar.ClearSelection();
                 ref DeckItem deckItem = ref DeckManipulations.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;

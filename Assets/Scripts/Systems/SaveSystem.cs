@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Components;
+using Leopotam.EcsLite;
+using Newtonsoft.Json;
+using Tonarchy.MiniGame.Components;
+using UnityEngine;
+
+namespace Tonarchy.MiniGame.Systems
+{
+    public class SaveSystem : IEcsInitSystem, IEcsRunSystem
+    {
+        private EcsPool<SavableEntity> _savableEntityPool;
+        private EcsFilter _savableEntityFilter;
+        
+        public void Init(IEcsSystems systems)
+        {
+            EcsWorld world = systems.GetWorld();
+
+            _savableEntityPool = world.GetPool<SavableEntity>();
+            _savableEntityFilter = world.Filter<SavableEntity>().End();
+        }
+
+        public void Run(IEcsSystems systems)
+        {
+            string save = String.Empty;
+            var saveStruct = new SaveStruct
+            {
+                Items = new List<List<string>>()
+            };
+            
+            foreach (int savableEntity in _savableEntityFilter)
+            {
+                EcsWorld world = systems.GetWorld();
+                object[] components = null;
+                world.GetComponents(savableEntity, ref components);
+                var saveableComponents = components.OfType<ISavebleComponent>();
+                List<string> list = new List<string>();
+
+                foreach (ISavebleComponent saveableComponent in saveableComponents)
+                {
+                    list.Add(saveableComponent.GetJson());
+                }
+
+                saveStruct.Items.Add(list);
+            }
+            
+            save = JsonConvert.SerializeObject(saveStruct);
+            PlayerPrefs.SetString("Save", save);
+            PlayerPrefs.Save();
+        }
+        
+        [Serializable]
+        public struct SaveStruct
+        {
+            public List<List<string>>  Items;
+        }
+    }
+}

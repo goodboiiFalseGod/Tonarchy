@@ -18,9 +18,6 @@ namespace Tonarchy.MiniGame.Systems
         private readonly RecordProgressBarView _recordProgressBarView;
         
         private EcsWorld _world;
-        
-        
-        private int _lastRecord;
 
         public RewardMaxAchievedAoRecord(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton, RecordProgressBarView recordProgressBarView)
         {
@@ -38,10 +35,6 @@ namespace Tonarchy.MiniGame.Systems
             
             _availableDrawsFilter = _world.Filter<AvailableDraws>().End();
             _maxAchievedAoFilter = _world.Filter<MaxAchievedAO>().End();
-            
-            //TODO : load from save data
-
-            _lastRecord = _incomesSettings.AoToNewRecord;;
         }
 
         public void Run(IEcsSystems systems)
@@ -50,13 +43,13 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref MaxAchievedAO maxAchievedAo = ref _maxAchievedAoPool.Get(maxAchievedAoEntity);
                 
-                _recordProgressBarView.SetProgress(maxAchievedAo.Value%_incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
+                _recordProgressBarView.SetProgress(maxAchievedAo.MaxAchievedAo%_incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
 
-                while (maxAchievedAo.Value >= _lastRecord)
+                while (maxAchievedAo.MaxAchievedAo >= maxAchievedAo.LastRecord)
                 {
                     Reward();
 
-                    _lastRecord += _incomesSettings.AoToNewRecord;
+                    maxAchievedAo.LastRecord += _incomesSettings.AoToNewRecord;
                 }
             }
         }
@@ -67,8 +60,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                availableDraws.Value += _incomesSettings.RecordDrawReward;
-                _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
+                availableDraws.AvaialbleDraw += _incomesSettings.RecordDrawReward;
+                _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
             } 
         }
     }
