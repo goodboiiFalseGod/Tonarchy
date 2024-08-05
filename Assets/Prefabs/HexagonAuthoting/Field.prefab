@@ -74,6 +74,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ComponentsAuthoring>k__BackingField:
   - {fileID: 1863250392945863966}
+  - {fileID: 7039645794636266264}
 --- !u!114 &2524480810146341952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,7 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _threshhold: 0
+  _threshhold: 2
   _trueModifier:
     baseChance: 1
     multiplierChance: 1
@@ -212,8 +213,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09431b5039c48eca22ef83be43463c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <ComponentsAuthoring>k__BackingField:
-  - {fileID: 1863250392945863966}
   _type: 3
 --- !u!1001 &8234371343135261934
 PrefabInstance:

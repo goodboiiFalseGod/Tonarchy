@@ -14,24 +14,22 @@ namespace Tonarchy.MiniGame.Utils
 				throw new Exception("Empty weights dictionary");
 			}
 			
-			var sum = CalcWeightsSum(weights);
-            
-			var seed = Random.Range(0f, 1f) % sum;
-			var prev = 0f;
+			var total = CalcWeightsSum(weights);
+			
+			var random = Math.Ceiling(Random.Range(0f, 1f) * total); // [1,total]
 
 			var variants = weights.Keys.ToArray();
 			var variantsWeights = weights.Values.ToArray();
-            
-			for ( int i = 0; i < weights.Count; i++ )
+			var cursor = 0f;
+			for (var i = 0; i < variantsWeights.Length; i++)
 			{
-				if (seed >= prev && seed <= variantsWeights[i] + prev)
+				cursor += variantsWeights[i];
+				if (cursor >= random)
 				{
 					return variants[i];
 				}
-
-				prev += variantsWeights[i];
 			}
-
+			
 			return variants.LastOrDefault();
 		}
 

@@ -168,18 +168,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _threshhold: 0
+  _threshhold: 2
   _trueModifier:
-    baseChance: 0
-    multiplierChance: 0
-    flatChance: 0
-    totalMultiplierChance: 0
+    baseChance: 1
+    multiplierChance: 2
+    flatChance: 1
+    totalMultiplierChance: 2
   _falseModifier:
-    baseChance: 0
-    multiplierChance: 0
-    flatChance: 0
-    totalMultiplierChance: 0
-  _type: 0
+    baseChance: 0.6
+    multiplierChance: 0.6
+    flatChance: 0.6
+    totalMultiplierChance: 0.6
+  _type: 2
 --- !u!114 &-1238875887299192053
 MonoBehaviour:
   m_ObjectHideFlags: 0
