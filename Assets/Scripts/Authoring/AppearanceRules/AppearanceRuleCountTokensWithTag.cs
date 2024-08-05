@@ -1,16 +1,15 @@
 using Leopotam.EcsLite;
-using UnityEngine;
+using Tonarchy.MiniGame.Components;
 
 namespace Authoring.AppearanceRules
 {
 	public class AppearanceRuleCountTokensWithTag : AppearanceRule
 	{
-		[SerializeField]
-		private ApperanceModifier _apperanceModifier;
-		
-		public override ApperanceModifier GetAppearanceModifier(EcsWorld ecsWorld)
+		public override AppearanceModifier GetAppearanceModifier(EcsWorld world)
 		{
-			return _apperanceModifier;
+			var tagsFilter = world.Filter<Hexagon>().Inc<Tags>().End();
+
+			return tagsFilter.GetEntitiesCount() >= _threshhold ? _trueModifier : _falseModifier;
 		}
 	}
 }

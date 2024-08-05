@@ -5,6 +5,13 @@ namespace Authoring
 {
 	public abstract class AppearanceRule : MonoBehaviour
 	{
-		public abstract ApperanceModifier GetAppearanceModifier(EcsWorld ecsWorld);
+		[SerializeField]
+		protected int _threshhold;
+		[SerializeField]
+		protected AppearanceModifier _trueModifier;
+		[SerializeField]
+		protected AppearanceModifier _falseModifier;
+
+		public abstract AppearanceModifier GetAppearanceModifier(EcsWorld ecsWorld);
 	}
 }

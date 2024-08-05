@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bde654750f7b4005942bc24f12472d24, type: 3}
   m_Name: IncomeSettings
   m_EditorClassIdentifier: 
-  _newDrawTickTime: 30
+  _newDrawTickTime: 2
   _newDrawCount: 1
   _aOToNewRecord: 10
   _recordDrawReward: 1
