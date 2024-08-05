@@ -17,3 +17,4 @@ MonoBehaviour:
   _aOToNewRecord: 10
   _recordDrawReward: 1
   _fyreIncomeTime: 30
+  _packSizeOnOneDraw: 3
