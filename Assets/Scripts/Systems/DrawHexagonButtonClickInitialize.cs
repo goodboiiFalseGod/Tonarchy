@@ -6,7 +6,6 @@ using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Utils;
 using Tonarchy.MiniGame.Views;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -47,18 +46,21 @@ namespace Tonarchy.MiniGame.Systems
 
         private void OnDrawClick()
         {
-            var weights = CalculateWeights();
-            var pack = CreatePack(weights, _incomesSettings.PackSizeOnOneDraw);
-
-            foreach (var (hexagonPrefab, count) in pack)
-            {
-                DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
-            }
-            
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);    
-                availableDraws.Value -= 1;
+                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                if (availableDraws.Value > 0)
+                {
+                    var weights = CalculateWeights();
+                    var pack = CreatePack(weights, _incomesSettings.PackSizeOnOneDraw);
+
+                    foreach (var (hexagonPrefab, count) in pack)
+                    {
+                        DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
+                    }
+                    
+                    availableDraws.Value -= 1;
+                }
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
             }
         }
