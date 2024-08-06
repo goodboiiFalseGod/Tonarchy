@@ -91,6 +91,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 hexagonPreview.Prefab.EntityAuthoring.InitializeEntity(newHexagonEntity, _world);
                 hexagon.View = hexagonPreview.View;
+                hexagon.Position = hexagonPreview.Position;
                 
                 ref AOIncome aoIncome = ref _aoIncomePool.Add(newHexagonEntity);
                 aoIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
@@ -98,7 +99,6 @@ namespace Tonarchy.MiniGame.Systems
                 
                 hexagon.AppearanceModifier = hexagonPreview.Prefab.AppearanceCalculator.Calculate(_world);
                 hexagon.HexagonPrefab = hexagonPreview.Prefab;
-                hexagon.Position = hexagonPreview.Position;
 
                 hexagon.Id = Guid.NewGuid().ToString();
                 hexagon.View.HoldAvailable = true;
