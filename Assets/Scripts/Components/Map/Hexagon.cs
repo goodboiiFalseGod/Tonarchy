@@ -1,4 +1,8 @@
+using System;
 using Authoring;
+using Leopotam.EcsLite;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
@@ -15,7 +19,7 @@ namespace Tonarchy.MiniGame.Components
 		public BiomeType Type { get; set; }
 		public HexagonPrefab HexagonPrefab { get; set; }
 		public ApperanceModifier AppearanceModifier { get; set; }
-		public string GetJson()
+		public string Serialize()
 		{
 			string name = HexagonPrefab.name;
 			
@@ -28,13 +32,39 @@ namespace Tonarchy.MiniGame.Components
 				HexagonPrefabName = name
 			};
 
-			string result = JsonUtility.ToJson(serializableHexagon);
+			var headerStruct = new HeaderStruct
+			{
+				Name = nameof(SerializableHexagon),
+				Content = serializableHexagon
+			};
+			
+			string result = JsonConvert.SerializeObject(headerStruct);
 			return result;
+		}
+
+		public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
+		{
+			EcsPool<SerializableHexagon> fyreCurrencyPool = world.GetPool<SerializableHexagon>();
+			ref SerializableHexagon fyreCurrency = ref fyreCurrencyPool.Add(entity);
+			JObject jObject = (JObject)headerStruct.Content;
+			fyreCurrency = jObject.ToObject<SerializableHexagon>();
 		}
 	}
 
 	public interface ISavebleComponent
 	{
-		public string GetJson();
+		public string Serialize();
+
+		public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
+		{
+			
+		}
+	}
+
+	[Serializable]
+	public struct HeaderStruct
+	{
+		public string Name;
+		public object Content;
 	}
 }

@@ -1,6 +1,7 @@
 using System;
-using UnityEngine;
-using UnityEngine.Serialization;
+using Leopotam.EcsLite;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -9,9 +10,22 @@ namespace Tonarchy.MiniGame.Components
     {
         public float IncomeValue;
 
-        public string GetJson()
+        public string Serialize()
         {
-            return JsonUtility.ToJson(this);
+            HeaderStruct headerStruct = new HeaderStruct
+            {
+                Name = nameof(AOIncome),
+                Content = this
+            };
+            return JsonConvert.SerializeObject(headerStruct);
+        }
+
+        public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
+        {
+            EcsPool<AOIncome> fyreCurrencyPool = world.GetPool<AOIncome>();
+            ref AOIncome fyreCurrency = ref fyreCurrencyPool.Add(entity);
+            JObject jObject = (JObject)headerStruct.Content;
+            fyreCurrency = jObject.ToObject<AOIncome>();
         }
     }
 }

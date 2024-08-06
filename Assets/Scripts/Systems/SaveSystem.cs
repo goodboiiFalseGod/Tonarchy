@@ -40,7 +40,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 foreach (ISavebleComponent saveableComponent in saveableComponents)
                 {
-                    list.Add(saveableComponent.GetJson());
+                    list.Add(saveableComponent.Serialize());
                 }
 
                 saveStruct.Items.Add(list);
