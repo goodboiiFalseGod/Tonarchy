@@ -43,7 +43,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<InitializePrefabsListSystem>())
-				.Add(_systemFactory.Create<LoadSystem>())
+				//.Add(_systemFactory.Create<LoadSystem>())
 				.Add(_systemFactory.Create<CalculationNewPackSystem>())
 				.Add(_systemFactory.Create<DeckInitializer>())
 
@@ -71,6 +71,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<IncreaseFyreSystem>())
 				.Add(_systemFactory.Create<AddDrawsFromTimeSystem>())
 				.Add(_systemFactory.Create<UpdateAORecordSystem>())
+				.Add(_systemFactory.Create<MergeIncomeSystem>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())

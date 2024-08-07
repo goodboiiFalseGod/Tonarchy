@@ -1017,7 +1017,7 @@ MonoBehaviour:
   _fogView: {fileID: 7234453729858302224}
   _fogTextView: {fileID: 5440416918244276884}
   _selection: {fileID: 7254364325430344771}
-  _populationCountView: {fileID: 2759159293199675537}
+  _aoIncomeView: {fileID: 2759159293199675537}
   _heroView: {fileID: 8680747124813052642}
   _spawnDirectory: {fileID: 1730136451057511747}
   _currencyView: {fileID: 800158063013652561}
@@ -1033,6 +1033,7 @@ MonoBehaviour:
   - {fileID: 3035891266570083276}
   - {fileID: 0}
   _incomeText: {fileID: 8021781794715152129}
+  HoldAvailable: 0
 --- !u!114 &5607031069788413680
 MonoBehaviour:
   m_ObjectHideFlags: 0
