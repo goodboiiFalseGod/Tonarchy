@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PlayerInputConfig
   m_EditorClassIdentifier: 
   MinCameraOrthographicSize: 5.2
-  MaxCameraOrthographicSize: 5.2
+  MaxCameraOrthographicSize: 15

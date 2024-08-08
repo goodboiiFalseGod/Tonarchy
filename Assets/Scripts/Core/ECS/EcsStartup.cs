@@ -55,7 +55,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
-				.Add(_systemFactory.Create<PinchDragDifferenceSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
 

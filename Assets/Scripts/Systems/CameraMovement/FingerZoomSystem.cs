@@ -9,7 +9,7 @@ namespace Tonarchy.MiniGame.Systems
     public class FingerZoomSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsFilter _pinchDataFilter;
-        private EcsFilter _zommCameraFilter;
+        private EcsFilter _cameraFilter;
 
         private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<PinchData> _pinchDataPool;
@@ -29,9 +29,7 @@ namespace Tonarchy.MiniGame.Systems
             _cameraPool = world.GetPool<CameraComponent>();
 
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _zommCameraFilter = world.Filter<CameraComponent>().Inc<Zoomable>().Exc<Focused>().End();
-
-            InitZoom(world);
+            _cameraFilter = world.Filter<CameraComponent>().Exc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -40,37 +38,18 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref PinchData pinchData = ref _pinchDataPool.Get(pinchDataEntity);
 
-                foreach (int cameraEntity in _zommCameraFilter)
+                foreach (int cameraEntity in _cameraFilter)
                 {
                     ref var camera = ref _cameraPool.Get(cameraEntity);
-                    if (!(Math.Abs(pinchData.pinchScale - 1.0f) > 0.001f))
-                    {
-                        continue;
-                    }
+
+                    if (!(Math.Abs(pinchData.pinchScale - 1.0f) > 0.001f)) continue;
                     pinchData.pinchScale = Mathf.Pow(pinchData.pinchScale, 1);
 
-                    UpdateZoom(ref camera, pinchData.pinchScale);
+                    camera.CameraView.orthographicSize = Mathf.Clamp(
+                        camera.CameraView.orthographicSize * (1 / pinchData.pinchScale),
+                        _playerInputConfig.MinCameraOrthographicSize, _playerInputConfig.MaxCameraOrthographicSize);
                 }
             }
-        }
-
-        private void InitZoom(EcsWorld world)
-        {
-            var initCameraFilter = world.Filter<CameraComponent>().End();
-
-            foreach (int cameraEntity in initCameraFilter)
-            {
-                ref var camera = ref _cameraPool.Get(cameraEntity);
-                UpdateZoom(ref camera, 1f);
-            }
-        }
-
-        private void UpdateZoom(ref CameraComponent camera, float scale)
-        {
-            camera.CameraView.orthographicSize = Mathf.Clamp(
-                camera.CameraView.orthographicSize * (1 / scale),
-                _playerInputConfig.MinCameraOrthographicSize,
-                _playerInputConfig.MaxCameraOrthographicSize);
         }
     }
 }
