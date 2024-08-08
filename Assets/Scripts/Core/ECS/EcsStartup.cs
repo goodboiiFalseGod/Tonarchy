@@ -71,6 +71,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<AddDrawsFromTimeSystem>())
 				.Add(_systemFactory.Create<UpdateAORecordSystem>())
 				.Add(_systemFactory.Create<MergeIncomeSystem>())
+				.Add(_systemFactory.Create<ClaimModalSystem>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())
@@ -85,6 +86,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.DelHere<PopulationChanged>()
 				.DelHere<LastAOIncome>()
 				.DelHere<New>()
+				.DelHere<ClaimModalOpened>()
 				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
 					.IncSingleton<ApplicationPaused>()
 				)

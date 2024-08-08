@@ -14,6 +14,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 			Container.BindInterfacesTo<LoadingState>().AsSingle();
 			Container.BindInterfacesTo<MainState>().AsSingle();
 			Container.BindInterfacesTo<HexagonDataState>().AsSingle();
+			Container.BindInterfacesTo<ClaimNewPackState>().AsSingle();
 		}
 	}
 }

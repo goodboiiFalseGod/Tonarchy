@@ -14,6 +14,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
+        private readonly ClaimNewPackView _claimNewPackView;
 
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
@@ -30,11 +31,17 @@ namespace Tonarchy.MiniGame.Systems
         private HexagonPrefab _currentPrefab;
         private HexagonBarElement _currentBarElement;
         
-        public GridInitializeSystem(MapConfig mapConfig, MapView mapView, HexagonScrollbar hexagonScrollbar)
+        public GridInitializeSystem(
+            MapConfig mapConfig,
+            MapView mapView,
+            HexagonScrollbar hexagonScrollbar,
+            ClaimNewPackView claimNewPackView
+            )
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _hexagonScrollbar = hexagonScrollbar;
+            _claimNewPackView = claimNewPackView;
         }
         
         public void Init(IEcsSystems systems)
@@ -162,7 +169,7 @@ namespace Tonarchy.MiniGame.Systems
                 }
                 
                 _hexagonScrollbar.ClearSelection();
-                ref DeckItem deckItem = ref DeckManipulations.RemoveFromDeck(_world, _currentPrefab, 1);
+                ref DeckItem deckItem = ref DeckManipulations<DeckItem>.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;
                 _currentBarElement = null;
                 Clear();

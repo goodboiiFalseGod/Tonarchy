@@ -2,38 +2,46 @@ using System.Collections.Generic;
 using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
-using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Infrastructure;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame
 {
-    public static class DeckManipulations
+    public static class DeckManipulations<T> where T : struct, IDeckItem
     {
-        public static ref DeckItem AddToDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
+        public static ref T AddToDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
         {
-            ref DeckItem deckItem = ref FindDeckItem(world, hexagonPrefab);
+            ref var deckItem = ref FindDeckItem(world, hexagonPrefab);
             deckItem.Count += count;
 
             return ref deckItem;
         }
-
-        public static ref DeckItem RemoveFromDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
+        
+        public static ref T SetToDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
         {
-            ref DeckItem deckItem = ref FindDeckItem(world, hexagonPrefab);
+            ref var deckItem = ref FindDeckItem(world, hexagonPrefab);
+            deckItem.Count = count;
+
+            return ref deckItem;
+        }
+
+        public static ref T RemoveFromDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
+        {
+            ref var deckItem = ref FindDeckItem(world, hexagonPrefab);
             deckItem.Count -= count;
             deckItem.Count = Mathf.Clamp(deckItem.Count, 0, int.MaxValue);
 
             return ref deckItem;
         }
 
-        public static ref DeckItem FindDeckItem(EcsWorld world, HexagonPrefab hexagonPrefab)
+        public static ref T FindDeckItem(EcsWorld world, HexagonPrefab hexagonPrefab)
         {
-            EcsPool<DeckItem> _deckItemPool = world.GetPool<DeckItem>();
-            EcsFilter _deckItemFilter = world.Filter<DeckItem>().End();
+            var _deckItemPool = world.GetPool<T>();
+            var _deckItemFilter = world.Filter<T>().End();
 
             foreach (int deckItemEntity in _deckItemFilter)
             {
-                ref DeckItem deckItem = ref _deckItemPool.Get(deckItemEntity);
+                ref var deckItem = ref _deckItemPool.Get(deckItemEntity);
 
                 if (deckItem.HexagonPrefab == hexagonPrefab)
                 {
@@ -53,7 +61,7 @@ namespace Tonarchy.MiniGame
 
         public static EcsFilter FindAll(EcsWorld world)
         {
-            EcsFilter _deckItemFilter = world.Filter<DeckItem>().End();
+            var _deckItemFilter = world.Filter<T>().End();
 
             return _deckItemFilter;
         }

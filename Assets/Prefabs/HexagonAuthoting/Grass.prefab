@@ -58,7 +58,7 @@ MonoBehaviour:
   _placementChecker: {fileID: 2524480810146341952}
   _adjacencyCalculator: {fileID: 806634914102722701}
   _apperanceCalculator: {fileID: 4308815176629291512}
-  _sprite: {fileID: 21300000, guid: a9ac9e581c50043e69e4a5fac5fe74eb, type: 3}
+  _sprite: {fileID: 21300000, guid: 221a8937edf074db18b5d0dab4839112, type: 3}
 --- !u!114 &8660858500425043052
 MonoBehaviour:
   m_ObjectHideFlags: 0

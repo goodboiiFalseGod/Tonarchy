@@ -60,7 +60,7 @@ MonoBehaviour:
   _placementChecker: {fileID: 2524480810146341952}
   _adjacencyCalculator: {fileID: 5504165351945898987}
   _apperanceCalculator: {fileID: 4624992001029862724}
-  _sprite: {fileID: 21300000, guid: bec6dfa32b2644e6fa2ba4f451166500, type: 3}
+  _sprite: {fileID: 21300000, guid: 68f823524ffdd4a06add2ec1328d06f8, type: 3}
 --- !u!114 &8660858500425043052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +222,8 @@ MonoBehaviour:
     multiplierChance: 0.7
     flatChance: 0.7
     totalMultiplierChance: 0.7
+  _tags:
+  - Mountains
 --- !u!114 &4104008024385940762
 MonoBehaviour:
   m_ObjectHideFlags: 0

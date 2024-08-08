@@ -3,21 +3,17 @@ using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.UI
 {
-    public class HexagonScrollbar : MonoBehaviour
+    public class HexagonScrollbar : HexagonScrollbarBase
     {
-        [SerializeField] private GameObject _content;
-        [SerializeField] private HexagonBarElement _hexagonBarElementPrefab;
-
         private EcsWorld _world;
         private List<HexagonBarElement> _instances;
 
         public Action<HexagonPrefab, HexagonBarElement> ElementClicked;
 
-        public void Initialize(EcsWorld world)
+        public override void Initialize(EcsWorld world)
         {
             _instances = new List<HexagonBarElement>();
             _world = world;
@@ -67,7 +63,7 @@ namespace Tonarchy.MiniGame.UI
             
             foreach (HexagonBarElement hexagonBarElement in _instances)
             {
-                ref DeckItem deckItem = ref DeckManipulations.FindDeckItem(_world, hexagonBarElement.HexagonPrefab);
+                ref DeckItem deckItem = ref DeckManipulations<DeckItem>.FindDeckItem(_world, hexagonBarElement.HexagonPrefab);
                 hexagonBarElement.SetCount(deckItem.Count);
 
                 if (deckItem.Count == 0)

@@ -3,10 +3,11 @@ using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
+using Tonarchy.MiniGame.Components.Infrastructure;
 
 namespace Tonarchy.MiniGame.Components
 {
-    public struct DeckItem : ISavebleComponent
+    public struct DeckItem : ISavebleComponent, IDeckItem
     {
         public HexagonPrefab HexagonPrefab;
         public int Count;

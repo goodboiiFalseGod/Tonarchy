@@ -1,4 +1,3 @@
-using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
@@ -27,9 +26,9 @@ namespace Tonarchy.MiniGame.Systems
 
                     foreach (HexagonPrefab hexagonPrefab in hexagonPrefabsList.Prefabs)
                     {
-                        DeckManipulations.AddToDeck(world, hexagonPrefab, 10);
+                        DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, 10);
+                        DeckManipulations<ClaimItem>.AddToDeck(world, hexagonPrefab, 0);
                     }
-                }
             }
             else
             {

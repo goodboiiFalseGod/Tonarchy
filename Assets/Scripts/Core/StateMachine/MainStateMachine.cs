@@ -11,6 +11,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 		private readonly IMainState _mainState;
 		private readonly ILoadingState _loadingState;
 		private readonly IHexagonDataState _hexagonDataState;
+		private readonly IClaimNewPackState _claimNewPackState;
 
 		private StateMachine<IStateMachineClient, StateTrigger> _machine;
 
@@ -19,7 +20,8 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 			IInitialState initialState,
 			ILoadingState loadingState,
 			IMainState mainState,
-			IHexagonDataState hexagonDataState
+			IHexagonDataState hexagonDataState,
+			IClaimNewPackState claimNewPackState
 		)
 		{
 			_stateRequester = stateRequester;
@@ -27,6 +29,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 			_loadingState = loadingState;
 			_mainState = mainState;
 			_hexagonDataState = hexagonDataState;
+			_claimNewPackState = claimNewPackState;
 		}
 		
 		public void Initialize()
@@ -53,9 +56,14 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 				.Permit(StateTrigger.Main, _mainState);
 			
 			_machine.Configure(_mainState)
-				.Permit(StateTrigger.HexagonData, _hexagonDataState);
+				.Permit(StateTrigger.HexagonData, _hexagonDataState)
+				.Permit(StateTrigger.ClaimNewPack, _claimNewPackState);
 
 			_machine.Configure(_hexagonDataState)
+				.SubstateOf(_mainState)
+				.Permit(StateTrigger.Main, _mainState);
+			
+			_machine.Configure(_claimNewPackState)
 				.SubstateOf(_mainState)
 				.Permit(StateTrigger.Main, _mainState);
 
@@ -67,6 +75,7 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 			ConfigureState(_loadingState);
 			ConfigureState(_mainState);
 			ConfigureState(_hexagonDataState);
+			ConfigureState(_claimNewPackState);
 		}
 		
 		private void ConfigureState(IStateMachineClient client)

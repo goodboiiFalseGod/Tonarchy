@@ -25,7 +25,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.DestroySelf();
                 EcsWorld world = systems.GetWorld();
 
-                DeckManipulations.AddToDeck(world, hexagon.HexagonPrefab, 1);
+                DeckManipulations<DeckItem>.AddToDeck(world, hexagon.HexagonPrefab, 1);
                 
                 world.DelEntity(heldHexagonEntity);
             }

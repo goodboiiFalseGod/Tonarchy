@@ -5,5 +5,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine
 		Main,
 		Loading,
 		HexagonData,
+		ClaimNewPack
 	}
 }

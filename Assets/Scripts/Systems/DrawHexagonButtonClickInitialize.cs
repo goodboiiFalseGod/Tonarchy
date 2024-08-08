@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Leopotam.EcsLite;
+using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Core.StateMachine;
 using Tonarchy.MiniGame.Utils;
 using Tonarchy.MiniGame.Views;
 
@@ -17,17 +20,21 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<HexagonPrefabsList> _prefabsListPool;
         private EcsPool<AvailableDraws> _availableDrawsPool;
         private EcsPool<Hexagon> _hexagonPool;
+        private EcsPoolInject<ClaimModalOpened> _claimModalOpenedPool;
         private EcsFilter _prefabsListFilter;
         private EcsFilter _availableDrawsFilter;
         private EcsFilter _hexagonFilter;
+        private StateRequester _stateRequester;
 
         public DrawHexagonButtonClickInitialize(
             DrawHexagonsButton drawHexagonsButton,
-            IncomesSettings incomesSettings
+            IncomesSettings incomesSettings,
+            StateRequester stateRequester
             )
         {
             _drawHexagonsButton = drawHexagonsButton;
             _incomesSettings = incomesSettings;
+            _stateRequester = stateRequester;
         }
 
         public void Init(IEcsSystems systems)
@@ -56,13 +63,18 @@ namespace Tonarchy.MiniGame.Systems
 
                     foreach (var (hexagonPrefab, count) in pack)
                     {
-                        DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
+                        DeckManipulations<ClaimItem>.SetToDeck(_world, hexagonPrefab, count);
                     }
                     
                     availableDraws.AvaialbleDraw -= 1;
                 }
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
             }
+
+            var eventEntity = _world.NewEntity();
+            _claimModalOpenedPool.Value.Add(eventEntity);
+            
+            _stateRequester.GoToState(StateTrigger.ClaimNewPack);
         }
         
         private Dictionary<int, float> CalculateWeights()
