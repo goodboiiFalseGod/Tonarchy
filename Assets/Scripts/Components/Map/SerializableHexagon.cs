@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.Components
         public string Id;
         public Vector2Int Position;
         public BiomeType Type;
-        public ApperanceModifier AppearanceModifier;
+        public AppearanceModifier AppearanceModifier;
         public string HexagonPrefabName;
     }
 }

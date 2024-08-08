@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 8596482109236614436}
   - component: {fileID: 8602140385658880121}
   - component: {fileID: 2263012254546653769}
+  - component: {fileID: 7039645794636266264}
   m_Layer: 0
   m_Name: Field
   m_TagString: Untagged
@@ -73,6 +74,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ComponentsAuthoring>k__BackingField:
   - {fileID: 1863250392945863966}
+  - {fileID: 7039645794636266264}
 --- !u!114 &2524480810146341952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,11 +189,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _apperanceModifier:
+  _threshhold: 2
+  _trueModifier:
     baseChance: 1
-    multiplierChance: 2
-    flatChance: 3
-    totalMultiplierChance: 4
+    multiplierChance: 1
+    flatChance: 1
+    totalMultiplierChance: 1
+  _falseModifier:
+    baseChance: 0.5
+    multiplierChance: 0.5
+    flatChance: 0.5
+    totalMultiplierChance: 0.5
+  _type: 3
+--- !u!114 &7039645794636266264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09431b5039c48eca22ef83be43463c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _type: 3
 --- !u!1001 &8234371343135261934
 PrefabInstance:
   m_ObjectHideFlags: 0

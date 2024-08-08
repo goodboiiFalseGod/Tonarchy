@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6267377725251869463}
   - component: {fileID: 4308815176629291512}
   - component: {fileID: 6683395433114732442}
+  - component: {fileID: -1238875887299192053}
   m_Layer: 0
   m_Name: Grass
   m_TagString: Untagged
@@ -72,6 +73,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ComponentsAuthoring>k__BackingField:
   - {fileID: 1863250392945863966}
+  - {fileID: -1238875887299192053}
 --- !u!114 &1863250392945863966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,11 +168,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _apperanceModifier:
-    baseChance: 3
+  _threshhold: 2
+  _trueModifier:
+    baseChance: 1
     multiplierChance: 2
     flatChance: 1
-    totalMultiplierChance: 7
+    totalMultiplierChance: 2
+  _falseModifier:
+    baseChance: 0.6
+    multiplierChance: 0.6
+    flatChance: 0.6
+    totalMultiplierChance: 0.6
+  _type: 2
+--- !u!114 &-1238875887299192053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09431b5039c48eca22ef83be43463c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _type: 2
 --- !u!1001 &7719778960073870346
 PrefabInstance:
   m_ObjectHideFlags: 0

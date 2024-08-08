@@ -3,7 +3,7 @@ using System;
 namespace Authoring
 {
 	[Serializable]
-	public struct ApperanceModifier
+	public struct AppearanceModifier
 	{
 		public float baseChance;
 		public float multiplierChance ;

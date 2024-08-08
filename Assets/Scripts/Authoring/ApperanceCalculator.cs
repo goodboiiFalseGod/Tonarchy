@@ -12,9 +12,9 @@ namespace Authoring
 			_adjacencyRules = GetComponents<AppearanceRule>();
 		}
 
-		public ApperanceModifier Calculate(EcsWorld world)
+		public AppearanceModifier Calculate(EcsWorld world)
 		{
-			var result = new ApperanceModifier();
+			var result = new AppearanceModifier();
 
 			foreach (var rule in _adjacencyRules)
 			{

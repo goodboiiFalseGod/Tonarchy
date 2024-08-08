@@ -3,15 +3,16 @@ using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Utils;
 using Tonarchy.MiniGame.Views;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
     public class DrawHexagonButtonClickInitialize : IEcsInitSystem
     {
         private DrawHexagonsButton _drawHexagonsButton;
+        private IncomesSettings _incomesSettings;
         private EcsWorld _world;
         private EcsPool<HexagonPrefabsList> _prefabsListPool;
         private EcsPool<AvailableDraws> _availableDrawsPool;
@@ -20,9 +21,13 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _availableDrawsFilter;
         private EcsFilter _hexagonFilter;
 
-        public DrawHexagonButtonClickInitialize(DrawHexagonsButton drawHexagonsButton)
+        public DrawHexagonButtonClickInitialize(
+            DrawHexagonsButton drawHexagonsButton,
+            IncomesSettings incomesSettings
+            )
         {
             _drawHexagonsButton = drawHexagonsButton;
+            _incomesSettings = incomesSettings;
         }
 
         public void Init(IEcsSystems systems)
@@ -43,21 +48,19 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
-                var weights = CalculateWeights();
-                var pack = CreatePack(weights, availableDraws.AvaialbleDraw);
-
-                foreach (var (hexagonPrefab, count) in pack)
+                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                if (availableDraws.AvaialbleDraw > 0)
                 {
-                    DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
+                    var weights = CalculateWeights();
+                    var pack = CreatePack(weights, _incomesSettings.PackSizeOnOneDraw);
+
+                    foreach (var (hexagonPrefab, count) in pack)
+                    {
+                        DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
+                    }
+                    
+                    availableDraws.AvaialbleDraw -= 1;
                 }
-            }
-            
-            foreach (int availableDrawsEntity in _availableDrawsFilter)
-            {
-                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);    
-                                    
-                availableDraws.AvaialbleDraw = 0;
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
             }
         }
@@ -74,7 +77,6 @@ namespace Tonarchy.MiniGame.Systems
 
                 var result = (modifier.baseChance * (1 + modifier.multiplierChance) + modifier.flatChance) *
                              (1 + modifier.totalMultiplierChance);
-                Debug.Log(result);
                 weights[hexagonEntity] = Math.Clamp(result, 0, float.MaxValue);
             }
             

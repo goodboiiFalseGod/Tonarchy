@@ -18,7 +18,7 @@ namespace Tonarchy.MiniGame.Components
 		public Vector2Int Position { get; set; }
 		public BiomeType Type { get; set; }
 		public HexagonPrefab HexagonPrefab { get; set; }
-		public ApperanceModifier AppearanceModifier { get; set; }
+		public AppearanceModifier AppearanceModifier { get; set; }
 		public string Serialize()
 		{
 			string name = HexagonPrefab.name;

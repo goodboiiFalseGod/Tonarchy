@@ -1,4 +1,5 @@
 ﻿using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Constants;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
