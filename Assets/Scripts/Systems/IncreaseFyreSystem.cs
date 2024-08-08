@@ -1,4 +1,5 @@
 using System;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
@@ -13,9 +14,8 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<FyreCurrency> _fyreCurrencyPool;
         private EcsFilter _fyreCurrencyFilter;
         private EcsPool<AOIncome> _aoIncomePool;
+        private EcsPool<SavableEntity> _saveableEntityPool;
         private EcsFilter _aoIncomeFilter;
-        
-        private DateTime _lastIncomeTime;
         
         public IncreaseFyreSystem(FyreCurrencyView fyreCurrencyView, IncomesSettings incomesSettings)
         {
@@ -29,16 +29,28 @@ namespace Tonarchy.MiniGame.Systems
             _fyreCurrencyPool = world.GetPool<FyreCurrency>();
             _aoIncomePool = world.GetPool<AOIncome>();
             _aoIncomeFilter = world.Filter<AOIncome>().End();
-
-            int fyreEntity = world.NewEntity();
-            ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(fyreEntity);
-            
-            //TODO: get from save
-            _lastIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
-
-            fyreCurrency.Value = (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
-            
+            _saveableEntityPool = world.GetPool<SavableEntity>();
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().End();
+
+            //Create new
+            if (_fyreCurrencyFilter.GetEntitiesCount() <= 0)
+            {
+                int fyreEntity = world.NewEntity();
+                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(fyreEntity);
+                _saveableEntityPool.Add(fyreEntity);
+                fyreCurrency.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
+                fyreCurrency.Currency = 0;
+            }
+            //Load from save
+            else
+            {
+                foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
+                {
+                    ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
+                    _saveableEntityPool.Add(fyreCurrencyEntity);
+                    fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
+                }
+            }
         }
         
         public void Run(IEcsSystems systems)
@@ -47,8 +59,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
 
-                fyreCurrency.Value += (int)CalculateIncome(ref _lastIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
-                _fyreCurrencyView.SetCurrency(fyreCurrency.Value);
+                fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, CalculateMapIncome(), _incomesSettings.FyreIncomeTime);
+                _fyreCurrencyView.SetCurrency(fyreCurrency.Currency);
             }
         }
 
@@ -73,7 +85,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AOIncome aoIncome = ref _aoIncomePool.Get(aoIncomeEntity);
                 
-                income += aoIncome.Value;
+                income += aoIncome.IncomeValue;
             }
 
             return income;

@@ -4,6 +4,7 @@ using Lean.Touch;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -14,6 +15,13 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<PinchData> _pinchDataPool;
 
         private readonly Dictionary<LeanFinger, float> _fingersInactiveTime = new();
+
+        private Text _text;
+
+        public FingerPinchSystem(Text text)
+        {
+            _text = text;
+        }
 
         public void Init(IEcsSystems systems)
         {
@@ -41,6 +49,13 @@ namespace Tonarchy.MiniGame.Systems
         private void UpdatePinchData(ref PinchData pinchData)
         {
             pinchData.Fingers = Use.UpdateAndGetFingers();
+
+            _text.text = string.Empty;
+            
+            foreach (LeanFinger finger in Use.UpdateAndGetFingers())
+            {
+                _text.text += finger.ScreenPosition.ToString() + "\n";
+            }
 
             CalculateFingersInactiveTime(ref pinchData);
             RemovePhantomFinger(ref pinchData);

@@ -1,18 +1,35 @@
 using System;
+using System.Linq;
+using Components;
 using Leopotam.EcsLite;
+using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Views;
+using UnityEditor;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {
     public class SpawnNewHexagon : IEcsInitSystem, IEcsRunSystem
     {
+        private readonly MapConfig _mapConfig;
+        private readonly MapView _mapView;
         private EcsPool<Hexagon> _hexagonPool;
+        private EcsPool<SavableEntity> _savableEntityPool;
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
+        private EcsPool<AOIncome> _aoIncomePool;
         
         private EcsFilter _selectedClickedFilter;
 
         private EcsWorld _world;
+
+        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView)
+        {
+            _mapConfig = mapConfig;
+            _mapView = mapView;
+        }
         
         public void Init(IEcsSystems systems)
         {
@@ -20,8 +37,46 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPool = _world.GetPool<Hexagon>();
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
             _newPool = _world.GetPool<New>();
+            _aoIncomePool = _world.GetPool<AOIncome>();
+            _savableEntityPool = _world.GetPool<SavableEntity>();
+            EcsPool<HexagonPrefabsList> prefabsListPool = _world.GetPool<HexagonPrefabsList>();
+            EcsFilter hexagonPrefabsFilter = _world.Filter<HexagonPrefabsList>().End();
             
             _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
+
+            EcsPool<SerializableHexagon> serializableHexagonPool = _world.GetPool<SerializableHexagon>();
+            EcsFilter serializableHexagonFilter = _world.Filter<SerializableHexagon>().Inc<AOIncome>().End();
+
+            foreach (int serializableHexagonEntity in serializableHexagonFilter)
+            {
+                ref SerializableHexagon serializableHexagon =
+                    ref serializableHexagonPool.Get(serializableHexagonEntity);
+                
+                ref Hexagon hexagon = ref _hexagonPool.Add(serializableHexagonEntity);
+                _newPool.Add(serializableHexagonEntity);
+                _savableEntityPool.Add(serializableHexagonEntity);
+
+                HexagonPrefab hexagonPrefab = null;
+                
+                foreach (int prefabsListEntity in hexagonPrefabsFilter)
+                {
+                    ref HexagonPrefabsList hexagonPrefabsList = ref prefabsListPool.Get(prefabsListEntity);
+                    string hexagonName = serializableHexagon.HexagonPrefabName;
+                    hexagonPrefab = hexagonPrefabsList.Prefabs.FirstOrDefault(prefab => prefab.name == hexagonName);
+                }
+
+                hexagonPrefab.EntityAuthoring.InitializeEntity(serializableHexagonEntity, _world);
+                hexagon.View = _mapView.InstantiateHexagon(LogicalToReal(serializableHexagon.Position));
+                hexagon.View.SetBackground(hexagonPrefab.Sprite);
+                hexagon.HexagonPrefab = hexagonPrefab;
+                hexagon.Position = serializableHexagon.Position;
+                hexagon.AppearanceModifier = serializableHexagon.AppearanceModifier;
+                hexagon.Id = serializableHexagon.Id;
+                hexagon.View.HoldAvailable = true;
+                hexagon.View.SetSelection(false);
+                ref AOIncome aoIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
+                hexagon.View.AOIncomeView.SetValue(aoIncome.IncomeValue);
+            }
         }
 
         public void Run(IEcsSystems systems)
@@ -32,13 +87,19 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hexagon = ref _hexagonPool.Add(newHexagonEntity);
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(selClickedEntity);
                 _newPool.Add(newHexagonEntity);
+                _savableEntityPool.Add(newHexagonEntity);
 
                 hexagonPreview.Prefab.EntityAuthoring.InitializeEntity(newHexagonEntity, _world);
-                hexagon.AdjacencyCalculator = hexagonPreview.Prefab.AdjacencyCalculator;
-                hexagon.AppearanceCalculator = hexagonPreview.Prefab.AppearanceCalculator;
-                hexagon.HexagonPrefab = hexagonPreview.Prefab;
-                hexagon.Position = hexagonPreview.Position;
                 hexagon.View = hexagonPreview.View;
+                hexagon.Position = hexagonPreview.Position;
+                
+                ref AOIncome aoIncome = ref _aoIncomePool.Add(newHexagonEntity);
+                aoIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
+                hexagon.View.AOIncomeView.SetValue(aoIncome.IncomeValue);
+                
+                hexagon.AppearanceModifier = hexagonPreview.Prefab.AppearanceCalculator.Calculate(_world);
+                hexagon.HexagonPrefab = hexagonPreview.Prefab;
+
                 hexagon.Id = Guid.NewGuid().ToString();
                 hexagon.View.HoldAvailable = true;
                 
@@ -48,6 +109,11 @@ namespace Tonarchy.MiniGame.Systems
 
                 _hexagonPreviewPool.Del(selClickedEntity);
             }
+        }
+        
+        public Vector2 LogicalToReal(Vector2Int logicalCoord)
+        {
+            return new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
         }
     }
 }

@@ -7,6 +7,7 @@ using Lean.Touch;
 using TMPro;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Views
@@ -23,7 +24,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private FogView _fogView;
 		[SerializeField] private HealthTextView _fogTextView;
 		[SerializeField] private SpriteRenderer _selection;
-		[SerializeField] private PopulationCountView _populationCountView;
+		[FormerlySerializedAs("_populationCountView")] [SerializeField] private AoIncomeView _aoIncomeView;
 		[SerializeField] private GameObject _heroView;
 		[SerializeField] private GameObject _spawnDirectory;
 		[SerializeField] private AoCurrencyHexView _currencyView;
@@ -39,7 +40,7 @@ namespace Tonarchy.MiniGame.Views
 		public HealthTextView HealthTextView => _fogTextView;
 		public GameObject[] BuildingsSpawnPoints => _buildingsSpawnPoints;
 		public GameObject[] EnvSpawnPoints => _envSpawnPoints;
-		public PopulationCountView PopulationCountView => _populationCountView;
+		public AoIncomeView AOIncomeView => _aoIncomeView;
 		public AoCurrencyHexView CurrencyView => _currencyView;
 		public StatueView StatueView => _statueView;
 
@@ -76,7 +77,9 @@ namespace Tonarchy.MiniGame.Views
         }
 
         public void SetBackground(Sprite newBackgroundSprite)
-		{
+        {
+	        _bgSpriteRenderer.gameObject.transform.position += 0.04f * Vector3.up * newBackgroundSprite.pivot.y;
+	        _bgSpriteRenderer.gameObject.transform.position += 0.04f * Vector3.forward * -newBackgroundSprite.pivot.y;
 			_bgSpriteRenderer.sprite = newBackgroundSprite;
 		}
 

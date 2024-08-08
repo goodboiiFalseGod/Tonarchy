@@ -22,9 +22,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
         public async void OnStateEntered()
 		{
 			DiContainer subContainer = _diContainer.CreateSubContainer();
-			
-			// await _userRequests.GetUserInfo();
-			await _servicesInitializer.InitializeServices(subContainer);
 
 			EcsInstaller.Install(subContainer);
 			subContainer.Resolve<EcsStartup>();

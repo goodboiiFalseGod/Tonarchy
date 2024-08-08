@@ -30,13 +30,17 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, int> _occupiedPositions = new Dictionary<Vector2Int, int>();
+            Dictionary<Vector2Int, List<int>> _occupiedPositions = new Dictionary<Vector2Int, List<int>>();
             List<TagCountPair> tagCountPairs = _tagSettings.ToList();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-                _occupiedPositions[hexagon.Position] = hexagonEntity;
+                if (!_occupiedPositions.ContainsKey(hexagon.Position))
+                {
+                    _occupiedPositions[hexagon.Position] = new List<int>();
+                }
+                _occupiedPositions[hexagon.Position].Add(hexagonEntity);
             }
             
             for (int i = bottomLeft.x; i <= topRight.x; i++)
@@ -47,15 +51,16 @@ namespace Tonarchy.MiniGame.Authoring
                     
                     if (_occupiedPositions.ContainsKey(testPosition))
                     {
-                        int hexEntity = _occupiedPositions[testPosition];
-                        
-                        if (_tagsPool.Has(hexEntity))
+                        foreach (int hexEntity in _occupiedPositions[testPosition])
                         {
-                            ref Tags tags = ref _tagsPool.Get(hexEntity);
+                            if (_tagsPool.Has(hexEntity))
+                            {
+                                ref Tags tags = ref _tagsPool.Get(hexEntity);
 
-                            List<string> tagsList = tags.TagList;
-                            
-                            UpdateTagCounts(tagsList, tagCountPairs);
+                                List<string> tagsList = tags.TagList;
+                                
+                                UpdateTagCounts(tagsList, tagCountPairs);
+                            }
                         }
                     }
                 }

@@ -14,9 +14,9 @@ namespace Tonarchy.MiniGame
         {
         }
 
-        public async UniTask InitializeServices(DiContainer container)
+        /*public async UniTask InitializeServices(DiContainer container)
         {
             container.BindInstance<IMapService>(new MockMapService());
-        }
+        }*/
     }
 }

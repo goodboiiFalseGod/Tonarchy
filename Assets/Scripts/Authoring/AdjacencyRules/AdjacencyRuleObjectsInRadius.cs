@@ -3,6 +3,7 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
+using System.Linq;
 
 namespace Tonarchy.MiniGame.Authoring
 {
@@ -37,12 +38,12 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            List<Vector2Int> _occupiedPositions = new List<Vector2Int>();
+            List<Vector2Int> occupiedPositions = new List<Vector2Int>();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-                _occupiedPositions.Add(hexagon.Position);
+                occupiedPositions.Add(hexagon.Position);
             }
 
             Dictionary<Vector2Int, float> result = new Dictionary<Vector2Int, float>();
@@ -58,12 +59,9 @@ namespace Tonarchy.MiniGame.Authoring
                         continue;
                     }
                     
-                    if (_occupiedPositions.Contains(testPosition))
+                    if (occupiedPositions.Contains(testPosition))
                     {
-                        if (!result.TryAdd(testPosition, AdditionalIncome))
-                        {
-                            result[testPosition] += AdditionalIncome;
-                        }
+                        result.TryAdd(testPosition, occupiedPositions.Count(pos => pos == testPosition) * AdditionalIncome);
                     }
                 }
             }
@@ -78,12 +76,12 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            List<Vector2Int> _occupiedPositions = new List<Vector2Int>();
+            List<Vector2Int> occupiedPositions = new List<Vector2Int>();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-                _occupiedPositions.Add(hexagon.Position);
+                occupiedPositions.Add(hexagon.Position);
             }
 
             int count = 0;
@@ -99,10 +97,7 @@ namespace Tonarchy.MiniGame.Authoring
                         continue;
                     }
                     
-                    if (_occupiedPositions.Contains(testPosition))
-                    {
-                        count++;
-                    }
+                    count += occupiedPositions.Count(pos => pos == testPosition);
                 }
             }
 

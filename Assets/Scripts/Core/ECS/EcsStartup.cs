@@ -5,7 +5,6 @@ using SevenBoldPencil.EasyEvents;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Systems;
-using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 using Zenject;
 
@@ -43,10 +42,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_systems = new EcsSystems(_world, sharedData);
 
 			_systems
-				.Add(_systemFactory.Create<MapInitializationSystem>())
-				.Add(_systemFactory.Create<MapBoundsInitializeSystem>())
-				.Add(_systemFactory.Create<InitializeAOComponentsSystem>())
 				.Add(_systemFactory.Create<InitializePrefabsListSystem>())
+				//.Add(_systemFactory.Create<LoadSystem>())
 				.Add(_systemFactory.Create<CalculationNewPackSystem>())
 				.Add(_systemFactory.Create<DeckInitializer>())
 
@@ -69,15 +66,16 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.Add(_systemFactory.Create<HexagonClickInitializeSystem>())
 				.Add(_systemFactory.Create<HexagonPreviwClickInitializeSystem>())
-				.Add(_systemFactory.Create<InitializeAdjency>())
 				.Add(_systemFactory.Create<DisplayAOSum>())
 				.Add(_systemFactory.Create<DisplayIncomeSourcesSystem>())
 				.Add(_systemFactory.Create<IncreaseFyreSystem>())
 				.Add(_systemFactory.Create<AddDrawsFromTimeSystem>())
 				.Add(_systemFactory.Create<UpdateAORecordSystem>())
+				.Add(_systemFactory.Create<MergeIncomeSystem>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())
+				.Add(_systemFactory.Create<SaveSystem>())
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()

@@ -49,7 +49,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
                 ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
-                if (availableDraws.Value > 0)
+                if (availableDraws.AvaialbleDraw > 0)
                 {
                     var weights = CalculateWeights();
                     var pack = CreatePack(weights, _incomesSettings.PackSizeOnOneDraw);
@@ -59,9 +59,9 @@ namespace Tonarchy.MiniGame.Systems
                         DeckManipulations.AddToDeck(_world, hexagonPrefab, count);
                     }
                     
-                    availableDraws.Value -= 1;
+                    availableDraws.AvaialbleDraw -= 1;
                 }
-                _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
+                _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
             }
         }
         
@@ -73,7 +73,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
 
-                var modifier = hexagon.AppearanceCalculator.Calculate(_world);
+                var modifier = hexagon.AppearanceModifier;
 
                 var result = (modifier.baseChance * (1 + modifier.multiplierChance) + modifier.flatChance) *
                              (1 + modifier.totalMultiplierChance);

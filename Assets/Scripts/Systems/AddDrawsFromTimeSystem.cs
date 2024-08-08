@@ -1,4 +1,5 @@
 using System;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
@@ -11,9 +12,8 @@ namespace Tonarchy.MiniGame.Systems
         private readonly IncomesSettings _incomesSettings;
         private readonly DrawHexagonsButton _drawHexagonsButton;
         private EcsPool<AvailableDraws> _availableDrawsPool;
+        private EcsPool<SavableEntity> _savableEntityPool;
         private EcsFilter _availableDrawsFilter;
-
-        private DateTime _lastIncomeTime;
 
         public AddDrawsFromTimeSystem(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton)
         {
@@ -26,14 +26,25 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             _availableDrawsPool = world.GetPool<AvailableDraws>();
             _availableDrawsFilter = world.Filter<AvailableDraws>().End();
+            _savableEntityPool = world.GetPool<SavableEntity>();
 
-            int newEntity = world.NewEntity();
-            ref AvailableDraws availableDraws = ref _availableDrawsPool.Add(newEntity);
-
-            //TODO: get from save
-            _lastIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
-            
-            availableDraws.Value = CalculateIncome(ref _lastIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
+            if (_availableDrawsFilter.GetEntitiesCount() <= 0)
+            {
+                int newEntity = world.NewEntity();
+                ref AvailableDraws availableDraws = ref _availableDrawsPool.Add(newEntity);
+                _savableEntityPool.Add(newEntity);
+                availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
+                availableDraws.AvaialbleDraw = CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
+            }
+            else
+            {
+                foreach (int availableDrawsEntity in _availableDrawsFilter)
+                {
+                    _savableEntityPool.Add(availableDrawsEntity);
+                    ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                    availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
+                }
+            }
         }
 
         public void Run(IEcsSystems systems)
@@ -42,8 +53,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                availableDraws.Value += CalculateIncome(ref _lastIncomeTime, 1, _incomesSettings.NewDrawTickTime);
-                _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
+                availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, 1, _incomesSettings.NewDrawTickTime);
+                _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
             }
         }
         

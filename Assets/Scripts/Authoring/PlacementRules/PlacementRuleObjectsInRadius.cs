@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
+using System.Linq;
 
 namespace Tonarchy.MiniGame.Authoring
 {
@@ -9,6 +10,7 @@ namespace Tonarchy.MiniGame.Authoring
     {
         [SerializeField] private int Radius;
         [SerializeField] private int CountNeeded;
+        [SerializeField] private bool Strict = false;
 
         private EcsPool<Hexagon> _hexagonPool;
         private EcsFilter _hexagonFilter;
@@ -28,12 +30,12 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            List<Vector2Int> _occupiedPositions = new List<Vector2Int>();
+            List<Vector2Int> occupiedPositions = new List<Vector2Int>();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-                _occupiedPositions.Add(hexagon.Position);
+                occupiedPositions.Add(hexagon.Position);
             }
 
             int count = 0;
@@ -44,13 +46,15 @@ namespace Tonarchy.MiniGame.Authoring
                 {
                     Vector2Int testPosition = new Vector2Int(i, j);
                     
-                    if (_occupiedPositions.Contains(testPosition))
-                    {
-                        count++;
-                    }
+                    count += occupiedPositions.Count(pos => pos == testPosition);
                 }
             }
 
+            if (Strict && CountNeeded != count)
+            {
+                return false;
+            }
+            
             if (count >= CountNeeded)
             {
                 return true;

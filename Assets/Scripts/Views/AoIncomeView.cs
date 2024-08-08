@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Views
 {
-    public class PopulationCountView : MonoBehaviour
+    public class AoIncomeView : MonoBehaviour
     {
         [SerializeField] private Color _positiveColor;
         [SerializeField] private Color _negativeColor;

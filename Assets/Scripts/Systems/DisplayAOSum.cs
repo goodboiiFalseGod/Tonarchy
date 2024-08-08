@@ -32,7 +32,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AOIncome aoIncome = ref _aoIncomePool.Get(aoIncomeEntity);
                 
-                mapIncome += aoIncome.Value;
+                mapIncome += aoIncome.IncomeValue;
             }
 
             _aoAdjencyView.SetCurrency(mapIncome);
