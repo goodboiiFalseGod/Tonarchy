@@ -60,7 +60,7 @@ MonoBehaviour:
   _placementChecker: {fileID: 2524480810146341952}
   _adjacencyCalculator: {fileID: 5504165351945898987}
   _apperanceCalculator: {fileID: 4624992001029862724}
-  _sprite: {fileID: 21300000, guid: 9d43395760a20c34db36f44887de9163, type: 3}
+  _sprite: {fileID: 21300000, guid: ab73c274a10d6b0469787336150eaf7a, type: 3}
   _backgroundSprites:
   - {fileID: 21300000, guid: db0db8e13c033764cbd64a2030625b1d, type: 3}
   - {fileID: 21300000, guid: c35dc585c4b26c6408df87ff7cc45639, type: 3}
