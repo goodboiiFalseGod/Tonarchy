@@ -1,13 +1,10 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
 using Drawing;
 using Lean.Touch;
 using TMPro;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Views
@@ -19,37 +16,19 @@ namespace Tonarchy.MiniGame.Views
 		public event Action<LeanFinger> HoldStarted;
 		public event Action<LeanFinger> HoldOvered; 
 
-		[SerializeField] private GameObject _background;
-		[SerializeField] private LightningView _lightningView;
-		[SerializeField] private FogView _fogView;
-		[SerializeField] private HealthTextView _fogTextView;
+		[SerializeField] private SpriteRenderer _bgSpriteRenderer;
+		[SerializeField] private SpriteRenderer _bgDecorationSpriteRenderer;
+		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer1;
+		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer2;
 		[SerializeField] private SpriteRenderer _selection;
-		[FormerlySerializedAs("_populationCountView")] [SerializeField] private AoIncomeView _aoIncomeView;
-		[SerializeField] private GameObject _heroView;
-		[SerializeField] private GameObject _spawnDirectory;
+		[SerializeField] private AoIncomeView _aoIncomeView;
 		[SerializeField] private AoCurrencyHexView _currencyView;
-		[SerializeField] private StatueView _statueView;
-		[SerializeField] private GameObject[] _buildingsSpawnPoints;
-		[SerializeField] private GameObject[] _envSpawnPoints;
 		[SerializeField] private TextMeshPro _incomeText;
-
-		private SpriteRenderer _bgSpriteRenderer;
-
-		public LightningView LightningView => _lightningView;
-		public FogView FogView => _fogView;
-		public HealthTextView HealthTextView => _fogTextView;
-		public GameObject[] BuildingsSpawnPoints => _buildingsSpawnPoints;
-		public GameObject[] EnvSpawnPoints => _envSpawnPoints;
+		
 		public AoIncomeView AOIncomeView => _aoIncomeView;
 		public AoCurrencyHexView CurrencyView => _currencyView;
-		public StatueView StatueView => _statueView;
 
 		public bool HoldAvailable = false;
-
-		private void Awake()
-		{
-			_bgSpriteRenderer = _background.GetComponent<SpriteRenderer>();
-		}
 
         public void OnClick(LeanFinger leanFinger)
         {
@@ -83,6 +62,49 @@ namespace Tonarchy.MiniGame.Views
 			_bgSpriteRenderer.sprite = newBackgroundSprite;
 		}
 
+        public void SetBackgroundDecoration(Sprite newBackgroundDecorationSprite)
+        {
+	        _bgDecorationSpriteRenderer.sprite = newBackgroundDecorationSprite;
+
+	        if (Random.value > 0.5f)
+	        {
+		        float xOffset = _bgDecorationSpriteRenderer.sprite.pivot.x - 50f;
+		        _bgDecorationSpriteRenderer.gameObject.transform.position = new Vector3(
+			        _bgDecorationSpriteRenderer.gameObject.transform.position.x - xOffset * 0.001f,
+			        _bgDecorationSpriteRenderer.gameObject.transform.position.y,
+			        _bgDecorationSpriteRenderer.gameObject.transform.position.z);
+		        _bgDecorationSpriteRenderer.flipX = true;
+	        }
+        }
+        public void SetForegroundDecoration1(Sprite newBackgroundDecorationSprite)
+        {
+	        _frontDecorationSpriteRenderer1.sprite = newBackgroundDecorationSprite;
+
+	        if (Random.value > 0.5f)
+	        {
+		        float xOffset = _frontDecorationSpriteRenderer1.sprite.pivot.x - 50f;
+		        _frontDecorationSpriteRenderer1.gameObject.transform.position = new Vector3(
+			        _frontDecorationSpriteRenderer1.gameObject.transform.position.x - xOffset * 0.001f,
+			        _frontDecorationSpriteRenderer1.gameObject.transform.position.y,
+			        _frontDecorationSpriteRenderer1.gameObject.transform.position.z);
+		        _frontDecorationSpriteRenderer1.flipX = true;
+	        }
+        }
+        public void SetForegroundDecoration2(Sprite newBackgroundDecorationSprite)
+        {
+	        _frontDecorationSpriteRenderer2.sprite = newBackgroundDecorationSprite;
+
+	        if (Random.value > 0.5f)
+	        {
+		        float xOffset = _frontDecorationSpriteRenderer2.sprite.pivot.x - 50f;
+		        _frontDecorationSpriteRenderer2.gameObject.transform.position = new Vector3(
+			        _frontDecorationSpriteRenderer2.gameObject.transform.position.x - xOffset * 0.001f,
+			        _frontDecorationSpriteRenderer2.gameObject.transform.position.y,
+			        _frontDecorationSpriteRenderer2.gameObject.transform.position.z);
+		        _frontDecorationSpriteRenderer2.flipX = true;
+	        }
+        }
+
 		public void SetSelection(bool enabled)
 		{
 			_selection.gameObject.SetActive(enabled);
@@ -93,30 +115,10 @@ namespace Tonarchy.MiniGame.Views
 			_bgSpriteRenderer.color = new Color(_bgSpriteRenderer.color.r, _bgSpriteRenderer.color.g,
 				_bgSpriteRenderer.color.b, value);
 		}
-		
-		public void ToggleHeroView(bool enabled)
-		{
-			_heroView.gameObject.SetActive(enabled);
-		}
 
 		public void SetLayer(int layer)
 		{
 			_bgSpriteRenderer.sortingOrder = layer;
-		}
-
-		public IEnumerable<SpriteRenderer> PresetBuildings()
-		{
-			foreach (var spawnPoint in _buildingsSpawnPoints)
-			{
-				var position = spawnPoint.transform.position;
-				var mapAsset = new GameObject();
-				mapAsset.transform.parent = _spawnDirectory.transform;
-				mapAsset.transform.position = position;
-				mapAsset.name = "building_on_" + spawnPoint.name;
-				var spriteRenderer = mapAsset.AddComponent<SpriteRenderer>();
-				spriteRenderer.sortingOrder = 1;
-				yield return spriteRenderer;
-			}
 		}
 
 		public void ClearOnClick()

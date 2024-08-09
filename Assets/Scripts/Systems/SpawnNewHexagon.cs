@@ -8,6 +8,7 @@ using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
 using UnityEditor;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -76,6 +77,8 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetSelection(false);
                 ref AOIncome aoIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.AOIncomeView.SetValue(aoIncome.IncomeValue);
+                
+                RandomizeDecorations(ref hexagon);
             }
         }
 
@@ -108,6 +111,35 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetSelection(false);
 
                 _hexagonPreviewPool.Del(selClickedEntity);
+
+                RandomizeDecorations(ref hexagon);
+            }
+        }
+
+        private void RandomizeDecorations(ref Hexagon hexagon)
+        {
+            int totalElements = hexagon.HexagonPrefab.BackgroundSprites.Count;
+            int randomIndex = Random.Range(0, totalElements);
+            if (randomIndex < hexagon.HexagonPrefab.BackgroundSprites.Count)
+            {
+                if (hexagon.HexagonPrefab.BackgroundSprites[randomIndex] != null)
+                {
+                    hexagon.View.SetBackgroundDecoration(hexagon.HexagonPrefab.BackgroundSprites[randomIndex]);
+                }
+            }
+            
+            totalElements = hexagon.HexagonPrefab.ForegroundSprites.Count + 1;
+            int randomIndex1 = Random.Range(0, totalElements);
+            if (randomIndex1 < hexagon.HexagonPrefab.ForegroundSprites.Count)
+            {
+                hexagon.View.SetForegroundDecoration1(hexagon.HexagonPrefab.ForegroundSprites[randomIndex1]);
+            }
+            
+            totalElements = hexagon.HexagonPrefab.ForegroundSprites.Count + 1;
+            randomIndex = Random.Range(0, totalElements);
+            if (randomIndex < hexagon.HexagonPrefab.ForegroundSprites.Count && randomIndex != randomIndex1)
+            {
+                hexagon.View.SetForegroundDecoration2(hexagon.HexagonPrefab.ForegroundSprites[randomIndex]);
             }
         }
         
