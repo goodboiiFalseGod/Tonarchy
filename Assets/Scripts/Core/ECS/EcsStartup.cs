@@ -43,7 +43,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 
 			_systems
 				.Add(_systemFactory.Create<InitializePrefabsListSystem>())
-				//.Add(_systemFactory.Create<LoadSystem>())
+				.Add(_systemFactory.Create<LoadSystem>())
 				.Add(_systemFactory.Create<CalculationNewPackSystem>())
 				.Add(_systemFactory.Create<DeckInitializer>())
 

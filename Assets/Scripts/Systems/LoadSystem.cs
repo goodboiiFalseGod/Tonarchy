@@ -13,6 +13,12 @@ namespace Tonarchy.MiniGame.Systems
             {
                 return;
             }
+
+            if (PlayerPrefs.HasKey("ClearSave"))
+            {
+                PlayerPrefs.DeleteAll();
+                return;
+            }
             
             EcsWorld world = systems.GetWorld();
             
