@@ -9,7 +9,6 @@ namespace Tonarchy.MiniGame.UI
     public class HexagonScrollbar : HexagonScrollbarBase
     {
         private EcsWorld _world;
-        private List<HexagonBarElement> _instances;
 
         public Action<HexagonPrefab, HexagonBarElement> ElementClicked;
 

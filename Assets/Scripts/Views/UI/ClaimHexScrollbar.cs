@@ -8,7 +8,6 @@ namespace Tonarchy.MiniGame.UI
     public class ClaimHexScrollbar : HexagonScrollbarBase
     {
         private EcsWorld _world;
-        private List<HexagonBarElement> _instances;
         
         public override void Initialize(EcsWorld world)
         {

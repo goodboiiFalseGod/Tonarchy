@@ -15,15 +15,19 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<AvailableDraws> _availableDrawsPool;
         private EcsFilter _availableDrawsFilter;
         private readonly DrawHexagonsButton _drawHexagonsButton;
-        private readonly RecordProgressBarView _recordProgressBarView;
+        private readonly RewardCounterView _rewardCounterView;
         
         private EcsWorld _world;
 
-        public RewardMaxAchievedAoRecord(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton, RecordProgressBarView recordProgressBarView)
+        public RewardMaxAchievedAoRecord(
+            IncomesSettings incomesSettings,
+            DrawHexagonsButton drawHexagonsButton,
+            RewardCounterView rewardCounterView
+        )
         {
             _incomesSettings = incomesSettings;
             _drawHexagonsButton = drawHexagonsButton;
-            _recordProgressBarView = recordProgressBarView;
+            _rewardCounterView = rewardCounterView;
         }
 
         public void Init(IEcsSystems systems)
@@ -43,7 +47,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref MaxAchievedAO maxAchievedAo = ref _maxAchievedAoPool.Get(maxAchievedAoEntity);
                 
-                _recordProgressBarView.SetProgress(maxAchievedAo.MaxAchievedAo%_incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
+                _rewardCounterView.RecordProgressBarView.SetProgress(maxAchievedAo.Value % _incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
 
                 while (maxAchievedAo.MaxAchievedAo >= maxAchievedAo.LastRecord)
                 {
@@ -62,7 +66,8 @@ namespace Tonarchy.MiniGame.Systems
 
                 availableDraws.AvaialbleDraw += _incomesSettings.RecordDrawReward;
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
-            } 
+            }
+            _rewardCounterView.RewardTransitionScript.Move();
         }
     }
 }

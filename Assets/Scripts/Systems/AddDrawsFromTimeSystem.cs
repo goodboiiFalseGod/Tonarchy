@@ -3,22 +3,31 @@ using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class AddDrawsFromTimeSystem : IEcsInitSystem, IEcsRunSystem
+    public class AddDrawsFromTimeSystem : IEcsInitSystem, IEcsDestroySystem
     {
         private readonly IncomesSettings _incomesSettings;
         private readonly DrawHexagonsButton _drawHexagonsButton;
+        private readonly RewardTimerView _rewardTimerView;
         private EcsPool<AvailableDraws> _availableDrawsPool;
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsFilter _availableDrawsFilter;
 
-        public AddDrawsFromTimeSystem(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton)
+        private DateTime _lastIncomeTime;
+
+        public AddDrawsFromTimeSystem(
+            IncomesSettings incomesSettings,
+            DrawHexagonsButton drawHexagonsButton,
+            RewardTimerView rewardTimerView
+            )
         {
             _incomesSettings = incomesSettings;
             _drawHexagonsButton = drawHexagonsButton;
+            _rewardTimerView = rewardTimerView;
         }
 
         public void Init(IEcsSystems systems)
@@ -45,30 +54,28 @@ namespace Tonarchy.MiniGame.Systems
                     availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
                 }
             }
+            
+            _rewardTimerView.Timer.seconds = _incomesSettings.NewDrawTickTime;
+            _rewardTimerView.Timer.onTimerEnd.AddListener(AddIncome);
+            _rewardTimerView.Timer.StartTimer();
         }
 
-        public void Run(IEcsSystems systems)
+        private void AddIncome()
         {
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, 1, _incomesSettings.NewDrawTickTime);
-                _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
+                availableDraws.Value += 1;
+                _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
+                _rewardTimerView.RewardTransitionScript.Move();
+                _rewardTimerView.Timer.StartTimer();
             }
         }
-        
-        private int CalculateIncome(ref DateTime fromTime, int income, float timeToEarn)
-        {
-            int result = 0;
-            
-            while (fromTime < DateTime.Now)
-            {
-                result += income;
-                fromTime = fromTime.AddSeconds(timeToEarn);
-            }
 
-            return result;
+        public void Destroy(IEcsSystems systems)
+        {
+            _rewardTimerView.Timer.onTimerEnd.RemoveListener(AddIncome);
         }
     }
 }
