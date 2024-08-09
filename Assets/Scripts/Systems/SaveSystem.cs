@@ -36,6 +36,12 @@ namespace Tonarchy.MiniGame.Systems
                 object[] components = null;
                 world.GetComponents(savableEntity, ref components);
                 var saveableComponents = components.OfType<ISavebleComponent>();
+
+                if (saveableComponents.Count() == 0)
+                {
+                    continue;
+                }
+                
                 List<string> list = new List<string>();
 
                 foreach (ISavebleComponent saveableComponent in saveableComponents)
