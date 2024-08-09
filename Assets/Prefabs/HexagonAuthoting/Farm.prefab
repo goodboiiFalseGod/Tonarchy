@@ -60,6 +60,8 @@ MonoBehaviour:
   _adjacencyCalculator: {fileID: 37640659054436592}
   _apperanceCalculator: {fileID: 8602140385658880121}
   _sprite: {fileID: 21300000, guid: 3f24ae3c4a95548f2a4857ba2817291c, type: 3}
+  _backgroundSprites: []
+  _foregroundSprites: []
 --- !u!114 &8660858500425043052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,11 +159,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c2b272fc6d7483fa5853e9ae370ddc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _apperanceModifier:
-    baseChance: 1
-    multiplierChance: 2
-    flatChance: 3
-    totalMultiplierChance: 4
+  _threshhold: 0
+  _trueModifier:
+    baseChance: 0
+    multiplierChance: 0
+    flatChance: 0
+    totalMultiplierChance: 0
+  _falseModifier:
+    baseChance: 0
+    multiplierChance: 0
+    flatChance: 0
+    totalMultiplierChance: 0
+  _type: 0
 --- !u!114 &3033773138834168202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,7 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 8386789888818016604, guid: 2c19b2987af829741b2ddf1a6629af43, type: 3}
+  - Tag: {fileID: 1483514621729207841, guid: 9976df6aa6defda4797305dd902d9f72, type: 3}
     AdditionalIncome: 2
   Radius: 1
 --- !u!114 &2287802169634866114
@@ -191,7 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 1447976023140898051, guid: f11cb24e355139e469dfa7cf04685b7c, type: 3}
+  - Tag: {fileID: 1483514621729207841, guid: 9976df6aa6defda4797305dd902d9f72, type: 3}
     Count: 1
   Radius: 0
 --- !u!114 &3895022202909415313
