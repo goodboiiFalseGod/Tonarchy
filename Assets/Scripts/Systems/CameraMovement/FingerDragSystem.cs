@@ -12,7 +12,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<CameraComponent> _cameraPool;
         private EcsPool<PinchData> _pinchDataPool;
 
-
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -21,7 +20,7 @@ namespace Tonarchy.MiniGame.Systems
             _cameraPool = world.GetPool<CameraComponent>();
 
             _pinchDataFilter = world.Filter<PinchData>().End();
-            _cameraFilter = world.Filter<CameraComponent>().Inc<Movable>().Exc<Focused>().End();
+            _cameraFilter = world.Filter<CameraComponent>().Exc<Focused>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -30,7 +29,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref PinchData pinchData = ref _pinchDataPool.Get(pinchDataEntity);
 
-                if (pinchData.Fingers.Count != 2)
+                if (pinchData.Fingers.Count != 1)
                 {
                     continue;
                 }
