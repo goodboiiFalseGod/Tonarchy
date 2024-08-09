@@ -52,7 +52,7 @@ namespace Tonarchy.MiniGame
             EcsPool<SavableEntity> saveableEntityPool = world.GetPool<SavableEntity>();
             int NewEntity = world.NewEntity();
             saveableEntityPool.Add(NewEntity);
-            ref DeckItem newDeckItem = ref _deckItemPool.Add(NewEntity);
+            ref var newDeckItem = ref _deckItemPool.Add(NewEntity);
             newDeckItem.HexagonPrefab = hexagonPrefab;
             newDeckItem.Count = 0;
 

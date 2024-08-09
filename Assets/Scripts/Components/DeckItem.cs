@@ -9,11 +9,11 @@ namespace Tonarchy.MiniGame.Components
 {
     public struct DeckItem : ISavebleComponent, IDeckItem
     {
-        public HexagonPrefab HexagonPrefab;
-        public int Count;
+        public HexagonPrefab HexagonPrefab { get; set; }
+        public int Count { get; set; }
         public string Serialize()
         {
-            string path = HexagonPrefab.name;
+            var path = HexagonPrefab.name;
 
             var serializableStruct = new DeckItemSerializable
             {

@@ -47,7 +47,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref MaxAchievedAO maxAchievedAo = ref _maxAchievedAoPool.Get(maxAchievedAoEntity);
                 
-                _rewardCounterView.RecordProgressBarView.SetProgress(maxAchievedAo.Value % _incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
+                _rewardCounterView.RecordProgressBarView.SetProgress(maxAchievedAo.MaxAchievedAo % _incomesSettings.AoToNewRecord, _incomesSettings.AoToNewRecord);
 
                 while (maxAchievedAo.MaxAchievedAo >= maxAchievedAo.LastRecord)
                 {

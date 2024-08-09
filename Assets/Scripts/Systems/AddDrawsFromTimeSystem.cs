@@ -66,8 +66,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                availableDraws.Value += 1;
-                _drawHexagonsButton.SetAvailableDraw(availableDraws.Value);
+                availableDraws.AvaialbleDraw += 1;
+                _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
                 _rewardTimerView.RewardTransitionScript.Move();
                 _rewardTimerView.Timer.StartTimer();
             }
@@ -76,6 +76,19 @@ namespace Tonarchy.MiniGame.Systems
         public void Destroy(IEcsSystems systems)
         {
             _rewardTimerView.Timer.onTimerEnd.RemoveListener(AddIncome);
+        }
+        
+        private int CalculateIncome(ref DateTime fromTime, int income, float timeToEarn)
+        {
+            int result = 0;
+            
+            while (fromTime < DateTime.Now)
+            {
+                result += income;
+                fromTime = fromTime.AddSeconds(timeToEarn);
+            }
+
+            return result;
         }
     }
 }
