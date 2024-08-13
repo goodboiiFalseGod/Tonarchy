@@ -159,6 +159,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetSelection(false);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
+                hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
                 
                 RandomizeDecorations(ref hexagon);
             }

@@ -61,6 +61,7 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
   _backgroundSprites: []
   _foregroundSprites: []
+  _layer: 1
 --- !u!114 &8660858500425043052
 MonoBehaviour:
   m_ObjectHideFlags: 0

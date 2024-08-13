@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 2263012254546653769}
   - component: {fileID: 3033773138834168202}
   - component: {fileID: 2287802169634866114}
+  - component: {fileID: -8151078296385741313}
   m_Layer: 0
   m_Name: Capital
   m_TagString: Untagged
@@ -61,6 +62,7 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: b44f01f1a07664218b0eca1f07b76ad1, type: 3}
   _backgroundSprites: []
   _foregroundSprites: []
+  _layer: 1
 --- !u!114 &8660858500425043052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,6 +92,7 @@ MonoBehaviour:
   _placementRules:
   - {fileID: -2638453635847410674}
   - {fileID: 2287802169634866114}
+  - {fileID: -8151078296385741313}
 --- !u!114 &-2638453635847410674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,6 +206,21 @@ MonoBehaviour:
   - Tag: {fileID: 4824075045069765129, guid: eea3351dcba268a4097529f8bcdc4b35, type: 3}
     Count: 4
   Radius: 1
+--- !u!114 &-8151078296385741313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Radius: 0
+  CountNeeded: 1
+  Strict: 0
 --- !u!1001 &2448445987516368983
 PrefabInstance:
   m_ObjectHideFlags: 0
