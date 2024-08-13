@@ -110,6 +110,7 @@ namespace Tonarchy.MiniGame.Systems
                         hexagonView.SetBackground(hexagonPrefab.Sprite);
                         hexagonView.SetTransparency(0f);
                         hexagonView.SetSelection(true);
+                        hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
                         
                         _hexagonViewList.Add(hexagonView);
 

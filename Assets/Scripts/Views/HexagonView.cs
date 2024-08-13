@@ -60,8 +60,6 @@ namespace Tonarchy.MiniGame.Views
 
         public void SetBackground(Sprite newBackgroundSprite)
         {
-	        _bgSpriteRenderer.gameObject.transform.position += 0.04f * Vector3.up * newBackgroundSprite.pivot.y;
-	        _bgSpriteRenderer.gameObject.transform.position += 0.04f * Vector3.forward * -newBackgroundSprite.pivot.y;
 			_bgSpriteRenderer.sprite = newBackgroundSprite;
 		}
 

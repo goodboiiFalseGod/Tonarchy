@@ -13,6 +13,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         [SerializeField] private Sprite _sprite;
         [SerializeField] private List<Sprite> _backgroundSprites;
         [SerializeField] private List<Sprite> _foregroundSprites;
+        [SerializeField] private int _layer;
         
         public EntityAuthoring EntityAuthoring => _entityAuthoring;
         public PlacementChecker PlacementChecker => _placementChecker;
@@ -21,5 +22,10 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         public Sprite Sprite => _sprite;
         public List<Sprite> BackgroundSprites => _backgroundSprites;
         public List<Sprite> ForegroundSprites => _foregroundSprites;
+        
+        public int Layer
+        {
+            get { return _layer * -2; }
+        }
     }
 }
