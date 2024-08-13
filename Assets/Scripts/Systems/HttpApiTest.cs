@@ -15,18 +15,21 @@ namespace Tonarchy.MiniGame.Systems
         private MapRequests _mapRequests;
         private HeroesRequests _heroesRequests;
         private BalanceRequests _balanceRequests;
+        private GameSaveRequests _gameSaveRequests;
 
         public HttpApiTest(
             UserRequests userRequests,
             MapRequests mapRequests,
             HeroesRequests heroesRequests,
-            BalanceRequests balanceRequests
+            BalanceRequests balanceRequests,
+            GameSaveRequests gameSaveRequests
         )
         {
             _userRequests = userRequests;
             _mapRequests = mapRequests;
             _heroesRequests = heroesRequests;
             _balanceRequests = balanceRequests;
+            _gameSaveRequests = gameSaveRequests;
         }
 
         public void Init(IEcsSystems systems)
@@ -47,7 +50,18 @@ namespace Tonarchy.MiniGame.Systems
             firstHero.HexagonId = firstHex.Id;
             firstHex.UserId = firstHero.Id;
             await _heroesRequests.Update(firstHero);
-            await _mapRequests.UpdateHexagons(new [] {firstHex});
+            await _mapRequests.UpdateHexagons(new[] { firstHex });
+
+            var saveGame = await _gameSaveRequests.SaveGame(
+                "{ someBool: false, someStr:'Some string value'}"
+            );
+            Debug.Log(JsonConvert.SerializeObject(saveGame));
+            var updateGameSave = await _gameSaveRequests.UpdateGameSave(
+                "{ someBool: true, someStr:'Some string value'}"
+            );
+            Debug.Log(JsonConvert.SerializeObject(updateGameSave));
+            var gameSave = await _gameSaveRequests.GetGameSave();
+            Debug.Log(JsonConvert.SerializeObject(gameSave));
 
             await _userRequests.AddIncome(1000000);
 
