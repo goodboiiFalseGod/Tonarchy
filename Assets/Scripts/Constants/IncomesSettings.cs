@@ -10,6 +10,7 @@ namespace Tonarchy.MiniGame.Constants
         public int AoToNewRecord => _aOToNewRecord;
         public int RecordDrawReward => _recordDrawReward;
         public int FyreIncomeTime => _fyreIncomeTime;
+        public int FyreCollectThreshold => _fyreCollectThreshold;
         public int PackSizeOnOneDraw => _packSizeOnOneDraw;
         
         [SerializeField] private int _newDrawTickTime;
@@ -17,6 +18,7 @@ namespace Tonarchy.MiniGame.Constants
         [SerializeField] private int _aOToNewRecord;
         [SerializeField] private int _recordDrawReward;
         [SerializeField] private int _fyreIncomeTime;
+        [SerializeField] private int _fyreCollectThreshold;
         [SerializeField] private int _packSizeOnOneDraw;
     }
 }

@@ -24,9 +24,12 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private AoIncomeView _aoIncomeView;
 		[SerializeField] private AoCurrencyHexView _currencyView;
 		[SerializeField] private TextMeshPro _incomeText;
+		[SerializeField] private GameObject _collect;
 		
 		public AoIncomeView AOIncomeView => _aoIncomeView;
 		public AoCurrencyHexView CurrencyView => _currencyView;
+
+		public GameObject Collect => _collect;
 
 		public bool HoldAvailable = false;
 
@@ -179,6 +182,11 @@ namespace Tonarchy.MiniGame.Views
 			result += new Vector2(0, _mapConfig.OffsetY * 1.5f);
 
 			return result;
+		}
+
+		public void ToggleCollect(bool state)
+		{
+			_collect.gameObject.SetActive(state);
 		}
 
 		public void DestroySelf()

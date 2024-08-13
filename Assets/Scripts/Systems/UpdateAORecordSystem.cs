@@ -7,7 +7,7 @@ namespace Tonarchy.MiniGame.Systems
     public class UpdateAORecordSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EcsPool<MaxAchievedAO> _maxAchievedAoPool;
-        private EcsPool<AOIncome> _aoIncomePool;
+        private EcsPool<HexagonIncome> _aoIncomePool;
         private EcsPool<SavableEntity> _savableEntityPool;
 
         private EcsFilter _maxAchievedAoFilter;
@@ -19,11 +19,11 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             
             _maxAchievedAoPool = world.GetPool<MaxAchievedAO>();
-            _aoIncomePool = world.GetPool<AOIncome>();
+            _aoIncomePool = world.GetPool<HexagonIncome>();
             _savableEntityPool = world.GetPool<SavableEntity>();
 
             _maxAchievedAoFilter = world.Filter<MaxAchievedAO>().End();
-            _aoIncomeFilter = world.Filter<AOIncome>().End();
+            _aoIncomeFilter = world.Filter<HexagonIncome>().Inc<Global>().End();
 
             if (_maxAchievedAoFilter.GetEntitiesCount() <= 0)
             {
@@ -48,25 +48,16 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref MaxAchievedAO maxAchievedAo = ref _maxAchievedAoPool.Get(maxAchievedAoEntity);
 
-                if (maxAchievedAo.MaxAchievedAo < CalculateMapIncome())
+                foreach (int aoIncomeEntity in _aoIncomeFilter)
                 {
-                    maxAchievedAo.MaxAchievedAo = CalculateMapIncome();
+                    ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(aoIncomeEntity);
+                    
+                    if (maxAchievedAo.MaxAchievedAo < hexagonIncome.IncomeValue)
+                    {
+                        maxAchievedAo.MaxAchievedAo = hexagonIncome.IncomeValue;
+                    }
                 }
             }
-        }
-        
-        private float CalculateMapIncome()
-        {
-            float income = 0;
-            
-            foreach (int aoIncomeEntity in _aoIncomeFilter)
-            {
-                ref AOIncome aoIncome = ref _aoIncomePool.Get(aoIncomeEntity);
-                
-                income += aoIncome.IncomeValue;
-            }
-
-            return income;
         }
     }
 }

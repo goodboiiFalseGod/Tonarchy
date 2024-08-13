@@ -65,8 +65,8 @@ namespace Tonarchy.MiniGame.Systems
                 case string name when name == nameof(MaxAchievedAO):
                     MaxAchievedAO.Deserialize(headerStruct, world, entity);
                     break;
-                case string name when name == nameof(AOIncome):
-                    AOIncome.Deserialize(headerStruct, world, entity);
+                case string name when name == nameof(HexagonIncome):
+                    HexagonIncome.Deserialize(headerStruct, world, entity);
                     break;
                 case string name when name == nameof(DeckItemSerializable):
                     DeckItem.Deserialize(headerStruct, world, entity);

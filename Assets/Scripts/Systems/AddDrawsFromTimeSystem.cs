@@ -52,6 +52,7 @@ namespace Tonarchy.MiniGame.Systems
                     _savableEntityPool.Add(availableDrawsEntity);
                     ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
                     availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
+                    _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
                 }
             }
             
