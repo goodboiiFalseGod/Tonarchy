@@ -1,3 +1,4 @@
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.UI;
@@ -6,7 +7,7 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class DisplayAOSum : IEcsInitSystem, IEcsRunSystem
     {
-        private EcsPool<AOIncome> _aoIncomePool;
+        private EcsPool<HexagonIncome> _aoIncomePool;
         private EcsFilter _aoIncomeFilter;
         
         private readonly AOAdjencyView _aoAdjencyView;
@@ -20,22 +21,18 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
 
-            _aoIncomePool = world.GetPool<AOIncome>();
-            _aoIncomeFilter = world.Filter<AOIncome>().End();
+            _aoIncomePool = world.GetPool<HexagonIncome>();
+            _aoIncomeFilter = world.Filter<HexagonIncome>().Inc<Global>().End();
         }
 
         public void Run(IEcsSystems systems)
-        {
-            float mapIncome = 0;
-            
+        { 
             foreach (int aoIncomeEntity in _aoIncomeFilter)
             {
-                ref AOIncome aoIncome = ref _aoIncomePool.Get(aoIncomeEntity);
+                ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(aoIncomeEntity);
                 
-                mapIncome += aoIncome.IncomeValue;
+                _aoAdjencyView.SetCurrency(hexagonIncome.IncomeValue);
             }
-
-            _aoAdjencyView.SetCurrency(mapIncome);
         }
     }
 }

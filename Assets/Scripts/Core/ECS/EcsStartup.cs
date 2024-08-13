@@ -52,6 +52,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 				
 				.Add(_systemFactory.Create<SpawnNewHexagon>())
+				.Add(_systemFactory.Create<CalculateAOIncomeSystem>())
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
@@ -72,6 +73,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<UpdateAORecordSystem>())
 				.Add(_systemFactory.Create<MergeIncomeSystem>())
 				.Add(_systemFactory.Create<ClaimModalSystem>())
+				.Add(_systemFactory.Create<CollectFyreByClick>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())

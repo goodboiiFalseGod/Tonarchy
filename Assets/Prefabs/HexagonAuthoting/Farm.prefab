@@ -105,6 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CanBePlacedOnOccupiedCells: 1
+  ExcludeTags:
+  - {fileID: 7136004285863653982}
 --- !u!114 &1863250392945863966
 MonoBehaviour:
   m_ObjectHideFlags: 0
