@@ -4,10 +4,10 @@ namespace Tonarchy.MiniGame.UI
 {
 	public class RewardTimerView : MonoBehaviour
 	{
-		public Timer Timer => _timer;
+		public FillColumn FillColumn => _fillColumn;
 		public RewardTransitionView RewardTransitionScript => _rewardTransitionView;
 		
-		[SerializeField] private Timer _timer;
+		[SerializeField] private FillColumn _fillColumn;
 		[SerializeField] private RewardTransitionView _rewardTransitionView;
 
 	}
