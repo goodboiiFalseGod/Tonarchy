@@ -2,6 +2,7 @@ using System;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -23,10 +24,10 @@ namespace Tonarchy.MiniGame.Components
 
         public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
         {
-            EcsPool<AvailableDraws> fyreCurrencyPool = world.GetPool<AvailableDraws>();
-            ref AvailableDraws fyreCurrency = ref fyreCurrencyPool.Add(entity);
+            EcsPool<AvailableDraws> availableDrawsPool = world.GetPool<AvailableDraws>();
+            ref AvailableDraws availableDraws = ref availableDrawsPool.Add(entity);
             JObject jObject = (JObject)headerStruct.Content;
-            fyreCurrency = jObject.ToObject<AvailableDraws>();
+            availableDraws = jObject.ToObject<AvailableDraws>();
         }
     }
 }

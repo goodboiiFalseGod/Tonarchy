@@ -19,8 +19,8 @@ namespace Tonarchy.MiniGame.Systems
             EcsFilter deckItemSerializableFilter = world.Filter<DeckItemSerializable>().End();
             EcsFilter prefabsListFilter = world.Filter<HexagonPrefabsList>().End();
 
-            // if (deckItemSerializableFilter.GetEntitiesCount() <= 0)
-            // {
+            if (deckItemSerializableFilter.GetEntitiesCount() <= 0)
+            {
                 foreach (int prefabsListEntity in prefabsListFilter)
                 {
                     ref HexagonPrefabsList hexagonPrefabsList = ref prefabsListPool.Get(prefabsListEntity);
@@ -31,27 +31,27 @@ namespace Tonarchy.MiniGame.Systems
                         DeckManipulations<ClaimItem>.AddToDeck(world, hexagonPrefab, 0);
                     }
                 }
-            // }
-            // else
-            // {
-            //     foreach (int prefabsListEntity in prefabsListFilter)
-            //     {
-            //         ref HexagonPrefabsList hexagonPrefabsList = ref prefabsListPool.Get(prefabsListEntity);
-            //
-            //         foreach (int deckItemSerializableEntity in deckItemSerializableFilter)
-            //         {
-            //             ref DeckItemSerializable deckItemSerializable =
-            //                 ref deckItemSerializablePool.Get(deckItemSerializableEntity);
-            //
-            //             string hexagonName = deckItemSerializable.HexagonPrefabName;
-            //             
-            //             HexagonPrefab hexagonPrefab = hexagonPrefabsList.Prefabs.FirstOrDefault(prefab => prefab.name == hexagonName);
-            //
-            //             DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, deckItemSerializable.Count);
-            //         }
-            //     }
-            //
-            // }
+            }
+            else
+            {
+                foreach (int prefabsListEntity in prefabsListFilter)
+                {
+                    ref HexagonPrefabsList hexagonPrefabsList = ref prefabsListPool.Get(prefabsListEntity);
+            
+                    foreach (int deckItemSerializableEntity in deckItemSerializableFilter)
+                    {
+                        ref DeckItemSerializable deckItemSerializable =
+                            ref deckItemSerializablePool.Get(deckItemSerializableEntity);
+            
+                        string hexagonName = deckItemSerializable.HexagonPrefabName;
+                        
+                        HexagonPrefab hexagonPrefab = hexagonPrefabsList.Prefabs.FirstOrDefault(prefab => prefab.name == hexagonName);
+            
+                        DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, deckItemSerializable.Count);
+                    }
+                }
+            
+            }
         }
     }
 }
