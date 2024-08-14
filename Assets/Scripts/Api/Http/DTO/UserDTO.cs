@@ -30,5 +30,8 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 
         [JsonProperty(PropertyName = "referralsCount")]
         public int ReferralsCount { get; set; }
+
+        [JsonProperty(PropertyName = "fyreSpeed")]
+        public float FyreSpeed { get; set; }
     }
 }
