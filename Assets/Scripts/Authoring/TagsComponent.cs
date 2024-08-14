@@ -16,6 +16,8 @@ namespace Tonarchy.MiniGame.Authoring
             ref Tags tags = ref tagsPool.Add(entity);
 
             tags.TagList = _tagsGameObjects.Select(tagGO => tagGO.name).ToList();
+            
+            tags.TagList.Add(gameObject.name);
         }
     }
 }

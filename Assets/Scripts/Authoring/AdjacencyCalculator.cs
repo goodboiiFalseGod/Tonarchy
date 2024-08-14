@@ -7,11 +7,11 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class AdjacencyCalculator : MonoBehaviour
     {
-        [SerializeField] private AdjacencyRule[] _adjacencyRules;
+        private AdjacencyRule[] _adjacencyRules;
 
-        private void OnValidate()
+        public void Initialize()
         {
-            _adjacencyRules = GetComponents<AdjacencyRule>();
+            _adjacencyRules = GetComponentsInChildren<AdjacencyRule>();
         }
         
         public float CalculateAdditionalIncome(EcsWorld world, Vector2Int hexPosition)

@@ -5,11 +5,11 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class PlacementChecker : MonoBehaviour
     {
-        [SerializeField] private PlacementRule[] _placementRules;
+        private PlacementRule[] _placementRules;
 
-        private void OnValidate()
+        public void Initialize()
         {
-            _placementRules = GetComponents<PlacementRule>();
+            _placementRules = GetComponentsInChildren<PlacementRule>();
         }
         
         public bool CanPlace(EcsWorld world, Vector2Int hexPosition)

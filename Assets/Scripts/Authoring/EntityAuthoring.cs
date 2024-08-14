@@ -5,11 +5,11 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class EntityAuthoring : MonoBehaviour
     {
-        [field: SerializeField] public ComponentAuthoringBase[] ComponentsAuthoring { get; private set; }
+        private ComponentAuthoringBase[] ComponentsAuthoring;
 
-        private void OnValidate()
+        public void Initialize()
         {
-            ComponentsAuthoring = GetComponents<ComponentAuthoringBase>();
+            ComponentsAuthoring = GetComponentsInChildren<ComponentAuthoringBase>();
         }
 
         public virtual int CreateEntity(EcsWorld world)

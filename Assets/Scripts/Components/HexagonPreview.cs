@@ -10,6 +10,5 @@ namespace Tonarchy.MiniGame.Components
         public HexagonPrefab Prefab;
         public HexagonView View;
         public Vector2Int Position;
-        public BiomeType Type;
     }
 }

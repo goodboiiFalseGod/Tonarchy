@@ -45,8 +45,6 @@ namespace Tonarchy.MiniGame.Systems
             {
                 var hexagonEntity = WeightedRandom.Get(weights);
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-
-                var type = hexagon.Type;
             }
         }
     }

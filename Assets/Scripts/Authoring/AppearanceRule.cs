@@ -7,11 +7,7 @@ namespace Authoring
 	{
 		[SerializeField]
 		protected int _threshhold;
-		[SerializeField]
-		protected AppearanceModifier _trueModifier;
-		[SerializeField]
-		protected AppearanceModifier _falseModifier;
 
-		public abstract AppearanceModifier GetAppearanceModifier(EcsWorld ecsWorld);
+		public abstract float GetAppearanceModifier(EcsWorld ecsWorld);
 	}
 }

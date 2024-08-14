@@ -80,7 +80,6 @@ namespace Tonarchy.MiniGame.Systems
                 hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
                 hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
                 
-                hexagon.AppearanceModifier = hexagonPreview.Prefab.AppearanceCalculator.Calculate(_world);
                 hexagon.HexagonPrefab = hexagonPreview.Prefab;
 
                 hexagon.Id = Guid.NewGuid().ToString();

@@ -6,14 +6,14 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
 {
     public class HexagonPrefab : MonoBehaviour
     {
-        [SerializeField] private EntityAuthoring _entityAuthoring;
-        [SerializeField] private PlacementChecker _placementChecker;
-        [SerializeField] private AdjacencyCalculator _adjacencyCalculator;
-        [SerializeField] private ApperanceCalculator _apperanceCalculator;
+        private EntityAuthoring _entityAuthoring;
+        private PlacementChecker _placementChecker;
+        private AdjacencyCalculator _adjacencyCalculator;
+        private ApperanceCalculator _apperanceCalculator;
         [SerializeField] private Sprite _sprite;
         [SerializeField] private List<Sprite> _backgroundSprites;
         [SerializeField] private List<Sprite> _foregroundSprites;
-        [SerializeField] private int _layer;
+        [SerializeField] private HexagonLayers _layer;
         
         public EntityAuthoring EntityAuthoring => _entityAuthoring;
         public PlacementChecker PlacementChecker => _placementChecker;
@@ -25,7 +25,22 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         
         public int Layer
         {
-            get { return _layer * -2; }
+            get { return (int)_layer * -2; }
+        }
+        
+        public enum  HexagonLayers
+        {
+            Ground = 0,
+            Building = 1
+        }
+
+        public void Initialize(EntityAuthoring entityAuthoring, PlacementChecker placementChecker,
+            AdjacencyCalculator adjacencyCalculator, ApperanceCalculator apperanceCalculator)
+        {
+            _entityAuthoring = entityAuthoring;
+            _placementChecker = placementChecker;
+            _adjacencyCalculator = adjacencyCalculator;
+            _apperanceCalculator = apperanceCalculator;
         }
     }
 }

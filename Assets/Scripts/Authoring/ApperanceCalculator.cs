@@ -5,24 +5,20 @@ namespace Authoring
 {
 	public class ApperanceCalculator : MonoBehaviour
 	{
-		[SerializeField] private AppearanceRule[] _adjacencyRules;
+		private AppearanceRule[] _adjacencyRules;
 
-		private void OnValidate()
+		public void Initialize()
 		{
-			_adjacencyRules = GetComponents<AppearanceRule>();
+			_adjacencyRules = GetComponentsInChildren<AppearanceRule>();
 		}
 
-		public AppearanceModifier Calculate(EcsWorld world)
+		public float Calculate(EcsWorld world)
 		{
-			var result = new AppearanceModifier();
+			float result = 0;
 
 			foreach (var rule in _adjacencyRules)
 			{
-				var modifier  = rule.GetAppearanceModifier(world);
-				result.baseChance += modifier.baseChance;
-				result.flatChance += modifier.flatChance;
-				result.multiplierChance += modifier.multiplierChance;
-				result.totalMultiplierChance += modifier.totalMultiplierChance;
+				result += rule.GetAppearanceModifier(world);
 			}
 
 			return result;
