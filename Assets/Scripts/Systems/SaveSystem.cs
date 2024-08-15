@@ -53,8 +53,14 @@ namespace Tonarchy.MiniGame.Systems
             }
             
             save = JsonConvert.SerializeObject(saveStruct);
+
+#if UNITY_EDITOR
+            string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
+            System.IO.File.WriteAllText(path, save);
+#else
             PlayerPrefs.SetString("Save", save);
             PlayerPrefs.Save();
+#endif
         }
         
         [Serializable]

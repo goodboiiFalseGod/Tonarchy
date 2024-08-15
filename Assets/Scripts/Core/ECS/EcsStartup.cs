@@ -1,3 +1,4 @@
+using Components;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Leopotam.EcsLite.ExtendedSystems;
@@ -52,6 +53,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.Add(_systemFactory.Create<SpawnNewHexagon>())
 				.Add(_systemFactory.Create<CalculateAOIncomeSystem>())
+				.Add(_systemFactory.Create<DeleteHexagonOnHeld>())
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
@@ -59,8 +61,6 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<FingerDragSystem>())
 
 				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
-				.Add(_systemFactory.Create<DeleteHexagonOnHeld>())
-				
 				.Add(_systemFactory.Create<SelectHexagonPreview>())
 				
 				.Add(_systemFactory.Create<HexagonClickInitializeSystem>())
@@ -80,13 +80,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.DelHere<Clicked>()
 				.DelHere<Held>()
-				.DelHere<FogChanged>()
-				.DelHere<AverageFog>()
-				.DelHere<HeroLocationChanged>()
-				.DelHere<HexLevelUpdated>()
-				.DelHere<PopulationChanged>()
-				.DelHere<LastAOIncome>()
 				.DelHere<New>()
+				.DelHere<GridUpdated>()
 				.DelHere<ClaimModalOpened>()
 				.Add(sharedData.EventsBus.GetDestroyEventsSystem()
 					.IncSingleton<ApplicationPaused>()

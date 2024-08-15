@@ -6,7 +6,6 @@ using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
-using UnityEditor;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -23,6 +22,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<HexagonIncome> _aoIncomePool;
         private EcsPool<Tags> _tagsPool;
         private EcsPool<FyreCurrency> _fyreCurrencyPool;
+        private EcsPool<GridUpdated> _gridUpdatedPool;
         
         private EcsFilter _selectedClickedFilter;
 
@@ -47,6 +47,7 @@ namespace Tonarchy.MiniGame.Systems
             _aoIncomePool = _world.GetPool<HexagonIncome>();
             _savableEntityPool = _world.GetPool<SavableEntity>();
             _fyreCurrencyPool = _world.GetPool<FyreCurrency>();
+            _gridUpdatedPool = _world.GetPool<GridUpdated>();
             
             _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
 
@@ -92,6 +93,9 @@ namespace Tonarchy.MiniGame.Systems
                 _hexagonPreviewPool.Del(selClickedEntity);
 
                 RandomizeDecorations(ref hexagon);
+
+                int gridUpdatedEvent = _world.NewEntity();
+                _gridUpdatedPool.Add(gridUpdatedEvent);
             }
         }
 
