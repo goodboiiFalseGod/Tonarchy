@@ -1,3 +1,4 @@
+using System.IO;
 using IngameDebugConsole;
 using UnityEditor;
 using UnityEngine;
@@ -20,7 +21,12 @@ namespace Tonarchy.MiniGame.Console
 
         private static void ClearSave()
         {
-            PlayerPrefs.SetInt("ClearSave", 1);
+#if UNITY_EDITOR
+            string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
+            File.Delete(path);
+#else
+            PlayerPrefs.SetInt("ClearSave", 1); }
+#endif
         }
     }
 }

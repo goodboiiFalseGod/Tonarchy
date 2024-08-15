@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
@@ -14,9 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
-        private readonly ClaimNewPackView _claimNewPackView;
-
-        private EcsPool<Hexagon> _hexagonPool;
+        
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
         private EcsPool<CameraComponent> _cameraComponentPool;
@@ -24,6 +23,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _selectedClickedFilter;
+        private EcsFilter _gridUpdatedFilter;
         private List<HexagonView> _hexagonViewList;
 
         private EcsWorld _world;
@@ -34,14 +34,12 @@ namespace Tonarchy.MiniGame.Systems
         public GridInitializeSystem(
             MapConfig mapConfig,
             MapView mapView,
-            HexagonScrollbar hexagonScrollbar,
-            ClaimNewPackView claimNewPackView
+            HexagonScrollbar hexagonScrollbar
             )
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _hexagonScrollbar = hexagonScrollbar;
-            _claimNewPackView = claimNewPackView;
         }
         
         public void Init(IEcsSystems systems)
@@ -53,11 +51,11 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
             _newPool = _world.GetPool<New>();
             _cameraComponentPool = _world.GetPool<CameraComponent>();
-            _hexagonPool = _world.GetPool<Hexagon>();
 
             _previewFilter = _world.Filter<HexagonPreview>().End();
             _cameraFilter = _world.Filter<CameraComponent>().End();
             _selectedClickedFilter = _world.Filter<Hexagon>().Inc<New>().End();
+            _gridUpdatedFilter = _world.Filter<GridUpdated>().End();
 
             _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
@@ -79,6 +77,11 @@ namespace Tonarchy.MiniGame.Systems
             _currentPrefab = hexagonPrefab;
             _currentBarElement = barElement;
             
+            GenerateGrid(hexagonPrefab);
+        }
+
+        private void GenerateGrid(HexagonPrefab hexagonPrefab)
+        {
             foreach (int cameraEntity in _cameraFilter)
             {
                 ref CameraComponent cameraComponent = ref _cameraComponentPool.Get(cameraEntity);
@@ -162,18 +165,29 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
+            if (_currentPrefab == null)
+            {
+                return;
+            }
+            
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
-                if (_currentPrefab == null)
-                {
-                    return;
-                }
-                
                 _hexagonScrollbar.ClearSelection();
                 ref DeckItem deckItem = ref DeckManipulations<DeckItem>.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;
                 _currentBarElement = null;
                 Clear();
+            }
+            
+            if (_currentPrefab == null)
+            {
+                return;
+            }
+
+            if (_gridUpdatedFilter.GetEntitiesCount() > 0)
+            {
+                Clear();
+                GenerateGrid(_currentPrefab);
             }
         }
     }

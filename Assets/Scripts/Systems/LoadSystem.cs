@@ -9,21 +9,35 @@ namespace Tonarchy.MiniGame.Systems
     {
         public void Init(IEcsSystems systems)
         {
+            SaveSystem.SaveStruct saveStruct;
+
+#if UNITY_EDITOR
+            string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
+            if (!System.IO.File.Exists(path))
+            {
+                return;
+            }
+
+            string saveData = System.IO.File.ReadAllText(path);
+            saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(saveData);
+#else
             if (!PlayerPrefs.HasKey("Save"))
             {
                 return;
             }
 
+            // Если установлен ключ "ClearSave", очищаем все данные и выходим
             if (PlayerPrefs.HasKey("ClearSave"))
             {
                 PlayerPrefs.DeleteAll();
                 return;
             }
-            
+
+            saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(PlayerPrefs.GetString("Save"));
+#endif
+
             EcsWorld world = systems.GetWorld();
             
-            var saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(PlayerPrefs.GetString("Save"));
-
             if (saveStruct.Items == null)
             {
                 return;
