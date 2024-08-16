@@ -123,13 +123,13 @@ namespace Tonarchy.MiniGame.Systems
         private Dictionary<Transform, Transform> CollectMovementMap(List<HexagonPrefab> newPack)
         {
             var claimElements = _claimNewPackView.HexScrollbar.Elements
-                .Where(element => newPack.Contains(element.HexagonPrefab))
-                .Select(element => element.gameObject).ToList();
-            var barElements = _hexagonScrollbar.Elements.Select(element => element.gameObject).ToList();
+                .Where(element => newPack.Contains(element.Key))
+                .Select(element => element.Value).ToList();
+            var barElements = _hexagonScrollbar.Elements.Select(element => element.Value).ToList();
             var claimPrefabs = _claimNewPackView.HexScrollbar.Elements
-                .Where(element => newPack.Contains(element.HexagonPrefab))
-                .Select(element => element.HexagonPrefab).ToList();
-            var barPrefabs = _hexagonScrollbar.Elements.Select(element => element.HexagonPrefab).ToList();
+                .Where(element => newPack.Contains(element.Key))
+                .Select(element => element.Key).ToList();
+            var barPrefabs = _hexagonScrollbar.Elements.Select(element => element.Key).ToList();
             var movementMap = new Dictionary<Transform, Transform>();
             
             for (int i = 0; i < claimPrefabs.Count(); i++)

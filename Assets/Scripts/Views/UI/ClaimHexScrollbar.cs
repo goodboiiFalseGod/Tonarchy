@@ -11,7 +11,7 @@ namespace Tonarchy.MiniGame.UI
         
         public override void Initialize(EcsWorld world)
         {
-            _instances = new List<HexagonBarElement>();
+            _instances = new Dictionary<HexagonPrefab, HexagonBarElement>();
             _world = world;
 
             EcsPool<HexagonPrefabsList> prefabsListPool = _world.GetPool<HexagonPrefabsList>();
@@ -25,7 +25,7 @@ namespace Tonarchy.MiniGame.UI
                 {
                     var barElement = Instantiate(_hexagonBarElementPrefab, _content.transform);
                     barElement.Initialize(hexagonPrefab);
-                    _instances.Add(barElement);
+                    _instances[hexagonPrefab] = barElement;
                     barElement.SetCount(0);
                 }
             }
@@ -35,16 +35,16 @@ namespace Tonarchy.MiniGame.UI
         {
             foreach (var hexagonBarElement in _instances)
             {
-                ref var claimItem = ref DeckManipulations<ClaimItem>.FindDeckItem(_world, hexagonBarElement.HexagonPrefab);
-                hexagonBarElement.SetCount(claimItem.Count);
+                ref var claimItem = ref DeckManipulations<ClaimItem>.FindDeckItem(_world, hexagonBarElement.Key);
+                hexagonBarElement.Value.SetCount(claimItem.Count);
 
                 if (claimItem.Count == 0)
                 {
-                    hexagonBarElement.gameObject.SetActive(false);
+                    hexagonBarElement.Value.gameObject.SetActive(false);
                     continue;
                 }
                 
-                hexagonBarElement.gameObject.SetActive(true);
+                hexagonBarElement.Value.gameObject.SetActive(true);
             }
         }
     }

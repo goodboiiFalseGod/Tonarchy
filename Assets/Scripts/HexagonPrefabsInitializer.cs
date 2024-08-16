@@ -30,8 +30,10 @@ namespace Tonarchy.MiniGame
                 adjacencyCalculator.Initialize();
                 ApperanceCalculator apperanceCalculator = instance.gameObject.AddComponent<ApperanceCalculator>();
                 apperanceCalculator.Initialize();
+                MergeChecker mergeChecker = instance.gameObject.AddComponent<MergeChecker>();
+                mergeChecker.Initialize(instance);
                 
-                instance.Initialize(authoringComponent, placementChecker, adjacencyCalculator, apperanceCalculator);
+                instance.Initialize(authoringComponent, placementChecker, adjacencyCalculator, apperanceCalculator, mergeChecker);
                 
                 result.Add(instance);
             }
