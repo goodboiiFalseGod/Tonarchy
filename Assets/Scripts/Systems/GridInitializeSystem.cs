@@ -19,17 +19,20 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
         private EcsPool<CameraComponent> _cameraComponentPool;
+        private EcsPool<Hexagon> _hexagonPool;
 
         private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _selectedClickedFilter;
         private EcsFilter _gridUpdatedFilter;
-        private List<HexagonView> _hexagonViewList;
 
         private EcsWorld _world;
 
         private HexagonPrefab _currentPrefab;
         private HexagonBarElement _currentBarElement;
+
+        private Queue<HexagonView> _hexagonViewsPool;
+        private List<HexagonView> _hexagonViews;
         
         public GridInitializeSystem(
             MapConfig mapConfig,
@@ -46,7 +49,8 @@ namespace Tonarchy.MiniGame.Systems
         {
             _world = systems.GetWorld();
 
-            _hexagonViewList = new List<HexagonView>();
+            _hexagonViewsPool = new Queue<HexagonView>();
+            _hexagonViews = new List<HexagonView>();
 
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
             _newPool = _world.GetPool<New>();
@@ -56,6 +60,7 @@ namespace Tonarchy.MiniGame.Systems
             _cameraFilter = _world.Filter<CameraComponent>().End();
             _selectedClickedFilter = _world.Filter<Hexagon>().Inc<New>().End();
             _gridUpdatedFilter = _world.Filter<GridUpdated>().End();
+            _hexagonPool = _world.GetPool<Hexagon>();
 
             _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
@@ -119,13 +124,12 @@ namespace Tonarchy.MiniGame.Systems
 
         private void CreatePhantom(HexagonPrefab hexagonPrefab, Vector2Int position, float transparency)
         {
-            HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
+            HexagonView hexagonView = GetOrCreateHexagonView();
+            hexagonView.transform.position = LogicalToReal(position);
             hexagonView.SetBackground(hexagonPrefab.Sprite);
             hexagonView.SetTransparency(transparency);
             hexagonView.SetSelection(true);
             hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
-                        
-            _hexagonViewList.Add(hexagonView);
 
             int newEntity = _world.NewEntity();
             ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
@@ -139,12 +143,32 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int previewEntity in _previewFilter)
             {
-                ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(previewEntity);
-                _mapView.DestroyHexagon(hexagonPreview.View);
                 _world.DelEntity(previewEntity);
             }
+
+            _hexagonViewsPool.Clear();
             
-            _hexagonViewList.Clear();
+            foreach (HexagonView hexagonView in _hexagonViews)
+            {
+                hexagonView.gameObject.SetActive(false);
+                hexagonView.ClearOnClick();
+                _hexagonViewsPool.Enqueue(hexagonView);
+            }
+        }
+        
+        private HexagonView GetOrCreateHexagonView()
+        {
+            if (_hexagonViewsPool.Count > 0)
+            {
+                HexagonView hexagonView = _hexagonViewsPool.Dequeue();
+                hexagonView.gameObject.SetActive(true);
+                return hexagonView;
+            }
+
+            HexagonView newHexagonView = _mapView.InstantiateHexagon(Vector2.zero);
+            _hexagonViews.Add(newHexagonView);
+            
+            return newHexagonView;
         }
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord)
@@ -179,6 +203,9 @@ namespace Tonarchy.MiniGame.Systems
             
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
+                ref Hexagon hexagon = ref _hexagonPool.Get(selClickedEntity);
+                _hexagonViews.Remove(hexagon.View);
+                
                 _hexagonScrollbar.ClearSelection();
                 ref DeckItem deckItem = ref DeckManipulations<DeckItem>.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;

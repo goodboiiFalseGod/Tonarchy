@@ -13,6 +13,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsFilter _savableEntityFilter;
+        private EcsFilter _mapChangedFilter;
         
         public void Init(IEcsSystems systems)
         {
@@ -20,10 +21,25 @@ namespace Tonarchy.MiniGame.Systems
 
             _savableEntityPool = world.GetPool<SavableEntity>();
             _savableEntityFilter = world.Filter<SavableEntity>().End();
+            _mapChangedFilter = world.Filter<GridUpdated>().End();
+
+            _nextSave = _nextSave.AddSeconds(_savePeriod);
         }
 
+        private DateTime _nextSave;
+        private int _savePeriod = 3;
+        
         public void Run(IEcsSystems systems)
         {
+            if (_nextSave >= DateTime.Now)
+            {
+                _nextSave = DateTime.Now.AddSeconds(3f);
+            }
+            else if (_mapChangedFilter.GetEntitiesCount() == 0)
+            {
+                return;
+            }
+            
             string save = String.Empty;
             var saveStruct = new SaveStruct
             {
