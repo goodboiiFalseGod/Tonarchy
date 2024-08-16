@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 55056682042856708}
   - component: {fileID: 7973714055082341868}
   - component: {fileID: 4248056232208724371}
+  - component: {fileID: 3013243970491397338}
   m_Layer: 0
   m_Name: Buildings
   m_TagString: Untagged
@@ -125,6 +126,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 10
+--- !u!114 &3013243970491397338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _upgradedHexagon: {fileID: -7622289436891457998, guid: 1322e97aea72b72408b5ebaeb2165eb8, type: 3}
 --- !u!1001 &2448445987516368983
 PrefabInstance:
   m_ObjectHideFlags: 0

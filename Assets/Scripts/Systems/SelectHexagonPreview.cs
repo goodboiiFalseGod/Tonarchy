@@ -38,7 +38,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(clickedPreviewEntity);
                 
-                hexagonPreview.View.SetTransparency(0.2f);
+                hexagonPreview.View.SetTransparency(0.5f);
 
                 _selectedPool.Add(clickedPreviewEntity);
             }

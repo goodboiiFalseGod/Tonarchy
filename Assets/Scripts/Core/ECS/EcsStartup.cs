@@ -52,15 +52,16 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
 				
 				.Add(_systemFactory.Create<SpawnNewHexagon>())
+				.Add(_systemFactory.Create<VerifyBuildings>())
 				.Add(_systemFactory.Create<CalculateAOIncomeSystem>())
-				.Add(_systemFactory.Create<DeleteHexagonOnHeld>())
+				.Add(_systemFactory.Create<DeleteMakedHexagons>())
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())
 				.Add(_systemFactory.Create<FingerZoomSystem>())
 				.Add(_systemFactory.Create<FingerDragSystem>())
 
-				.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
+				//.Add(_systemFactory.Create<HexSelectionOnClickSystem>())
 				.Add(_systemFactory.Create<SelectHexagonPreview>())
 				
 				.Add(_systemFactory.Create<HexagonClickInitializeSystem>())

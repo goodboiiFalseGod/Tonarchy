@@ -104,28 +104,35 @@ namespace Tonarchy.MiniGame.Systems
 
                         Vector2Int position = new Vector2Int(i + add, j);
 
-                        if (!hexagonPrefab.PlacementChecker.CanPlace(_world, position))
+                        if (hexagonPrefab.PlacementChecker.CanPlace(_world, position))
                         {
-                            continue;
+                            CreatePhantom(hexagonPrefab, position, 0f);
                         }
-                        
-                        HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
-                        hexagonView.SetBackground(hexagonPrefab.Sprite);
-                        hexagonView.SetTransparency(0f);
-                        hexagonView.SetSelection(true);
-                        hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
-                        
-                        _hexagonViewList.Add(hexagonView);
-
-                        int newEntity = _world.NewEntity();
-                        ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
-                        hexagonPreview.Prefab = hexagonPrefab;
-                        hexagonPreview.View = hexagonView;
-                        hexagonPreview.Position = position;
-                        _newPool.Add(newEntity);
+                        else if (hexagonPrefab.MergeChecker.CanPlace(_world, position) != null)
+                        {
+                            CreatePhantom(hexagonPrefab.MergeChecker.CanPlace(_world, position), position, 0.25f);
+                        }
                     }
                 }
             }
+        }
+
+        private void CreatePhantom(HexagonPrefab hexagonPrefab, Vector2Int position, float transparency)
+        {
+            HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
+            hexagonView.SetBackground(hexagonPrefab.Sprite);
+            hexagonView.SetTransparency(transparency);
+            hexagonView.SetSelection(true);
+            hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
+                        
+            _hexagonViewList.Add(hexagonView);
+
+            int newEntity = _world.NewEntity();
+            ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
+            hexagonPreview.Prefab = hexagonPrefab;
+            hexagonPreview.View = hexagonView;
+            hexagonPreview.Position = position;
+            _newPool.Add(newEntity);
         }
 
         private void Clear()

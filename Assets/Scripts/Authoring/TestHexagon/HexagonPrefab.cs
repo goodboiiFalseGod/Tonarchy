@@ -10,6 +10,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         private PlacementChecker _placementChecker;
         private AdjacencyCalculator _adjacencyCalculator;
         private ApperanceCalculator _apperanceCalculator;
+        private MergeChecker _mergeChecker;
         [SerializeField] private Sprite _sprite;
         [SerializeField] private List<Sprite> _backgroundSprites;
         [SerializeField] private List<Sprite> _foregroundSprites;
@@ -19,6 +20,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         public PlacementChecker PlacementChecker => _placementChecker;
         public AdjacencyCalculator AdjacencyCalculator => _adjacencyCalculator;
         public ApperanceCalculator AppearanceCalculator => _apperanceCalculator;
+        public MergeChecker MergeChecker => _mergeChecker;
         public Sprite Sprite => _sprite;
         public List<Sprite> BackgroundSprites => _backgroundSprites;
         public List<Sprite> ForegroundSprites => _foregroundSprites;
@@ -35,12 +37,13 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         }
 
         public void Initialize(EntityAuthoring entityAuthoring, PlacementChecker placementChecker,
-            AdjacencyCalculator adjacencyCalculator, ApperanceCalculator apperanceCalculator)
+            AdjacencyCalculator adjacencyCalculator, ApperanceCalculator apperanceCalculator, MergeChecker mergeChecker)
         {
             _entityAuthoring = entityAuthoring;
             _placementChecker = placementChecker;
             _adjacencyCalculator = adjacencyCalculator;
             _apperanceCalculator = apperanceCalculator;
+            _mergeChecker = mergeChecker;
         }
     }
 }
