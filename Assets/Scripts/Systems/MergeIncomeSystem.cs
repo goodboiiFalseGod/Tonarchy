@@ -27,6 +27,11 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
+            if (_newHexagonFilter.GetEntitiesCount() == 0)
+            {
+                return;
+            }
+            
             Merge();
         }
 
