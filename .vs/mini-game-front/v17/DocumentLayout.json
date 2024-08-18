@@ -1,0 +1,96 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "Z:\\Work\\mini-game-front\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|z:\\work\\mini-game-front\\assets\\scripts\\views\\drawhexagonsbutton.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\views\\drawhexagonsbutton.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|z:\\work\\mini-game-front\\assets\\scripts\\views\\ui\\rewardtimerview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\views\\ui\\rewardtimerview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|z:\\work\\mini-game-front\\assets\\scripts\\systems\\adddrawsfromtimesystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\systems\\adddrawsfromtimesystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|z:\\work\\mini-game-front\\assets\\scripts\\views\\ui\\rewardtransitionview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4F0E9BB6-B65A-3E9A-B611-3AC3370441E4}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\views\\ui\\rewardtransitionview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DrawHexagonsButton.cs",
+              "DocumentMoniker": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\DrawHexagonsButton.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Views\\DrawHexagonsButton.cs",
+              "ToolTip": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\DrawHexagonsButton.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Views\\DrawHexagonsButton.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-18T13:12:32.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RewardTransitionView.cs",
+              "DocumentMoniker": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\UI\\RewardTransitionView.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Views\\UI\\RewardTransitionView.cs",
+              "ToolTip": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\UI\\RewardTransitionView.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Views\\UI\\RewardTransitionView.cs",
+              "ViewState": "AQIAAAQAAAAAAAAAAAAcwAgAAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-18T12:10:35.313Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AddDrawsFromTimeSystem.cs",
+              "DocumentMoniker": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Systems\\AddDrawsFromTimeSystem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Systems\\AddDrawsFromTimeSystem.cs",
+              "ToolTip": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Systems\\AddDrawsFromTimeSystem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Systems\\AddDrawsFromTimeSystem.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAA4AAAA5AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-18T12:10:08.259Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RewardTimerView.cs",
+              "DocumentMoniker": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\UI\\RewardTimerView.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Views\\UI\\RewardTimerView.cs",
+              "ToolTip": "Z:\\Work\\mini-game-front\\Assets\\Scripts\\Views\\UI\\RewardTimerView.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Views\\UI\\RewardTimerView.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-18T12:09:54.42Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
