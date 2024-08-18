@@ -58,6 +58,7 @@ SpriteAtlas:
     - 55aabea5a0294a545b3df760b065121d: 21300000
     - fe948a16ef68987498f1bab7a700b9db: 21300000
     - 378341d652c2d834e99dfb5e7fdda558: 21300000
+    - 0188eb5754de9c945b942ecca40ad61a: 21300000
     - e7e3f1d95a9c6bf4da03dec84f082b1a: 21300000
     - 01e1168a1b055be4b9f181064023593a: 21300000
     - b1e911bab3eb00e46bc831125dfb13fb: 21300000
@@ -75,6 +76,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 55aabea5a0294a545b3df760b065121d, type: 3}
   - {fileID: 21300000, guid: fe948a16ef68987498f1bab7a700b9db, type: 3}
   - {fileID: 21300000, guid: 378341d652c2d834e99dfb5e7fdda558, type: 3}
+  - {fileID: 21300000, guid: 0188eb5754de9c945b942ecca40ad61a, type: 3}
   - {fileID: 21300000, guid: e7e3f1d95a9c6bf4da03dec84f082b1a, type: 3}
   - {fileID: 21300000, guid: 01e1168a1b055be4b9f181064023593a, type: 3}
   - {fileID: 21300000, guid: b1e911bab3eb00e46bc831125dfb13fb, type: 3}
@@ -91,6 +93,7 @@ SpriteAtlas:
   - RightTop2
   - IconHelp
   - Rectangle 2625
+  - Effect
   - IconQuest
   - Line 52
   - Window
