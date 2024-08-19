@@ -55,7 +55,6 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref var hexagon = ref _hexagonPool.Value.Get(hexagonEntity);
                 takenPositions.Add(hexagon.Position);
-                Debug.Log(hexagon.Position);
             }
             
             takenPositions.Add(GridInitializeSystem.StatuePosition);
@@ -64,14 +63,10 @@ namespace Tonarchy.MiniGame.Systems
             var emptyPositions = GetEmptyPositions(calculatedPositions, takenPositions);
 
             return emptyPositions;
-
-            // return new List<Vector2Int>();
         }
 
         private List<Vector2Int> GetEmptyPositions(List<Vector2Int> calculatedPositions, List<Vector2Int> takenPositions)
         {
-            Debug.Log("calculatedPositions = " + calculatedPositions.Count);
-            Debug.Log("takenPositions = " + takenPositions.Count);
             return calculatedPositions.Except(takenPositions).ToList();
         }
 
