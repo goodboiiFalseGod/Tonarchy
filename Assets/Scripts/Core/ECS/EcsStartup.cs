@@ -73,6 +73,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<MergeIncomeSystem>())
 				.Add(_systemFactory.Create<ClaimModalSystem>())
 				.Add(_systemFactory.Create<CollectFyreByClick>())
+				.Add(_systemFactory.Create<PopulateFogSystem>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())

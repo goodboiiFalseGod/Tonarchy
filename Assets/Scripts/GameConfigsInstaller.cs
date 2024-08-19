@@ -17,6 +17,8 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
     private PlayerInputConfig _playerInputConfig;
     [SerializeField] 
     private IncomesSettings _incomesSettings;
+    [SerializeField] 
+    private StatueVariants _statueVariants;
 
     public override void InstallBindings()
     {
@@ -26,5 +28,6 @@ public class GameConfigsInstaller : ScriptableObjectInstaller<GameConfigsInstall
         Container.BindInstance(_popGrowthCongif);
         Container.BindInstance(_playerInputConfig);
         Container.BindInstances(_incomesSettings);
+        Container.BindInstances(_statueVariants);
     }
 }
