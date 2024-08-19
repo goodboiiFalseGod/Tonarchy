@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InitialCount: 3
   _sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
   _backgroundSprites:
   - {fileID: 21300000, guid: 1573d155714b81f41a50ebf6113af2c8, type: 3}

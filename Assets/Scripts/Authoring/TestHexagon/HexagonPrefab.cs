@@ -11,6 +11,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         private AdjacencyCalculator _adjacencyCalculator;
         private ApperanceCalculator _apperanceCalculator;
         private MergeChecker _mergeChecker;
+        public int InitialCount;
 
         [SerializeField]
         private Sprite _sprite;

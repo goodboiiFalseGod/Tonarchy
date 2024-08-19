@@ -25,9 +25,9 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref HexagonPrefabsList hexagonPrefabsList = ref prefabsListPool.Get(prefabsListEntity);
 
-                    foreach (HexagonPrefab hexagonPrefab in hexagonPrefabsList.Prefabs)
+                    foreach (HexagonPrefab hexagonPrefab in hexagonPrefabsList.Prefabs.Where(x=>x.InitialCount > 0))
                     {
-                        DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, 10);
+                        DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, hexagonPrefab.InitialCount);
                         DeckManipulations<ClaimItem>.AddToDeck(world, hexagonPrefab, 0);
                     }
                 }
