@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Authoring;
+using Authoring.AppearanceRules;
 using Cysharp.Threading.Tasks;
 using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
@@ -100,6 +102,9 @@ public class ParseBuildings : EditorWindow
             if (texture is not null)
                 newObject.GetComponent<HexagonPrefab>().Sprite = texture;
 
+            newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
+                item.B_Appear_BaseChance ?? 0;
+
             string prefabPath = Path.Combine(
                 GeneratedPath,
                 item.Building_Name + item.B_Level + ".prefab"
@@ -131,7 +136,7 @@ public class ParseBuildings : EditorWindow
             B_BaseInc_FAYRb = Convert.ToInt32(dataArray[6]),
             B_BaseInc_AO = Convert.ToInt32(dataArray[7]),
             b_power = Convert.ToDouble(dataArray[8]),
-            B_Appear_BaseChance = dataArray[9] != " " ? Convert.ToInt32(dataArray[9]) : null,
+            B_Appear_BaseChance = dataArray[9] != " " ? float.Parse(dataArray[9]) : null,
             B_MinimalChance = Convert.ToInt32(dataArray[10]),
             B_Appear_k_ChanceDown =
                 dataArray.ElementAtOrDefault(11) != " "
