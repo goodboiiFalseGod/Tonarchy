@@ -22,7 +22,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _fyreCurrencyFilter;
         private EcsFilter _globalFyreCurrencyFilter;
         
-        
         public CollectFyreByClick(FyreCurrencyView fyreCurrencyView, IncomesSettings incomesSettings)
         {
             _fyreCurrencyView = fyreCurrencyView;

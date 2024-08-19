@@ -53,8 +53,8 @@ namespace Tonarchy.MiniGame.Core.ECS
 				
 				.Add(_systemFactory.Create<SpawnNewHexagon>())
 				.Add(_systemFactory.Create<VerifyBuildings>())
+				.Add(_systemFactory.Create<DeleteMarkedHexagons>())
 				.Add(_systemFactory.Create<CalculateAOIncomeSystem>())
-				.Add(_systemFactory.Create<DeleteMakedHexagons>())
 				.Add(_systemFactory.Create<GridInitializeSystem>())
 
 				.Add(_systemFactory.Create<FingerPinchSystem>())

@@ -59,7 +59,14 @@ namespace Tonarchy.MiniGame.Systems
 
                 int income = CalculateIncome(ref availableDraws.NextIncomeTime, 1, _incomesSettings.NewDrawTickTime);
 
-                //_rewardTimerView.FillColumn.SetFill((float)(availableDraws.NextIncomeTime - DateTime.Now).TotalSeconds /_incomesSettings.NewDrawTickTime);
+                if (availableDraws.AvaialbleDraw == 0)
+                {
+                    _rewardTimerView.SetTime(availableDraws.NextIncomeTime - DateTime.Now);
+                }
+                else
+                {
+                    _rewardTimerView.SetTime(TimeSpan.Zero);
+                }
                 
                 if (income > 0)
                 {

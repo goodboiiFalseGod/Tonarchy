@@ -126,7 +126,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             HexagonView hexagonView = GetOrCreateHexagonView();
             hexagonView.transform.position = LogicalToReal(position);
-            hexagonView.SetBackground(hexagonPrefab.Sprite);
+            hexagonView.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
             hexagonView.SetTransparency(transparency);
             hexagonView.SetSelection(true);
             hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
@@ -152,23 +152,29 @@ namespace Tonarchy.MiniGame.Systems
             {
                 hexagonView.gameObject.SetActive(false);
                 hexagonView.ClearOnClick();
+                hexagonView.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
                 _hexagonViewsPool.Enqueue(hexagonView);
             }
         }
         
         private HexagonView GetOrCreateHexagonView()
         {
+            HexagonView hexagonView;
+            
             if (_hexagonViewsPool.Count > 0)
             {
-                HexagonView hexagonView = _hexagonViewsPool.Dequeue();
+                hexagonView = _hexagonViewsPool.Dequeue();
                 hexagonView.gameObject.SetActive(true);
-                return hexagonView;
             }
-
-            HexagonView newHexagonView = _mapView.InstantiateHexagon(Vector2.zero);
-            _hexagonViews.Add(newHexagonView);
+            else
+            {
+                hexagonView = _mapView.InstantiateHexagon(Vector2.zero);
+                _hexagonViews.Add(hexagonView);
+            }
             
-            return newHexagonView;
+            hexagonView.gameObject.layer = LayerMask.NameToLayer("Default");
+            
+            return hexagonView;
         }
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord)

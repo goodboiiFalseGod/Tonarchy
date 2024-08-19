@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.UI
 
         public void SetProgress(float current, float max)
         {
-            _text.text = current.ToString();
+            //_text.text = current.ToString();
             float progressPerBar = max / _progressBars.Count;
 
             foreach (var bar in _progressBars)

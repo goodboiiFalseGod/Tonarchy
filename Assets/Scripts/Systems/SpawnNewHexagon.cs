@@ -1,10 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Components;
+using DG.Tweening;
 using Leopotam.EcsLite;
+using TMPro;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -15,6 +19,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
+        private readonly AOAdjencyView _aoAdjencyView;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
@@ -30,11 +35,12 @@ namespace Tonarchy.MiniGame.Systems
         
         private readonly IncomesSettings _incomesSettings;
 
-        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings)
+        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings, AOAdjencyView aoAdjencyView)
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _incomesSettings = incomesSettings;
+            _aoAdjencyView = aoAdjencyView;
         }
         
         public void Init(IEcsSystems systems)
@@ -70,6 +76,12 @@ namespace Tonarchy.MiniGame.Systems
                 
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Add(newHexagonEntity);
                 ref Tags tags = ref _tagsPool.Get(newHexagonEntity);
+                
+
+                AoIncomeView aoIncomeView = hexagon.View.AOIncomeView;
+                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
+                float incomeValue = hexagonIncome.IncomeValue;
+                aoIncomeView.SetValue(incomeValue);
 
                 if (tags.TagList.Contains("Buildings"))
                 {
@@ -78,8 +90,10 @@ namespace Tonarchy.MiniGame.Systems
                     fyreCurrency.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
                     hexagonIncome.FyreIncome = true;
                 }
-                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
-                hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
+                else
+                {
+                    _aoAdjencyView.AnimateIncome(hexagon.View.transform);
+                }
                 
                 hexagon.HexagonPrefab = hexagonPreview.Prefab;
 
@@ -89,13 +103,16 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.ClearOnClick();
                 hexagon.View.SetTransparency(1f);
                 hexagon.View.SetSelection(false);
+                hexagon.View.DisplayLightning();
 
                 _hexagonPreviewPool.Del(selClickedEntity);
 
                 RandomizeDecorations(ref hexagon);
-
+                
                 int gridUpdatedEvent = _world.NewEntity();
                 _gridUpdatedPool.Add(gridUpdatedEvent);
+                
+                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position);
             }
         }
 
@@ -150,10 +167,10 @@ namespace Tonarchy.MiniGame.Systems
                     string hexagonName = serializableHexagon.HexagonPrefabName;
                     hexagonPrefab = hexagonPrefabsList.Prefabs.FirstOrDefault(prefab => prefab.name == hexagonName);
                 }
-
+                
                 hexagonPrefab.EntityAuthoring.InitializeEntity(serializableHexagonEntity, _world);
-                hexagon.View = _mapView.InstantiateHexagon(LogicalToReal(serializableHexagon.Position));
-                hexagon.View.SetBackground(hexagonPrefab.Sprite);
+                hexagon.View = _mapView.InstantiateHexagon(LogicalToReal(serializableHexagon.Position, false));
+                hexagon.View.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
                 hexagon.HexagonPrefab = hexagonPrefab;
                 hexagon.Position = serializableHexagon.Position;
                 hexagon.AppearanceModifier = serializableHexagon.AppearanceModifier;
@@ -167,10 +184,69 @@ namespace Tonarchy.MiniGame.Systems
                 RandomizeDecorations(ref hexagon);
             }
         }
-        
-        public Vector2 LogicalToReal(Vector2Int logicalCoord)
+
+        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition)
         {
-            return new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
+            if (incomeSources.ContainsKey(originPosition) && incomeSources.Count <= 1)
+            {
+                return;
+            }
+            
+            Vector3 worldPos = LogicalToReal(originPosition, false);
+            worldPos = new Vector3(worldPos.x, worldPos.y, -5);
+            worldPos.y += _mapConfig.OffsetY * 1.5f;
+            
+            float totalIncome = 0f;
+            
+            foreach (var source in incomeSources)
+            {
+                Vector2 realPosition = LogicalToReal(source.Key, true);
+                Vector3 worldPosition = new Vector3(realPosition.x, realPosition.y, -5);
+                
+                GameObject textObject = new GameObject("IncomeText");
+                TextMeshPro textMesh = textObject.AddComponent<TextMeshPro>();
+                
+                textMesh.transform.position = worldPosition;
+                textMesh.text = source.Value.ToString("F2");
+                textMesh.fontSize = 5;
+                textMesh.alignment = TextAlignmentOptions.Center;
+                
+                textMesh.color = Color.yellow;
+                
+                totalIncome += source.Value;
+                
+                textMesh.transform.DOMove(worldPos, 1.0f)
+                    .SetEase(Ease.InOutQuad)
+                    .OnComplete(() => textObject.gameObject.SetActive(false));
+            }
+            
+            GameObject totalTextObject = new GameObject("TotalIncomeText");
+            TextMeshPro totalTextMesh = totalTextObject.AddComponent<TextMeshPro>();
+            
+            totalTextMesh.transform.position = worldPos;
+            totalTextMesh.text = totalIncome.ToString("F2"); 
+            totalTextMesh.fontSize = 5; 
+            totalTextMesh.alignment = TextAlignmentOptions.Center; 
+            
+            totalTextMesh.color = Color.green;
+            
+            totalTextMesh.gameObject.SetActive(false);
+            
+            DOVirtual.DelayedCall(1.0f, () => totalTextMesh.gameObject.SetActive(true));
+            DOVirtual.DelayedCall(2.0f,
+                () => totalTextMesh.gameObject.SetActive(false));
+        }
+        
+        public Vector2 LogicalToReal(Vector2Int logicalCoord, bool center)
+        {
+            Vector3 result = new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
+            
+            if (center)
+            {
+                result.y += _mapConfig.OffsetY * 1.5f;
+            }
+
+            return result;
         }
     }
 }

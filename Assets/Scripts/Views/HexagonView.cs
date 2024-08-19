@@ -25,6 +25,7 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private AoCurrencyHexView _currencyView;
 		[SerializeField] private TextMeshPro _incomeText;
 		[SerializeField] private GameObject _collect;
+		[SerializeField] private LightningView _lightningView;
 		
 		public AoIncomeView AOIncomeView => _aoIncomeView;
 		public AoCurrencyHexView CurrencyView => _currencyView;
@@ -32,6 +33,8 @@ namespace Tonarchy.MiniGame.Views
 		public GameObject Collect => _collect;
 
 		public bool HoldAvailable = false;
+
+		private string _name;
 
         public void OnClick(LeanFinger leanFinger)
         {
@@ -58,10 +61,16 @@ namespace Tonarchy.MiniGame.Views
 	        return HoldAvailable;
         }
 
-        public void SetBackground(Sprite newBackgroundSprite)
+        public string GetName()
+        {
+	        return _name;
+        }
+
+        public void Initialize(Sprite newBackgroundSprite, string name)
         {
 			_bgSpriteRenderer.sprite = newBackgroundSprite;
-		}
+			_name = name;
+        }
 
         public void SetBackgroundDecoration(Sprite newBackgroundDecorationSprite)
         {
@@ -185,6 +194,11 @@ namespace Tonarchy.MiniGame.Views
 		public void ToggleCollect(bool state)
 		{
 			_collect.gameObject.SetActive(state);
+		}
+
+		public void DisplayLightning()
+		{
+			_lightningView.PlayLightning(0.2f);
 		}
 
 		public void DestroySelf()
