@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Authoring;
@@ -135,7 +136,8 @@ public class ParseBuildings : EditorWindow
             B_UpgradeTime = Convert.ToInt32(dataArray[5]),
             B_BaseInc_FAYRb = Convert.ToInt32(dataArray[6]),
             B_BaseInc_AO = Convert.ToInt32(dataArray[7]),
-            // b_power = Convert.ToDouble(dataArray[8]),
+
+            b_power = Convert.ToDouble(dataArray[8], CultureInfo.InvariantCulture),
             // B_Appear_BaseChance = dataArray[9] != " " ? float.Parse(dataArray[9]) : null,
             // B_MinimalChance = Convert.ToInt32(dataArray[10]),
             // B_Appear_k_ChanceDown =
