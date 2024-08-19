@@ -357,7 +357,7 @@ GameObject:
   - component: {fileID: 258929755421742371}
   - component: {fileID: 6575792566773028493}
   m_Layer: 5
-  m_Name: TutorialPanel
+  m_Name: TutorialPanelOLD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

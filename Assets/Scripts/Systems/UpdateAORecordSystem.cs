@@ -52,9 +52,11 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(aoIncomeEntity);
                     
-                    if (maxAchievedAo.MaxAchievedAo < hexagonIncome.IncomeValue)
+                    maxAchievedAo.MaxAchievedAo = hexagonIncome.IncomeValue;
+                    
+                    if (maxAchievedAo.MaxAchievedAo != hexagonIncome.IncomeValue)
                     {
-                        maxAchievedAo.MaxAchievedAo = hexagonIncome.IncomeValue;
+
                     }
                 }
             }

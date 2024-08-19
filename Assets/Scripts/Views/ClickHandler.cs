@@ -72,11 +72,14 @@ namespace Tonarchy.MiniGame.Views
             
             if (_lastFinger.Age >= 0.1f && !_heldStarted)
             {
-                if (OnHoldStarted(_lastFinger))
+                string name;
+                
+                if (OnHoldStarted(_lastFinger, out name))
                 {
                     _progressBar.gameObject.SetActive(true);
                     _progressBar.SetValue(_lastFinger.Age, 3f);
                     _progressBar.SetPosition(_lastFinger.ScreenPosition);
+                    _progressBar.SetHexagonName(name);
 
                     _heldLegal = true;
                 }
@@ -149,8 +152,10 @@ namespace Tonarchy.MiniGame.Views
             return clicked;
         }
 
-        private static bool OnHoldStarted(LeanFinger finger)
+        private static bool OnHoldStarted(LeanFinger finger, out string name)
         {
+            name = string.Empty;
+            
             if (finger.IsOverGui)
             {
                 return false;
@@ -163,6 +168,7 @@ namespace Tonarchy.MiniGame.Views
             if (hit.collider != true) return false;
             IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
             clickable?.OnHoldStarted(finger);
+            name = clickable.GetName();
             return clickable.Available();
         }
         

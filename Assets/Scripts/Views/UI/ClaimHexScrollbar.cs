@@ -27,6 +27,8 @@ namespace Tonarchy.MiniGame.UI
                     barElement.Initialize(hexagonPrefab);
                     _instances[hexagonPrefab] = barElement;
                     barElement.SetCount(0);
+                    barElement.SetSelection(false);
+                    DeckManipulations<ClaimItem>.AddToDeck(_world, hexagonPrefab, 0);
                 }
             }
         }

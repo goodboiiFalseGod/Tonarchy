@@ -23,7 +23,7 @@ namespace Tonarchy.MiniGame.Systems
             _savableEntityFilter = world.Filter<SavableEntity>().End();
             _mapChangedFilter = world.Filter<GridUpdated>().End();
 
-            _nextSave = _nextSave.AddSeconds(_savePeriod);
+            _nextSave = DateTime.Now.AddSeconds(_savePeriod);
         }
 
         private DateTime _nextSave;

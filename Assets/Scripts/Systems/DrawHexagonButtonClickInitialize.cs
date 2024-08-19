@@ -46,8 +46,8 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                ref var availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
-                if (availableDraws.AvaialbleDraw > 0)
+                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                while (availableDraws.AvaialbleDraw > 0)
                 {
                     float totalWeight = 0f;
                     Dictionary<HexagonPrefab, float> weights = new Dictionary<HexagonPrefab, float>();

@@ -9,6 +9,7 @@ using Tonarchy.MiniGame.Components.Events;
 using Tonarchy.MiniGame.Core.StateMachine;
 using Tonarchy.MiniGame.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -82,6 +83,13 @@ namespace Tonarchy.MiniGame.Systems
             var sequence = DOTween.Sequence();
             foreach (var (claimTransform, barTransform) in movementMap)
             {
+                MaskableGraphic maskableGraphic = claimTransform.GetComponent<MaskableGraphic>();
+
+                if (maskableGraphic != null)
+                {
+                    maskableGraphic.maskable = false;
+                }
+                
                 sequence.Join(claimTransform.DOMove(barTransform.position, MovementDuration));
             }
 
@@ -91,6 +99,16 @@ namespace Tonarchy.MiniGame.Systems
 
             sequence.onComplete = () =>
             {
+                foreach (var (claimTransform, barTransform) in movementMap)
+                {
+                    MaskableGraphic maskableGraphic = claimTransform.GetComponent<MaskableGraphic>();
+
+                    if (maskableGraphic != null)
+                    {
+                        maskableGraphic.maskable = true;
+                    }
+                }
+                
                 _stateRequester.GoToState(StateTrigger.Main);
                 ReturnToInitPositions(movementMap, initialPositions);
             };
