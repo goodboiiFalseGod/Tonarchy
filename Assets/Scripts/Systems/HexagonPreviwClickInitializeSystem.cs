@@ -40,9 +40,9 @@ namespace Tonarchy.MiniGame.Systems
             foreach(int hexEntity in filter)
             {
                 ref HexagonPreview hex = ref _hexagonPool.Get(hexEntity);
-
+                
                 hex.View.Clicked += (finger) => OnClick(finger, hexEntity);
-                hex.View.Held += (finger) => OnHeld(finger, hexEntity);
+                //hex.View.Held += (finger) => OnHeld(finger, hexEntity);
             }
         }
 

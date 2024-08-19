@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
@@ -15,50 +16,52 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
-        private readonly ClaimNewPackView _claimNewPackView;
-
-        private EcsPool<Hexagon> _hexagonPool;
+        
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
         private EcsPool<CameraComponent> _cameraComponentPool;
+        private EcsPool<Hexagon> _hexagonPool;
 
         private EcsFilter _previewFilter;
         private EcsFilter _cameraFilter;
         private EcsFilter _selectedClickedFilter;
-        private List<HexagonView> _hexagonViewList;
+        private EcsFilter _gridUpdatedFilter;
 
         private EcsWorld _world;
 
         private HexagonPrefab _currentPrefab;
         private HexagonBarElement _currentBarElement;
+
+        private Queue<HexagonView> _hexagonViewsPool;
+        private List<HexagonView> _hexagonViews;
         
         public GridInitializeSystem(
             MapConfig mapConfig,
             MapView mapView,
-            HexagonScrollbar hexagonScrollbar,
-            ClaimNewPackView claimNewPackView
+            HexagonScrollbar hexagonScrollbar
             )
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _hexagonScrollbar = hexagonScrollbar;
-            _claimNewPackView = claimNewPackView;
         }
         
         public void Init(IEcsSystems systems)
         {
             _world = systems.GetWorld();
 
-            _hexagonViewList = new List<HexagonView>();
+            _hexagonViewsPool = new Queue<HexagonView>();
+            _hexagonViews = new List<HexagonView>();
 
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
             _newPool = _world.GetPool<New>();
             _cameraComponentPool = _world.GetPool<CameraComponent>();
-            _hexagonPool = _world.GetPool<Hexagon>();
 
             _previewFilter = _world.Filter<HexagonPreview>().End();
             _cameraFilter = _world.Filter<CameraComponent>().End();
             _selectedClickedFilter = _world.Filter<Hexagon>().Inc<New>().End();
+            _gridUpdatedFilter = _world.Filter<GridUpdated>().End();
+            _hexagonPool = _world.GetPool<Hexagon>();
 
             _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
@@ -87,6 +90,11 @@ namespace Tonarchy.MiniGame.Systems
             _currentPrefab = hexagonPrefab;
             _currentBarElement = barElement;
             
+            GenerateGrid(hexagonPrefab);
+        }
+
+        private void GenerateGrid(HexagonPrefab hexagonPrefab)
+        {
             foreach (int cameraEntity in _cameraFilter)
             {
                 ref CameraComponent cameraComponent = ref _cameraComponentPool.Get(cameraEntity);
@@ -113,41 +121,73 @@ namespace Tonarchy.MiniGame.Systems
                         {
                             continue;
                         }
-
-                        if (!hexagonPrefab.PlacementChecker.CanPlace(_world, position))
+                        
+                        if (hexagonPrefab.PlacementChecker.CanPlace(_world, position))
                         {
-                            continue;
+                            CreatePhantom(hexagonPrefab, position, 0f);
                         }
-                        
-                        HexagonView hexagonView = _mapView.InstantiateHexagon(LogicalToReal(position));
-                        hexagonView.SetBackground(hexagonPrefab.Sprite);
-                        hexagonView.SetTransparency(0f);
-                        hexagonView.SetSelection(true);
-                        hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
-                        
-                        _hexagonViewList.Add(hexagonView);
-
-                        int newEntity = _world.NewEntity();
-                        ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
-                        hexagonPreview.Prefab = hexagonPrefab;
-                        hexagonPreview.View = hexagonView;
-                        hexagonPreview.Position = position;
-                        _newPool.Add(newEntity);
+                        else if (hexagonPrefab.MergeChecker.CanPlace(_world, position) != null)
+                        {
+                            CreatePhantom(hexagonPrefab.MergeChecker.CanPlace(_world, position), position, 0.25f);
+                        }
                     }
                 }
             }
+        }
+
+        private void CreatePhantom(HexagonPrefab hexagonPrefab, Vector2Int position, float transparency)
+        {
+            HexagonView hexagonView = GetOrCreateHexagonView();
+            hexagonView.transform.position = LogicalToReal(position);
+            hexagonView.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
+            hexagonView.SetTransparency(transparency);
+            hexagonView.SetSelection(true);
+            hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
+
+            int newEntity = _world.NewEntity();
+            ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Add(newEntity);
+            hexagonPreview.Prefab = hexagonPrefab;
+            hexagonPreview.View = hexagonView;
+            hexagonPreview.Position = position;
+            _newPool.Add(newEntity);
         }
 
         private void Clear()
         {
             foreach (int previewEntity in _previewFilter)
             {
-                ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(previewEntity);
-                _mapView.DestroyHexagon(hexagonPreview.View);
                 _world.DelEntity(previewEntity);
             }
+
+            _hexagonViewsPool.Clear();
             
-            _hexagonViewList.Clear();
+            foreach (HexagonView hexagonView in _hexagonViews)
+            {
+                hexagonView.gameObject.SetActive(false);
+                hexagonView.ClearOnClick();
+                hexagonView.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+                _hexagonViewsPool.Enqueue(hexagonView);
+            }
+        }
+        
+        private HexagonView GetOrCreateHexagonView()
+        {
+            HexagonView hexagonView;
+            
+            if (_hexagonViewsPool.Count > 0)
+            {
+                hexagonView = _hexagonViewsPool.Dequeue();
+                hexagonView.gameObject.SetActive(true);
+            }
+            else
+            {
+                hexagonView = _mapView.InstantiateHexagon(Vector2.zero);
+                _hexagonViews.Add(hexagonView);
+            }
+            
+            hexagonView.gameObject.layer = LayerMask.NameToLayer("Default");
+            
+            return hexagonView;
         }
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord)
@@ -175,18 +215,32 @@ namespace Tonarchy.MiniGame.Systems
 
         public void Run(IEcsSystems systems)
         {
+            if (_currentPrefab == null)
+            {
+                return;
+            }
+            
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
-                if (_currentPrefab == null)
-                {
-                    return;
-                }
+                ref Hexagon hexagon = ref _hexagonPool.Get(selClickedEntity);
+                _hexagonViews.Remove(hexagon.View);
                 
                 _hexagonScrollbar.ClearSelection();
                 ref DeckItem deckItem = ref DeckManipulations<DeckItem>.RemoveFromDeck(_world, _currentPrefab, 1);
                 _currentPrefab = null;
                 _currentBarElement = null;
                 Clear();
+            }
+            
+            if (_currentPrefab == null)
+            {
+                return;
+            }
+
+            if (_gridUpdatedFilter.GetEntitiesCount() > 0)
+            {
+                Clear();
+                GenerateGrid(_currentPrefab);
             }
         }
     }

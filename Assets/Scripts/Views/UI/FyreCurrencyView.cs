@@ -16,7 +16,7 @@ namespace Tonarchy.MiniGame.UI
 
         public void SetCurrency(float value)
         {
-            _text.text = value.ToString();
+            _text.text = SetFire(value.ToString());
             // TODO Remove after fix bug with TextMeshPro on iOS
             _text1.text = value.ToString();
         }
@@ -37,9 +37,14 @@ namespace Tonarchy.MiniGame.UI
                 hexagonView.ToggleCollect(false);
             });
             
-            _text.text = value.ToString();
+            _text.text = SetFire(value.ToString());
             // TODO Remove after fix bug with TextMeshPro on iOS
             _text1.text = value.ToString();
+        }
+
+        private string SetFire(string count)
+        {
+            return "<sprite=\"EmojiOne\" name=\"Fire\"> " + count;
         }
     }
 }

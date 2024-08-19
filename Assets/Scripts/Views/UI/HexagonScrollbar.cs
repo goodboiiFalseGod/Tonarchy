@@ -15,7 +15,7 @@ namespace Tonarchy.MiniGame.UI
 
         public override void Initialize(EcsWorld world)
         {
-            _instances = new List<HexagonBarElement>();
+            _instances = new Dictionary<HexagonPrefab, HexagonBarElement>();
             _world = world;
 
             EcsPool<HexagonPrefabsList> prefabsListPool = _world.GetPool<HexagonPrefabsList>();
@@ -29,7 +29,7 @@ namespace Tonarchy.MiniGame.UI
                 {
                     HexagonBarElement barElement = Instantiate(_hexagonBarElementPrefab, _content.transform);
                     barElement.Initialize(hexagonPrefab);
-                    _instances.Add(barElement);
+                    _instances[hexagonPrefab] = barElement;
                     barElement.SetCount(0);
                     barElement.Clicked += OnElementClicked;
                 }
@@ -38,7 +38,17 @@ namespace Tonarchy.MiniGame.UI
             ClearSelection();
         }
 
+        public void SetSelection(HexagonPrefab hexagonPrefab)
+        {
+            Select(hexagonPrefab, _instances[hexagonPrefab]);
+        }
+
         private void OnElementClicked(HexagonPrefab hexagonPrefab, HexagonBarElement clickedbarElement)
+        {
+            Select(hexagonPrefab, clickedbarElement);
+        }
+
+        private void Select(HexagonPrefab hexagonPrefab, HexagonBarElement clickedbarElement)
         {
             ClearSelection();
             
@@ -48,9 +58,9 @@ namespace Tonarchy.MiniGame.UI
 
         public void ClearSelection()
         {
-            foreach (HexagonBarElement barElement in _instances)
+            foreach (var barElement in _instances)
             {
-                barElement.SetSelection(false);
+                barElement.Value.SetSelection(false);
             }
         }
 
@@ -61,18 +71,18 @@ namespace Tonarchy.MiniGame.UI
                 return;
             }
             
-            foreach (HexagonBarElement hexagonBarElement in _instances)
+            foreach (var hexagonBarElement in _instances)
             {
-                ref DeckItem deckItem = ref DeckManipulations<DeckItem>.FindDeckItem(_world, hexagonBarElement.HexagonPrefab);
-                hexagonBarElement.SetCount(deckItem.Count);
+                ref DeckItem deckItem = ref DeckManipulations<DeckItem>.FindDeckItem(_world, hexagonBarElement.Key);
+                hexagonBarElement.Value.SetCount(deckItem.Count);
 
                 if (deckItem.Count == 0)
                 {
-                    hexagonBarElement.gameObject.SetActive(false);
+                    hexagonBarElement.Value.gameObject.SetActive(false);
                     continue;
                 }
                 
-                hexagonBarElement.gameObject.SetActive(true);
+                hexagonBarElement.Value.gameObject.SetActive(true);
             }
         }
     }

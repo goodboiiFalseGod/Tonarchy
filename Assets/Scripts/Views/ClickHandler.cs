@@ -72,11 +72,14 @@ namespace Tonarchy.MiniGame.Views
             
             if (_lastFinger.Age >= 0.1f && !_heldStarted)
             {
-                if (OnHoldStarted(_lastFinger))
+                string name;
+                
+                if (OnHoldStarted(_lastFinger, out name))
                 {
                     _progressBar.gameObject.SetActive(true);
                     _progressBar.SetValue(_lastFinger.Age, 3f);
                     _progressBar.SetPosition(_lastFinger.ScreenPosition);
+                    _progressBar.SetHexagonName(name);
 
                     _heldLegal = true;
                 }
@@ -129,16 +132,30 @@ namespace Tonarchy.MiniGame.Views
 
             Ray ray = finger.GetRay();
 
-            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
+            // Получаем все объекты, пересеченные лучом
+            RaycastHit2D[] hits = Physics2D.RaycastAll(ray.origin, ray.direction);
 
-            if (hit.collider != true) return false;
-            IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
-            clickable?.OnClick(finger);
-            return true;
+            if (hits.Length == 0) return false;
+
+            bool clicked = false;
+
+            foreach (var hit in hits)
+            {
+                IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
+                if (clickable != null)
+                {
+                    clickable.OnClick(finger);
+                    clicked = true;
+                }
+            }
+
+            return clicked;
         }
 
-        private static bool OnHoldStarted(LeanFinger finger)
+        private static bool OnHoldStarted(LeanFinger finger, out string name)
         {
+            name = string.Empty;
+            
             if (finger.IsOverGui)
             {
                 return false;
@@ -151,6 +168,7 @@ namespace Tonarchy.MiniGame.Views
             if (hit.collider != true) return false;
             IHoldable clickable = hit.collider.gameObject.GetComponent<IHoldable>();
             clickable?.OnHoldStarted(finger);
+            name = clickable.GetName();
             return clickable.Available();
         }
         

@@ -9,5 +9,6 @@ namespace Tonarchy.MiniGame.Views
         public void OnHoldOvered(LeanFinger leanFinger);
         //TODO: better solution needed
         public bool Available();
+        public string GetName();
     }
 }

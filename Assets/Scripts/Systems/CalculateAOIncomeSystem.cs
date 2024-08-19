@@ -10,7 +10,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<Global> _globalPool;
         private EcsFilter _aoIncomeFilter;
         private EcsFilter _globalAoIncomeFilter;
-        private EcsFilter _newHexagonFilter;
+        private EcsFilter _gridUpdated;
         
         public void Init(IEcsSystems systems)
         {
@@ -20,7 +20,7 @@ namespace Tonarchy.MiniGame.Systems
             _aoIncomeFilter = world.Filter<HexagonIncome>().Exc<Global>().End();
             _globalPool = world.GetPool<Global>();
             _globalAoIncomeFilter = world.Filter<HexagonIncome>().Inc<Global>().End();
-            _newHexagonFilter = world.Filter<Hexagon>().Inc<New>().End();
+            _gridUpdated = world.Filter<GridUpdated>().End();
 
             int globalAoEntity = world.NewEntity();
             ref HexagonIncome hexagonIncome = ref _aoIncomePool.Add(globalAoEntity);
@@ -30,7 +30,7 @@ namespace Tonarchy.MiniGame.Systems
         
         public void Run(IEcsSystems systems)
         {
-            if (_newHexagonFilter.GetEntitiesCount() == 0) 
+            if (_gridUpdated.GetEntitiesCount() == 0) 
             {
                 return;
             }
