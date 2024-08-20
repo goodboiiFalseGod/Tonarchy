@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Authoring;
 using Authoring.AppearanceRules;
 using Cysharp.Threading.Tasks;
@@ -26,7 +27,7 @@ public class ParseBuildings : EditorWindow
 
     const string TexturesPath = "Assets/Textures/Buildings";
     const string GeneratedPath = "Assets/Prefabs/Buildings/Generated";
-    const string BuildingsPrefabPath = "Assets/Prefabs/HexagonAuthoting/Buildings.prefab";
+    const string BuildingsPrefabPath = "Assets/Prefabs/Buildings/BuildingsBase.prefab";
 
     [MenuItem("Tools/Parse Buildings Assets")]
     public static void ShowParseBuildings()
@@ -106,13 +107,11 @@ public class ParseBuildings : EditorWindow
             newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
                 item.B_Appear_BaseChance ?? 0;
 
-            string prefabPath = Path.Combine(
-                GeneratedPath,
-                item.Building_Name + item.B_Level + ".prefab"
-            );
-
             // Create the prefab
-            PrefabUtility.SaveAsPrefabAsset(newObject, prefabPath);
+            PrefabUtility.SaveAsPrefabAsset(
+                newObject,
+                $"{GeneratedPath}/{item.Building_Name.Trim()}{item.B_Level}.prefab"
+            );
 
             // Clean up the temporary GameObject in the scene
             DestroyImmediate(newObject);
@@ -128,30 +127,31 @@ public class ParseBuildings : EditorWindow
 
         var res = new BuildingsDataDTO()
         {
-            Building_Name = dataArray[0],
-            B_Level = Convert.ToInt32(dataArray[1].Replace("LvL-", "")),
-            B_Object_Tags = dataArray[2],
-            B_Sprite_Name = dataArray[3],
-            B_ForUpgrade = dataArray[4],
-            B_UpgradeTime = Convert.ToInt32(dataArray[5]),
-            B_BaseInc_FAYRb = Convert.ToInt32(dataArray[6]),
-            B_BaseInc_AO = Convert.ToInt32(dataArray[7]),
-            b_power = Convert.ToDouble(dataArray[8], CultureInfo.InvariantCulture),
+            Required_Hex = dataArray[0],
+            Building_Name = dataArray[1],
+            B_Level = Convert.ToInt32(dataArray[2].Replace("LvL-", "")),
+            B_Object_Tags = dataArray[3],
+            B_Sprite_Name = dataArray[4],
+            B_ForUpgrade = dataArray[5],
+            B_UpgradeTime = Convert.ToInt32(dataArray[6]),
+            B_BaseInc_FAYRb = Convert.ToInt32(dataArray[7]),
+            B_BaseInc_AO = Convert.ToInt32(dataArray[8]),
+            b_power = Convert.ToDouble(dataArray[9], CultureInfo.InvariantCulture),
             B_Appear_BaseChance =
-                dataArray[9] != " "
-                    ? float.Parse(dataArray[9], CultureInfo.InvariantCulture)
+                dataArray[10] != " "
+                    ? float.Parse(dataArray[10], CultureInfo.InvariantCulture)
                     : null,
-            B_MinimalChance = Convert.ToInt32(dataArray[10]),
+            B_MinimalChance = Convert.ToInt32(dataArray[11]),
             B_Appear_k_ChanceDown =
-                dataArray.ElementAtOrDefault(11) != " "
+                dataArray.ElementAtOrDefault(12) != " "
                     ? Convert.ToDouble(
-                        dataArray.ElementAtOrDefault(11),
+                        dataArray.ElementAtOrDefault(12),
                         CultureInfo.InvariantCulture
                     )
                     : null,
             when_chance_is_min =
-                dataArray.ElementAtOrDefault(12) != " "
-                    ? Convert.ToInt32(dataArray.ElementAtOrDefault(12))
+                dataArray.ElementAtOrDefault(13) != " "
+                    ? Convert.ToInt32(dataArray.ElementAtOrDefault(13))
                     : null,
         };
         return res;
