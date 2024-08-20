@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 7193109692632262109}
   - component: {fileID: 2813506371944052378}
   - component: {fileID: 8814806345011008560}
-  - component: {fileID: 424644967776592729}
   m_Layer: 0
   m_Name: "Reapers\u2019 Den1"
   m_TagString: Untagged
@@ -50,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InitialCount: 0
   _sprite: {fileID: 21300000, guid: 121d1b31c75086b40bf5104c8a856e16, type: 3}
   _backgroundSprites: []
   _foregroundSprites: []
@@ -124,16 +124,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 60
---- !u!114 &424644967776592729
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4930512113883813605}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _upgradedHexagon: {fileID: -7622289436891457998, guid: 1322e97aea72b72408b5ebaeb2165eb8, type: 3}

@@ -10,9 +10,6 @@ namespace Tonarchy.MiniGame.UI
 {
     public class AOAdjencyView : MonoBehaviour
     {
-        [SerializeField]
-        private TextMeshProUGUI _text;
-
         [SerializeField] private Image _aoImage;
         // TODO Remove after fix bug with TextMeshPro on iOS
         [SerializeField]
@@ -62,7 +59,6 @@ namespace Tonarchy.MiniGame.UI
         
         public void SetCurrency(float value)
         {
-            _text.text = value.ToString();
             // TODO Remove after fix bug with TextMeshPro on iOS
             _text1.text = value.ToString();
         }

@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 2886099135273436424}
   - component: {fileID: 8715251633774549031}
   - component: {fileID: 4347670820981568596}
-  - component: {fileID: 5380385748927125063}
   m_Layer: 0
   m_Name: Orrery5
   m_TagString: Untagged
@@ -50,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InitialCount: 0
   _sprite: {fileID: 21300000, guid: 245829092c9e33b4ca9c9e28f20ac497, type: 3}
   _backgroundSprites: []
   _foregroundSprites: []
@@ -124,16 +124,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &5380385748927125063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248996058402396269}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _upgradedHexagon: {fileID: -7622289436891457998, guid: 1322e97aea72b72408b5ebaeb2165eb8, type: 3}
