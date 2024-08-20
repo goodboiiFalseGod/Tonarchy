@@ -8,8 +8,11 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class AdjacencyRuleTagsInRadius : AdjacencyRule
     {
-        [SerializeField] private List<TagIncomePair> _tagSettings;
-        [SerializeField] private int Radius;
+        [SerializeField]
+        private List<TagIncomePair> _tagSettings;
+
+        [SerializeField]
+        public int Radius;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
@@ -23,7 +26,10 @@ namespace Tonarchy.MiniGame.Authoring
             return FindCloseObjects(position);
         }
 
-        public override Dictionary<Vector2Int, float> CalculateIncomeSources(EcsWorld world, Vector2Int position)
+        public override Dictionary<Vector2Int, float> CalculateIncomeSources(
+            EcsWorld world,
+            Vector2Int position
+        )
         {
             _hexagonPool = world.GetPool<Hexagon>();
             _tagsPool = world.GetPool<Tags>();
@@ -39,7 +45,8 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> _occupiedPositions = new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> _occupiedPositions =
+                new Dictionary<Vector2Int, List<int>>();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
@@ -76,11 +83,13 @@ namespace Tonarchy.MiniGame.Authoring
                                         {
                                             if (result.ContainsKey(testPosition))
                                             {
-                                                result[testPosition] += tagIncomePair.AdditionalIncome;
+                                                result[testPosition] +=
+                                                    tagIncomePair.AdditionalIncome;
                                             }
                                             else
                                             {
-                                                result[testPosition] = tagIncomePair.AdditionalIncome;
+                                                result[testPosition] =
+                                                    tagIncomePair.AdditionalIncome;
                                             }
                                         }
                                     }
@@ -101,7 +110,8 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> occupiedPositions = new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> occupiedPositions =
+                new Dictionary<Vector2Int, List<int>>();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
@@ -159,6 +169,11 @@ namespace Tonarchy.MiniGame.Authoring
             }
 
             return result;
+        }
+
+        public void AddTag(GameObject tag)
+        {
+            _tagSettings.Add(new TagIncomePair { Tag = tag, AdditionalIncome = 1 });
         }
     }
 }

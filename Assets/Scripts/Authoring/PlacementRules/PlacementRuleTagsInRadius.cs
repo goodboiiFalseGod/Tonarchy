@@ -12,7 +12,7 @@ namespace Tonarchy.MiniGame.Authoring
         private List<TagCountPair> _tagSettings;
 
         [SerializeField]
-        private int Radius;
+        public int Radius;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
@@ -104,6 +104,9 @@ namespace Tonarchy.MiniGame.Authoring
 
         public void AddTag(GameObject tag)
         {
+            if (_tagSettings is null)
+                _tagSettings = new List<TagCountPair>();
+
             _tagSettings.Add(new TagCountPair { Tag = tag, Count = 1 });
         }
     }
