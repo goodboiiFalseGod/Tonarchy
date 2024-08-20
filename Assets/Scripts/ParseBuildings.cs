@@ -11,6 +11,7 @@ using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
 using Google.Apis.Sheets.v4.Data;
 using Tonarchy.MiniGame.Api.Http.DTO;
+using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using UnityEditor;
 using UnityEngine;
@@ -28,6 +29,7 @@ public class ParseBuildings : EditorWindow
     const string TexturesPath = "Assets/Textures/Buildings";
     const string GeneratedPath = "Assets/Prefabs/Buildings/Generated";
     const string BuildingsPrefabPath = "Assets/Prefabs/Buildings/BuildingsBase.prefab";
+    const string TagsPath = "Assets/Prefabs/HexagonAuthoting/Tags";
 
     [MenuItem("Tools/Parse Buildings Assets")]
     public static void ShowParseBuildings()
@@ -85,9 +87,7 @@ public class ParseBuildings : EditorWindow
 
         foreach (var item in buildingsData)
         {
-            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(
-                BuildingsPrefabPath //     $"{DefaultsPath}/{item.Building_Name}.prefab"
-            );
+            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(BuildingsPrefabPath);
 
             // Modify the object before creating the prefab
             GameObject newObject = Instantiate(objectToDuplicate);
@@ -106,6 +106,12 @@ public class ParseBuildings : EditorWindow
 
             newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
                 item.B_Appear_BaseChance ?? 0;
+
+            var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{TagsPath}/{item.Required_Hex}.prefab"
+            );
+
+            newObject.GetComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
 
             // Create the prefab
             PrefabUtility.SaveAsPrefabAsset(
