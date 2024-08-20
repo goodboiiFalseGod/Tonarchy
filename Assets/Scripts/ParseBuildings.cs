@@ -147,7 +147,7 @@ public class ParseBuildings : EditorWindow
 
             foreach (var combo in itemCombos)
             {
-                // ParseRuleTagsCombo<PlacementRuleTagsInRadius>(gameObject, combo);
+                ParseRuleTagsCombo<PlacementRuleTagsInRadius>(gameObject, combo);
                 ParseRuleTagsCombo<AdjacencyRuleTagsInRadius>(gameObject, combo);
             }
         }
