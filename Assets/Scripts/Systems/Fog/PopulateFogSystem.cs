@@ -98,10 +98,11 @@ namespace Tonarchy.MiniGame.Systems
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord)
         {
-            var yOffset = _mapConfig.OffsetY * 2;
+            var yOffset = 2.08f;
+            var xOffset = 0.31f;
             return new Vector2(
-                logicalCoord.x * _mapConfig.OffsetX * 1.08f,
-                logicalCoord.y * _mapConfig.OffsetY * 1.25f + yOffset);
+                logicalCoord.x * _mapConfig.OffsetX * 1.08f + xOffset,
+                logicalCoord.y * _mapConfig.OffsetY * 1.1f + yOffset);
         }
     }
 }
