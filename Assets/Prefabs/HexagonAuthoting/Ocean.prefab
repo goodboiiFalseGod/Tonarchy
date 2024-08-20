@@ -122,4 +122,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _threshhold: 0
-  _baseChance: 10
+  _baseChance: 100
