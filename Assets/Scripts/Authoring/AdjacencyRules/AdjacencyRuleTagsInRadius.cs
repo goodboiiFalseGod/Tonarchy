@@ -12,7 +12,12 @@ namespace Tonarchy.MiniGame.Authoring
         private List<TagIncomePair> _tagSettings;
 
         [SerializeField]
-        public int Radius { get; set; }
+        private int _radius;
+        public int Radius
+        {
+            get => _radius;
+            set => _radius = value;
+        }
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;

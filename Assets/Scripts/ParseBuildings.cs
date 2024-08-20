@@ -147,8 +147,10 @@ public class ParseBuildings : EditorWindow
 
             foreach (var combo in itemCombos)
             {
-                ParseRuleTagsCombo<PlacementRuleTagsInRadius>(gameObject, combo);
-                ParseRuleTagsCombo<AdjacencyRuleTagsInRadius>(gameObject, combo);
+                // ParseRuleTagsCombo<PlacementRuleTagsInRadius>(gameObject, combo);
+                // ParseRuleTagsCombo<AdjacencyRuleTagsInRadius>(gameObject, combo);
+                ParsePlacementRuleTagsCombo(gameObject, combo);
+                AdjacencyRuleTagsCombo(gameObject, combo);
             }
         }
     }
@@ -227,6 +229,100 @@ public class ParseBuildings : EditorWindow
         return combosData;
     }
 
+    private void ParsePlacementRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    {
+        var placementRuleComponents = gameObject
+            .GetComponents<PlacementRuleTagsInRadius>()
+            .ToList();
+
+        // First one comes from Hexagon Type tag
+        if (placementRuleComponents.Count == 1)
+        {
+            var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
+
+            comp.AddTag(
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                )
+            );
+            comp.Radius = combo.Radius;
+        }
+        else
+        {
+            var exisitingComponent = placementRuleComponents.FirstOrDefault(x =>
+                x.Radius == combo.Radius
+            );
+
+            // If we already have a component with the same radius - add new tag
+            if (exisitingComponent is not null)
+            {
+                exisitingComponent.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+            }
+            // Otherwise - create new component
+            else
+            {
+                var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
+                comp.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+                comp.Radius = combo.Radius;
+            }
+        }
+    }
+
+    private void AdjacencyRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    {
+        var adjacencyRuleComponents = gameObject
+            .GetComponents<AdjacencyRuleTagsInRadius>()
+            .ToList();
+
+        // First one comes from Hexagon Type tag
+        if (adjacencyRuleComponents.Count == 1)
+        {
+            var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
+
+            comp.AddTag(
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                )
+            );
+            comp.Radius = combo.Bonus;
+        }
+        else
+        {
+            var exisitingComponent = adjacencyRuleComponents.FirstOrDefault(x =>
+                x.Radius == combo.Bonus
+            );
+
+            // If we already have a component with the same radius - add new tag
+            if (exisitingComponent is not null)
+            {
+                exisitingComponent.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+            }
+            // Otherwise - create new component
+            else
+            {
+                var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
+                comp.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+                comp.Radius = combo.Bonus;
+            }
+        }
+    }
+
     private void ParseRuleTagsCombo<T>(GameObject gameObject, CombosDataDTO combo)
         where T : Component, IAddRuleTag
     {
@@ -244,11 +340,7 @@ public class ParseBuildings : EditorWindow
                     $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
                 )
             );
-
-            if (comp is PlacementRuleTagsInRadius)
-                comp.Radius = combo.Radius;
-            else
-                comp.Radius = combo.Bonus;
+            comp.Radius = combo.Radius;
         }
         else
         {
@@ -274,11 +366,7 @@ public class ParseBuildings : EditorWindow
                         $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
                     )
                 );
-
-                if (comp is PlacementRuleTagsInRadius)
-                    comp.Radius = combo.Radius;
-                else
-                    comp.Radius = combo.Bonus;
+                comp.Radius = combo.Radius;
             }
         }
     }
