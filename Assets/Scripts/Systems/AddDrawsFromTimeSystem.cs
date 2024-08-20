@@ -57,7 +57,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                int income = CalculateIncome(ref availableDraws.NextIncomeTime, 1, _incomesSettings.NewDrawTickTime);
+                int income = CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
 
                 if (availableDraws.AvaialbleDraw == 0)
                 {
@@ -68,23 +68,23 @@ namespace Tonarchy.MiniGame.Systems
                     _rewardTimerView.SetTime(TimeSpan.Zero);
                 }
                 
-                if (income > 0)
+                if (income > 0 && availableDraws.AvaialbleDraw != income)
                 {
-                    availableDraws.AvaialbleDraw += income;
+                    availableDraws.AvaialbleDraw = income;
                     _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
                     _rewardTimerView.RewardTransitionScript.Move();
                 }
             }
         }
         
-        private int CalculateIncome(ref DateTime fromTime, int income, float timeToEarn)
+        private int CalculateIncome(ref DateTime nextIncome, int income, float timeToEarn)
         {
             int result = 0;
             
-            while (fromTime < DateTime.Now)
+            while (DateTime.Now > nextIncome)
             {
                 result += income;
-                fromTime = fromTime.AddSeconds(timeToEarn);
+                nextIncome = DateTime.Now.AddSeconds(timeToEarn);
             }
 
             return result;
