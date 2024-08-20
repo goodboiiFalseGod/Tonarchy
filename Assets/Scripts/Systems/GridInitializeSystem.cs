@@ -12,6 +12,7 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class GridInitializeSystem : IEcsInitSystem, IEcsRunSystem
     {
+        public static Vector2Int StatuePosition = new(0, 0);
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
@@ -64,6 +65,13 @@ namespace Tonarchy.MiniGame.Systems
 
             _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
+
+            CreateStatue();
+        }
+
+        private void CreateStatue()
+        {
+            _mapView.InstantiateStatue(LogicalToReal(new Vector2Int(0, 0)));
         }
 
         private void OnPaletteClick(HexagonPrefab hexagonPrefab, HexagonBarElement barElement)
@@ -109,6 +117,11 @@ namespace Tonarchy.MiniGame.Systems
 
                         Vector2Int position = new Vector2Int(i + add, j);
 
+                        if (position == StatuePosition)
+                        {
+                            continue;
+                        }
+                        
                         if (hexagonPrefab.PlacementChecker.CanPlace(_world, position))
                         {
                             CreatePhantom(hexagonPrefab, position, 0f);

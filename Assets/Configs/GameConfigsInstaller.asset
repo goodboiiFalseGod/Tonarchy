@@ -18,3 +18,4 @@ MonoBehaviour:
   _popGrowthCongif: {fileID: 11400000, guid: 0895365af5686d8448a5840748ec5592, type: 2}
   _playerInputConfig: {fileID: 11400000, guid: 035ed34dda12d9e47825395bb6bacad5, type: 2}
   _incomesSettings: {fileID: 11400000, guid: b3b94bdb52b730845b890aafe54e97a0, type: 2}
+  _statueVariants: {fileID: 11400000, guid: 224d7bf4a411c44a5a941d1f77001d6d, type: 2}
