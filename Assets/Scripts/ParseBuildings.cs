@@ -244,7 +244,11 @@ public class ParseBuildings : EditorWindow
                     $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
                 )
             );
-            comp.Radius = combo.Radius;
+
+            if (comp is PlacementRuleTagsInRadius)
+                comp.Radius = combo.Radius;
+            else
+                comp.Radius = combo.Bonus;
         }
         else
         {
@@ -270,7 +274,11 @@ public class ParseBuildings : EditorWindow
                         $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
                     )
                 );
-                comp.Radius = combo.Radius;
+
+                if (comp is PlacementRuleTagsInRadius)
+                    comp.Radius = combo.Radius;
+                else
+                    comp.Radius = combo.Bonus;
             }
         }
     }
