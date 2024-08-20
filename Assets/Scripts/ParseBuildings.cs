@@ -105,7 +105,7 @@ public class ParseBuildings : EditorWindow
 
             newObject.name = item.Building_Name;
             var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
-                $"{TexturesPath}/{item.Building_Name}/{item.Building_Name}{item.B_Level}.png"
+                $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}{item.B_Level}.png"
             );
 
             // Adding texture
