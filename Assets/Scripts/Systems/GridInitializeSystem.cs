@@ -111,11 +111,15 @@ namespace Tonarchy.MiniGame.Systems
 
                         if (hexagonPrefab.PlacementChecker.CanPlace(_world, position))
                         {
-                            CreatePhantom(hexagonPrefab, position, 0f);
+                            CreatePhantom(hexagonPrefab, position, 0f);  
                         }
                         else if (hexagonPrefab.MergeChecker.CanPlace(_world, position) != null)
                         {
                             CreatePhantom(hexagonPrefab.MergeChecker.CanPlace(_world, position), position, 0.25f);
+                        }
+                        else
+                        {
+                            CreatePhantom(null, position, 0f);
                         }
                     }
                 }
@@ -126,9 +130,17 @@ namespace Tonarchy.MiniGame.Systems
         {
             HexagonView hexagonView = GetOrCreateHexagonView();
             hexagonView.transform.position = LogicalToReal(position);
+            
+            if (hexagonPrefab == null)
+            {
+                hexagonView.SetTransparency(transparency);
+                hexagonView.SetSelection(SelectionView.SelectionType.Red);
+                return;
+            }
+            
             hexagonView.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
             hexagonView.SetTransparency(transparency);
-            hexagonView.SetSelection(true);
+            hexagonView.SetSelection(SelectionView.SelectionType.Gold);
             hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
 
             int newEntity = _world.NewEntity();
@@ -152,7 +164,6 @@ namespace Tonarchy.MiniGame.Systems
             {
                 hexagonView.gameObject.SetActive(false);
                 hexagonView.ClearOnClick();
-                hexagonView.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
                 _hexagonViewsPool.Enqueue(hexagonView);
             }
         }
@@ -171,8 +182,6 @@ namespace Tonarchy.MiniGame.Systems
                 hexagonView = _mapView.InstantiateHexagon(Vector2.zero);
                 _hexagonViews.Add(hexagonView);
             }
-            
-            hexagonView.gameObject.layer = LayerMask.NameToLayer("Default");
             
             return hexagonView;
         }

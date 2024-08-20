@@ -31,7 +31,7 @@ namespace Tonarchy.MiniGame.Systems
         
         public void Run(IEcsSystems systems)
         {
-            if (_nextSave >= DateTime.Now)
+            if (DateTime.Now >= _nextSave)
             {
                 _nextSave = DateTime.Now.AddSeconds(3f);
             }

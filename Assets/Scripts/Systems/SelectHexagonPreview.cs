@@ -1,5 +1,7 @@
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.UI;
+using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -10,7 +12,14 @@ namespace Tonarchy.MiniGame.Systems
         
         private EcsFilter _clickedPreviewFilter;
         private EcsFilter _selectedPreviewFilter;
-        
+
+        private readonly AcceptDeclineButtonsView _acceptDeclineButtonsView;
+
+        public SelectHexagonPreview(AcceptDeclineButtonsView acceptDeclineButtonsView)
+        {
+            _acceptDeclineButtonsView = acceptDeclineButtonsView;
+        }
+
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -20,28 +29,39 @@ namespace Tonarchy.MiniGame.Systems
 
             _clickedPreviewFilter = world.Filter<HexagonPreview>().Inc<Clicked>().End();
             _selectedPreviewFilter = world.Filter<HexagonPreview>().Inc<Selected>().End();
+
+            _acceptDeclineButtonsView.DeclineClicked += ClearSelection;
         }
 
         public void Run(IEcsSystems systems)
         {
             foreach (int clickedPreviewEntity in _clickedPreviewFilter)
             {
-                
-                foreach (int selectedEnity in _selectedPreviewFilter)
-                {
-                    ref HexagonPreview selectedHexagonPreview = ref _hexagonPreviewPool.Get(selectedEnity);
-
-                    selectedHexagonPreview.View.SetTransparency(0f);
-
-                    _selectedPool.Del(selectedEnity);
-                }
+                ClearSelection();
 
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(clickedPreviewEntity);
                 
+                hexagonPreview.View.SetSelection(SelectionView.SelectionType.Green);
                 hexagonPreview.View.SetTransparency(0.5f);
 
                 _selectedPool.Add(clickedPreviewEntity);
+
+                _acceptDeclineButtonsView.Toggle(true);
             }
+        }
+
+        private void ClearSelection()
+        {
+            foreach (int selectedEnity in _selectedPreviewFilter)
+            {
+                ref HexagonPreview selectedHexagonPreview = ref _hexagonPreviewPool.Get(selectedEnity);
+
+                selectedHexagonPreview.View.SetTransparency(0f);
+                selectedHexagonPreview.View.SetSelection(SelectionView.SelectionType.Gold);
+                _selectedPool.Del(selectedEnity);
+            }
+            
+            _acceptDeclineButtonsView.Toggle(false);
         }
     }
 }

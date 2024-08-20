@@ -11,6 +11,7 @@ namespace Tonarchy.MiniGame.Systems
     {
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<Hexagon> _hexagonPool;
+        private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonPreviewFilter;
         private EcsFilter _hexagonFilter;
         private EcsFilter _hexagonPreviewUnselectedFilter;
@@ -26,6 +27,7 @@ namespace Tonarchy.MiniGame.Systems
             EcsWorld world = systems.GetWorld();
             _hexagonPreviewPool = world.GetPool<HexagonPreview>();
             _hexagonPool = world.GetPool<Hexagon>();
+            _tagsPool = world.GetPool<Tags>();
             _hexagonFilter = world.Filter<Hexagon>().End();
             _hexagonPreviewFilter = world.Filter<HexagonPreview>().Inc<Selected>().End();
             _hexagonPreviewUnselectedFilter = world.Filter<HexagonPreview>().Exc<Selected>().End();
@@ -46,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (result.ContainsKey(hexagonPreview.Position))
                 {
-                    hexagonPreview.View.DrawIncome(result[hexagonPreview.Position]);
+                    hexagonPreview.View.DrawIncome(result[hexagonPreview.Position], true);
                 }
 
                 foreach (int hexagonEntity in _hexagonFilter)
@@ -57,7 +59,7 @@ namespace Tonarchy.MiniGame.Systems
                     {
                         if (pair.Key == hexagon.Position)
                         {
-                            hexagon.View.DrawIncome(pair.Value);
+                            hexagon.View.DrawIncome(pair.Value, true);
                         }
                     }
                 }
@@ -67,7 +69,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(hexagonPreviewEntity);
                 
-                hexagonPreview.View.DrawIncome(0f);
+                hexagonPreview.View.DrawIncome(0f, false);
             }
             
             if (_hexagonPreviewFilter.GetEntitiesCount() == 0f)
@@ -76,7 +78,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
 
-                    hexagon.View.DrawIncome(0);
+                    hexagon.View.DrawIncome(0, false);
                 }
             }
         }
