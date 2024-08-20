@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -157,3 +158,4 @@ public class ParseBuildings : EditorWindow
         return res;
     }
 }
+#endif
