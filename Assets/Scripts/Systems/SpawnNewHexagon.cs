@@ -7,6 +7,7 @@ using Leopotam.EcsLite;
 using TMPro;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Console;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
@@ -15,7 +16,7 @@ using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class SpawnNewHexagon : IEcsInitSystem, IEcsRunSystem
+    public class SpawnNewHexagon : IEcsInitSystem
     {
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
@@ -35,12 +36,15 @@ namespace Tonarchy.MiniGame.Systems
         
         private readonly IncomesSettings _incomesSettings;
 
-        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings, AOAdjencyView aoAdjencyView)
+        private readonly AcceptDeclineButtonsView _acceptDeclineButtonsView;
+
+        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings, AOAdjencyView aoAdjencyView, AcceptDeclineButtonsView acceptDeclineButtonsView)
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _incomesSettings = incomesSettings;
             _aoAdjencyView = aoAdjencyView;
+            _acceptDeclineButtonsView = acceptDeclineButtonsView;
         }
         
         public void Init(IEcsSystems systems)
@@ -55,12 +59,22 @@ namespace Tonarchy.MiniGame.Systems
             _fyreCurrencyPool = _world.GetPool<FyreCurrency>();
             _gridUpdatedPool = _world.GetPool<GridUpdated>();
             
-            _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().Inc<Clicked>().End();
+            _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().End();
 
-            Load();
+            _acceptDeclineButtonsView.AcceptClicked += SpawnHexagon;
+
+            try
+            {
+                Load();
+            }
+            catch (Exception E)
+            {
+                ConsoleCommands.DeleteSave();
+            }
+
         }
 
-        public void Run(IEcsSystems systems)
+        private void SpawnHexagon()
         {
             foreach (int selClickedEntity in _selectedClickedFilter)
             {
@@ -76,10 +90,9 @@ namespace Tonarchy.MiniGame.Systems
                 
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Add(newHexagonEntity);
                 ref Tags tags = ref _tagsPool.Get(newHexagonEntity);
-                
 
                 AoIncomeView aoIncomeView = hexagon.View.AOIncomeView;
-                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(systems.GetWorld(), hexagon.Position);
+                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position);
                 float incomeValue = hexagonIncome.IncomeValue;
                 aoIncomeView.SetValue(incomeValue);
 
@@ -102,18 +115,20 @@ namespace Tonarchy.MiniGame.Systems
                 
                 hexagon.View.ClearOnClick();
                 hexagon.View.SetTransparency(1f);
-                hexagon.View.SetSelection(false);
+                hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 hexagon.View.DisplayLightning();
 
+                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position, hexagonPreview.Fyre);
+                
                 _hexagonPreviewPool.Del(selClickedEntity);
 
                 RandomizeDecorations(ref hexagon);
                 
                 int gridUpdatedEvent = _world.NewEntity();
                 _gridUpdatedPool.Add(gridUpdatedEvent);
-                
-                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position);
             }
+            
+            _acceptDeclineButtonsView.Toggle(false);
         }
 
         private void RandomizeDecorations(ref Hexagon hexagon)
@@ -176,7 +191,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.AppearanceModifier = serializableHexagon.AppearanceModifier;
                 hexagon.Id = serializableHexagon.Id;
                 hexagon.View.HoldAvailable = true;
-                hexagon.View.SetSelection(false);
+                hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
@@ -185,8 +200,19 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition)
+        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition, bool fyre)
         {
+            string value = string.Empty;
+            
+            if (fyre)
+            {
+                value = "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+            }
+            else
+            {
+                value = "<sprite=\"EmojiOne\" name=\"AO\"> ";
+            }
+            
             if (incomeSources.ContainsKey(originPosition) && incomeSources.Count <= 1)
             {
                 return;
@@ -207,7 +233,7 @@ namespace Tonarchy.MiniGame.Systems
                 TextMeshPro textMesh = textObject.AddComponent<TextMeshPro>();
                 
                 textMesh.transform.position = worldPosition;
-                textMesh.text = source.Value.ToString("F2");
+                textMesh.text = source.Value.ToString("F2") + value;
                 textMesh.fontSize = 5;
                 textMesh.alignment = TextAlignmentOptions.Center;
                 
@@ -224,7 +250,7 @@ namespace Tonarchy.MiniGame.Systems
             TextMeshPro totalTextMesh = totalTextObject.AddComponent<TextMeshPro>();
             
             totalTextMesh.transform.position = worldPos;
-            totalTextMesh.text = totalIncome.ToString("F2"); 
+            totalTextMesh.text = totalIncome.ToString("F2") + value; 
             totalTextMesh.fontSize = 5; 
             totalTextMesh.alignment = TextAlignmentOptions.Center; 
             

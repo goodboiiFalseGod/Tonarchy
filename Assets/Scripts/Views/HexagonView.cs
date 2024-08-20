@@ -5,6 +5,7 @@ using Lean.Touch;
 using TMPro;
 using Tonarchy.MiniGame.Constants;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace Tonarchy.MiniGame.Views
@@ -20,10 +21,11 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private SpriteRenderer _bgDecorationSpriteRenderer;
 		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer1;
 		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer2;
-		[SerializeField] private SpriteRenderer _selection;
+		[SerializeField] private SelectionView _selectionView;
 		[SerializeField] private AoIncomeView _aoIncomeView;
 		[SerializeField] private AoCurrencyHexView _currencyView;
-		[SerializeField] private TextMeshPro _incomeText;
+		[SerializeField] private TextMeshPro _aoIncomeText;
+		[SerializeField] private TextMeshPro _fyreIncomeText;
 		[SerializeField] private GameObject _collect;
 		[SerializeField] private LightningView _lightningView;
 		
@@ -115,9 +117,9 @@ namespace Tonarchy.MiniGame.Views
 	        }
         }
 
-		public void SetSelection(bool enabled)
+		public void SetSelection(SelectionView.SelectionType selectionType)
 		{
-			_selection.gameObject.SetActive(enabled);
+			_selectionView.SetSelection(selectionType);
 		}
 
 		public void SetTransparency(float value)
@@ -159,16 +161,16 @@ namespace Tonarchy.MiniGame.Views
 			}
 		}
 
-		public void DrawIncome(float value)
-		{
+		public void DrawIncome(float value, bool fyre)
+		{ 
 			if (value == 0)
 			{
-				_incomeText.gameObject.SetActive(false);
+				_aoIncomeText.gameObject.SetActive(false);
 				return;
 			}
 			else
 			{
-				_incomeText.gameObject.SetActive(true);
+				_aoIncomeText.gameObject.SetActive(true);
 			}
 			
 			Color color = Color.red;
@@ -178,8 +180,18 @@ namespace Tonarchy.MiniGame.Views
 				color = Color.green;
 			}
 			
-			_incomeText.color = color;
-			_incomeText.text = value.ToString();
+			_aoIncomeText.color = color;
+
+			_aoIncomeText.text = "+" + value.ToString() ;
+			
+			if (fyre)
+			{
+				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+			}
+			else
+			{
+				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"AO\"> ";
+			}
 		}
 
 		public Vector2 LogicalToReal(Vector2Int logicalCoord)
