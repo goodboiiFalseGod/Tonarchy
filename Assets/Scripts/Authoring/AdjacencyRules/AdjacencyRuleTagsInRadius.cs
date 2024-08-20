@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
 {
-    public class AdjacencyRuleTagsInRadius : AdjacencyRule, IAddRuleTag
+    public class AdjacencyRuleTagsInRadius : AdjacencyRule //, IAddRuleTag
     {
         [SerializeField]
         private List<TagIncomePair> _tagSettings;
@@ -176,12 +176,12 @@ namespace Tonarchy.MiniGame.Authoring
             return result;
         }
 
-        public void AddTag(GameObject tag)
+        public void AddTag(GameObject tag, float additionalIncome)
         {
             if (_tagSettings is null)
                 _tagSettings = new List<TagIncomePair>();
 
-            _tagSettings.Add(new TagIncomePair { Tag = tag, AdditionalIncome = 1 });
+            _tagSettings.Add(new TagIncomePair { Tag = tag, AdditionalIncome = additionalIncome });
         }
     }
 }

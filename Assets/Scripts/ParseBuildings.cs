@@ -290,14 +290,15 @@ public class ParseBuildings : EditorWindow
             comp.AddTag(
                 AssetDatabase.LoadAssetAtPath<GameObject>(
                     $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                )
+                ),
+                combo.Bonus
             );
-            comp.Radius = combo.Bonus;
+            comp.Radius = combo.Radius;
         }
         else
         {
             var exisitingComponent = adjacencyRuleComponents.FirstOrDefault(x =>
-                x.Radius == combo.Bonus
+                x.Radius == combo.Radius
             );
 
             // If we already have a component with the same radius - add new tag
@@ -306,7 +307,8 @@ public class ParseBuildings : EditorWindow
                 exisitingComponent.AddTag(
                     AssetDatabase.LoadAssetAtPath<GameObject>(
                         $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
+                    ),
+                    combo.Bonus
                 );
             }
             // Otherwise - create new component
@@ -316,9 +318,10 @@ public class ParseBuildings : EditorWindow
                 comp.AddTag(
                     AssetDatabase.LoadAssetAtPath<GameObject>(
                         $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
+                    ),
+                    combo.Bonus
                 );
-                comp.Radius = combo.Bonus;
+                comp.Radius = combo.Radius;
             }
         }
     }
