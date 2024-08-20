@@ -6,13 +6,13 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
 {
-    public class AdjacencyRuleTagsInRadius : AdjacencyRule
+    public class AdjacencyRuleTagsInRadius : AdjacencyRule, IAddRuleTag
     {
         [SerializeField]
         private List<TagIncomePair> _tagSettings;
 
         [SerializeField]
-        public int Radius;
+        public int Radius { get; set; }
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
@@ -173,6 +173,9 @@ namespace Tonarchy.MiniGame.Authoring
 
         public void AddTag(GameObject tag)
         {
+            if (_tagSettings is null)
+                _tagSettings = new List<TagIncomePair>();
+
             _tagSettings.Add(new TagIncomePair { Tag = tag, AdditionalIncome = 1 });
         }
     }

@@ -6,13 +6,18 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
 {
-    public class PlacementRuleTagsInRadius : PlacementRule
+    public class PlacementRuleTagsInRadius : PlacementRule, IAddRuleTag
     {
         [SerializeField]
         private List<TagCountPair> _tagSettings;
 
         [SerializeField]
-        public int Radius;
+        private int _radius;
+        public int Radius
+        {
+            get => _radius;
+            set => _radius = value;
+        }
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
