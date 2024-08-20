@@ -48,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
 
                 if (result.ContainsKey(hexagonPreview.Position))
                 {
-                    hexagonPreview.View.DrawIncome(result[hexagonPreview.Position], true);
+                    hexagonPreview.View.DrawIncome(result[hexagonPreview.Position], hexagonPreview.Fyre);
                 }
 
                 foreach (int hexagonEntity in _hexagonFilter)
@@ -59,7 +59,7 @@ namespace Tonarchy.MiniGame.Systems
                     {
                         if (pair.Key == hexagon.Position)
                         {
-                            hexagon.View.DrawIncome(pair.Value, true);
+                            hexagon.View.DrawIncome(pair.Value, hexagonPreview.Fyre);
                         }
                     }
                 }
@@ -69,7 +69,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref HexagonPreview hexagonPreview = ref _hexagonPreviewPool.Get(hexagonPreviewEntity);
                 
-                hexagonPreview.View.DrawIncome(0f, false);
+                hexagonPreview.View.DrawIncome(0f, hexagonPreview.Fyre);
             }
             
             if (_hexagonPreviewFilter.GetEntitiesCount() == 0f)

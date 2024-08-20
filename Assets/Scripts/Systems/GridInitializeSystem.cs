@@ -149,6 +149,15 @@ namespace Tonarchy.MiniGame.Systems
             hexagonPreview.View = hexagonView;
             hexagonPreview.Position = position;
             _newPool.Add(newEntity);
+
+            if (hexagonPrefab.HexagonLayer == HexagonPrefab.HexagonLayers.Building)
+            {
+                hexagonPreview.Fyre = true;
+            }
+            else
+            {
+                hexagonPreview.Fyre = false;
+            }
         }
 
         private void Clear()

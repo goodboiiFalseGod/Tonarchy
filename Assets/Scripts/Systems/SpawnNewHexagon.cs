@@ -7,6 +7,7 @@ using Leopotam.EcsLite;
 using TMPro;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Console;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
@@ -61,8 +62,16 @@ namespace Tonarchy.MiniGame.Systems
             _selectedClickedFilter = _world.Filter<HexagonPreview>().Inc<Selected>().End();
 
             _acceptDeclineButtonsView.AcceptClicked += SpawnHexagon;
-            
-            Load();
+
+            try
+            {
+                Load();
+            }
+            catch (Exception E)
+            {
+                ConsoleCommands.DeleteSave();
+            }
+
         }
 
         private void SpawnHexagon()
@@ -109,14 +118,14 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 hexagon.View.DisplayLightning();
 
+                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position, hexagonPreview.Fyre);
+                
                 _hexagonPreviewPool.Del(selClickedEntity);
 
                 RandomizeDecorations(ref hexagon);
                 
                 int gridUpdatedEvent = _world.NewEntity();
                 _gridUpdatedPool.Add(gridUpdatedEvent);
-                
-                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position);
             }
             
             _acceptDeclineButtonsView.Toggle(false);
@@ -191,8 +200,19 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition)
+        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition, bool fyre)
         {
+            string value = string.Empty;
+            
+            if (fyre)
+            {
+                value = "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+            }
+            else
+            {
+                value = "<sprite=\"EmojiOne\" name=\"AO\"> ";
+            }
+            
             if (incomeSources.ContainsKey(originPosition) && incomeSources.Count <= 1)
             {
                 return;
@@ -213,7 +233,7 @@ namespace Tonarchy.MiniGame.Systems
                 TextMeshPro textMesh = textObject.AddComponent<TextMeshPro>();
                 
                 textMesh.transform.position = worldPosition;
-                textMesh.text = source.Value.ToString("F2") + "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+                textMesh.text = source.Value.ToString("F2") + value;
                 textMesh.fontSize = 5;
                 textMesh.alignment = TextAlignmentOptions.Center;
                 
@@ -230,7 +250,7 @@ namespace Tonarchy.MiniGame.Systems
             TextMeshPro totalTextMesh = totalTextObject.AddComponent<TextMeshPro>();
             
             totalTextMesh.transform.position = worldPos;
-            totalTextMesh.text = totalIncome.ToString("F2") + "<sprite=\"EmojiOne\" name=\"Fire\"> "; 
+            totalTextMesh.text = totalIncome.ToString("F2") + value; 
             totalTextMesh.fontSize = 5; 
             totalTextMesh.alignment = TextAlignmentOptions.Center; 
             

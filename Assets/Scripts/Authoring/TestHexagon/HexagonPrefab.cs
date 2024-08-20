@@ -24,6 +24,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         public Sprite Sprite => _sprite;
         public List<Sprite> BackgroundSprites => _backgroundSprites;
         public List<Sprite> ForegroundSprites => _foregroundSprites;
+        public HexagonLayers HexagonLayer => _layer;
         
         public int Layer
         {

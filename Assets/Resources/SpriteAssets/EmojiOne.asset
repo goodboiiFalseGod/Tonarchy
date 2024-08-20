@@ -184,6 +184,12 @@ MonoBehaviour:
     m_Scale: 1
     m_Name: Fire
     m_HashCode: 2629304
+  - m_ElementType: 2
+    m_Unicode: 9785
+    m_GlyphIndex: 17
+    m_Scale: 1
+    m_Name: AO
+    m_HashCode: 2094
   m_SpriteGlyphTable:
   - m_Index: 0
     m_Metrics:
@@ -453,6 +459,22 @@ MonoBehaviour:
       m_Y: 896
       m_Width: 128
       m_Height: 128
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 0}
+  - m_Index: 17
+    m_Metrics:
+      m_Width: 128
+      m_Height: 128
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 115.6
+      m_HorizontalAdvance: 128
+    m_GlyphRect:
+      m_X: 558
+      m_Y: 807
+      m_Width: 45
+      m_Height: 45
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0

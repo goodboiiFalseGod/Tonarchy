@@ -181,8 +181,17 @@ namespace Tonarchy.MiniGame.Views
 			}
 			
 			_aoIncomeText.color = color;
+
+			_aoIncomeText.text = "+" + value.ToString() ;
 			
-			_aoIncomeText.text = "+" + value.ToString() + "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+			if (fyre)
+			{
+				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+			}
+			else
+			{
+				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"AO\"> ";
+			}
 		}
 
 		public Vector2 LogicalToReal(Vector2Int logicalCoord)

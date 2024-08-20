@@ -54,8 +54,10 @@ SpriteAtlas:
     - b01d8b02b835ccf4faf80d09fcd2c691: 21300000
     - a99ca433ce9c7cb418814407d87438e7: 21300000
     - 6e0b1964778bb2e4a868d14a7081077d: 21300000
+    - 55f22be438e154c4caa54deaf39c704d: 21300000
     - e4e0aa65d88226f4e870baa76ec182d6: 21300000
     - 55aabea5a0294a545b3df760b065121d: 21300000
+    - 90c79d06582f022408b56746a087ab66: 21300000
     - fe948a16ef68987498f1bab7a700b9db: 21300000
     - 378341d652c2d834e99dfb5e7fdda558: 21300000
     - 0188eb5754de9c945b942ecca40ad61a: 21300000
@@ -72,8 +74,10 @@ SpriteAtlas:
   - {fileID: 21300000, guid: b01d8b02b835ccf4faf80d09fcd2c691, type: 3}
   - {fileID: 21300000, guid: a99ca433ce9c7cb418814407d87438e7, type: 3}
   - {fileID: 21300000, guid: 6e0b1964778bb2e4a868d14a7081077d, type: 3}
+  - {fileID: 21300000, guid: 55f22be438e154c4caa54deaf39c704d, type: 3}
   - {fileID: 21300000, guid: e4e0aa65d88226f4e870baa76ec182d6, type: 3}
   - {fileID: 21300000, guid: 55aabea5a0294a545b3df760b065121d, type: 3}
+  - {fileID: 21300000, guid: 90c79d06582f022408b56746a087ab66, type: 3}
   - {fileID: 21300000, guid: fe948a16ef68987498f1bab7a700b9db, type: 3}
   - {fileID: 21300000, guid: 378341d652c2d834e99dfb5e7fdda558, type: 3}
   - {fileID: 21300000, guid: 0188eb5754de9c945b942ecca40ad61a, type: 3}
@@ -89,8 +93,10 @@ SpriteAtlas:
   - RightTop
   - Line 54
   - LeftTop
+  - Rectangle 2627
   - IconLevel
   - RightTop2
+  - Rectangle 2626
   - IconHelp
   - Rectangle 2625
   - Effect
