@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -282,3 +283,4 @@ class CombosDataDTO
     public int Radius { get; set; }
     public int Bonus { get; set; }
 }
+#endif

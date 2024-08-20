@@ -37,13 +37,14 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         }
         public List<Sprite> BackgroundSprites => _backgroundSprites;
         public List<Sprite> ForegroundSprites => _foregroundSprites;
-
+        public HexagonLayers HexagonLayer => _layer;
+        
         public int Layer
         {
             get { return (int)_layer * -2; }
         }
-
-        public enum HexagonLayers
+        
+        public enum  HexagonLayers
         {
             Ground = 0,
             Building = 1

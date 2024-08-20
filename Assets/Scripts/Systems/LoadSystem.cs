@@ -1,6 +1,8 @@
+using System;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Console;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -49,7 +51,14 @@ namespace Tonarchy.MiniGame.Systems
                 
                 foreach (var stringItem in itemJson)
                 {
-                    DeserializeItem(stringItem, entity, world);
+                    try
+                    {
+                        DeserializeItem(stringItem, entity, world);
+                    }
+                    catch (Exception E)
+                    {
+                        ConsoleCommands.DeleteSave();
+                    }
                 }
             }
         }

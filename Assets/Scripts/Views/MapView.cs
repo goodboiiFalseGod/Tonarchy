@@ -26,7 +26,7 @@ namespace Tonarchy.MiniGame.Views
 
 		public void UpdateStatue(Sprite newStatue)
 		{
-			_statueView.UpdateView(newStatue);
+			_statueView?.UpdateView(newStatue);
 		}
 
 		public void DestroyHexagon(HexagonView hexagonView)

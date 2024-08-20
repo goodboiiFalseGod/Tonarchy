@@ -1,5 +1,6 @@
 ﻿using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
+using Tonarchy.MiniGame.Views;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -38,12 +39,12 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int entity in _clickedFilter)
             {
-                _hexagonPool.Get(entity).View.SetSelection(true);
+                _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
                 _selectedPool.Add(entity);
             }
             foreach (int entity in _heldFilter)
             {
-                _hexagonPool.Get(entity).View.SetSelection(true);
+                _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
                 _selectedPool.Add(entity);
             }
         }
@@ -52,7 +53,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int entity in _selectedFilter)
             {
-                _hexagonPool.Get(entity).View.SetSelection(false);
+                _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Disabled);
                 _selectedPool.Del(entity);
             }
         }
