@@ -28,7 +28,14 @@ namespace Tonarchy.MiniGame.Authoring
             _tagsPool = world.GetPool<Tags>();
             _hexagonFilter = world.Filter<Hexagon>().End();
 
-            return FindCloseObjects(position);
+            bool result = FindCloseObjects(position);
+
+            if (Inverse)
+            {
+                return !result;
+            }
+
+            return result;
         }
 
         private bool FindCloseObjects(Vector2Int position)
@@ -77,13 +84,13 @@ namespace Tonarchy.MiniGame.Authoring
 
             foreach (TagCountPair tagCountPair in tagCountPairs)
             {
-                if (tagCountPair.Count > 0)
+                if (tagCountPair.Count <= 0)
                 {
-                    return false;
+                    return true;
                 }
             }
 
-            return true;
+            return false;
         }
 
         private void UpdateTagCounts(List<string> tagsList, List<TagCountPair> tagSettingsCopy)

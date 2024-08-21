@@ -7,6 +7,8 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
 {
     public class HexagonPrefab : MonoBehaviour
     {
+        public bool IsRoot = false;
+        
         private EntityAuthoring _entityAuthoring;
         private PlacementChecker _placementChecker;
         private AdjacencyCalculator _adjacencyCalculator;

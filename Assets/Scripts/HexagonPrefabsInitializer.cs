@@ -40,5 +40,10 @@ namespace Tonarchy.MiniGame
 
             return result;
         }
+        
+        private void OnValidate()
+        {
+            _hexagonPrefabs.RemoveAll(hexagon => hexagon.IsRoot);
+        }
     }
 }
