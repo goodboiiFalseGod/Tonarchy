@@ -8,8 +8,16 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class PlacementRuleTagsInRadius : PlacementRule
     {
-        [SerializeField] private List<TagCountPair> _tagSettings;
-        [SerializeField] private int Radius;
+        [SerializeField]
+        private List<TagCountPair> _tagSettings;
+
+        [SerializeField]
+        private int _radius;
+        public int Radius
+        {
+            get => _radius;
+            set => _radius = value;
+        }
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
@@ -22,7 +30,7 @@ namespace Tonarchy.MiniGame.Authoring
 
             return FindCloseObjects(position);
         }
-        
+
         private bool FindCloseObjects(Vector2Int position)
         {
             int radius = Radius * 2;
@@ -30,7 +38,8 @@ namespace Tonarchy.MiniGame.Authoring
             Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
             Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> _occupiedPositions = new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> _occupiedPositions =
+                new Dictionary<Vector2Int, List<int>>();
             List<TagCountPair> tagCountPairs = _tagSettings.ToList();
 
             foreach (int hexagonEntity in _hexagonFilter)
@@ -42,13 +51,13 @@ namespace Tonarchy.MiniGame.Authoring
                 }
                 _occupiedPositions[hexagon.Position].Add(hexagonEntity);
             }
-            
+
             for (int i = bottomLeft.x; i <= topRight.x; i++)
             {
                 for (int j = bottomLeft.y; j <= topRight.y; j++)
                 {
                     Vector2Int testPosition = new Vector2Int(i, j);
-                    
+
                     if (_occupiedPositions.ContainsKey(testPosition))
                     {
                         foreach (int hexEntity in _occupiedPositions[testPosition])
@@ -58,7 +67,7 @@ namespace Tonarchy.MiniGame.Authoring
                                 ref Tags tags = ref _tagsPool.Get(hexEntity);
 
                                 List<string> tagsList = tags.TagList;
-                                
+
                                 UpdateTagCounts(tagsList, tagCountPairs);
                             }
                         }
@@ -73,10 +82,10 @@ namespace Tonarchy.MiniGame.Authoring
                     return false;
                 }
             }
-            
+
             return true;
         }
-        
+
         private void UpdateTagCounts(List<string> tagsList, List<TagCountPair> tagSettingsCopy)
         {
             // Создаем HashSet для быстрого поиска
@@ -89,9 +98,21 @@ namespace Tonarchy.MiniGame.Authoring
                 if (tagSet.Contains(tagSetting.Tag.name))
                 {
                     // Уменьшаем значение Count
-                    tagSettingsCopy[i] = new TagCountPair { Tag = tagSetting.Tag, Count = tagSetting.Count - 1 };
+                    tagSettingsCopy[i] = new TagCountPair
+                    {
+                        Tag = tagSetting.Tag,
+                        Count = tagSetting.Count - 1
+                    };
                 }
             }
+        }
+
+        public void AddTag(GameObject tag)
+        {
+            if (_tagSettings is null)
+                _tagSettings = new List<TagCountPair>();
+
+            _tagSettings.Add(new TagCountPair { Tag = tag, Count = 1 });
         }
     }
 }

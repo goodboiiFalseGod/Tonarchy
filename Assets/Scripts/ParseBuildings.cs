@@ -4,13 +4,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Authoring;
 using Authoring.AppearanceRules;
-using Cysharp.Threading.Tasks;
 using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
-using Google.Apis.Sheets.v4.Data;
+using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http.DTO;
+using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using UnityEditor;
 using UnityEngine;
@@ -21,13 +20,23 @@ public class ParseBuildings : EditorWindow
     // The name of your application
     const string ApplicationName = "Tonarchy";
     const string SpreadsheetId = "1t4JjZweFk_YlQMfnDKwqi9mHiy99B6vT89Wj7depao4";
-    const string SheetName = "B_Stats";
-    const int RowFrom = 4;
-    const int RowTo = 78;
+    const string StatsSheetName = "B_Stats";
+    const string ComboSheetName = "B_Combo";
+    const int StatsRowFrom = 4;
+    const int StatsRowTo = 78;
+    const int ComboRowFrom = 5;
+    const int ComboRowTo = 6378;
 
     const string TexturesPath = "Assets/Textures/Buildings";
     const string GeneratedPath = "Assets/Prefabs/Buildings/Generated";
-    const string BuildingsPrefabPath = "Assets/Prefabs/HexagonAuthoting/Buildings.prefab";
+    const string BuildingsPrefabPath = "Assets/Prefabs/Buildings/BuildingsBase.prefab";
+    const string TagsPath = "Assets/Prefabs/HexagonAuthoting/Tags";
+
+    IntegerField StatsRowFromField;
+    IntegerField StatsRowToField;
+
+    IntegerField ComboRowFromField;
+    IntegerField ComboRowToField;
 
     [MenuItem("Tools/Parse Buildings Assets")]
     public static void ShowParseBuildings()
@@ -41,13 +50,33 @@ public class ParseBuildings : EditorWindow
         // Each editor window contains a root VisualElement object
         VisualElement root = rootVisualElement;
 
+        root.Add(new Label("\n"));
+
+        root.Add(new Label("Stats Row From"));
+        StatsRowFromField = new IntegerField() { value = StatsRowFrom };
+        root.Add(StatsRowFromField);
+
+        root.Add(new Label("Stats Row To"));
+        StatsRowToField = new IntegerField() { value = StatsRowTo };
+        root.Add(StatsRowToField);
+
+        root.Add(new Label("\n\n"));
+
+        root.Add(new Label("Combo Row From"));
+        ComboRowFromField = new IntegerField() { value = ComboRowFrom };
+        root.Add(ComboRowFromField);
+
+        root.Add(new Label("Combo Row To"));
+        ComboRowToField = new IntegerField() { value = ComboRowTo };
+        root.Add(ComboRowToField);
+
+        root.Add(new Label("\n"));
+
         // Create button
         Button button = new Button();
         button.name = "button";
         button.text = "Parse!";
-
         button.clicked += CreateAssets;
-
         root.Add(button);
     }
 
@@ -61,33 +90,12 @@ public class ParseBuildings : EditorWindow
             }
         );
 
-        // Define the range of data you want to retrieve from the sheet
-        string range = $"{SheetName}!B{RowFrom}:N{RowTo}"; // Modify this range as needed
+        var buildingsData = FetchStats(service);
 
-        // Create the request to get data from the specified range
-        SpreadsheetsResource.ValuesResource.GetRequest request = service.Spreadsheets.Values.Get(
-            SpreadsheetId,
-            range
-        );
-
-        // Execute the request and fetch the data
-        ValueRange response = request.Execute();
-        IList<IList<object>> values = response.Values;
-
-        var buildingsData = new List<BuildingsDataDTO>();
-
-        // Output the retrieved data
-        if (values != null && values.Count > 0)
-            foreach (var row in values)
-                buildingsData.Add(ParseData(string.Join(", ", row)));
-        else
-            Debug.Log("No data found.");
-
+        // Creating new assets
         foreach (var item in buildingsData)
         {
-            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(
-                BuildingsPrefabPath //     $"{DefaultsPath}/{item.Building_Name}.prefab"
-            );
+            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(BuildingsPrefabPath);
 
             // Modify the object before creating the prefab
             GameObject newObject = Instantiate(objectToDuplicate);
@@ -99,28 +107,53 @@ public class ParseBuildings : EditorWindow
 
             newObject.name = item.Building_Name;
             var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
-                $"{TexturesPath}/{item.Building_Name}/{item.Building_Name}{item.B_Level}.png"
+                $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}_{item.B_Level}.png"
             );
+
+            // Adding texture
             if (texture is not null)
                 newObject.GetComponent<HexagonPrefab>().Sprite = texture;
 
+            // Setting appearance rule
             newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
                 item.B_Appear_BaseChance ?? 0;
 
-            string prefabPath = Path.Combine(
-                GeneratedPath,
-                item.Building_Name + item.B_Level + ".prefab"
+            // Adding Hexgaon type tag
+            var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{TagsPath}/{item.Required_Hex}.prefab"
             );
 
+            newObject.GetComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
+
             // Create the prefab
-            PrefabUtility.SaveAsPrefabAsset(newObject, prefabPath);
+            PrefabUtility.SaveAsPrefabAsset(
+                newObject,
+                $"{GeneratedPath}/{item.Building_Name.Trim()}{item.B_Level}.prefab"
+            );
 
             // Clean up the temporary GameObject in the scene
             DestroyImmediate(newObject);
-
-            // Refresh the AssetDatabase to show the new prefab
         }
+
+        // Refresh the AssetDatabase to show the new prefab
         AssetDatabase.Refresh();
+
+        // Combos
+        var combos = FetchCombos(service);
+        foreach (
+            var assetPath in Directory.GetFiles(GeneratedPath).Where(x => !x.EndsWith(".meta"))
+        )
+        {
+            var gameObject = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+            var gameObjectNameBase = gameObject.name.Remove(gameObject.name.Length - 1, 1).Trim();
+            var itemCombos = combos.Where(x => x.Building.Trim() == gameObjectNameBase).ToList();
+
+            foreach (var combo in itemCombos)
+            {
+                ParsePlacementRuleTagsCombo(gameObject, combo);
+                ParseAdjacencyRuleTagsCombo(gameObject, combo);
+            }
+        }
     }
 
     private BuildingsDataDTO ParseData(string dataChunk)
@@ -129,33 +162,189 @@ public class ParseBuildings : EditorWindow
 
         var res = new BuildingsDataDTO()
         {
-            Building_Name = dataArray[0],
-            B_Level = Convert.ToInt32(dataArray[1].Replace("LvL-", "")),
-            B_Object_Tags = dataArray[2],
-            B_Sprite_Name = dataArray[3],
-            B_ForUpgrade = dataArray[4],
-            B_UpgradeTime = Convert.ToInt32(dataArray[5]),
-            B_BaseInc_FAYRb = Convert.ToInt32(dataArray[6]),
-            B_BaseInc_AO = Convert.ToInt32(dataArray[7]),
-            b_power = Convert.ToDouble(dataArray[8], CultureInfo.InvariantCulture),
+            Required_Hex = dataArray[0],
+            Building_Name = dataArray[1],
+            B_Level = Convert.ToInt32(dataArray[2].Replace("LvL-", "")),
+            B_Object_Tags = dataArray[3],
+            B_Sprite_Name = dataArray[4],
+            B_ForUpgrade = dataArray[5],
+            B_UpgradeTime = Convert.ToInt32(dataArray[6]),
+            B_BaseInc_FAYRb = Convert.ToInt32(dataArray[7]),
+            B_BaseInc_AO = Convert.ToInt32(dataArray[8]),
+            b_power = Convert.ToDouble(dataArray[9], CultureInfo.InvariantCulture),
             B_Appear_BaseChance =
-                dataArray[9] != " "
-                    ? float.Parse(dataArray[9], CultureInfo.InvariantCulture)
+                dataArray[10] != " "
+                    ? float.Parse(dataArray[10], CultureInfo.InvariantCulture)
                     : null,
-            B_MinimalChance = Convert.ToInt32(dataArray[10]),
+            B_MinimalChance = Convert.ToInt32(dataArray[11]),
             B_Appear_k_ChanceDown =
-                dataArray.ElementAtOrDefault(11) != " "
+                dataArray.ElementAtOrDefault(12) != " "
                     ? Convert.ToDouble(
-                        dataArray.ElementAtOrDefault(11),
+                        dataArray.ElementAtOrDefault(12),
                         CultureInfo.InvariantCulture
                     )
                     : null,
             when_chance_is_min =
-                dataArray.ElementAtOrDefault(12) != " "
-                    ? Convert.ToInt32(dataArray.ElementAtOrDefault(12))
+                dataArray.ElementAtOrDefault(13) != " "
+                    ? Convert.ToInt32(dataArray.ElementAtOrDefault(13))
                     : null,
         };
         return res;
     }
+
+    private List<BuildingsDataDTO> FetchStats(SheetsService service)
+    { // Define the range of data you want to retrieve from the sheet
+        string range = $"{StatsSheetName}!B{StatsRowFromField.value}:N{StatsRowToField.value}"; // Modify this range as needed
+
+        // Create the request to get data from the specified range
+        var request = service.Spreadsheets.Values.Get(SpreadsheetId, range);
+
+        // Execute the request and fetch the data
+        var response = request.Execute();
+        var values = response.Values;
+
+        var buildingsData = new List<BuildingsDataDTO>();
+
+        // Output the retrieved data
+        if (values != null && values.Count > 0)
+            foreach (var row in values)
+                buildingsData.Add(ParseData(string.Join(", ", row)));
+        else
+            Debug.Log("No data found.");
+        return buildingsData;
+    }
+
+    private List<CombosDataDTO> FetchCombos(SheetsService service)
+    {
+        string range = $"{ComboSheetName}!B{ComboRowFromField.value}:N{ComboRowToField.value}";
+
+        var request = service.Spreadsheets.Values.Get(SpreadsheetId, range);
+
+        var response = request.Execute();
+        var values = response.Values;
+
+        //  Filtering empty entries
+        values = values.Where(x => x.Count > 1).ToList();
+
+        var combosData = new List<CombosDataDTO>();
+
+        if (values != null && values.Count > 0)
+            foreach (var row in values)
+            {
+                combosData.Add(
+                    new CombosDataDTO()
+                    {
+                        Building = row[0].ToString(),
+                        BuildingLevel = Convert.ToInt32(row[1].ToString().Replace("LvL-", "")),
+                        BuildingNear = row[2].ToString(),
+                        BuildingNearLevel = Convert.ToInt32(row[3].ToString().Replace("LvL-", "")),
+                        Radius = Convert.ToInt32(row.ElementAtOrDefault(4)),
+                        Bonus = Convert.ToInt32(row.ElementAtOrDefault(5)),
+                    }
+                );
+            }
+        else
+            Debug.Log("No combo data found.");
+
+        return combosData;
+    }
+
+    private void ParsePlacementRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    {
+        var placementRuleComponents = gameObject
+            .GetComponents<PlacementRuleTagsInRadius>()
+            .ToList();
+
+        // First one comes from Hexagon Type tag
+        if (placementRuleComponents.Count == 1)
+        {
+            var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
+
+            comp.AddTag(
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                )
+            );
+            comp.Radius = combo.Radius;
+        }
+        else
+        {
+            var exisitingComponent = placementRuleComponents.FirstOrDefault(x =>
+                x.Radius == combo.Radius
+            );
+
+            // If we already have a component with the same radius - add new tag
+            if (exisitingComponent is not null)
+            {
+                exisitingComponent.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+            }
+            // Otherwise - create new component
+            else
+            {
+                var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
+                comp.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    )
+                );
+                comp.Radius = combo.Radius;
+            }
+        }
+    }
+
+    private void ParseAdjacencyRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    {
+        var adjacencyRuleComponents = gameObject
+            .GetComponents<AdjacencyRuleTagsInRadius>()
+            .ToList();
+
+        // First one comes from Hexagon Type tag
+        if (adjacencyRuleComponents.Count == 1)
+        {
+            var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
+
+            comp.AddTag(
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                ),
+                combo.Bonus
+            );
+            comp.Radius = combo.Radius;
+        }
+        else
+        {
+            var exisitingComponent = adjacencyRuleComponents.FirstOrDefault(x =>
+                x.Radius == combo.Radius
+            );
+
+            // If we already have a component with the same radius - add new tag
+            if (exisitingComponent is not null)
+            {
+                exisitingComponent.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    ),
+                    combo.Bonus
+                );
+            }
+            // Otherwise - create new component
+            else
+            {
+                var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
+                comp.AddTag(
+                    AssetDatabase.LoadAssetAtPath<GameObject>(
+                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
+                    ),
+                    combo.Bonus
+                );
+                comp.Radius = combo.Radius;
+            }
+        }
+    }
 }
+
 #endif

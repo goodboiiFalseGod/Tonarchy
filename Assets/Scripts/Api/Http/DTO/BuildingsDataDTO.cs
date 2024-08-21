@@ -5,6 +5,7 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
     [Serializable]
     public class BuildingsDataDTO
     {
+        public string Required_Hex { get; set; }
         public string Building_Name { get; set; }
         public int B_Level { get; set; }
         public string B_Object_Tags { get; set; }
