@@ -22,16 +22,21 @@ public class ParseBuildings : EditorWindow
     const string SpreadsheetId = "1t4JjZweFk_YlQMfnDKwqi9mHiy99B6vT89Wj7depao4";
     const string StatsSheetName = "B_Stats";
     const string ComboSheetName = "B_Combo";
-    const int RowFrom = 4;
-    const int RowTo = 78;
+    const int StatsRowFrom = 4;
+    const int StatsRowTo = 78;
+    const int ComboRowFrom = 5;
+    const int ComboRowTo = 6378;
 
     const string TexturesPath = "Assets/Textures/Buildings";
     const string GeneratedPath = "Assets/Prefabs/Buildings/Generated";
     const string BuildingsPrefabPath = "Assets/Prefabs/Buildings/BuildingsBase.prefab";
     const string TagsPath = "Assets/Prefabs/HexagonAuthoting/Tags";
 
-    IntegerField RowFromField;
-    IntegerField RowToField;
+    IntegerField StatsRowFromField;
+    IntegerField StatsRowToField;
+
+    IntegerField ComboRowFromField;
+    IntegerField ComboRowToField;
 
     [MenuItem("Tools/Parse Buildings Assets")]
     public static void ShowParseBuildings()
@@ -45,13 +50,27 @@ public class ParseBuildings : EditorWindow
         // Each editor window contains a root VisualElement object
         VisualElement root = rootVisualElement;
 
-        root.Add(new Label("Row From"));
-        RowFromField = new IntegerField() { value = RowFrom };
-        root.Add(RowFromField);
+        root.Add(new Label("\n"));
 
-        root.Add(new Label("Row To"));
-        RowToField = new IntegerField() { value = RowTo };
-        root.Add(RowToField);
+        root.Add(new Label("Stats Row From"));
+        StatsRowFromField = new IntegerField() { value = StatsRowFrom };
+        root.Add(StatsRowFromField);
+
+        root.Add(new Label("Stats Row To"));
+        StatsRowToField = new IntegerField() { value = StatsRowTo };
+        root.Add(StatsRowToField);
+
+        root.Add(new Label("\n\n"));
+
+        root.Add(new Label("Combo Row From"));
+        ComboRowFromField = new IntegerField() { value = ComboRowFrom };
+        root.Add(ComboRowFromField);
+
+        root.Add(new Label("Combo Row To"));
+        ComboRowToField = new IntegerField() { value = ComboRowTo };
+        root.Add(ComboRowToField);
+
+        root.Add(new Label("\n"));
 
         // Create button
         Button button = new Button();
@@ -71,24 +90,7 @@ public class ParseBuildings : EditorWindow
             }
         );
 
-        // Define the range of data you want to retrieve from the sheet
-        string range = $"{StatsSheetName}!B{RowFromField.value}:N{RowToField.value}"; // Modify this range as needed
-
-        // Create the request to get data from the specified range
-        var request = service.Spreadsheets.Values.Get(SpreadsheetId, range);
-
-        // Execute the request and fetch the data
-        var response = request.Execute();
-        var values = response.Values;
-
-        var buildingsData = new List<BuildingsDataDTO>();
-
-        // Output the retrieved data
-        if (values != null && values.Count > 0)
-            foreach (var row in values)
-                buildingsData.Add(ParseData(string.Join(", ", row)));
-        else
-            Debug.Log("No data found.");
+        var buildingsData = FetchStats(service);
 
         // Creating new assets
         foreach (var item in buildingsData)
@@ -105,7 +107,7 @@ public class ParseBuildings : EditorWindow
 
             newObject.name = item.Building_Name;
             var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
-                $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}{item.B_Level}.png"
+                $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}_{item.B_Level}.png"
             );
 
             // Adding texture
@@ -132,6 +134,7 @@ public class ParseBuildings : EditorWindow
             // Clean up the temporary GameObject in the scene
             DestroyImmediate(newObject);
         }
+
         // Refresh the AssetDatabase to show the new prefab
         AssetDatabase.Refresh();
 
@@ -147,10 +150,8 @@ public class ParseBuildings : EditorWindow
 
             foreach (var combo in itemCombos)
             {
-                // ParseRuleTagsCombo<PlacementRuleTagsInRadius>(gameObject, combo);
-                // ParseRuleTagsCombo<AdjacencyRuleTagsInRadius>(gameObject, combo);
                 ParsePlacementRuleTagsCombo(gameObject, combo);
-                AdjacencyRuleTagsCombo(gameObject, combo);
+                ParseAdjacencyRuleTagsCombo(gameObject, combo);
             }
         }
     }
@@ -191,12 +192,31 @@ public class ParseBuildings : EditorWindow
         return res;
     }
 
+    private List<BuildingsDataDTO> FetchStats(SheetsService service)
+    { // Define the range of data you want to retrieve from the sheet
+        string range = $"{StatsSheetName}!B{StatsRowFromField.value}:N{StatsRowToField.value}"; // Modify this range as needed
+
+        // Create the request to get data from the specified range
+        var request = service.Spreadsheets.Values.Get(SpreadsheetId, range);
+
+        // Execute the request and fetch the data
+        var response = request.Execute();
+        var values = response.Values;
+
+        var buildingsData = new List<BuildingsDataDTO>();
+
+        // Output the retrieved data
+        if (values != null && values.Count > 0)
+            foreach (var row in values)
+                buildingsData.Add(ParseData(string.Join(", ", row)));
+        else
+            Debug.Log("No data found.");
+        return buildingsData;
+    }
+
     private List<CombosDataDTO> FetchCombos(SheetsService service)
     {
-        var from = 5;
-        var to = 6378;
-
-        string range = $"{ComboSheetName}!B{from}:N{to}";
+        string range = $"{ComboSheetName}!B{ComboRowFromField.value}:N{ComboRowToField.value}";
 
         var request = service.Spreadsheets.Values.Get(SpreadsheetId, range);
 
@@ -276,7 +296,7 @@ public class ParseBuildings : EditorWindow
         }
     }
 
-    private void AdjacencyRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    private void ParseAdjacencyRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
     {
         var adjacencyRuleComponents = gameObject
             .GetComponents<AdjacencyRuleTagsInRadius>()
@@ -325,63 +345,6 @@ public class ParseBuildings : EditorWindow
             }
         }
     }
-
-    private void ParseRuleTagsCombo<T>(GameObject gameObject, CombosDataDTO combo)
-        where T : Component, IAddRuleTag
-    {
-        //AdjacencyRuleTagsInRadius
-
-        var adjacencyRuleComponents = gameObject.GetComponents<T>().ToList();
-
-        // First one comes from Hexagon Type tag
-        if (adjacencyRuleComponents.Count == 1)
-        {
-            var comp = gameObject.AddComponent<T>();
-
-            comp.AddTag(
-                AssetDatabase.LoadAssetAtPath<GameObject>(
-                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                )
-            );
-            comp.Radius = combo.Radius;
-        }
-        else
-        {
-            var exisitingComponent = adjacencyRuleComponents
-                .Skip(1)
-                .FirstOrDefault(x => x.Radius == combo.Radius);
-
-            // If we already have a component with the same radius - add new tag
-            if (exisitingComponent is not null)
-            {
-                exisitingComponent.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
-                );
-            }
-            // Otherwise - create new component
-            else
-            {
-                var comp = gameObject.AddComponent<T>();
-                comp.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
-                );
-                comp.Radius = combo.Radius;
-            }
-        }
-    }
 }
 
-class CombosDataDTO
-{
-    public string Building { get; set; }
-    public int BuildingLevel { get; set; }
-    public string BuildingNear { get; set; }
-    public int BuildingNearLevel { get; set; }
-    public int Radius { get; set; }
-    public int Bonus { get; set; }
-}
 #endif

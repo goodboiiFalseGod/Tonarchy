@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
 {
-    public class AdjacencyRuleTagsInRadius : AdjacencyRule //, IAddRuleTag
+    public class AdjacencyRuleTagsInRadius : AdjacencyRule
     {
         [SerializeField]
         private List<TagIncomePair> _tagSettings;

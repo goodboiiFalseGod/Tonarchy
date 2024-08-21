@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Authoring
 {
-    public class PlacementRuleTagsInRadius : PlacementRule //, IAddRuleTag
+    public class PlacementRuleTagsInRadius : PlacementRule
     {
         [SerializeField]
         private List<TagCountPair> _tagSettings;
