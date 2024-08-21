@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Authoring;
 using UnityEngine;
@@ -17,10 +18,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         private Sprite _sprite;
 
         [SerializeField]
-        private List<Sprite> _backgroundSprites;
-
-        [SerializeField]
-        private List<Sprite> _foregroundSprites;
+        private List<DecorationChance> _backgroundSprites;
 
         [SerializeField]
         private HexagonLayers _layer;
@@ -35,8 +33,8 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
             get => _sprite;
             set => _sprite = value;
         }
-        public List<Sprite> BackgroundSprites => _backgroundSprites;
-        public List<Sprite> ForegroundSprites => _foregroundSprites;
+        public List<DecorationChance> BackgroundSprites => _backgroundSprites;
+        public float DecorationAppearChance = 1f;
         public HexagonLayers HexagonLayer => _layer;
         
         public int Layer
@@ -63,6 +61,32 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
             _adjacencyCalculator = adjacencyCalculator;
             _apperanceCalculator = apperanceCalculator;
             _mergeChecker = mergeChecker;
+        }
+        
+        [Serializable]
+        public struct DecorationChance
+        {
+            public Sprite Decoration;
+            public float Chance;
+        }
+
+        public List<Sprite> ConvertToDecorationChances;
+
+        private void OnValidate()
+        {
+            if (ConvertToDecorationChances != null && ConvertToDecorationChances.Count != 0)
+            {
+                foreach (Sprite sprite in ConvertToDecorationChances)
+                {
+                    DecorationChance decorationChance = new DecorationChance();
+                    decorationChance.Decoration = sprite;
+                    decorationChance.Chance = 0.5f;
+
+                    _backgroundSprites.Add(decorationChance);
+                }
+            }
+            
+            ConvertToDecorationChances.Clear();
         }
     }
 }

@@ -53,12 +53,33 @@ MonoBehaviour:
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: b8d47870d227efe4abf322a772813184, type: 3}
   _backgroundSprites:
-  - {fileID: 21300000, guid: d69b6ab90fcc4af49b3a8ae7813f7aad, type: 3}
-  - {fileID: 21300000, guid: 74917a97a2d856c4b8b8570ac27d9c48, type: 3}
-  - {fileID: 21300000, guid: 9e8bbedab8a0d2c45829fcb56e9058a7, type: 3}
-  - {fileID: 0}
-  _foregroundSprites: []
+  - Decoration: {fileID: 21300000, guid: 0e0fb95185415e446ab1d886363866b4, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: d09a9aa4640057645a06e686987a629a, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 995af348d5a08a6489b7f6eba400e2fd, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: b89664b1685feab40938472ecbdba9cc, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 14cbd4ada38c69e44900f9defdbaa0a9, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 14786714e20b0244d960b04c70186b1c, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 15ebe2649e3916d4c8d7a5b76b4d2930, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 8e46a1783995c964397cce0dc546c400, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 37be328ee5ba37941ad1eac140213472, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 29b7689bb918b4b408d4812666c7df62, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: 4bcca78fe6d435f4ea022840cdc5e221, type: 3}
+    Chance: 0.5
+  - Decoration: {fileID: 21300000, guid: fc4a1883aa347c944b414464c82674cb, type: 3}
+    Chance: 0.5
   _layer: 0
+  DecorationAppearChance: 0.25
+  ConvertToDecorationChances: []
 --- !u!114 &-2638453635847410674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101,7 +122,7 @@ MonoBehaviour:
   _tagSettings:
   - Tag: {fileID: 1483514621729207841, guid: f226dda1146d7dc40ad1fcacb766fe44, type: 3}
     Count: 1
-  Radius: 1
+  _radius: 1
 --- !u!114 &7039645794636266264
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -53,10 +53,14 @@ MonoBehaviour:
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: ab73c274a10d6b0469787336150eaf7a, type: 3}
   _backgroundSprites:
-  - {fileID: 21300000, guid: db0db8e13c033764cbd64a2030625b1d, type: 3}
-  - {fileID: 21300000, guid: c35dc585c4b26c6408df87ff7cc45639, type: 3}
-  - {fileID: 21300000, guid: 72fc591be399ab741be4a56534377598, type: 3}
-  - {fileID: 21300000, guid: 2b4fd7fb4152b714090179032bc3558e, type: 3}
+  - Decoration: {fileID: 21300000, guid: f72307aee4a2a9f4b97890a4231a1ad7, type: 3}
+    Chance: 0.3
+  - Decoration: {fileID: 21300000, guid: e5c880bcd30bc5845a02344e72db5edb, type: 3}
+    Chance: 0.3
+  - Decoration: {fileID: 21300000, guid: b89596d7c9b21ce4d997fc4fcccdc4a4, type: 3}
+    Chance: 0.3
+  - Decoration: {fileID: 21300000, guid: 6eebaaeecc42eb54e87daedc899fad73, type: 3}
+    Chance: 0.3
   _foregroundSprites: []
   _layer: 0
 --- !u!114 &-2638453635847410674
