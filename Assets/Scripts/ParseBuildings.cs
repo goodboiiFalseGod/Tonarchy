@@ -11,6 +11,7 @@ using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -158,12 +159,14 @@ public class ParseBuildings : EditorWindow
                 gameObject.name.Substring(gameObject.name.Length - 1)
             );
 
+            var mergeRuleWithSelfComponent = gameObject.GetComponent<MergeRuleWithSelf>();
             if (gameObjectLevel < 5)
-                gameObject.GetComponent<MergeRuleWithSelf>().UpgradedHexagon =
+                mergeRuleWithSelfComponent.UpgradedHexagon =
                     AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
                         $"{GeneratedPath}/{gameObjectNameBase}{gameObjectLevel + 1}.prefab"
                     );
-            ;
+            else
+                DestroyImmediate(mergeRuleWithSelfComponent, true);
         }
     }
 
