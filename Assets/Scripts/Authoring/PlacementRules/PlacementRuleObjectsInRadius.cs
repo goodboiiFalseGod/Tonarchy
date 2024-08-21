@@ -20,7 +20,14 @@ namespace Tonarchy.MiniGame.Authoring
             _hexagonPool = world.GetPool<Hexagon>();
             _hexagonFilter = world.Filter<Hexagon>().End();
 
-            return FindCloseObjects(position);
+            bool result = FindCloseObjects(position);
+            
+            if (Inverse)
+            {
+                return !result;
+            }
+            
+            return result;
         }
         
         private bool FindCloseObjects(Vector2Int position)
