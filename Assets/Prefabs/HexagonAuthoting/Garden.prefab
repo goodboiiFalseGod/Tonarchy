@@ -52,15 +52,21 @@ MonoBehaviour:
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
   _backgroundSprites:
-  - {fileID: 21300000, guid: 1573d155714b81f41a50ebf6113af2c8, type: 3}
-  - {fileID: 21300000, guid: 79af2f9df28aece439f96d2aa4fb74a1, type: 3}
-  - {fileID: 21300000, guid: 51fb790abe8d4244c9481ac28bc1da69, type: 3}
-  - {fileID: 0}
-  _foregroundSprites:
-  - {fileID: 21300000, guid: 1573d155714b81f41a50ebf6113af2c8, type: 3}
-  - {fileID: 21300000, guid: 79af2f9df28aece439f96d2aa4fb74a1, type: 3}
-  - {fileID: 21300000, guid: 51fb790abe8d4244c9481ac28bc1da69, type: 3}
+  - Decoration: {fileID: 21300000, guid: afab079bf626b4e4fbd73ba3bbb125d5, type: 3}
+    Chance: 0.1
+  - Decoration: {fileID: 21300000, guid: e3a2c04f5d9060d43883684cb0c2f63f, type: 3}
+    Chance: 0.1
+  - Decoration: {fileID: 21300000, guid: 1ccf2f06ec7a9504d8e8ceeeab2ef1ef, type: 3}
+    Chance: 0.1
+  - Decoration: {fileID: 21300000, guid: 35a9c1d3eaee8dc47a2953d9a69d56f1, type: 3}
+    Chance: 0.1
+  - Decoration: {fileID: 21300000, guid: 22fa1429775a40d468255e3f9c7352e4, type: 3}
+    Chance: 0.1
+  - Decoration: {fileID: 21300000, guid: 22fa1429775a40d468255e3f9c7352e4, type: 3}
+    Chance: 0.5
   _layer: 0
+  DecorationAppearChance: 0.5
+  ConvertToDecorationChances: []
 --- !u!114 &-2638453635847410674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +109,7 @@ MonoBehaviour:
   _tagSettings:
   - Tag: {fileID: 1483514621729207841, guid: 6fb871b8f5861304494fca6b67e0aaec, type: 3}
     Count: 2
-  Radius: 1
+  _radius: 0
 --- !u!114 &8596482109236614436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,7 +125,7 @@ MonoBehaviour:
   _tagSettings:
   - Tag: {fileID: 1483514621729207841, guid: 6fb871b8f5861304494fca6b67e0aaec, type: 3}
     AdditionalIncome: 1
-  Radius: 1
+  _radius: 0
 --- !u!114 &5870339520625046679
 MonoBehaviour:
   m_ObjectHideFlags: 0

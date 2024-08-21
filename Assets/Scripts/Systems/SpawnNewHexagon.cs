@@ -131,32 +131,61 @@ namespace Tonarchy.MiniGame.Systems
             _acceptDeclineButtonsView.Toggle(false);
         }
 
-        private void RandomizeDecorations(ref Hexagon hexagon)
+private void RandomizeDecorations(ref Hexagon hexagon)
+{
+    if (Random.value > hexagon.HexagonPrefab.DecorationAppearChance)
+    {
+        return;
+    }
+    
+    // Randomize background decoration based on chance
+    if (hexagon.HexagonPrefab.BackgroundSprites.Count > 0)
+    {
+        Sprite selectedBackground = GetRandomDecoration(hexagon.HexagonPrefab.BackgroundSprites);
+        if (selectedBackground != null)
         {
-            int totalElements = hexagon.HexagonPrefab.BackgroundSprites.Count;
-            int randomIndex = Random.Range(0, totalElements);
-            if (randomIndex < hexagon.HexagonPrefab.BackgroundSprites.Count)
-            {
-                if (hexagon.HexagonPrefab.BackgroundSprites[randomIndex] != null)
-                {
-                    hexagon.View.SetBackgroundDecoration(hexagon.HexagonPrefab.BackgroundSprites[randomIndex]);
-                }
-            }
-            
-            totalElements = hexagon.HexagonPrefab.ForegroundSprites.Count + 1;
-            int randomIndex1 = Random.Range(0, totalElements);
-            if (randomIndex1 < hexagon.HexagonPrefab.ForegroundSprites.Count)
-            {
-                hexagon.View.SetForegroundDecoration1(hexagon.HexagonPrefab.ForegroundSprites[randomIndex1]);
-            }
-            
-            totalElements = hexagon.HexagonPrefab.ForegroundSprites.Count + 1;
-            randomIndex = Random.Range(0, totalElements);
-            if (randomIndex < hexagon.HexagonPrefab.ForegroundSprites.Count && randomIndex != randomIndex1)
-            {
-                hexagon.View.SetForegroundDecoration2(hexagon.HexagonPrefab.ForegroundSprites[randomIndex]);
-            }
+            hexagon.View.SetBackgroundDecoration(selectedBackground);
         }
+    }
+}
+
+private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorationChances)
+{
+    // Calculate the total weight of all decorations
+    float totalWeight = 0f;
+    foreach (var decorationChance in decorationChances)
+    {
+        totalWeight += decorationChance.Chance;
+    }
+
+    // If total weight is 0, no decoration can be selected
+    if (totalWeight == 0f)
+    {
+        return null;
+    }
+
+    // Generate a random value within the total weight
+    float randomValue = Random.Range(0f, totalWeight);
+    float currentSum = 0f;
+
+    foreach (var decorationChance in decorationChances)
+    {
+        // Skip decorations with 0 chance
+        if (decorationChance.Chance == 0f)
+        {
+            continue;
+        }
+
+        currentSum += decorationChance.Chance;
+        if (randomValue <= currentSum)
+        {
+            return decorationChance.Decoration;
+        }
+    }
+
+    return null; // In case no decoration is selected, although this should rarely happen
+}
+
 
         private void Load()
         {
