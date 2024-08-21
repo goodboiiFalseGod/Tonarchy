@@ -50,4 +50,12 @@ export class TelegramProvider {
   public sendMessageToBot(message: string): void {
     this.getApi().sendData(message);
   }
+  
+  public openTelegramLink(url: string): void {
+    this.getApi().openTelegramLink(url);
+  }
+
+  public openLink(url: string): void {
+    this.getApi().openLink(url);
+  }
 }

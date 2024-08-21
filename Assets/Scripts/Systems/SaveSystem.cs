@@ -51,21 +51,28 @@ namespace Tonarchy.MiniGame.Systems
                 EcsWorld world = systems.GetWorld();
                 object[] components = null;
                 world.GetComponents(savableEntity, ref components);
-                var saveableComponents = components.OfType<ISavebleComponent>();
+                var savableComponents = components.OfType<ISavebleComponent>();
 
-                if (saveableComponents.Count() == 0)
+                if (savableComponents.Count() == 0)
                 {
                     continue;
                 }
                 
                 List<string> list = new List<string>();
 
-                foreach (ISavebleComponent saveableComponent in saveableComponents)
+                foreach (var savableComponent in savableComponents)
                 {
-                    list.Add(saveableComponent.Serialize());
+                    var serializedResult = savableComponent.Serialize();
+                    if (serializedResult != null)
+                    {
+                        list.Add(serializedResult);
+                    }
                 }
 
-                saveStruct.Items.Add(list);
+                if (list.Count > 0)
+                {
+                    saveStruct.Items.Add(list);
+                }
             }
             
             save = JsonConvert.SerializeObject(saveStruct);

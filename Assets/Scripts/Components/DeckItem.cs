@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components.Infrastructure;
+using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -13,6 +14,11 @@ namespace Tonarchy.MiniGame.Components
         public int Count { get; set; }
         public string Serialize()
         {
+            if (HexagonPrefab == null)
+            {
+                return null;
+            }
+            
             var path = HexagonPrefab.name;
 
             var serializableStruct = new DeckItemSerializable
