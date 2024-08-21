@@ -153,6 +153,17 @@ public class ParseBuildings : EditorWindow
                 ParsePlacementRuleTagsCombo(gameObject, combo);
                 ParseAdjacencyRuleTagsCombo(gameObject, combo);
             }
+
+            var gameObjectLevel = Convert.ToInt32(
+                gameObject.name.Substring(gameObject.name.Length - 1)
+            );
+
+            if (gameObjectLevel < 5)
+                gameObject.GetComponent<MergeRuleWithSelf>().UpgradedHexagon =
+                    AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
+                        $"{GeneratedPath}/{gameObjectNameBase}{gameObjectLevel + 1}.prefab"
+                    );
+            ;
         }
     }
 
