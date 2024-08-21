@@ -40,6 +40,15 @@ namespace Tonarchy.MiniGame.Systems
             _availableDrawsFilter = _world.Filter<AvailableDraws>().End();
 
             _drawHexagonsButton.Clicked += OnDrawClick;
+
+            foreach (int availableDrawsEntity in _availableDrawsFilter)
+            {
+                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                if (availableDraws.AvaialbleDraw > 0)
+                {
+                    OnDrawClick();
+                }
+            }
         }
 
         private void OnDrawClick()

@@ -17,7 +17,7 @@ namespace Tonarchy.MiniGame.UI
 
 		public void SetTime(TimeSpan timeSpan)
 		{
-			string formattedTimeSpan = $"{(int)timeSpan.TotalHours}h {timeSpan.Minutes}m {timeSpan.Seconds}s";
+			string formattedTimeSpan = $"{(int)timeSpan.TotalHours}ч {timeSpan.Minutes}м {timeSpan.Seconds}с";
 
 			if (timeSpan.TotalSeconds > 0)
 			{

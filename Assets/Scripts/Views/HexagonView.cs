@@ -156,7 +156,10 @@ namespace Tonarchy.MiniGame.Views
 						color = Color.green;
 					}
 					
-					Draw.ingame.xy.Line(LogicalToReal(position), LogicalToReal(entry.Key), color);
+					using (Draw.ingame.xy.WithLineWidth(1.5f)) {
+						Draw.ingame.xy.Arrowhead( Vector2.Lerp(LogicalToReal(position), LogicalToReal(entry.Key), 0.65f)  , LogicalToReal(entry.Key) - LogicalToReal(position), 0.25f, color);
+					}
+					
 				}
 			}
 		}
