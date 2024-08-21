@@ -389,7 +389,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C"
+  m_Text: CLAIM
 --- !u!1 &3772615639697735474
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,7 +601,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9d869ca44b5ead4fabed0aeecb82a2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minScale: {x: 0.8, y: 0.8, z: 0.8}
+  _minScale: 0.8
   _timeScale: 0.5
 --- !u!1 &4747377149397459197
 GameObject:
@@ -668,9 +668,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u043E\u0442 \u043E\u0431\u044A\u0435\u043A\u0442\u044B \u0434\u043B\u044F
-    \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u044F \u0444\u0435\u043E\u0434\u0430,
-    \u043C\u0438\u043B\u043E\u0440\u0434:"
+  m_text: 'Here are your fief components, my lord:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3a7c4e5d140665340b50288f623ecf7f, type: 2}
   m_sharedMaterial: {fileID: 3235238894534899530, guid: 3a7c4e5d140665340b50288f623ecf7f, type: 2}
@@ -697,7 +695,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32.55
+  m_fontSize: 38
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1102,7 +1100,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041D\u0430\u0431\u043E\u0440 \u0433\u0435\u043A\u0441\u043E\u0432 \u043F\u0440\u0438\u0431\u044B\u043B!"
+  m_text: The hex-pack is here!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d4a5f4e0c751b334482f85042f7ed9ee, type: 2}
   m_sharedMaterial: {fileID: 7228486749393149063, guid: d4a5f4e0c751b334482f85042f7ed9ee, type: 2}

@@ -18,7 +18,6 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class SpawnNewHexagon : IEcsInitSystem
     {
-        private const int GroundLayer = 0;
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly AOAdjencyView _aoAdjencyView;
@@ -116,7 +115,6 @@ namespace Tonarchy.MiniGame.Systems
                 
                 hexagon.View.ClearOnClick();
                 hexagon.View.SetTransparency(1f);
-                hexagon.View.SetLayer(GroundLayer);
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 hexagon.View.DisplayLightning();
 

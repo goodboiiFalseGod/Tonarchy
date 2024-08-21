@@ -13,7 +13,6 @@ namespace Tonarchy.MiniGame.Systems
     public class GridInitializeSystem : IEcsInitSystem, IEcsRunSystem
     {
         public static Vector2Int StatuePosition = new(0, 0);
-        private const int OverFogLayer = 9;
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
@@ -125,35 +124,35 @@ namespace Tonarchy.MiniGame.Systems
                         
                         if (hexagonPrefab.PlacementChecker.CanPlace(_world, position))
                         {
-                            CreatePhantom(hexagonPrefab, position, 0f, OverFogLayer);
+                            CreatePhantom(hexagonPrefab, position, 0f);  
                         }
                         else if (hexagonPrefab.MergeChecker.CanPlace(_world, position) != null)
                         {
-                            CreatePhantom(hexagonPrefab.MergeChecker.CanPlace(_world, position), position, 0.25f, OverFogLayer);
+                            CreatePhantom(hexagonPrefab.MergeChecker.CanPlace(_world, position), position, 0.25f);
                         }
                         else
                         {
-                            CreatePhantom(null, position, 0f, OverFogLayer);
+                            CreatePhantom(null, position, 0f);
                         }
                     }
                 }
             }
         }
 
-        private void CreatePhantom(HexagonPrefab hexagonPrefab, Vector2Int position, float transparency, int layer)
+        private void CreatePhantom(HexagonPrefab hexagonPrefab, Vector2Int position, float transparency)
         {
             HexagonView hexagonView = GetOrCreateHexagonView();
             hexagonView.transform.position = LogicalToReal(position);
             
-            hexagonView.SetTransparency(transparency);
-            hexagonView.SetLayer(layer);
             if (hexagonPrefab == null)
             {
+                hexagonView.SetTransparency(transparency);
                 hexagonView.SetSelection(SelectionView.SelectionType.Red);
                 return;
             }
             
             hexagonView.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
+            hexagonView.SetTransparency(transparency);
             hexagonView.SetSelection(SelectionView.SelectionType.Gold);
             hexagonView.transform.position += Vector3.forward * hexagonPrefab.Layer;
 
