@@ -67,12 +67,6 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonScrollbar.Initialize(_world);
             _hexagonScrollbar.ElementClicked += OnPaletteClick;
 
-            CreateStatue();
-        }
-
-        private void CreateStatue()
-        {
-            _mapView.InstantiateStatue(LogicalToReal(new Vector2Int(0, 0)));
         }
 
         private void OnPaletteClick(HexagonPrefab hexagonPrefab, HexagonBarElement barElement)

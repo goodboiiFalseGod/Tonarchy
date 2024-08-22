@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8962569838295963840}
   - component: {fileID: 8596482109236614436}
   - component: {fileID: 5870339520625046679}
+  - component: {fileID: -4145944666672426726}
   m_Layer: 0
   m_Name: Garden
   m_TagString: Untagged
@@ -146,3 +147,19 @@ MonoBehaviour:
   - Tag: {fileID: 1353721958985381331, guid: bdce9b00629ba1e4ea43ba8183154026, type: 3}
     AdditionalIncome: 10
   _negativeChancePerTag: []
+--- !u!114 &-4145944666672426726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  Radius: 1
+  CountNeeded: 1
+  Strict: 0

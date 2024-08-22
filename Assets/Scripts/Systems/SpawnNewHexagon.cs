@@ -64,6 +64,8 @@ namespace Tonarchy.MiniGame.Systems
 
             _acceptDeclineButtonsView.AcceptClicked += SpawnHexagon;
 
+            CreateStatue();
+            
             try
             {
                 Load();
@@ -73,6 +75,16 @@ namespace Tonarchy.MiniGame.Systems
                 ConsoleCommands.DeleteSave();
             }
 
+        }
+        
+        private void CreateStatue()
+        {
+            int newHexagonEntity = _world.NewEntity();
+            ref Hexagon hexagon = ref _hexagonPool.Add(newHexagonEntity);
+            hexagon.Position = new Vector2Int(0, 0);
+            EcsPool<Service> servicePool = _world.GetPool<Service>();
+            servicePool.Add(newHexagonEntity);
+            _mapView.InstantiateStatue(LogicalToReal(new Vector2Int(0, 0), false));
         }
 
         private void SpawnHexagon()

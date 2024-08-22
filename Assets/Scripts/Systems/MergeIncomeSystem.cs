@@ -20,7 +20,7 @@ namespace Tonarchy.MiniGame.Systems
             _aoIncomePool = world.GetPool<HexagonIncome>();
 
             _newHexagonFilter = world.Filter<Hexagon>().Inc<HexagonIncome>().Inc<New>().End();
-            _hexagonFilter = world.Filter<Hexagon>().Exc<New>().End();
+            _hexagonFilter = world.Filter<Hexagon>().Inc<HexagonIncome>().Exc<New>().End();
             
             Merge();
         }
