@@ -112,7 +112,8 @@ namespace Tonarchy.MiniGame.Authoring
             if (_tagSettings is null)
                 _tagSettings = new List<TagCountPair>();
 
-            _tagSettings.Add(new TagCountPair { Tag = tag, Count = 1 });
+            if (!_tagSettings.Any(x => x.Tag.name == tag.name))
+                _tagSettings.Add(new TagCountPair { Tag = tag, Count = 1 });
         }
     }
 }

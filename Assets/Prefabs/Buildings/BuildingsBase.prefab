@@ -16,8 +16,6 @@ GameObject:
   - component: {fileID: 7796994346225541225}
   - component: {fileID: 441346711293160528}
   - component: {fileID: 1367325089385533234}
-  - component: {fileID: -9176676687800232835}
-  - component: {fileID: 2506618683503028209}
   m_Layer: 0
   m_Name: BuildingsBase
   m_TagString: Untagged
@@ -55,8 +53,9 @@ MonoBehaviour:
   InitialCount: 0
   _sprite: {fileID: 21300000, guid: 124e7a3fad7a64002bf7e6155237eb4a, type: 3}
   _backgroundSprites: []
-  _foregroundSprites: []
   _layer: 1
+  DecorationAppearChance: 1
+  ConvertToDecorationChances: []
 --- !u!114 &3586526323925606742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,31 +139,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _upgradedHexagon: {fileID: -7622289436891457998, guid: 1322e97aea72b72408b5ebaeb2165eb8, type: 3}
---- !u!114 &-9176676687800232835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8863309565772135897}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagSettings: []
-  Radius: 0
---- !u!114 &2506618683503028209
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8863309565772135897}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagSettings: []
-  Radius: 0

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
@@ -181,7 +182,10 @@ namespace Tonarchy.MiniGame.Authoring
             if (_tagSettings is null)
                 _tagSettings = new List<TagIncomePair>();
 
-            _tagSettings.Add(new TagIncomePair { Tag = tag, AdditionalIncome = additionalIncome });
+            if (!_tagSettings.Any(x => x.Tag.name == tag.name))
+                _tagSettings.Add(
+                    new TagIncomePair { Tag = tag, AdditionalIncome = additionalIncome }
+                );
         }
     }
 }
