@@ -62,7 +62,7 @@ namespace Tonarchy.MiniGame.Systems
                     DeckManipulations<DeckItem>.AddToDeck(_world, hexagon.HexagonPrefab, 1);
 
                     ref Tags tags = ref _tagsPool.Get(heldHexagonEntity);
-                    if (tags.TagList.Contains("Buildings"))
+                    if (tags.TagList.Contains("Building"))
                     {
                         _hexagonScrollbar.SetSelection(hexagon.HexagonPrefab);
                     }
