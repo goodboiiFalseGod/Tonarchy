@@ -18,6 +18,7 @@ public class ParseBuildings : EditorWindow
 {
     // The name of your application
     const string ApplicationName = "Tonarchy";
+    const string ApiKey = "AIzaSyAFNRVvBSANkHGhoxyIQ-JNXDRED4UBU90";
     const string SpreadsheetId = "1t4JjZweFk_YlQMfnDKwqi9mHiy99B6vT89Wj7depao4";
     const string StatsSheetName = "B_Stats";
     const string ComboSheetName = "oldB_Combo";
@@ -86,7 +87,7 @@ public class ParseBuildings : EditorWindow
         var service = new SheetsService(
             new BaseClientService.Initializer()
             {
-                ApiKey = "AIzaSyAFNRVvBSANkHGhoxyIQ-JNXDRED4UBU90",
+                ApiKey = ApiKey,
                 ApplicationName = ApplicationName,
             }
         );
@@ -122,12 +123,7 @@ public class ParseBuildings : EditorWindow
                     BuildingsPrefabPath
                 );
                 // Modify the object before creating the prefab
-                GameObject newObject = Instantiate(objectToDuplicate);
-                newObject.transform.position = new Vector3(
-                    objectToDuplicate.transform.position.x + 1,
-                    objectToDuplicate.transform.position.y,
-                    objectToDuplicate.transform.position.z
-                );
+                var newObject = Instantiate(objectToDuplicate);
 
                 newObject.name = combo.Building.Trim();
 
@@ -161,12 +157,7 @@ public class ParseBuildings : EditorWindow
             );
 
             // Modify the object before creating the prefab
-            GameObject newObject = Instantiate(objectToDuplicate);
-            newObject.transform.position = new Vector3(
-                objectToDuplicate.transform.position.x + 1,
-                objectToDuplicate.transform.position.y,
-                objectToDuplicate.transform.position.z
-            );
+            var newObject = Instantiate(objectToDuplicate);
 
             newObject.name = item.Building_Name;
 
