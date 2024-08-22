@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1849572087899678101
+--- !u!1 &8831963888915228098
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,19 +8,18 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5720921338888379910}
-  - component: {fileID: 7029689185301477624}
-  - component: {fileID: 6529222030247462252}
-  - component: {fileID: 5646011027432100694}
-  - component: {fileID: 2415255744381022836}
-  - component: {fileID: 1586446405453171948}
-  - component: {fileID: 3461494568291231839}
-  - component: {fileID: 7009319419683038728}
-  - component: {fileID: 8221192941557364449}
-  - component: {fileID: 9131392343622112525}
-  - component: {fileID: 2041230969582619413}
-  - component: {fileID: 5311541346787901360}
-  - component: {fileID: 1297406927732754124}
+  - component: {fileID: 3658506204495168470}
+  - component: {fileID: 1593655196215642945}
+  - component: {fileID: 520726437473644333}
+  - component: {fileID: 7081737672183141486}
+  - component: {fileID: 3378838656195863853}
+  - component: {fileID: 5107280400398270944}
+  - component: {fileID: 8951386572124304590}
+  - component: {fileID: 7902680906030463229}
+  - component: {fileID: 4614030779376637319}
+  - component: {fileID: 98011833808852792}
+  - component: {fileID: 6582156810672011519}
+  - component: {fileID: 4328191809377684713}
   m_Layer: 0
   m_Name: Oasis5
   m_TagString: Untagged
@@ -28,13 +27,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5720921338888379910
+--- !u!4 &3658506204495168470
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -43,13 +42,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7029689185301477624
+--- !u!114 &1593655196215642945
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -62,39 +61,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &6529222030247462252
+--- !u!114 &520726437473644333
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagsGameObjects: []
---- !u!114 &5646011027432100694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &2415255744381022836
+--- !u!114 &7081737672183141486
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -104,13 +90,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &1586446405453171948
+--- !u!114 &3378838656195863853
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -118,13 +104,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &3461494568291231839
+--- !u!114 &5107280400398270944
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -133,13 +119,13 @@ MonoBehaviour:
   _tags:
   - Oasis
   - Oasis5
---- !u!114 &7009319419683038728
+--- !u!114 &8951386572124304590
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
@@ -149,13 +135,13 @@ MonoBehaviour:
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags:
   - Oasis
---- !u!114 &8221192941557364449
+--- !u!114 &7902680906030463229
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -174,13 +160,13 @@ MonoBehaviour:
   - Tag: Garden of Delight
     Count: 1
   _radius: 1
---- !u!114 &9131392343622112525
+--- !u!114 &4614030779376637319
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -191,13 +177,13 @@ MonoBehaviour:
   - Tag: "Reapers\u2019 Den"
     Count: 1
   _radius: 3
---- !u!114 &2041230969582619413
+--- !u!114 &98011833808852792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -221,13 +207,13 @@ MonoBehaviour:
   - Tag: Garden of Delight
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &5311541346787901360
+--- !u!114 &6582156810672011519
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -237,13 +223,13 @@ MonoBehaviour:
   - Tag: "Reapers\u2019 Den"
     AdditionalIncome: 20
   _radius: 3
---- !u!114 &1297406927732754124
+--- !u!114 &4328191809377684713
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1849572087899678101}
+  m_GameObject: {fileID: 8831963888915228098}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}

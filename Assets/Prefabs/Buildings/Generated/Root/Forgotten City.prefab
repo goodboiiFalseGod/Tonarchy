@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &33878613775490409
+--- !u!1 &6598600590933456385
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,14 +8,16 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3092986500137960060}
-  - component: {fileID: 7031466377517918564}
-  - component: {fileID: 5430555163042140307}
-  - component: {fileID: 4995079302876922414}
-  - component: {fileID: 1311802108465017100}
-  - component: {fileID: 1665421664936773393}
-  - component: {fileID: 209030923995677637}
-  - component: {fileID: 7068707637588109368}
+  - component: {fileID: 8409093107830708285}
+  - component: {fileID: 1996099962175232607}
+  - component: {fileID: 1275189749844373225}
+  - component: {fileID: 4257988569363705300}
+  - component: {fileID: 4916443875197542383}
+  - component: {fileID: 8290059010946339143}
+  - component: {fileID: 7164548747159935109}
+  - component: {fileID: 3353456748346295877}
+  - component: {fileID: 7502777896767391263}
+  - component: {fileID: -6068857581111412088}
   m_Layer: 0
   m_Name: Forgotten City
   m_TagString: Untagged
@@ -23,13 +25,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3092986500137960060
+--- !u!4 &8409093107830708285
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -38,13 +40,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7031466377517918564
+--- !u!114 &1996099962175232607
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -57,39 +59,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &5430555163042140307
+--- !u!114 &1275189749844373225
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagsGameObjects: []
---- !u!114 &4995079302876922414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &1311802108465017100
+--- !u!114 &4257988569363705300
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -99,13 +88,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &1665421664936773393
+--- !u!114 &4916443875197542383
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -113,13 +102,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 25
---- !u!114 &209030923995677637
+--- !u!114 &8290059010946339143
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -127,13 +116,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tags:
   - Forgotten City
---- !u!114 &7068707637588109368
+--- !u!114 &7164548747159935109
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33878613775490409}
+  m_GameObject: {fileID: 6598600590933456385}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
@@ -143,3 +132,94 @@ MonoBehaviour:
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags:
   - Forgotten City
+--- !u!114 &3353456748346295877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598600590933456385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _tagSettings:
+  - Tag: Forgotten City
+    Count: 1
+  - Tag: Orrery
+    Count: 1
+  - Tag: Temple
+    Count: 1
+  - Tag: Sawmill
+    Count: 1
+  - Tag: Oasis
+    Count: 1
+  - Tag: Sunshrine
+    Count: 1
+  - Tag: Orangery
+    Count: 1
+  - Tag: Mortuary
+    Count: 1
+  - Tag: Whale Farm
+    Count: 1
+  _radius: 1
+--- !u!114 &7502777896767391263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598600590933456385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Forgotten City
+    AdditionalIncome: 20
+  - Tag: Orrery
+    AdditionalIncome: 20
+  - Tag: Temple
+    AdditionalIncome: 20
+  - Tag: Druidic Tree
+    AdditionalIncome: -20
+  - Tag: Sawmill
+    AdditionalIncome: 20
+  - Tag: Oasis
+    AdditionalIncome: 20
+  - Tag: Sunshrine
+    AdditionalIncome: 20
+  - Tag: Orangery
+    AdditionalIncome: 20
+  - Tag: Mortuary
+    AdditionalIncome: 20
+  - Tag: Garden of Delight
+    AdditionalIncome: -20
+  - Tag: Abyss Seekers
+    AdditionalIncome: -20
+  - Tag: Whale Farm
+    AdditionalIncome: 20
+  - Tag: Soul Loom
+    AdditionalIncome: -20
+  _radius: 1
+--- !u!114 &-6068857581111412088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6598600590933456385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Spaceships
+    AdditionalIncome: -20
+  - Tag: "Reapers\u2019 Den"
+    AdditionalIncome: -20
+  _radius: 3

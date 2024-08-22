@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8042868295260633580
+--- !u!1 &6741803404532169644
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,19 +8,19 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6957135756402610457}
-  - component: {fileID: 4114751843396131414}
-  - component: {fileID: 2971238364335897259}
-  - component: {fileID: 4395296675549628137}
-  - component: {fileID: 8247854958028094757}
-  - component: {fileID: 7050145260580210463}
-  - component: {fileID: 2259854629989717835}
-  - component: {fileID: 5237362755271151320}
-  - component: {fileID: 2343536934063211640}
-  - component: {fileID: 8504290879572702697}
-  - component: {fileID: 4674491221247821784}
-  - component: {fileID: 1155832555801366848}
-  - component: {fileID: 6178460316857272260}
+  - component: {fileID: 5859173231913790118}
+  - component: {fileID: 9011297169611566814}
+  - component: {fileID: 465906227366991500}
+  - component: {fileID: 5018618366871742564}
+  - component: {fileID: 2537037343870112409}
+  - component: {fileID: 6322034182518637836}
+  - component: {fileID: 7145571189819997765}
+  - component: {fileID: 5940268546027168610}
+  - component: {fileID: 4512997145664204089}
+  - component: {fileID: 7574622136139527105}
+  - component: {fileID: 5866812767050573649}
+  - component: {fileID: 2735925726974065840}
+  - component: {fileID: 2797411123939920857}
   m_Layer: 0
   m_Name: Temple2
   m_TagString: Untagged
@@ -28,13 +28,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6957135756402610457
+--- !u!4 &5859173231913790118
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -43,13 +43,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4114751843396131414
+--- !u!114 &9011297169611566814
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -62,39 +62,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &2971238364335897259
+--- !u!114 &465906227366991500
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagsGameObjects: []
---- !u!114 &4395296675549628137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &8247854958028094757
+--- !u!114 &5018618366871742564
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -104,13 +91,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &7050145260580210463
+--- !u!114 &2537037343870112409
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -118,13 +105,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &2259854629989717835
+--- !u!114 &6322034182518637836
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -133,13 +120,13 @@ MonoBehaviour:
   _tags:
   - Temple
   - Temple2
---- !u!114 &5237362755271151320
+--- !u!114 &7145571189819997765
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
@@ -149,13 +136,13 @@ MonoBehaviour:
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags:
   - Temple
---- !u!114 &2343536934063211640
+--- !u!114 &5940268546027168610
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -176,13 +163,13 @@ MonoBehaviour:
   - Tag: Soul Loom
     Count: 1
   _radius: 1
---- !u!114 &8504290879572702697
+--- !u!114 &4512997145664204089
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -195,13 +182,13 @@ MonoBehaviour:
   - Tag: Abyss Seekers
     Count: 1
   _radius: 3
---- !u!114 &4674491221247821784
+--- !u!114 &7574622136139527105
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -231,13 +218,13 @@ MonoBehaviour:
   - Tag: Soul Loom
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &1155832555801366848
+--- !u!114 &5866812767050573649
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -251,13 +238,13 @@ MonoBehaviour:
   - Tag: Abyss Seekers
     AdditionalIncome: 20
   _radius: 3
---- !u!114 &6178460316857272260
+--- !u!114 &2735925726974065840
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8042868295260633580}
+  m_GameObject: {fileID: 6741803404532169644}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -268,3 +255,16 @@ MonoBehaviour:
   - Tag: Mountains
     Count: 1
   _radius: 0
+--- !u!114 &2797411123939920857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6741803404532169644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _upgradedHexagon: {fileID: 5588260480223507688, guid: 5732b945b3877d64aa51cdb55a3954d0, type: 3}

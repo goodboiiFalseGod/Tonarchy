@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2922050047290954348}
   - component: {fileID: 3577483837034311872}
-  - component: {fileID: 7251632871871930953}
   - component: {fileID: 510727208221315285}
   - component: {fileID: 7796994346225541225}
   - component: {fileID: 441346711293160528}
@@ -55,19 +54,6 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &7251632871871930953
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8863309565772135897}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagsGameObjects: []
 --- !u!114 &510727208221315285
 MonoBehaviour:
   m_ObjectHideFlags: 0
