@@ -1,0 +1,217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3235923119282183353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4301674209001971905}
+  - component: {fileID: 3563502831073469554}
+  - component: {fileID: 9063862030535551662}
+  - component: {fileID: 2164764852929553837}
+  - component: {fileID: 2778970896091910312}
+  - component: {fileID: 2785156200527324474}
+  - component: {fileID: 8737941959965214778}
+  - component: {fileID: 3451432618975761117}
+  - component: {fileID: 6206346796021741985}
+  - component: {fileID: 4700221667037659572}
+  - component: {fileID: -5570317444915709843}
+  m_Layer: 0
+  m_Name: Soul Loom2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4301674209001971905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3563502831073469554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsRoot: 0
+  InitialCount: 0
+  _sprite: {fileID: 21300000, guid: a2c90d5b75e25624182b6de0425857af, type: 3}
+  _backgroundSprites: []
+  _layer: 1
+  DecorationAppearChance: 1
+  ConvertToDecorationChances: []
+--- !u!114 &9063862030535551662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _baseIncome: 1
+--- !u!114 &2164764852929553837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  Radius: 0
+  CountNeeded: 1
+  Strict: 0
+--- !u!114 &2778970896091910312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _threshhold: 0
+  _baseChance: 0
+--- !u!114 &2785156200527324474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tags:
+  - Soul Loom
+  - Building
+  - Soul Loom2
+--- !u!114 &8737941959965214778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _canBePlacedOnOccupiedCells: 1
+  ExcludeTags:
+  - Building
+--- !u!114 &3451432618975761117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Soul Loom
+    AdditionalIncome: -20
+  - Tag: Temple
+    AdditionalIncome: 20
+  - Tag: Druidic Tree
+    AdditionalIncome: -20
+  - Tag: Forgotten City
+    AdditionalIncome: -20
+  - Tag: Sunshrine
+    AdditionalIncome: -20
+  - Tag: Orangery
+    AdditionalIncome: -20
+  - Tag: Mortuary
+    AdditionalIncome: 20
+  - Tag: Garden of Delight
+    AdditionalIncome: 20
+  - Tag: Whale Farm
+    AdditionalIncome: 20
+  _radius: 1
+--- !u!114 &6206346796021741985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Spaceships
+    AdditionalIncome: 20
+  - Tag: "Reapers\u2019 Den"
+    AdditionalIncome: -20
+  _radius: 3
+--- !u!114 &4700221667037659572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _tagSettings:
+  - Tag: Ocean
+    Count: 1
+  _radius: 0
+--- !u!114 &-5570317444915709843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3235923119282183353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _upgradedHexagon: {fileID: 5184748345043433570, guid: 4b707ecb14cfc0b41a3aca28d4803f6c, type: 3}

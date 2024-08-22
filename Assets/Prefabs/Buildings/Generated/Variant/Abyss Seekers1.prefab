@@ -1,0 +1,217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7226520185585557952
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1618951555863006964}
+  - component: {fileID: 7037649641960355483}
+  - component: {fileID: 6427140634023567334}
+  - component: {fileID: 1972877758892178247}
+  - component: {fileID: 2575228334530804792}
+  - component: {fileID: 4379372270379475068}
+  - component: {fileID: 5240173065489968112}
+  - component: {fileID: 4280992455590071589}
+  - component: {fileID: 7460503576162777491}
+  - component: {fileID: 7832427372773530724}
+  - component: {fileID: 8661235200061048565}
+  m_Layer: 0
+  m_Name: Abyss Seekers1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1618951555863006964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7037649641960355483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsRoot: 0
+  InitialCount: 0
+  _sprite: {fileID: 21300000, guid: 4a0e36746882a27468b83c23ffcc44d9, type: 3}
+  _backgroundSprites: []
+  _layer: 1
+  DecorationAppearChance: 1
+  ConvertToDecorationChances: []
+--- !u!114 &6427140634023567334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _baseIncome: 1
+--- !u!114 &1972877758892178247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  Radius: 0
+  CountNeeded: 1
+  Strict: 0
+--- !u!114 &2575228334530804792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _threshhold: 0
+  _baseChance: 25
+--- !u!114 &4379372270379475068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tags:
+  - Abyss Seekers
+  - Building
+  - Abyss Seekers1
+--- !u!114 &5240173065489968112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _canBePlacedOnOccupiedCells: 1
+  ExcludeTags:
+  - Building
+--- !u!114 &4280992455590071589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Abyss Seekers
+    AdditionalIncome: 20
+  - Tag: Temple
+    AdditionalIncome: 20
+  - Tag: Spaceships
+    AdditionalIncome: 30
+  - Tag: "Reapers\u2019 Den"
+    AdditionalIncome: -20
+  _radius: 3
+--- !u!114 &7460503576162777491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagSettings:
+  - Tag: Druidic Tree
+    AdditionalIncome: -20
+  - Tag: Forgotten City
+    AdditionalIncome: -20
+  - Tag: Sunshrine
+    AdditionalIncome: 20
+  - Tag: Orangery
+    AdditionalIncome: 20
+  - Tag: Mortuary
+    AdditionalIncome: -20
+  - Tag: Garden of Delight
+    AdditionalIncome: -20
+  - Tag: Whale Farm
+    AdditionalIncome: 20
+  _radius: 1
+--- !u!114 &7832427372773530724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _tagSettings:
+  - Tag: Ocean
+    Count: 1
+  _radius: 0
+--- !u!114 &8661235200061048565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226520185585557952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _upgradedHexagon: {fileID: 7931922649575457502, guid: 7ab7bbba6a603cd4a80cd90d9164dd3b, type: 3}

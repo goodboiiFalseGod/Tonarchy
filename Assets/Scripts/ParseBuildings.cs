@@ -7,31 +7,33 @@ using System.Linq;
 using Authoring.AppearanceRules;
 using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
-using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Tonarchy.MiniGame.Authoring;
 
 public class ParseBuildings : EditorWindow
 {
     // The name of your application
     const string ApplicationName = "Tonarchy";
+    const string ApiKey = "AIzaSyAFNRVvBSANkHGhoxyIQ-JNXDRED4UBU90";
     const string SpreadsheetId = "1t4JjZweFk_YlQMfnDKwqi9mHiy99B6vT89Wj7depao4";
     const string StatsSheetName = "B_Stats";
-    const string ComboSheetName = "B_Combo";
+    const string ComboSheetName = "oldB_Combo";
     const int StatsRowFrom = 4;
     const int StatsRowTo = 78;
     const int ComboRowFrom = 5;
-    const int ComboRowTo = 6378;
+    const int ComboRowTo = 294;
 
     const string TexturesPath = "Assets/Textures/Buildings";
     const string GeneratedPath = "Assets/Prefabs/Buildings/Generated";
     const string BuildingsPrefabPath = "Assets/Prefabs/Buildings/BuildingsBase.prefab";
     const string TagsPath = "Assets/Prefabs/HexagonAuthoting/Tags";
+
+    readonly List<string> EmptyBuildingsNames = new List<string>() { "H_Empty", "B_Empty" };
 
     IntegerField StatsRowFromField;
     IntegerField StatsRowToField;
@@ -86,29 +88,95 @@ public class ParseBuildings : EditorWindow
         var service = new SheetsService(
             new BaseClientService.Initializer()
             {
-                ApiKey = "AIzaSyAFNRVvBSANkHGhoxyIQ-JNXDRED4UBU90",
+                ApiKey = ApiKey,
                 ApplicationName = ApplicationName,
             }
         );
 
-        var buildingsData = FetchStats(service);
+        // Combos
+        var combos = FetchCombos(service)
+            // filtering empty buildings
+            .Where(x =>
+                !EmptyBuildingsNames.Contains(x.Building)
+                && !EmptyBuildingsNames.Contains(x.BuildingNear)
+            )
+            .ToList();
+        // Filtering duplicates
+        var filteredCombos = new List<CombosDataDTO>();
+        for (int i = 0; i < combos.Count; i++)
+        {
+            if (
+                !filteredCombos.Any(x =>
+                    x.Building == combos[i].BuildingNear && x.BuildingNear == combos[i].Building
+                )
+            )
+                filteredCombos.Add(combos[i]);
+        }
 
-        // Creating new assets
+        // Creating root buildings
+        foreach (var combo in filteredCombos)
+        {
+            var rootGameObject = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{GeneratedPath}/Root/{combo.Building}.prefab"
+            );
+            if (rootGameObject is null)
+            {
+                var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    BuildingsPrefabPath
+                );
+                // Modify the object before creating the prefab
+                var newObject = Instantiate(objectToDuplicate);
+
+                newObject.name = combo.Building.Trim();
+
+                var textTagsComponent = newObject.AddComponent<TextTagsComponent>();
+                textTagsComponent.AddTag(newObject.name);
+                textTagsComponent.AddTag("Building");
+
+                var textPlacementRuleOccupiedPlacement =
+                    newObject.AddComponent<TextPlacementRuleOccupiedPlacement>();
+
+                textPlacementRuleOccupiedPlacement.AddTag("Building");
+                textPlacementRuleOccupiedPlacement.CanBePlacedOnOccupiedCells = true;
+
+                // Create the prefab
+                rootGameObject = PrefabUtility.SaveAsPrefabAsset(
+                    newObject,
+                    $"{GeneratedPath}/Root/{newObject.name}.prefab"
+                );
+                // Clean up the temporary GameObject in the scene
+                DestroyImmediate(newObject);
+            }
+        }
+        AssetDatabase.Refresh();
+
+        // Adding rules
+        foreach (
+            var rootBuildingPath in Directory
+                .GetFiles($"{GeneratedPath}/Root")
+                .Where(x => !x.EndsWith(".meta"))
+        )
+        {
+            var rootBuilding = AssetDatabase.LoadAssetAtPath<GameObject>(rootBuildingPath);
+            // ParsePlacementRuleTagsCombo(rootBuilding, combos);
+            ParseAdjacencyRuleTagsCombo(rootBuilding, combos);
+        }
+
+        // Generating variants
+        var buildingsData = FetchStats(service);
         foreach (var item in buildingsData)
         {
-            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(BuildingsPrefabPath);
-
-            // Modify the object before creating the prefab
-            GameObject newObject = Instantiate(objectToDuplicate);
-            newObject.transform.position = new Vector3(
-                objectToDuplicate.transform.position.x + 1,
-                objectToDuplicate.transform.position.y,
-                objectToDuplicate.transform.position.z
+            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{GeneratedPath}/Root/{item.Building_Name}.prefab"
             );
 
+            // Modify the object before creating the prefab
+            var newObject = Instantiate(objectToDuplicate);
+
             newObject.name = item.Building_Name;
+
             var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
-                $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}_{item.B_Level}.png"
+                $"{TexturesPath}/{item.Building_Name}/{item.Building_Name}_{item.B_Level}.png"
             );
 
             // Adding texture
@@ -120,53 +188,55 @@ public class ParseBuildings : EditorWindow
                 item.B_Appear_BaseChance ?? 0;
 
             // Adding Hexgaon type tag
-            var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
-                $"{TagsPath}/{item.Required_Hex}.prefab"
-            );
+            // var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
+            //     $"{TagsPath}/{item.Required_Hex}.prefab"
+            // );
 
-            newObject.GetComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
+            newObject
+                .GetComponent<TextTagsComponent>()
+                .AddTag(item.Building_Name + item.B_Level);
+
+            // Adding biome tag
+            newObject.AddComponent<TextPlacementRuleTagsInRadius>().AddTag(item.Required_Hex);
 
             // Create the prefab
             PrefabUtility.SaveAsPrefabAsset(
                 newObject,
-                $"{GeneratedPath}/{item.Building_Name.Trim()}{item.B_Level}.prefab"
+                $"{GeneratedPath}/Variant/{item.Building_Name}{item.B_Level}.prefab"
             );
 
             // Clean up the temporary GameObject in the scene
             DestroyImmediate(newObject);
         }
 
-        // Refresh the AssetDatabase to show the new prefab
+        // // Refresh the AssetDatabase to show the new prefab
         AssetDatabase.Refresh();
 
-        // Combos
-        var combos = FetchCombos(service);
         foreach (
-            var assetPath in Directory.GetFiles(GeneratedPath).Where(x => !x.EndsWith(".meta"))
+            var rootBuildingPath in Directory
+                .GetFiles($"{GeneratedPath}/Variant")
+                .Where(x => !x.EndsWith(".meta"))
         )
         {
-            var gameObject = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-            var gameObjectNameBase = gameObject.name.Remove(gameObject.name.Length - 1, 1).Trim();
-            var itemCombos = combos.Where(x => x.Building.Trim() == gameObjectNameBase).ToList();
-
-            foreach (var combo in itemCombos)
-            {
-                ParsePlacementRuleTagsCombo(gameObject, combo);
-                ParseAdjacencyRuleTagsCombo(gameObject, combo);
-            }
-
-            var gameObjectLevel = Convert.ToInt32(
-                gameObject.name.Substring(gameObject.name.Length - 1)
+            var variantBuilding = AssetDatabase.LoadAssetAtPath<GameObject>(rootBuildingPath);
+            var variantBuildingLevel = Convert.ToInt32(
+                variantBuilding.name.Substring(variantBuilding.name.Length - 1)
             );
 
-            var mergeRuleWithSelfComponent = gameObject.GetComponent<MergeRuleWithSelf>();
-            if (gameObjectLevel < 5)
-                mergeRuleWithSelfComponent.UpgradedHexagon =
-                    AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
-                        $"{GeneratedPath}/{gameObjectNameBase}{gameObjectLevel + 1}.prefab"
-                    );
-            else
-                DestroyImmediate(mergeRuleWithSelfComponent, true);
+            var variantBuildingNameBase = variantBuilding.name.Remove(
+                variantBuilding.name.Length - 1
+            );
+
+            if (
+                variantBuildingLevel < 5
+                && !variantBuilding.TryGetComponent<MergeRuleWithSelf>(out var comp)
+            )
+            {
+                comp = variantBuilding.AddComponent<MergeRuleWithSelf>();
+                comp.UpgradedHexagon = AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
+                    $"{GeneratedPath}/Variant/{variantBuildingNameBase}{variantBuildingLevel + 1}.prefab"
+                );
+            }
         }
     }
 
@@ -177,7 +247,7 @@ public class ParseBuildings : EditorWindow
         var res = new BuildingsDataDTO()
         {
             Required_Hex = dataArray[0],
-            Building_Name = dataArray[1],
+            Building_Name = dataArray[1].Trim(),
             B_Level = Convert.ToInt32(dataArray[2].Replace("LvL-", "")),
             B_Object_Tags = dataArray[3],
             B_Sprite_Name = dataArray[4],
@@ -249,11 +319,11 @@ public class ParseBuildings : EditorWindow
                     new CombosDataDTO()
                     {
                         Building = row[0].ToString(),
-                        BuildingLevel = Convert.ToInt32(row[1].ToString().Replace("LvL-", "")),
-                        BuildingNear = row[2].ToString(),
-                        BuildingNearLevel = Convert.ToInt32(row[3].ToString().Replace("LvL-", "")),
-                        Radius = Convert.ToInt32(row.ElementAtOrDefault(4)),
-                        Bonus = Convert.ToInt32(row.ElementAtOrDefault(5)),
+                        // BuildingLevel = Convert.ToInt32(row[1].ToString().Replace("LvL-", "")),
+                        BuildingNear = row[1].ToString(),
+                        // BuildingNearLevel = Convert.ToInt32(row[3].ToString().Replace("LvL-", "")),
+                        Radius = Convert.ToInt32(row.ElementAtOrDefault(2)),
+                        Bonus = Convert.ToInt32(row.ElementAtOrDefault(3)),
                     }
                 );
             }
@@ -263,99 +333,51 @@ public class ParseBuildings : EditorWindow
         return combosData;
     }
 
-    private void ParsePlacementRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    private void ParsePlacementRuleTagsCombo(GameObject building, List<CombosDataDTO> combos)
     {
-        var placementRuleComponents = gameObject
-            .GetComponents<PlacementRuleTagsInRadius>()
-            .ToList();
+        var filteredCombos = combos.Where(x => x.Building == building.name).ToList();
 
-        // First one comes from Hexagon Type tag
-        if (placementRuleComponents.Count == 1)
+        foreach (var combo in filteredCombos)
         {
-            var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
-
-            comp.AddTag(
-                AssetDatabase.LoadAssetAtPath<GameObject>(
-                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                )
-            );
-            comp.Radius = combo.Radius;
-        }
-        else
-        {
-            var exisitingComponent = placementRuleComponents.FirstOrDefault(x =>
-                x.Radius == combo.Radius
-            );
-
-            // If we already have a component with the same radius - add new tag
-            if (exisitingComponent is not null)
+            if (combo.Bonus > 0)
             {
-                exisitingComponent.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
-                );
-            }
-            // Otherwise - create new component
-            else
-            {
-                var comp = gameObject.AddComponent<PlacementRuleTagsInRadius>();
-                comp.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    )
-                );
-                comp.Radius = combo.Radius;
+                var placementRuleComponent = building
+                    .GetComponents<TextPlacementRuleTagsInRadius>()
+                    .ToList()
+                    .FirstOrDefault(x => x.Radius == combo.Radius);
+
+                if (placementRuleComponent is null)
+                {
+                    placementRuleComponent = building.AddComponent<TextPlacementRuleTagsInRadius>();
+                    placementRuleComponent.Radius = combo.Radius;
+                }
+
+                placementRuleComponent.AddTag(combo.BuildingNear);
             }
         }
     }
 
-    private void ParseAdjacencyRuleTagsCombo(GameObject gameObject, CombosDataDTO combo)
+    private void ParseAdjacencyRuleTagsCombo(GameObject building, List<CombosDataDTO> combos)
     {
-        var adjacencyRuleComponents = gameObject
-            .GetComponents<AdjacencyRuleTagsInRadius>()
-            .ToList();
+        var filteredCombos = combos.Where(x => x.Building == building.name).ToList();
 
-        // First one comes from Hexagon Type tag
-        if (adjacencyRuleComponents.Count == 1)
+        foreach (var combo in filteredCombos)
         {
-            var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
-
-            comp.AddTag(
-                AssetDatabase.LoadAssetAtPath<GameObject>(
-                    $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                ),
-                combo.Bonus
-            );
-            comp.Radius = combo.Radius;
-        }
-        else
-        {
-            var exisitingComponent = adjacencyRuleComponents.FirstOrDefault(x =>
-                x.Radius == combo.Radius
-            );
-
-            // If we already have a component with the same radius - add new tag
-            if (exisitingComponent is not null)
+            if (combo.Bonus != 0)
             {
-                exisitingComponent.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    ),
-                    combo.Bonus
-                );
-            }
-            // Otherwise - create new component
-            else
-            {
-                var comp = gameObject.AddComponent<AdjacencyRuleTagsInRadius>();
-                comp.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/{combo.BuildingNear}{combo.BuildingNearLevel}.prefab"
-                    ),
-                    combo.Bonus
-                );
-                comp.Radius = combo.Radius;
+                var placementRuleComponent = building
+                    .GetComponents<TextAdjacencyRuleTagsInRadius>()
+                    .ToList()
+                    .FirstOrDefault(x => x.Radius == combo.Radius);
+
+                if (placementRuleComponent is null)
+                {
+                    placementRuleComponent = building.AddComponent<TextAdjacencyRuleTagsInRadius>();
+
+                    placementRuleComponent.Radius = combo.Radius;
+                }
+
+                placementRuleComponent.AddTag(combo.BuildingNear, combo.Bonus);
             }
         }
     }
