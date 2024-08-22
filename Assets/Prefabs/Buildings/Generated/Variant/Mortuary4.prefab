@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1419138615964164708
+--- !u!1 &3341684826529919550
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,20 +8,21 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6389069721755492406}
-  - component: {fileID: 3964574870864018704}
-  - component: {fileID: 8296810321209351749}
-  - component: {fileID: 5517156194417702508}
-  - component: {fileID: 3486436134456960782}
-  - component: {fileID: 8447990844632853940}
-  - component: {fileID: 5957751310222208716}
-  - component: {fileID: 6241090894635332144}
-  - component: {fileID: 4205810553446554659}
-  - component: {fileID: 1049797204576828270}
-  - component: {fileID: 1313000781280499041}
-  - component: {fileID: 404500492964510808}
-  - component: {fileID: 8488025213062669808}
-  - component: {fileID: 6395275541023006212}
+  - component: {fileID: 1246795723696085055}
+  - component: {fileID: 8379689221227581255}
+  - component: {fileID: 202837775515803620}
+  - component: {fileID: 8456118185981876715}
+  - component: {fileID: 613088063454517203}
+  - component: {fileID: 5374693274715980662}
+  - component: {fileID: 88366420353416369}
+  - component: {fileID: 8659662971125521111}
+  - component: {fileID: 3097149625468121526}
+  - component: {fileID: 6381983973907360187}
+  - component: {fileID: 2177911952673337937}
+  - component: {fileID: 1264424166884091567}
+  - component: {fileID: 8474657020861598256}
+  - component: {fileID: 1827828750169846730}
+  - component: {fileID: 8154428648412538361}
   m_Layer: 0
   m_Name: Mortuary4
   m_TagString: Untagged
@@ -29,28 +30,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6389069721755492406
+--- !u!4 &1246795723696085055
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3964574870864018704
+--- !u!114 &8379689221227581255
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -63,55 +64,39 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &8296810321209351749
+--- !u!114 &202837775515803620
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20c17251d3884dd496201fd46bd1d948, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  CanBePlacedOnOccupiedCells: 1
-  ExcludeTags:
-  - {fileID: 1419138615964164708}
---- !u!114 &5517156194417702508
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagsGameObjects: []
---- !u!114 &3486436134456960782
+--- !u!114 &8456118185981876715
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &8447990844632853940
+--- !u!114 &613088063454517203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -121,13 +106,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &5957751310222208716
+--- !u!114 &5374693274715980662
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -135,149 +120,180 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &6241090894635332144
+--- !u!114 &88366420353416369
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tags:
+  - Mortuary
+  - Mortuary4
+--- !u!114 &8659662971125521111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3341684826529919550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  CanBePlacedOnOccupiedCells: 0
+  ExcludeTags:
+  - Mortuary
+--- !u!114 &3097149625468121526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3341684826529919550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1419138615964164708}
+  - Tag: Mortuary
     Count: 1
   _radius: 2
---- !u!114 &4205810553446554659
+--- !u!114 &6381983973907360187
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1032266715497701694, guid: e881fcd5fb433d94b90147305f456444, type: 3}
+  - Tag: "Reapers\u2019 Den"
     Count: 1
   _radius: 3
---- !u!114 &1049797204576828270
+--- !u!114 &2177911952673337937
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1560526012607816962, guid: 7150dfe35ac391e4bb9d75ee602fdeee, type: 3}
+  - Tag: Oasis
     Count: 1
-  - Tag: {fileID: 4861671034964203057, guid: 9c9d227261744a9459f7bc392cf75131, type: 3}
+  - Tag: Forgotten City
     Count: 1
-  - Tag: {fileID: 1388509723086114184, guid: f4b9fb8ae26338548a8bdc951b883678, type: 3}
+  - Tag: Orangery
     Count: 1
-  - Tag: {fileID: 4627553220527800622, guid: adc603d67b6f16948ae2f68c1c20f774, type: 3}
+  - Tag: Whale Farm
     Count: 1
-  - Tag: {fileID: 1690370852186927447, guid: d8b85f5c15885f9469dec57ac336a955, type: 3}
+  - Tag: Soul Loom
     Count: 1
   _radius: 1
---- !u!114 &1313000781280499041
+--- !u!114 &1264424166884091567
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 1419138615964164708}
+  - Tag: Mortuary
     AdditionalIncome: 20
   _radius: 2
---- !u!114 &404500492964510808
+--- !u!114 &8474657020861598256
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 537763217006465911, guid: ffd9252a1f95af34a8749cad6b9cc09d, type: 3}
+  - Tag: Temple
     AdditionalIncome: -20
-  - Tag: {fileID: 3869189966774757958, guid: e30df82233cda714fb019ce342fada12, type: 3}
+  - Tag: Druidic Tree
     AdditionalIncome: -20
-  - Tag: {fileID: 4681540290746701303, guid: 7fb06e166e344944ca822ac5f1f22ea0, type: 3}
+  - Tag: Sawmill
     AdditionalIncome: -20
-  - Tag: {fileID: 1560526012607816962, guid: 7150dfe35ac391e4bb9d75ee602fdeee, type: 3}
+  - Tag: Oasis
     AdditionalIncome: 20
-  - Tag: {fileID: 4861671034964203057, guid: 9c9d227261744a9459f7bc392cf75131, type: 3}
+  - Tag: Forgotten City
     AdditionalIncome: 20
-  - Tag: {fileID: 8431150785997012304, guid: 9aa7560b0edce1b42b67b7881414397d, type: 3}
+  - Tag: Sunshrine
     AdditionalIncome: -20
-  - Tag: {fileID: 1388509723086114184, guid: f4b9fb8ae26338548a8bdc951b883678, type: 3}
+  - Tag: Orangery
     AdditionalIncome: 20
-  - Tag: {fileID: 2233824217504873350, guid: d07b5b99861768c4f852dd3e651fdf41, type: 3}
+  - Tag: Garden of Delight
     AdditionalIncome: -20
-  - Tag: {fileID: 3306343422146837392, guid: 156ca067a0429bd49b7b829632a1103d, type: 3}
+  - Tag: Abyss Seekers
     AdditionalIncome: -20
-  - Tag: {fileID: 4627553220527800622, guid: adc603d67b6f16948ae2f68c1c20f774, type: 3}
+  - Tag: Whale Farm
     AdditionalIncome: 20
-  - Tag: {fileID: 1690370852186927447, guid: d8b85f5c15885f9469dec57ac336a955, type: 3}
+  - Tag: Soul Loom
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &8488025213062669808
+--- !u!114 &1827828750169846730
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 5387399642627373625, guid: 48a17df27a16843428c8eb85923e942d, type: 3}
+  - Tag: Spaceships
     AdditionalIncome: -20
-  - Tag: {fileID: 1032266715497701694, guid: e881fcd5fb433d94b90147305f456444, type: 3}
+  - Tag: "Reapers\u2019 Den"
     AdditionalIncome: 20
   _radius: 3
---- !u!114 &6395275541023006212
+--- !u!114 &8154428648412538361
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419138615964164708}
+  m_GameObject: {fileID: 3341684826529919550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1483514621729207841, guid: 9976df6aa6defda4797305dd902d9f72, type: 3}
+  - Tag: Garden
     Count: 1
   _radius: 0

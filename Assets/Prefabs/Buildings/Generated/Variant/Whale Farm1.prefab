@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1185965821076427638
+--- !u!1 &2738219331766063021
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,17 +8,18 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1836559686189672265}
-  - component: {fileID: 7187825823754206956}
-  - component: {fileID: 8905381777419037855}
-  - component: {fileID: 6458626231617239888}
-  - component: {fileID: 7593923106290313715}
-  - component: {fileID: 7410456521906607936}
-  - component: {fileID: 3633492626843675332}
-  - component: {fileID: 6510824243609486971}
-  - component: {fileID: 1113138705096274017}
-  - component: {fileID: 3249575306468143040}
-  - component: {fileID: 3336239600256637677}
+  - component: {fileID: 1406700606949726051}
+  - component: {fileID: 1795120525238440780}
+  - component: {fileID: 7833637624822039184}
+  - component: {fileID: 179811432716722555}
+  - component: {fileID: 4941118248487704926}
+  - component: {fileID: 6794004485362297886}
+  - component: {fileID: 517107318668140111}
+  - component: {fileID: 4620405327654887659}
+  - component: {fileID: 1144153288489149583}
+  - component: {fileID: 3424374061191108979}
+  - component: {fileID: 5690477122940087879}
+  - component: {fileID: 4197617013785065557}
   m_Layer: 0
   m_Name: Whale Farm1
   m_TagString: Untagged
@@ -26,28 +27,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1836559686189672265
+--- !u!4 &1406700606949726051
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7187825823754206956
+--- !u!114 &1795120525238440780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -60,55 +61,39 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &8905381777419037855
+--- !u!114 &7833637624822039184
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20c17251d3884dd496201fd46bd1d948, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  CanBePlacedOnOccupiedCells: 1
-  ExcludeTags:
-  - {fileID: 1185965821076427638}
---- !u!114 &6458626231617239888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagsGameObjects: []
---- !u!114 &7593923106290313715
+--- !u!114 &179811432716722555
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &7410456521906607936
+--- !u!114 &4941118248487704926
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -118,13 +103,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &3633492626843675332
+--- !u!114 &6794004485362297886
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -132,95 +117,126 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 60
---- !u!114 &6510824243609486971
+--- !u!114 &517107318668140111
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tags:
+  - Whale Farm
+  - Whale Farm1
+--- !u!114 &4620405327654887659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2738219331766063021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  CanBePlacedOnOccupiedCells: 0
+  ExcludeTags:
+  - Whale Farm
+--- !u!114 &1144153288489149583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2738219331766063021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1185965821076427638}
+  - Tag: Whale Farm
     Count: 1
-  - Tag: {fileID: 4861671034964203057, guid: 9c9d227261744a9459f7bc392cf75131, type: 3}
+  - Tag: Forgotten City
     Count: 1
-  - Tag: {fileID: 1293588057069716954, guid: 342a33d3149490b4cb0a8fd629f76f8f, type: 3}
+  - Tag: Mortuary
     Count: 1
-  - Tag: {fileID: 2233824217504873350, guid: d07b5b99861768c4f852dd3e651fdf41, type: 3}
+  - Tag: Garden of Delight
     Count: 1
-  - Tag: {fileID: 3306343422146837392, guid: 156ca067a0429bd49b7b829632a1103d, type: 3}
+  - Tag: Abyss Seekers
     Count: 1
-  - Tag: {fileID: 1690370852186927447, guid: d8b85f5c15885f9469dec57ac336a955, type: 3}
+  - Tag: Soul Loom
     Count: 1
   _radius: 1
---- !u!114 &1113138705096274017
+--- !u!114 &3424374061191108979
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 1185965821076427638}
+  - Tag: Whale Farm
     AdditionalIncome: 20
-  - Tag: {fileID: 537763217006465911, guid: ffd9252a1f95af34a8749cad6b9cc09d, type: 3}
+  - Tag: Temple
     AdditionalIncome: -20
-  - Tag: {fileID: 3869189966774757958, guid: e30df82233cda714fb019ce342fada12, type: 3}
+  - Tag: Druidic Tree
     AdditionalIncome: -20
-  - Tag: {fileID: 4861671034964203057, guid: 9c9d227261744a9459f7bc392cf75131, type: 3}
+  - Tag: Forgotten City
     AdditionalIncome: 20
-  - Tag: {fileID: 1293588057069716954, guid: 342a33d3149490b4cb0a8fd629f76f8f, type: 3}
+  - Tag: Mortuary
     AdditionalIncome: 20
-  - Tag: {fileID: 2233824217504873350, guid: d07b5b99861768c4f852dd3e651fdf41, type: 3}
+  - Tag: Garden of Delight
     AdditionalIncome: 20
-  - Tag: {fileID: 3306343422146837392, guid: 156ca067a0429bd49b7b829632a1103d, type: 3}
+  - Tag: Abyss Seekers
     AdditionalIncome: 20
-  - Tag: {fileID: 1690370852186927447, guid: d8b85f5c15885f9469dec57ac336a955, type: 3}
+  - Tag: Soul Loom
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &3249575306468143040
+--- !u!114 &5690477122940087879
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77afe2e4c1d448fa7bf05dcb72e8287, type: 3}
+  m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _tagSettings:
-  - Tag: {fileID: 5387399642627373625, guid: 48a17df27a16843428c8eb85923e942d, type: 3}
+  - Tag: Spaceships
     AdditionalIncome: -20
-  - Tag: {fileID: 1032266715497701694, guid: e881fcd5fb433d94b90147305f456444, type: 3}
+  - Tag: "Reapers\u2019 Den"
     AdditionalIncome: -20
   _radius: 3
---- !u!114 &3336239600256637677
+--- !u!114 &4197617013785065557
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1185965821076427638}
+  m_GameObject: {fileID: 2738219331766063021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
   _tagSettings:
-  - Tag: {fileID: 1483514621729207841, guid: f226dda1146d7dc40ad1fcacb766fe44, type: 3}
+  - Tag: Ocean
     Count: 1
   _radius: 0

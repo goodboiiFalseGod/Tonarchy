@@ -13,6 +13,7 @@ using Tonarchy.MiniGame.Authoring.TestHexagon;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Tonarchy.MiniGame.Authoring;
 
 public class ParseBuildings : EditorWindow
 {
@@ -112,6 +113,7 @@ public class ParseBuildings : EditorWindow
                 filteredCombos.Add(combos[i]);
         }
 
+        // Creating root buildings
         foreach (var combo in filteredCombos)
         {
             var rootGameObject = AssetDatabase.LoadAssetAtPath<GameObject>(
@@ -127,6 +129,9 @@ public class ParseBuildings : EditorWindow
 
                 newObject.name = combo.Building.Trim();
 
+                newObject.AddComponent<TextTagsComponent>().AddTag(newObject.name);
+                newObject.AddComponent<TextPlacementRuleOccupiedPlacement>().AddTag(newObject.name);
+
                 // Create the prefab
                 rootGameObject = PrefabUtility.SaveAsPrefabAsset(
                     newObject,
@@ -138,6 +143,7 @@ public class ParseBuildings : EditorWindow
         }
         AssetDatabase.Refresh();
 
+        // Adding rules
         foreach (
             var rootBuildingPath in Directory
                 .GetFiles($"{GeneratedPath}/Root")
@@ -149,6 +155,7 @@ public class ParseBuildings : EditorWindow
             ParseAdjacencyRuleTagsCombo(rootBuilding, combos);
         }
 
+        // Generating variants
         var buildingsData = FetchStats(service);
         foreach (var item in buildingsData)
         {
@@ -174,11 +181,16 @@ public class ParseBuildings : EditorWindow
                 item.B_Appear_BaseChance ?? 0;
 
             // Adding Hexgaon type tag
-            var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
-                $"{TagsPath}/{item.Required_Hex}.prefab"
-            );
+            // var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
+            //     $"{TagsPath}/{item.Required_Hex}.prefab"
+            // );
 
-            newObject.AddComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
+            newObject
+                .GetComponent<TextTagsComponent>()
+                .AddTag(item.Building_Name + item.B_Level);
+
+            // Adding biome tag
+            newObject.AddComponent<TextPlacementRuleTagsInRadius>().AddTag(item.Required_Hex);
 
             // Create the prefab
             PrefabUtility.SaveAsPrefabAsset(
@@ -323,21 +335,17 @@ public class ParseBuildings : EditorWindow
             if (combo.Bonus > 0)
             {
                 var placementRuleComponent = building
-                    .GetComponents<PlacementRuleTagsInRadius>()
+                    .GetComponents<TextPlacementRuleTagsInRadius>()
                     .ToList()
                     .FirstOrDefault(x => x.Radius == combo.Radius);
 
                 if (placementRuleComponent is null)
                 {
-                    placementRuleComponent = building.AddComponent<PlacementRuleTagsInRadius>();
+                    placementRuleComponent = building.AddComponent<TextPlacementRuleTagsInRadius>();
                     placementRuleComponent.Radius = combo.Radius;
                 }
 
-                placementRuleComponent.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/Root/{combo.BuildingNear}.prefab"
-                    )
-                );
+                placementRuleComponent.AddTag(combo.BuildingNear);
             }
         }
     }
@@ -351,23 +359,18 @@ public class ParseBuildings : EditorWindow
             if (combo.Bonus != 0)
             {
                 var placementRuleComponent = building
-                    .GetComponents<AdjacencyRuleTagsInRadius>()
+                    .GetComponents<TextAdjacencyRuleTagsInRadius>()
                     .ToList()
                     .FirstOrDefault(x => x.Radius == combo.Radius);
 
                 if (placementRuleComponent is null)
                 {
-                    placementRuleComponent = building.AddComponent<AdjacencyRuleTagsInRadius>();
+                    placementRuleComponent = building.AddComponent<TextAdjacencyRuleTagsInRadius>();
 
                     placementRuleComponent.Radius = combo.Radius;
                 }
 
-                placementRuleComponent.AddTag(
-                    AssetDatabase.LoadAssetAtPath<GameObject>(
-                        $"{GeneratedPath}/Root/{combo.BuildingNear}.prefab"
-                    ),
-                    combo.Bonus
-                );
+                placementRuleComponent.AddTag(combo.BuildingNear, combo.Bonus);
             }
         }
     }

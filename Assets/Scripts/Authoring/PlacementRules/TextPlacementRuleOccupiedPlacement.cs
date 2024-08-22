@@ -8,8 +8,11 @@ namespace Tonarchy.MiniGame.Authoring
 {
     public class TextPlacementRuleOccupiedPlacement : PlacementRule
     {
-        [SerializeField] private bool CanBePlacedOnOccupiedCells;
-        [SerializeField] private List<string> ExcludeTags;
+        [SerializeField]
+        private bool CanBePlacedOnOccupiedCells;
+
+        [SerializeField]
+        private List<string> ExcludeTags;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Tags> _tagsPool;
         private EcsFilter _hexagonFilter;
@@ -33,7 +36,7 @@ namespace Tonarchy.MiniGame.Authoring
         private bool Calculate(Vector2Int position)
         {
             bool isOccupied = CheckOccupied(position);
-            
+
             Dictionary<Vector2Int, List<int>> occupiedPositions = new();
 
             foreach (int hexagonEntity in _hexagonFilter)
@@ -45,28 +48,31 @@ namespace Tonarchy.MiniGame.Authoring
                 }
                 occupiedPositions[hexagon.Position].Add(hexagonEntity);
             }
-            
+
             if (occupiedPositions.ContainsKey(position))
             {
-                foreach (int hexEntity in occupiedPositions[position].Where(hexEntity => _tagsPool.Has(hexEntity)))
+                foreach (
+                    int hexEntity in occupiedPositions[position]
+                        .Where(hexEntity => _tagsPool.Has(hexEntity))
+                )
                 {
                     ref Tags tags = ref _tagsPool.Get(hexEntity);
 
                     List<string> tagsList = tags.TagList;
                     HashSet<string> excludeTagsNames = new HashSet<string>();
-                        
+
                     foreach (string tag in ExcludeTags)
                     {
                         excludeTagsNames.Add(tag);
                     }
-                        
+
                     if (tagsList.Any(tag => excludeTagsNames.Contains(tag)))
                     {
                         return false;
                     }
                 }
             }
-            
+
             return !isOccupied || CanBePlacedOnOccupiedCells;
         }
 
@@ -81,6 +87,12 @@ namespace Tonarchy.MiniGame.Authoring
             }
 
             return occupiedPositions.Contains(position);
+        }
+
+        public void AddTag(string tag)
+        {
+            ExcludeTags ??= new List<string>();
+            ExcludeTags.Add(tag);
         }
     }
 }
