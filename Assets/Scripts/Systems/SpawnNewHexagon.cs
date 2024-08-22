@@ -93,7 +93,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Tags tags = ref _tagsPool.Get(newHexagonEntity);
 
                 AoIncomeView aoIncomeView = hexagon.View.AOIncomeView;
-                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position);
+                hexagonIncome.IncomeValue = Mathf.Clamp(hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position), 0, float.MaxValue) ;
                 float incomeValue = hexagonIncome.IncomeValue;
                 aoIncomeView.SetValue(incomeValue);
 
