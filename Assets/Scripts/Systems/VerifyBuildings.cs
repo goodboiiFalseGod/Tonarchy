@@ -36,7 +36,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon newHexagon = ref _hexagonPool.Get(newHexagonEntity);
                 ref Tags newTags = ref _tagsPool.Get(newHexagonEntity);
 
-                if (newTags.TagList.Contains("Buildings"))
+                if (newTags.TagList.Contains("Building"))
                 {
                     foreach (int hexagonEntity in _hexagonFilter)
                     {
@@ -46,7 +46,7 @@ namespace Tonarchy.MiniGame.Systems
                         {
                             ref Tags tags = ref _tagsPool.Get(hexagonEntity);
 
-                            if (tags.TagList.Contains("Buildings"))
+                            if (tags.TagList.Contains("Building"))
                             {
                                 _deletePool.Add(hexagonEntity);
                             }

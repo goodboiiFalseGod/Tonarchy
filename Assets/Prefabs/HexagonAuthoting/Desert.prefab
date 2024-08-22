@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3499178041717540894}
   - component: {fileID: 7273251376419100775}
   m_Layer: 0
-  m_Name: Savanna
+  m_Name: Desert
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
