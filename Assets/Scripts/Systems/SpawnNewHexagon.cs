@@ -97,7 +97,7 @@ namespace Tonarchy.MiniGame.Systems
                 float incomeValue = hexagonIncome.IncomeValue;
                 aoIncomeView.SetValue(incomeValue);
 
-                if (tags.TagList.Contains("Buildings"))
+                if (tags.TagList.Contains("Building"))
                 {
                     ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(newHexagonEntity);
                     fyreCurrency.Currency = 0;

@@ -144,5 +144,5 @@ MonoBehaviour:
   _threshhold: 2
   _positiveChancePerTag:
   - Tag: {fileID: 1353721958985381331, guid: bdce9b00629ba1e4ea43ba8183154026, type: 3}
-    AdditionalIncome: 1
+    AdditionalIncome: 10
   _negativeChancePerTag: []

@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsRoot: 0
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: a74acf9903b73f8469205e6ad3ddf923, type: 3}
   _backgroundSprites:
@@ -59,8 +60,9 @@ MonoBehaviour:
     Chance: 1
   - Decoration: {fileID: 21300000, guid: 89280f92ce3a5dc42b2495a8b0484a54, type: 3}
     Chance: 1
-  _foregroundSprites: []
   _layer: 0
+  DecorationAppearChance: 1
+  ConvertToDecorationChances: []
 --- !u!114 &1863250392945863966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,6 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20c17251d3884dd496201fd46bd1d948, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Inverse: 0
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags: []
 --- !u!114 &6267377725251869463
@@ -114,4 +117,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _threshhold: 0
-  _baseChance: 10
+  _baseChance: 100
