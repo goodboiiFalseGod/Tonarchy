@@ -39,7 +39,7 @@ SpriteAtlas:
       padding: 4
       blockOffset: 1
       allowAlphaSplitting: 0
-      enableRotation: 1
+      enableRotation: 0
       enableTightPacking: 1
       enableAlphaDilation: 0
     secondaryTextureSettings: {}
@@ -471,9 +471,9 @@ SpriteAtlas:
   - crack
   - Sunshrine_3
   - Abyss Seekers_5
-  - Witch Coven_1
+  - Garden of Delight_1
   - ocean_corals_5
-  - Witch Coven_3
+  - Garden of Delight_3
   - mountain_3
   - ocean_corals_2
   - Abyss Seekers_2
@@ -516,7 +516,7 @@ SpriteAtlas:
   - ocean_lilies_3
   - mountain_1
   - Soul Loom_3
-  - Whale Farm _2
+  - Whale Farm_2
   - forest_trees_1
   - ocean_red_rocks_2
   - ocean_rock_4
@@ -530,7 +530,7 @@ SpriteAtlas:
   - ocean_corals_4
   - garden_trees_3
   - Orangery_4
-  - Witch Coven_5
+  - Garden of Delight_5
   - Spaceships_4
   - warehouse_2
   - Sawmill_3
@@ -573,7 +573,7 @@ SpriteAtlas:
   - Oasis_3
   - ocean_bird_2
   - warehouse_1
-  - Witch Coven_2
+  - Garden of Delight_2
   - Orangery_2
   - Mortuary_1
   - Whale Farm_3
@@ -602,7 +602,7 @@ SpriteAtlas:
   - Orrery_4
   - "\u043F\u043E\u0440\u0442\u0430\u043B 4"
   - Druidic Tree_1
-  - Witch Coven_4
+  - Garden of Delight_4
   - "\u043F\u043E\u0440\u0442\u0430\u043B 1"
   - Orangery_5
   - house_1
@@ -618,8 +618,8 @@ SpriteAtlas:
   - temple_1
   - ocean_bird_2
   - Sawmill_1
-  - Whale Farm _1
-  - Whale Farm_{5
+  - Whale Farm_1
+  - Whale Farm_5
   - Temple_4
   - Druidic Tree_4
   - Sawmill_5

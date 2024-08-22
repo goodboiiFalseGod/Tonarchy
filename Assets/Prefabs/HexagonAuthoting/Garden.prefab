@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsRoot: 0
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
   _backgroundSprites:
@@ -79,6 +80,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20c17251d3884dd496201fd46bd1d948, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Inverse: 0
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags: []
 --- !u!114 &1863250392945863966
@@ -106,10 +108,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Inverse: 0
   _tagSettings:
   - Tag: {fileID: 1483514621729207841, guid: 6fb871b8f5861304494fca6b67e0aaec, type: 3}
     Count: 2
-  _radius: 0
+  _radius: 1
 --- !u!114 &8596482109236614436
 MonoBehaviour:
   m_ObjectHideFlags: 0
