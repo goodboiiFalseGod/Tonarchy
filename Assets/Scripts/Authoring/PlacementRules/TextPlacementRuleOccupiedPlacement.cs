@@ -9,7 +9,12 @@ namespace Tonarchy.MiniGame.Authoring
     public class TextPlacementRuleOccupiedPlacement : PlacementRule
     {
         [SerializeField]
-        private bool CanBePlacedOnOccupiedCells;
+        private bool _canBePlacedOnOccupiedCells;
+        public bool CanBePlacedOnOccupiedCells
+        {
+            get => _canBePlacedOnOccupiedCells;
+            set => _canBePlacedOnOccupiedCells = value;
+        }
 
         [SerializeField]
         private List<string> ExcludeTags;
