@@ -7,11 +7,9 @@ using System.Linq;
 using Authoring.AppearanceRules;
 using Google.Apis.Services;
 using Google.Apis.Sheets.v4;
-using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Authoring;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -93,54 +91,6 @@ public class ParseBuildings : EditorWindow
             }
         );
 
-        // var buildingsData = FetchStats(service);
-
-        // // Creating new assets
-        // foreach (var item in buildingsData)
-        // {
-        //     var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(BuildingsPrefabPath);
-
-        //     // Modify the object before creating the prefab
-        //     GameObject newObject = Instantiate(objectToDuplicate);
-        //     newObject.transform.position = new Vector3(
-        //         objectToDuplicate.transform.position.x + 1,
-        //         objectToDuplicate.transform.position.y,
-        //         objectToDuplicate.transform.position.z
-        //     );
-
-        //     newObject.name = item.Building_Name;
-        //     var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
-        //         $"{TexturesPath}/{item.Building_Name.Trim()}/{item.Building_Name.Trim()}_{item.B_Level}.png"
-        //     );
-
-        //     // Adding texture
-        //     if (texture is not null)
-        //         newObject.GetComponent<HexagonPrefab>().Sprite = texture;
-
-        //     // Setting appearance rule
-        //     newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
-        //         item.B_Appear_BaseChance ?? 0;
-
-        //     // Adding Hexgaon type tag
-        //     var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
-        //         $"{TagsPath}/{item.Required_Hex}.prefab"
-        //     );
-
-        //     newObject.GetComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
-
-        //     // Create the prefab
-        //     PrefabUtility.SaveAsPrefabAsset(
-        //         newObject,
-        //         $"{GeneratedPath}/{item.Building_Name.Trim()}{item.B_Level}.prefab"
-        //     );
-
-        //     // Clean up the temporary GameObject in the scene
-        //     DestroyImmediate(newObject);
-        // }
-
-        // // Refresh the AssetDatabase to show the new prefab
-        // AssetDatabase.Refresh();
-
         // Combos
         var combos = FetchCombos(service)
             // filtering empty buildings
@@ -161,33 +111,8 @@ public class ParseBuildings : EditorWindow
                 filteredCombos.Add(combos[i]);
         }
 
-        foreach (
-            var combo in filteredCombos //Directory.GetFiles(GeneratedPath).Where(x => !x.EndsWith(".meta"))
-        )
+        foreach (var combo in filteredCombos)
         {
-            /*  var gameObject = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
-              var gameObjectNameBase = gameObject.name.Remove(gameObject.name.Length - 1, 1).Trim();
-              var itemCombos = combos.Where(x => x.Building.Trim() == gameObjectNameBase).ToList();
-  
-              foreach (var combo in itemCombos)
-              {
-                  ParsePlacementRuleTagsCombo(gameObject, combo);
-                  ParseAdjacencyRuleTagsCombo(gameObject, combo);
-              }
-  
-              var gameObjectLevel = Convert.ToInt32(
-                  gameObject.name.Substring(gameObject.name.Length - 1)
-              );
-  
-              var mergeRuleWithSelfComponent = gameObject.GetComponent<MergeRuleWithSelf>();
-              if (gameObjectLevel < 5)
-                  mergeRuleWithSelfComponent.UpgradedHexagon =
-                      AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
-                          $"{GeneratedPath}/{gameObjectNameBase}{gameObjectLevel + 1}.prefab"
-                      );
-              else
-                  DestroyImmediate(mergeRuleWithSelfComponent, true);*/
-
             var rootGameObject = AssetDatabase.LoadAssetAtPath<GameObject>(
                 $"{GeneratedPath}/Root/{combo.Building}.prefab"
             );
@@ -217,7 +142,6 @@ public class ParseBuildings : EditorWindow
         }
         AssetDatabase.Refresh();
 
-        // after all root buildings creation
         foreach (
             var rootBuildingPath in Directory
                 .GetFiles($"{GeneratedPath}/Root")
@@ -228,6 +152,82 @@ public class ParseBuildings : EditorWindow
             ParsePlacementRuleTagsCombo(rootBuilding, combos);
             ParseAdjacencyRuleTagsCombo(rootBuilding, combos);
         }
+
+        var buildingsData = FetchStats(service);
+        foreach (var item in buildingsData)
+        {
+            var objectToDuplicate = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{GeneratedPath}/Root/{item.Building_Name}.prefab"
+            );
+
+            // Modify the object before creating the prefab
+            GameObject newObject = Instantiate(objectToDuplicate);
+            newObject.transform.position = new Vector3(
+                objectToDuplicate.transform.position.x + 1,
+                objectToDuplicate.transform.position.y,
+                objectToDuplicate.transform.position.z
+            );
+
+            newObject.name = item.Building_Name;
+
+            var texture = AssetDatabase.LoadAssetAtPath<Sprite>(
+                $"{TexturesPath}/{item.Building_Name}/{item.Building_Name}_{item.B_Level}.png"
+            );
+
+            // Adding texture
+            if (texture is not null)
+                newObject.GetComponent<HexagonPrefab>().Sprite = texture;
+
+            // Setting appearance rule
+            newObject.GetComponent<AppearenceRuleBaseChance>().BaseChance =
+                item.B_Appear_BaseChance ?? 0;
+
+            // Adding Hexgaon type tag
+            var tagObg = AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"{TagsPath}/{item.Required_Hex}.prefab"
+            );
+
+            newObject.AddComponent<PlacementRuleTagsInRadius>().AddTag(tagObg);
+
+            // Create the prefab
+            PrefabUtility.SaveAsPrefabAsset(
+                newObject,
+                $"{GeneratedPath}/Variant/{item.Building_Name}{item.B_Level}.prefab"
+            );
+
+            // Clean up the temporary GameObject in the scene
+            DestroyImmediate(newObject);
+        }
+
+        // // Refresh the AssetDatabase to show the new prefab
+        AssetDatabase.Refresh();
+
+        foreach (
+            var rootBuildingPath in Directory
+                .GetFiles($"{GeneratedPath}/Variant")
+                .Where(x => !x.EndsWith(".meta"))
+        )
+        {
+            var variantBuilding = AssetDatabase.LoadAssetAtPath<GameObject>(rootBuildingPath);
+            var variantBuildingLevel = Convert.ToInt32(
+                variantBuilding.name.Substring(variantBuilding.name.Length - 1)
+            );
+
+            var variantBuildingNameBase = variantBuilding.name.Remove(
+                variantBuilding.name.Length - 1
+            );
+
+            if (
+                variantBuildingLevel < 5
+                && !variantBuilding.TryGetComponent<MergeRuleWithSelf>(out var comp)
+            )
+            {
+                comp = variantBuilding.AddComponent<MergeRuleWithSelf>();
+                comp.UpgradedHexagon = AssetDatabase.LoadAssetAtPath<HexagonPrefab>(
+                    $"{GeneratedPath}/Variant/{variantBuildingNameBase}{variantBuildingLevel + 1}.prefab"
+                );
+            }
+        }
     }
 
     private BuildingsDataDTO ParseData(string dataChunk)
@@ -237,7 +237,7 @@ public class ParseBuildings : EditorWindow
         var res = new BuildingsDataDTO()
         {
             Required_Hex = dataArray[0],
-            Building_Name = dataArray[1],
+            Building_Name = dataArray[1].Trim(),
             B_Level = Convert.ToInt32(dataArray[2].Replace("LvL-", "")),
             B_Object_Tags = dataArray[3],
             B_Sprite_Name = dataArray[4],
