@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5254883681890494177
+--- !u!1 &1816876999936291401
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,19 +8,17 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4446207880031770247}
-  - component: {fileID: 2800638020672717860}
-  - component: {fileID: 7159581531760996794}
-  - component: {fileID: 2121705833426120728}
-  - component: {fileID: 7732693437647611143}
-  - component: {fileID: 5807810834752465685}
-  - component: {fileID: 861103536362311614}
-  - component: {fileID: 350754567846903718}
-  - component: {fileID: 6536495843292950529}
-  - component: {fileID: 1939804568261016590}
-  - component: {fileID: 6403154093180811930}
-  - component: {fileID: 2883221740399794983}
-  - component: {fileID: 1064573950246369923}
+  - component: {fileID: 982112941385531618}
+  - component: {fileID: 7440068767905598587}
+  - component: {fileID: 832095120715218393}
+  - component: {fileID: 7912185334101880178}
+  - component: {fileID: 7369105103526303016}
+  - component: {fileID: 7542572871351853898}
+  - component: {fileID: 3889996659277022619}
+  - component: {fileID: 8167766263749769206}
+  - component: {fileID: 3623742432547213380}
+  - component: {fileID: 4429489052140626509}
+  - component: {fileID: -4297620592378325188}
   m_Layer: 0
   m_Name: Temple4
   m_TagString: Untagged
@@ -28,13 +26,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4446207880031770247
+--- !u!4 &982112941385531618
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -43,13 +41,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2800638020672717860
+--- !u!114 &7440068767905598587
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -62,26 +60,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &7159581531760996794
+--- !u!114 &832095120715218393
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &2121705833426120728
+--- !u!114 &7912185334101880178
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -91,13 +89,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &7732693437647611143
+--- !u!114 &7369105103526303016
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -105,13 +103,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &5807810834752465685
+--- !u!114 &7542572871351853898
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -119,76 +117,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tags:
   - Temple
+  - Building
   - Temple4
---- !u!114 &861103536362311614
+--- !u!114 &3889996659277022619
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
-  CanBePlacedOnOccupiedCells: 0
+  CanBePlacedOnOccupiedCells: 1
   ExcludeTags:
-  - Temple
---- !u!114 &350754567846903718
+  - Building
+--- !u!114 &8167766263749769206
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  _tagSettings:
-  - Tag: Orrery
-    Count: 1
-  - Tag: Druidic Tree
-    Count: 1
-  - Tag: Sawmill
-    Count: 1
-  - Tag: Forgotten City
-    Count: 1
-  - Tag: Sunshrine
-    Count: 1
-  - Tag: Soul Loom
-    Count: 1
-  _radius: 1
---- !u!114 &6536495843292950529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  _tagSettings:
-  - Tag: Spaceships
-    Count: 1
-  - Tag: Abyss Seekers
-    Count: 1
-  _radius: 3
---- !u!114 &1939804568261016590
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -218,13 +171,13 @@ MonoBehaviour:
   - Tag: Soul Loom
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &6403154093180811930
+--- !u!114 &3623742432547213380
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -238,13 +191,13 @@ MonoBehaviour:
   - Tag: Abyss Seekers
     AdditionalIncome: 20
   _radius: 3
---- !u!114 &2883221740399794983
+--- !u!114 &4429489052140626509
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -255,16 +208,16 @@ MonoBehaviour:
   - Tag: Mountains
     Count: 1
   _radius: 0
---- !u!114 &1064573950246369923
+--- !u!114 &-4297620592378325188
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5254883681890494177}
+  m_GameObject: {fileID: 1816876999936291401}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _upgradedHexagon: {fileID: 7086119802906617875, guid: 9eb78a04e68fe904199050dae7f35014, type: 3}
+  _upgradedHexagon: {fileID: 7727581024591611927, guid: 9eb78a04e68fe904199050dae7f35014, type: 3}

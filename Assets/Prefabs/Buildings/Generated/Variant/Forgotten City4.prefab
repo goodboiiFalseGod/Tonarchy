@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6924113138572712762
+--- !u!1 &4035406069814180708
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,18 +8,17 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6500671966239114784}
-  - component: {fileID: 5649807936657801374}
-  - component: {fileID: 813877935974160932}
-  - component: {fileID: 4544379931819796788}
-  - component: {fileID: 6403801666316925738}
-  - component: {fileID: 8429851094547877514}
-  - component: {fileID: 1259685718474552018}
-  - component: {fileID: 3487833313004769267}
-  - component: {fileID: 8230316291621798393}
-  - component: {fileID: 3312398524354707827}
-  - component: {fileID: 4315254556014573099}
-  - component: {fileID: 776453196857771915}
+  - component: {fileID: 6656733978165139033}
+  - component: {fileID: 8777596576161311825}
+  - component: {fileID: 6355466214461529880}
+  - component: {fileID: 1521838144205956204}
+  - component: {fileID: 7371789758175697268}
+  - component: {fileID: 2751564563113312137}
+  - component: {fileID: 4680204447223393078}
+  - component: {fileID: 4191328331450954130}
+  - component: {fileID: 8569201475820442407}
+  - component: {fileID: 6481971721853115133}
+  - component: {fileID: -1652726427514534444}
   m_Layer: 0
   m_Name: Forgotten City4
   m_TagString: Untagged
@@ -27,13 +26,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6500671966239114784
+--- !u!4 &6656733978165139033
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -42,13 +41,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5649807936657801374
+--- !u!114 &8777596576161311825
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -61,26 +60,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &813877935974160932
+--- !u!114 &6355466214461529880
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &4544379931819796788
+--- !u!114 &1521838144205956204
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -90,13 +89,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &6403801666316925738
+--- !u!114 &7371789758175697268
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -104,13 +103,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 0
---- !u!114 &8429851094547877514
+--- !u!114 &2751564563113312137
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -118,63 +117,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tags:
   - Forgotten City
+  - Building
   - Forgotten City4
---- !u!114 &1259685718474552018
+--- !u!114 &4680204447223393078
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
-  CanBePlacedOnOccupiedCells: 0
+  CanBePlacedOnOccupiedCells: 1
   ExcludeTags:
-  - Forgotten City
---- !u!114 &3487833313004769267
+  - Building
+--- !u!114 &4191328331450954130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  _tagSettings:
-  - Tag: Forgotten City
-    Count: 1
-  - Tag: Orrery
-    Count: 1
-  - Tag: Temple
-    Count: 1
-  - Tag: Sawmill
-    Count: 1
-  - Tag: Oasis
-    Count: 1
-  - Tag: Sunshrine
-    Count: 1
-  - Tag: Orangery
-    Count: 1
-  - Tag: Mortuary
-    Count: 1
-  - Tag: Whale Farm
-    Count: 1
-  _radius: 1
---- !u!114 &8230316291621798393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -208,13 +175,13 @@ MonoBehaviour:
   - Tag: Soul Loom
     AdditionalIncome: -20
   _radius: 1
---- !u!114 &3312398524354707827
+--- !u!114 &8569201475820442407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -226,13 +193,13 @@ MonoBehaviour:
   - Tag: "Reapers\u2019 Den"
     AdditionalIncome: -20
   _radius: 3
---- !u!114 &4315254556014573099
+--- !u!114 &6481971721853115133
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
@@ -243,16 +210,16 @@ MonoBehaviour:
   - Tag: Desert
     Count: 1
   _radius: 0
---- !u!114 &776453196857771915
+--- !u!114 &-1652726427514534444
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6924113138572712762}
+  m_GameObject: {fileID: 4035406069814180708}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac0281cde34e4f82b925385d3a89f930, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _upgradedHexagon: {fileID: 433680599182842768, guid: dde145a45f6b4e04a80e21b1c298670e, type: 3}
+  _upgradedHexagon: {fileID: 1647213820695826395, guid: dde145a45f6b4e04a80e21b1c298670e, type: 3}

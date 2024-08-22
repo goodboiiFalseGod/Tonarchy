@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8373574576473780750
+--- !u!1 &1629259588652242306
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,16 +8,15 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6719756813451180197}
-  - component: {fileID: 4714875262589445747}
-  - component: {fileID: 8432011226912004636}
-  - component: {fileID: 8591080568876064488}
-  - component: {fileID: 6478334326509906277}
-  - component: {fileID: 3595585452837790753}
-  - component: {fileID: 3432743137058588066}
-  - component: {fileID: -8201697660644455477}
-  - component: {fileID: 5935916671845780819}
-  - component: {fileID: -4680900057736254571}
+  - component: {fileID: 7482083478849447930}
+  - component: {fileID: 3791150049122117110}
+  - component: {fileID: 7648622111176981440}
+  - component: {fileID: 7484798207423614472}
+  - component: {fileID: 34019207628857214}
+  - component: {fileID: 2288632071976714240}
+  - component: {fileID: 2441261273775233180}
+  - component: {fileID: -7856193266365475056}
+  - component: {fileID: -6949618843327148598}
   m_Layer: 0
   m_Name: Whale Farm
   m_TagString: Untagged
@@ -25,13 +24,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6719756813451180197
+--- !u!4 &7482083478849447930
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0, z: 0}
@@ -40,13 +39,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4714875262589445747
+--- !u!114 &3791150049122117110
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c2f39cde06849908f01d441677cb70f, type: 3}
@@ -59,26 +58,26 @@ MonoBehaviour:
   _layer: 1
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
---- !u!114 &8432011226912004636
+--- !u!114 &7648622111176981440
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d93d0deb39d47bb9d61fb864b20372e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _baseIncome: 1
---- !u!114 &8591080568876064488
+--- !u!114 &7484798207423614472
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
@@ -88,13 +87,13 @@ MonoBehaviour:
   Radius: 0
   CountNeeded: 1
   Strict: 0
---- !u!114 &6478334326509906277
+--- !u!114 &34019207628857214
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a96b149495d434697fad22fc58ff7cf, type: 3}
@@ -102,13 +101,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 25
---- !u!114 &3595585452837790753
+--- !u!114 &2288632071976714240
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b58306a10bc24d229a85cbf8f8e245a2, type: 3}
@@ -116,56 +115,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tags:
   - Whale Farm
---- !u!114 &3432743137058588066
+  - Building
+--- !u!114 &2441261273775233180
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 938db6378a204d30b11b9f578d9e245d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Inverse: 0
-  CanBePlacedOnOccupiedCells: 0
+  CanBePlacedOnOccupiedCells: 1
   ExcludeTags:
-  - Whale Farm
---- !u!114 &-8201697660644455477
+  - Building
+--- !u!114 &-7856193266365475056
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  _tagSettings:
-  - Tag: Whale Farm
-    Count: 1
-  - Tag: Forgotten City
-    Count: 1
-  - Tag: Mortuary
-    Count: 1
-  - Tag: Garden of Delight
-    Count: 1
-  - Tag: Abyss Seekers
-    Count: 1
-  - Tag: Soul Loom
-    Count: 1
-  _radius: 1
---- !u!114 &5935916671845780819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}
@@ -189,13 +162,13 @@ MonoBehaviour:
   - Tag: Soul Loom
     AdditionalIncome: 20
   _radius: 1
---- !u!114 &-4680900057736254571
+--- !u!114 &-6949618843327148598
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8373574576473780750}
+  m_GameObject: {fileID: 1629259588652242306}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb8753e597404c338553ba46e9ad5a5c, type: 3}

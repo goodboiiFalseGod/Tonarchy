@@ -556,6 +556,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 315424854}
   m_CullTransparentMesh: 1
+--- !u!21 &322552511
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+    - _WidthHeightRadius: {r: 291.3514, g: 47.5835, b: 15.4, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &348326070
 GameObject:
   m_ObjectHideFlags: 0
@@ -1669,6 +1709,46 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!21 &619977661
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+    - _WidthHeightRadius: {r: 189.3155, g: 749.5994, b: 89, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &649572678
 GameObject:
   m_ObjectHideFlags: 0
@@ -1824,7 +1904,7 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7662433895235292009, guid: 88af2f7474e11417aa5b71fd5b55f307, type: 3}
   m_PrefabInstance: {fileID: 2968238390547047616}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &733587399
+--- !u!21 &712046502
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -1862,47 +1942,7 @@ Material:
     - _UseUIAlphaClip: 0
     m_Colors:
     - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 298.7247, g: 53.2684, b: 18.1, a: 0}
-  m_BuildTextureStacks: []
---- !u!21 &787128834
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 219, g: 768, b: 85.8, a: 0}
+    - _WidthHeightRadius: {r: 188.5347, g: 751.1609, b: 89, a: 0}
   m_BuildTextureStacks: []
 --- !u!1 &821714214
 GameObject:
@@ -2220,81 +2260,81 @@ MonoBehaviour:
   - {fileID: -7622289436891457998, guid: bf689bfdc55f302458a3de954365fc15, type: 3}
   - {fileID: -7622289436891457998, guid: 7597fdc8a66c6ca4f8ddeb3ecac1668b, type: 3}
   - {fileID: -7622289436891457998, guid: ac8e5b221841f5548ada6c41702539c8, type: 3}
-  - {fileID: 4010296761046572150, guid: b813d13849eaeb245ae3fec531a6348e, type: 3}
-  - {fileID: 649305170557194597, guid: 7ab7bbba6a603cd4a80cd90d9164dd3b, type: 3}
-  - {fileID: 42324102329120921, guid: 3a131406de158664781af25af5261d5d, type: 3}
-  - {fileID: 552132932819446871, guid: a25bf8a8267f271478f2ae22f1f09384, type: 3}
-  - {fileID: 2190513744276622011, guid: d1510e41590aacc44a190a18c44363d2, type: 3}
-  - {fileID: 2941561572095528765, guid: eaf8e288cf9e56f439863cabcc8c16d8, type: 3}
-  - {fileID: 4324368476398712221, guid: 2b2bacb30128a604e965fdd83cdb100a, type: 3}
-  - {fileID: 2908060789655121243, guid: b5af3ff80527e8d4e9b6efefcac18a79, type: 3}
-  - {fileID: 1268482217690508491, guid: 36f15cb17cab83e408a530541c983fb2, type: 3}
-  - {fileID: 1390966964423240558, guid: 84be78921939c9c4cb14c0ef9602cfcb, type: 3}
-  - {fileID: 911268649056353058, guid: cdddf92629c812e47a84efc558cbad01, type: 3}
-  - {fileID: 316771809120051448, guid: e1551bf46874f5e43bd89f7d1e6eb249, type: 3}
-  - {fileID: 5093205795840281339, guid: 47a61b49145f2c74581c715491ad5574, type: 3}
-  - {fileID: 5649807936657801374, guid: 58a4f20b01fb31f4eb20f3541ebe7e6d, type: 3}
-  - {fileID: 433680599182842768, guid: dde145a45f6b4e04a80e21b1c298670e, type: 3}
-  - {fileID: 7978684080442150298, guid: 3776dc86fdb9ebe4a855ed0fa21ef993, type: 3}
-  - {fileID: 5124214152486265088, guid: fdd74052fc4fb15458203a4858ba1f23, type: 3}
-  - {fileID: 387587183150088527, guid: eb25aa302f6bfc64a9741a5bd7e11b73, type: 3}
-  - {fileID: 7362754028222613028, guid: 87ab32ebb4c14a746bffeeb3f5c4ab58, type: 3}
-  - {fileID: 2791402804543333586, guid: 1668c40cae330dd42b6ab1b179faa9a6, type: 3}
-  - {fileID: 1398182792895606823, guid: 463a16036d3c9894e8aa5a91fe11a7e0, type: 3}
-  - {fileID: 8391839796825838393, guid: 68c4effee7ad7d5448e56190e139a101, type: 3}
-  - {fileID: 8548188987520969559, guid: 9a104469bf5f1264eb550af2951ebc41, type: 3}
-  - {fileID: 2012805982401492153, guid: 1ffff315d5cc4e54f8666e7e8000a5c9, type: 3}
-  - {fileID: 6656154589717585613, guid: ac0c2229e56a2ae4aa9faeb4e7366287, type: 3}
-  - {fileID: 4634096808696040412, guid: d5894d41bbb65cf4fa7610024a87ea74, type: 3}
-  - {fileID: 4424142168845267283, guid: d915df1d95911aa439cc1df5ac83bef4, type: 3}
-  - {fileID: 7737105945497393091, guid: 214829366f28003429d4af6a98cf0c71, type: 3}
-  - {fileID: 4575174566775933367, guid: ede88533a027b6748933d9763b0c245e, type: 3}
-  - {fileID: 1593655196215642945, guid: abaaded1fa8669148a2782e3048d8731, type: 3}
-  - {fileID: 7278148225859185054, guid: 1e3d84a22f725f549b41960ef9a31715, type: 3}
-  - {fileID: 2798784274766839221, guid: eb19cd1ca1d66e244aad87294020bd91, type: 3}
-  - {fileID: 133546750484328843, guid: ea9d4a0eaf677ca4e907d1f1e1379eb7, type: 3}
-  - {fileID: 7696877150828069991, guid: 2f2aaa9770320b947888ee9845796e98, type: 3}
-  - {fileID: 5179235848360743901, guid: f5a3ec06e3bd845468c661bae6e30c52, type: 3}
-  - {fileID: 5859748204720398458, guid: d324f0d26feebd746abd3c879e306701, type: 3}
-  - {fileID: 1656453773407854539, guid: d6da5e2db70541841b02b7413ed1473e, type: 3}
-  - {fileID: 2482249099541355552, guid: b2190cb97433edb4a858b8a84abc32b9, type: 3}
-  - {fileID: 8091836868160229852, guid: 12ad02006007ad341b7107eaaf65156a, type: 3}
-  - {fileID: 1246182914125721422, guid: 1da4b828313ff614dafd51f5c34b605c, type: 3}
-  - {fileID: 3942616233051198857, guid: fcb43634f32f7f84698d9a92e80fbeaa, type: 3}
-  - {fileID: 2963923067449998155, guid: f52485dcc5eb3714ebb68acba3e9b776, type: 3}
-  - {fileID: 5783802046385311462, guid: 8fcd8179184633e45abccb9896793c91, type: 3}
-  - {fileID: 4358065123976916475, guid: 063fcdba9565413489d5dfcdd5c2918c, type: 3}
-  - {fileID: 6350567774509191970, guid: 87a84c7d5a3620c489d887b3feeba360, type: 3}
-  - {fileID: 2064305786035209605, guid: 773a93189317b5f4abbe9bbeee3a842a, type: 3}
-  - {fileID: 7225445869416923659, guid: ba5f5dda77fa5e04fb542b7dac32d7f0, type: 3}
-  - {fileID: 8723215606794043326, guid: 05544f75cf791474b8f1b6c5ced19fcd, type: 3}
-  - {fileID: 2647389625504176635, guid: 151f4c74a1becf147b05e587e8fe5d67, type: 3}
-  - {fileID: 7039727969125845280, guid: cd42f7daee2ced64ea530fac0e2c2555, type: 3}
-  - {fileID: 2478417915483910279, guid: 6ca7bf5636f7ec74b9e12735847981f6, type: 3}
-  - {fileID: 3446076927891916525, guid: 641b08784de7d1b44b9d12fff9d4d027, type: 3}
-  - {fileID: 8119700143596373310, guid: 4b707ecb14cfc0b41a3aca28d4803f6c, type: 3}
-  - {fileID: 307188048774056338, guid: 0c2cd25afff086a49848b050bf93123a, type: 3}
-  - {fileID: 8423622022439528328, guid: 8750244b88ba7334e9e46bcc29d2eea6, type: 3}
-  - {fileID: 4338657468517946256, guid: ec06d097073678c4f9499e291b696dcc, type: 3}
-  - {fileID: 4165096044212186226, guid: aaa6d0bd0d782734b81f88e04a84a181, type: 3}
-  - {fileID: 5833629203999865962, guid: d26c45940d8b8e34a8905e895aa54c64, type: 3}
-  - {fileID: 2089420094799930471, guid: 182bd28eb08a3ba49806cf437bcd44ca, type: 3}
-  - {fileID: 5827750231370541292, guid: 3f6ed676c369f47438cdd0a2eed1e443, type: 3}
-  - {fileID: 8662062275473679949, guid: acdb3dc37eaae58438b70e669b097266, type: 3}
-  - {fileID: 6319069185217976002, guid: b540ddf9399538d4e99bded3e63e124f, type: 3}
-  - {fileID: 1241845319350481199, guid: 64951b4aa59a492449d75caccf6e29fd, type: 3}
-  - {fileID: 1850071764950968637, guid: 6b48af04b4028294fb2ac449d6a16b59, type: 3}
-  - {fileID: 9064007061060678985, guid: 4ee689325dd7c03498710705319f0940, type: 3}
-  - {fileID: 4126563291640068657, guid: 653005f73c04a574f8269aa505b3054e, type: 3}
-  - {fileID: 9011297169611566814, guid: 5701b20558635574fba914e313c3ad82, type: 3}
-  - {fileID: 5588260480223507688, guid: 5732b945b3877d64aa51cdb55a3954d0, type: 3}
-  - {fileID: 2800638020672717860, guid: 84905f92f440be04aa70ae9e014ca68b, type: 3}
-  - {fileID: 7086119802906617875, guid: 9eb78a04e68fe904199050dae7f35014, type: 3}
-  - {fileID: 8404869125451532996, guid: b1e05a9c32706ac4e8e0289cd69b33a0, type: 3}
-  - {fileID: 8513968313142288144, guid: d4c4e305227398942ac26b85f6bc52ba, type: 3}
-  - {fileID: 975316026019788383, guid: e189f0e6d664763408e45d6fa6e07348, type: 3}
-  - {fileID: 707913268067646151, guid: 54a621a81a0f7064bbd59aec76a449f4, type: 3}
-  - {fileID: 4461229590176974896, guid: bc28647dc7f91824984e7a7aa86b24de, type: 3}
+  - {fileID: 56748209070252131, guid: b813d13849eaeb245ae3fec531a6348e, type: 3}
+  - {fileID: 8937422874742457720, guid: 7ab7bbba6a603cd4a80cd90d9164dd3b, type: 3}
+  - {fileID: 6778286493905990332, guid: 3a131406de158664781af25af5261d5d, type: 3}
+  - {fileID: 7649439906410564163, guid: a25bf8a8267f271478f2ae22f1f09384, type: 3}
+  - {fileID: 7498370236097446817, guid: d1510e41590aacc44a190a18c44363d2, type: 3}
+  - {fileID: 4925390313399371300, guid: eaf8e288cf9e56f439863cabcc8c16d8, type: 3}
+  - {fileID: 8256281723245806192, guid: 2b2bacb30128a604e965fdd83cdb100a, type: 3}
+  - {fileID: 3088306070639879246, guid: b5af3ff80527e8d4e9b6efefcac18a79, type: 3}
+  - {fileID: 7146995937844369485, guid: 36f15cb17cab83e408a530541c983fb2, type: 3}
+  - {fileID: 7202297864547210421, guid: 84be78921939c9c4cb14c0ef9602cfcb, type: 3}
+  - {fileID: 7015186666968320631, guid: cdddf92629c812e47a84efc558cbad01, type: 3}
+  - {fileID: 5667500432517033077, guid: e1551bf46874f5e43bd89f7d1e6eb249, type: 3}
+  - {fileID: 6441037007947723746, guid: 47a61b49145f2c74581c715491ad5574, type: 3}
+  - {fileID: 8777596576161311825, guid: 58a4f20b01fb31f4eb20f3541ebe7e6d, type: 3}
+  - {fileID: 1647213820695826395, guid: dde145a45f6b4e04a80e21b1c298670e, type: 3}
+  - {fileID: 4407694378470765352, guid: 3776dc86fdb9ebe4a855ed0fa21ef993, type: 3}
+  - {fileID: 1194629565263220523, guid: fdd74052fc4fb15458203a4858ba1f23, type: 3}
+  - {fileID: 7162760692518857994, guid: eb25aa302f6bfc64a9741a5bd7e11b73, type: 3}
+  - {fileID: 1198817944323089298, guid: 87ab32ebb4c14a746bffeeb3f5c4ab58, type: 3}
+  - {fileID: 8472188130813909166, guid: 1668c40cae330dd42b6ab1b179faa9a6, type: 3}
+  - {fileID: 7360463687091130456, guid: 463a16036d3c9894e8aa5a91fe11a7e0, type: 3}
+  - {fileID: 8542454604849967950, guid: 68c4effee7ad7d5448e56190e139a101, type: 3}
+  - {fileID: 5430535928715130024, guid: 9a104469bf5f1264eb550af2951ebc41, type: 3}
+  - {fileID: 8152759307747208273, guid: 1ffff315d5cc4e54f8666e7e8000a5c9, type: 3}
+  - {fileID: 6343084278246349651, guid: ac0c2229e56a2ae4aa9faeb4e7366287, type: 3}
+  - {fileID: 5703870381072962180, guid: d5894d41bbb65cf4fa7610024a87ea74, type: 3}
+  - {fileID: 2883156442201719183, guid: d915df1d95911aa439cc1df5ac83bef4, type: 3}
+  - {fileID: 6620680889294383315, guid: 214829366f28003429d4af6a98cf0c71, type: 3}
+  - {fileID: 544222065010470144, guid: ede88533a027b6748933d9763b0c245e, type: 3}
+  - {fileID: 2688770300193888230, guid: abaaded1fa8669148a2782e3048d8731, type: 3}
+  - {fileID: 4545067020399236292, guid: 1e3d84a22f725f549b41960ef9a31715, type: 3}
+  - {fileID: 5075467755137915453, guid: eb19cd1ca1d66e244aad87294020bd91, type: 3}
+  - {fileID: 8687727172169308355, guid: ea9d4a0eaf677ca4e907d1f1e1379eb7, type: 3}
+  - {fileID: 2525416782632676633, guid: 2f2aaa9770320b947888ee9845796e98, type: 3}
+  - {fileID: 8560634544865150656, guid: f5a3ec06e3bd845468c661bae6e30c52, type: 3}
+  - {fileID: 8345063225930013504, guid: d324f0d26feebd746abd3c879e306701, type: 3}
+  - {fileID: 4236920505395312539, guid: d6da5e2db70541841b02b7413ed1473e, type: 3}
+  - {fileID: 7908443311245679997, guid: b2190cb97433edb4a858b8a84abc32b9, type: 3}
+  - {fileID: 6723617544611272163, guid: 12ad02006007ad341b7107eaaf65156a, type: 3}
+  - {fileID: 5572119884774547303, guid: 1da4b828313ff614dafd51f5c34b605c, type: 3}
+  - {fileID: 3410872697027844932, guid: fcb43634f32f7f84698d9a92e80fbeaa, type: 3}
+  - {fileID: 6802032761796505982, guid: f52485dcc5eb3714ebb68acba3e9b776, type: 3}
+  - {fileID: 3015004494169221679, guid: 8fcd8179184633e45abccb9896793c91, type: 3}
+  - {fileID: 417301690880739113, guid: 063fcdba9565413489d5dfcdd5c2918c, type: 3}
+  - {fileID: 5737411495370143713, guid: 87a84c7d5a3620c489d887b3feeba360, type: 3}
+  - {fileID: 9209462094702117899, guid: 773a93189317b5f4abbe9bbeee3a842a, type: 3}
+  - {fileID: 3734955187799877915, guid: ba5f5dda77fa5e04fb542b7dac32d7f0, type: 3}
+  - {fileID: 956684835011857302, guid: 05544f75cf791474b8f1b6c5ced19fcd, type: 3}
+  - {fileID: 8284305320999828665, guid: 151f4c74a1becf147b05e587e8fe5d67, type: 3}
+  - {fileID: 6715404321331112443, guid: cd42f7daee2ced64ea530fac0e2c2555, type: 3}
+  - {fileID: 7722069746250504590, guid: 6ca7bf5636f7ec74b9e12735847981f6, type: 3}
+  - {fileID: 5021422831749836021, guid: 641b08784de7d1b44b9d12fff9d4d027, type: 3}
+  - {fileID: 2524599994126197700, guid: 4b707ecb14cfc0b41a3aca28d4803f6c, type: 3}
+  - {fileID: 970152390686409840, guid: 0c2cd25afff086a49848b050bf93123a, type: 3}
+  - {fileID: 8738999781410062663, guid: 8750244b88ba7334e9e46bcc29d2eea6, type: 3}
+  - {fileID: 5930897917730309131, guid: ec06d097073678c4f9499e291b696dcc, type: 3}
+  - {fileID: 5766266044074134534, guid: aaa6d0bd0d782734b81f88e04a84a181, type: 3}
+  - {fileID: 3517550412457316926, guid: d26c45940d8b8e34a8905e895aa54c64, type: 3}
+  - {fileID: 4085482689322920121, guid: 182bd28eb08a3ba49806cf437bcd44ca, type: 3}
+  - {fileID: 6972331606796455232, guid: 3f6ed676c369f47438cdd0a2eed1e443, type: 3}
+  - {fileID: 7044266010096939440, guid: acdb3dc37eaae58438b70e669b097266, type: 3}
+  - {fileID: 3047671354833689328, guid: b540ddf9399538d4e99bded3e63e124f, type: 3}
+  - {fileID: 3355101129252990066, guid: 64951b4aa59a492449d75caccf6e29fd, type: 3}
+  - {fileID: 2378092952729841257, guid: 6b48af04b4028294fb2ac449d6a16b59, type: 3}
+  - {fileID: 1921796794410878070, guid: 4ee689325dd7c03498710705319f0940, type: 3}
+  - {fileID: 1403435082480566754, guid: 653005f73c04a574f8269aa505b3054e, type: 3}
+  - {fileID: 587029093727972154, guid: 5701b20558635574fba914e313c3ad82, type: 3}
+  - {fileID: 7413295093393376329, guid: 5732b945b3877d64aa51cdb55a3954d0, type: 3}
+  - {fileID: 7440068767905598587, guid: 84905f92f440be04aa70ae9e014ca68b, type: 3}
+  - {fileID: 7727581024591611927, guid: 9eb78a04e68fe904199050dae7f35014, type: 3}
+  - {fileID: 318538064460270185, guid: b1e05a9c32706ac4e8e0289cd69b33a0, type: 3}
+  - {fileID: 5562038289583803377, guid: d4c4e305227398942ac26b85f6bc52ba, type: 3}
+  - {fileID: 1720826922699586357, guid: e189f0e6d664763408e45d6fa6e07348, type: 3}
+  - {fileID: 7305580976980645737, guid: 54a621a81a0f7064bbd59aec76a449f4, type: 3}
+  - {fileID: 6492163630703399432, guid: bc28647dc7f91824984e7a7aa86b24de, type: 3}
 --- !u!1 &881699301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2526,46 +2566,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1639627371624317657, guid: d263f63041b5091449b966271366fa51, type: 3}
   m_PrefabInstance: {fileID: 921418638}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &927566198
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 291.3514, g: 47.5835, b: 15.4, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1 &965550255
 GameObject:
   m_ObjectHideFlags: 0
@@ -3235,6 +3235,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1034342206}
   m_CullTransparentMesh: 1
+--- !u!21 &1046073109
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+    - _WidthHeightRadius: {r: 219, g: 768, b: 85.8, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1 &1053956524
 GameObject:
   m_ObjectHideFlags: 0
@@ -3731,6 +3771,46 @@ MonoBehaviour:
   _useSceneContext: 0
   _context: {fileID: 0}
   _bindType: 0
+--- !u!21 &1256495508
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+    - _WidthHeightRadius: {r: 219, g: 768, b: 85.8, a: 0}
+  m_BuildTextureStacks: []
 --- !u!224 &1258353925 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6552789549508806012, guid: 19e8be180cb5180408661b9c888804f4, type: 3}
@@ -4386,46 +4466,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f679d6fcb7a4bce9584137433b8ef15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!21 &1650420909
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 188.5347, g: 751.1609, b: 89, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1 &1655900743
 GameObject:
   m_ObjectHideFlags: 0
@@ -4572,46 +4612,6 @@ MonoBehaviour:
   _flatLandHex: {fileID: 5888315878010740656, guid: c85903a600e4a4cb1a70de5dbcb37cd1, type: 3}
   _statueHex: {fileID: 6647946295473242410, guid: f1a733d903ea24451b1cda99a359b3a8, type: 3}
   _map: {fileID: 1690713760}
---- !u!21 &1694664859
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 189.3155, g: 749.5994, b: 89, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1 &1737735735
 GameObject:
   m_ObjectHideFlags: 0
@@ -5080,46 +5080,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2032166008}
   m_CullTransparentMesh: 1
---- !u!21 &2035065884
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/RoundedCorners/RoundedCorners
-  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _ColorMask: 15
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
-    - _WidthHeightRadius: {r: 219, g: 768, b: 85.8, a: 0}
-  m_BuildTextureStacks: []
 --- !u!1 &2039837776
 GameObject:
   m_ObjectHideFlags: 0
@@ -5211,6 +5171,46 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!21 &2113913205
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/RoundedCorners
+  m_Shader: {fileID: 4800000, guid: 0bd2ec5d73751e34a814274a454bec41, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+    - _WidthHeightRadius: {r: 298.7247, g: 53.2684, b: 18.1, a: 0}
+  m_BuildTextureStacks: []
 --- !u!1001 &2729881294042488703
 PrefabInstance:
   m_ObjectHideFlags: 0
