@@ -129,8 +129,15 @@ public class ParseBuildings : EditorWindow
 
                 newObject.name = combo.Building.Trim();
 
-                newObject.AddComponent<TextTagsComponent>().AddTag(newObject.name);
-                newObject.AddComponent<TextPlacementRuleOccupiedPlacement>().AddTag(newObject.name);
+                var textTagsComponent = newObject.AddComponent<TextTagsComponent>();
+                textTagsComponent.AddTag(newObject.name);
+                textTagsComponent.AddTag("Building");
+
+                var textPlacementRuleOccupiedPlacement =
+                    newObject.AddComponent<TextPlacementRuleOccupiedPlacement>();
+
+                textPlacementRuleOccupiedPlacement.AddTag("Building");
+                textPlacementRuleOccupiedPlacement.CanBePlacedOnOccupiedCells = true;
 
                 // Create the prefab
                 rootGameObject = PrefabUtility.SaveAsPrefabAsset(
@@ -151,7 +158,7 @@ public class ParseBuildings : EditorWindow
         )
         {
             var rootBuilding = AssetDatabase.LoadAssetAtPath<GameObject>(rootBuildingPath);
-            ParsePlacementRuleTagsCombo(rootBuilding, combos);
+            // ParsePlacementRuleTagsCombo(rootBuilding, combos);
             ParseAdjacencyRuleTagsCombo(rootBuilding, combos);
         }
 
