@@ -42,11 +42,10 @@ namespace Tonarchy.MiniGame.Authoring
         {
             int radius = Radius * 2;
 
-            Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
-            Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
+            Vector2Int bottomLeft = new(position.x - radius, position.y - radius);
+            Vector2Int topRight = new(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> _occupiedPositions =
-                new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> _occupiedPositions = new();
             List<TagCountPair> tagCountPairs = _tagSettings.ToList();
 
             foreach (int hexagonEntity in _hexagonFilter)
@@ -63,40 +62,28 @@ namespace Tonarchy.MiniGame.Authoring
             {
                 for (int j = bottomLeft.y; j <= topRight.y; j++)
                 {
-                    Vector2Int testPosition = new Vector2Int(i, j);
+                    Vector2Int testPosition = new(i, j);
 
-                    if (_occupiedPositions.ContainsKey(testPosition))
+                    if (!_occupiedPositions.TryGetValue(testPosition, out List<int> occupiedPosition)) continue;
+                    
+                    foreach (int hexEntity in occupiedPosition.Where(hexEntity => _tagsPool.Has(hexEntity)))
                     {
-                        foreach (int hexEntity in _occupiedPositions[testPosition])
-                        {
-                            if (_tagsPool.Has(hexEntity))
-                            {
-                                ref Tags tags = ref _tagsPool.Get(hexEntity);
+                        ref Tags tags = ref _tagsPool.Get(hexEntity);
 
-                                List<string> tagsList = tags.TagList;
+                        List<string> tagsList = tags.TagList;
 
-                                UpdateTagCounts(tagsList, tagCountPairs);
-                            }
-                        }
+                        UpdateTagCounts(tagsList, tagCountPairs);
                     }
                 }
             }
 
-            foreach (TagCountPair tagCountPair in tagCountPairs)
-            {
-                if (tagCountPair.Count <= 0)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return tagCountPairs.Any(tagCountPair => tagCountPair.Count <= 0);
         }
 
-        private void UpdateTagCounts(List<string> tagsList, List<TagCountPair> tagSettingsCopy)
+        private void UpdateTagCounts(IEnumerable<string> tagsList, IList<TagCountPair> tagSettingsCopy)
         {
             // Создаем HashSet для быстрого поиска
-            HashSet<string> tagSet = new HashSet<string>(tagsList);
+            HashSet<string> tagSet = new(tagsList);
 
             // Проходим по копии и уменьшаем Count для совпадающих тегов
             for (int i = 0; i < tagSettingsCopy.Count; i++)
@@ -116,10 +103,8 @@ namespace Tonarchy.MiniGame.Authoring
 
         public void AddTag(GameObject tag)
         {
-            if (_tagSettings is null)
-                _tagSettings = new List<TagCountPair>();
-
-            if (!_tagSettings.Any(x => x.Tag.name == tag.name))
+            _tagSettings ??= new List<TagCountPair>();
+            if (_tagSettings.All(x => x.Tag.name != tag.name))
                 _tagSettings.Add(new TagCountPair { Tag = tag, Count = 1 });
         }
     }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
@@ -33,41 +34,35 @@ namespace Tonarchy.MiniGame.Authoring
         {
             bool isOccupied = CheckOccupied(position);
             
-            Dictionary<Vector2Int, List<int>> _occupiedPositions = new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> occupiedPositions = new();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
                 ref Hexagon hexagon = ref _hexagonPool.Get(hexagonEntity);
-                if (!_occupiedPositions.ContainsKey(hexagon.Position))
+                if (!occupiedPositions.ContainsKey(hexagon.Position))
                 {
-                    _occupiedPositions[hexagon.Position] = new List<int>();
+                    occupiedPositions[hexagon.Position] = new List<int>();
                 }
-                _occupiedPositions[hexagon.Position].Add(hexagonEntity);
+                occupiedPositions[hexagon.Position].Add(hexagonEntity);
             }
             
-            if (_occupiedPositions.ContainsKey(position))
+            if (occupiedPositions.ContainsKey(position))
             {
-                foreach (int hexEntity in _occupiedPositions[position])
+                foreach (int hexEntity in occupiedPositions[position].Where(hexEntity => _tagsPool.Has(hexEntity)))
                 {
-                    if (_tagsPool.Has(hexEntity))
-                    {
-                        ref Tags tags = ref _tagsPool.Get(hexEntity);
+                    ref Tags tags = ref _tagsPool.Get(hexEntity);
 
-                        List<string> tagsList = tags.TagList;
-                        HashSet<string> excludeTagsNames = new HashSet<string>();
+                    List<string> tagsList = tags.TagList;
+                    HashSet<string> excludeTagsNames = new HashSet<string>();
                         
-                        foreach (GameObject obj in ExcludeTags)
-                        {
-                            excludeTagsNames.Add(obj.name);
-                        }
+                    foreach (GameObject obj in ExcludeTags)
+                    {
+                        excludeTagsNames.Add(obj.name);
+                    }
                         
-                        foreach (string tag in tagsList)
-                        {
-                            if (excludeTagsNames.Contains(tag))
-                            {
-                                return false;
-                            }
-                        }
+                    if (tagsList.Any(tag => excludeTagsNames.Contains(tag)))
+                    {
+                        return false;
                     }
                 }
             }
@@ -85,12 +80,7 @@ namespace Tonarchy.MiniGame.Authoring
                 _occupiedPositions.Add(hexagon.Position);
             }
 
-            if (_occupiedPositions.Contains(position))
-            {
-                return true;
-            }
-
-            return false;
+            return _occupiedPositions.Contains(position);
         }
     }
 }

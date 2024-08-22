@@ -48,11 +48,10 @@ namespace Tonarchy.MiniGame.Authoring
         {
             int radius = Radius * 2;
 
-            Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
-            Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
+            Vector2Int bottomLeft = new(position.x - radius, position.y - radius);
+            Vector2Int topRight = new(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> _occupiedPositions =
-                new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> _occupiedPositions = new();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
@@ -64,40 +63,34 @@ namespace Tonarchy.MiniGame.Authoring
                 _occupiedPositions[hexagon.Position].Add(hexagonEntity);
             }
 
-            Dictionary<Vector2Int, float> result = new Dictionary<Vector2Int, float>();
+            Dictionary<Vector2Int, float> result = new();
 
             for (int i = bottomLeft.x; i <= topRight.x; i++)
             {
                 for (int j = bottomLeft.y; j <= topRight.y; j++)
                 {
-                    Vector2Int testPosition = new Vector2Int(i, j);
+                    Vector2Int testPosition = new(i, j);
 
                     if (_occupiedPositions.ContainsKey(testPosition))
                     {
-                        foreach (int hexEntity in _occupiedPositions[testPosition])
+                        foreach (int hexEntity in _occupiedPositions[testPosition].Where(hexEntity => _tagsPool.Has(hexEntity)))
                         {
-                            if (_tagsPool.Has(hexEntity))
-                            {
-                                ref Tags tags = ref _tagsPool.Get(hexEntity);
-                                List<string> tagsList = tags.TagList;
+                            ref Tags tags = ref _tagsPool.Get(hexEntity);
+                            List<string> tagsList = tags.TagList;
 
-                                foreach (string tag in tagsList)
+                            foreach (string tag in tagsList)
+                            {
+                                foreach (TagIncomePair tagIncomePair in _tagSettings.Where(tagIncomePair => tagIncomePair.Tag.name == tag))
                                 {
-                                    foreach (TagIncomePair tagIncomePair in _tagSettings)
+                                    if (result.ContainsKey(testPosition))
                                     {
-                                        if (tagIncomePair.Tag.name == tag)
-                                        {
-                                            if (result.ContainsKey(testPosition))
-                                            {
-                                                result[testPosition] +=
-                                                    tagIncomePair.AdditionalIncome;
-                                            }
-                                            else
-                                            {
-                                                result[testPosition] =
-                                                    tagIncomePair.AdditionalIncome;
-                                            }
-                                        }
+                                        result[testPosition] +=
+                                            tagIncomePair.AdditionalIncome;
+                                    }
+                                    else
+                                    {
+                                        result[testPosition] =
+                                            tagIncomePair.AdditionalIncome;
                                     }
                                 }
                             }
@@ -113,11 +106,10 @@ namespace Tonarchy.MiniGame.Authoring
         {
             int radius = Radius * 2;
 
-            Vector2Int bottomLeft = new Vector2Int(position.x - radius, position.y - radius);
-            Vector2Int topRight = new Vector2Int(position.x + radius, position.y + radius);
+            Vector2Int bottomLeft = new(position.x - radius, position.y - radius);
+            Vector2Int topRight = new(position.x + radius, position.y + radius);
 
-            Dictionary<Vector2Int, List<int>> occupiedPositions =
-                new Dictionary<Vector2Int, List<int>>();
+            Dictionary<Vector2Int, List<int>> occupiedPositions = new();
 
             foreach (int hexagonEntity in _hexagonFilter)
             {
@@ -135,20 +127,15 @@ namespace Tonarchy.MiniGame.Authoring
             {
                 for (int j = bottomLeft.y; j <= topRight.y; j++)
                 {
-                    Vector2Int testPosition = new Vector2Int(i, j);
+                    Vector2Int testPosition = new(i, j);
 
-                    if (occupiedPositions.ContainsKey(testPosition))
+                    if (!occupiedPositions.TryGetValue(testPosition, out List<int> occupiedPosition)) continue;
+                    foreach (int hexEntity in occupiedPosition.Where(hexEntity => _tagsPool.Has(hexEntity)))
                     {
-                        foreach (int hexEntity in occupiedPositions[testPosition])
-                        {
-                            if (_tagsPool.Has(hexEntity))
-                            {
-                                ref Tags tags = ref _tagsPool.Get(hexEntity);
-                                List<string> tagsList = tags.TagList;
+                        ref Tags tags = ref _tagsPool.Get(hexEntity);
+                        List<string> tagsList = tags.TagList;
 
-                                result += UpdateTagCounts(tagsList);
-                            }
-                        }
+                        result += UpdateTagCounts(tagsList);
                     }
                 }
             }
@@ -159,7 +146,7 @@ namespace Tonarchy.MiniGame.Authoring
         private float UpdateTagCounts(List<string> tagsList)
         {
             // Создаем HashSet для быстрого поиска
-            HashSet<string> tagSet = new HashSet<string>(tagsList);
+            HashSet<string> tagSet = new(tagsList);
 
             float result = 0;
             // Проходим по копии и уменьшаем Count для совпадающих тегов
@@ -179,10 +166,9 @@ namespace Tonarchy.MiniGame.Authoring
 
         public void AddTag(GameObject tag, float additionalIncome)
         {
-            if (_tagSettings is null)
-                _tagSettings = new List<TagIncomePair>();
+            _tagSettings ??= new List<TagIncomePair>();
 
-            if (!_tagSettings.Any(x => x.Tag.name == tag.name))
+            if (_tagSettings.All(x => x.Tag.name != tag.name))
                 _tagSettings.Add(
                     new TagIncomePair { Tag = tag, AdditionalIncome = additionalIncome }
                 );

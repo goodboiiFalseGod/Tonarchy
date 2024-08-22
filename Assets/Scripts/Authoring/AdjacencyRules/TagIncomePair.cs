@@ -9,4 +9,10 @@ namespace Tonarchy.MiniGame.Authoring
         public GameObject Tag;
         public float AdditionalIncome;
     }
+    [Serializable]
+    public struct TextTagIncomePair
+    {
+        public string Tag;
+        public float AdditionalIncome;
+    }
 }

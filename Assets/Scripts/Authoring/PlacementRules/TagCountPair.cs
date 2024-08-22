@@ -9,4 +9,11 @@ namespace Tonarchy.MiniGame.Authoring
         public GameObject Tag;
         public int Count;
     }
+    
+    [Serializable]
+    public struct TextTagCountPair
+    {
+        public string Tag;
+        public int Count;
+    }
 }
