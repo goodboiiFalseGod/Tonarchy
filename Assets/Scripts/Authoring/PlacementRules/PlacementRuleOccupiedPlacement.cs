@@ -19,6 +19,18 @@ namespace Tonarchy.MiniGame.Authoring
             _tagsPool = world.GetPool<Tags>();
             _hexagonFilter = world.Filter<Hexagon>().End();
 
+            bool result = Calculate(position);
+
+            if (Inverse)
+            {
+                return !result;
+            }
+
+            return result;
+        }
+
+        private bool Calculate(Vector2Int position)
+        {
             bool isOccupied = CheckOccupied(position);
             
             Dictionary<Vector2Int, List<int>> _occupiedPositions = new Dictionary<Vector2Int, List<int>>();
