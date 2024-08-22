@@ -58,28 +58,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
                 while (availableDraws.AvaialbleDraw > 0)
                 {
-                    float totalWeight = 0f;
-                    Dictionary<HexagonPrefab, float> weights = new Dictionary<HexagonPrefab, float>();
-                    foreach (int deckItemEntity in _claimItemFilter.Value)
-                    {
-                        ref var claimItem = ref _claimItemPool.Value.Get(deckItemEntity);
-                        float weight = claimItem.HexagonPrefab.AppearanceCalculator.Calculate(_world);
-                        totalWeight += weight;
-                        weights[claimItem.HexagonPrefab] = weight;
-                    }
-            
-                    float randomNumber = UnityEngine.Random.Range(0f, totalWeight);
-            
-                    foreach (var prefabWeight in weights)
-                    {
-                        if (randomNumber <= prefabWeight.Value)
-                        {
-                            DeckManipulations<ClaimItem>.AddToDeck(_world, prefabWeight.Key, 1);
-                            break;
-                        }
-                
-                        randomNumber -= prefabWeight.Value;
-                    }
+                    CalculateDraw(availableDraws.AvaialbleDraw);
                     
                     availableDraws.AvaialbleDraw -= 1;
                 }
@@ -90,6 +69,40 @@ namespace Tonarchy.MiniGame.Systems
             _claimModalOpenedPool.Value.Add(eventEntity);
             
             _stateRequester.GoToState(StateTrigger.ClaimNewPack);
+        }
+
+        private void CalculateDraw(int availableDraws)
+        {
+            float totalWeight = 0f;
+            Dictionary<HexagonPrefab, float> weights = new Dictionary<HexagonPrefab, float>();
+            foreach (int deckItemEntity in _claimItemFilter.Value)
+            {
+                ref var claimItem = ref _claimItemPool.Value.Get(deckItemEntity);
+                float weight = claimItem.HexagonPrefab.AppearanceCalculator.Calculate(_world);
+                totalWeight += weight;
+                weights[claimItem.HexagonPrefab] = weight;
+            }
+            
+            float randomNumber = UnityEngine.Random.Range(0f, totalWeight);
+            
+            foreach (var prefabWeight in weights)
+            {
+                if (randomNumber <= prefabWeight.Value)
+                {
+                    var item = DeckManipulations<ClaimItem>.FindDeckItem(_world, prefabWeight.Key);
+
+                    if (item.Count >= 3 && availableDraws < weights.Count * 3)
+                    {
+                        CalculateDraw(availableDraws);
+                        return;
+                    }
+                    
+                    DeckManipulations<ClaimItem>.AddToDeck(_world, prefabWeight.Key, 1);
+                    break;
+                }
+                
+                randomNumber -= prefabWeight.Value;
+            }
         }
     }
 }
