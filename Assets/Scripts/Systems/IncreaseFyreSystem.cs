@@ -3,6 +3,7 @@ using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -37,6 +38,8 @@ namespace Tonarchy.MiniGame.Systems
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
                 fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
             }
+
+            CalcylateHourIncome();
         }
         
         public void Run(IEcsSystems systems)
@@ -52,7 +55,12 @@ namespace Tonarchy.MiniGame.Systems
             {
                 return;
             }
-            
+
+            CalcylateHourIncome();
+        }
+
+        private void CalcylateHourIncome()
+        {
             float hourIncome = 0f;
             
             foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
