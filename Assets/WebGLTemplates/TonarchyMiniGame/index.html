@@ -123,37 +123,40 @@
         canvas.after(diagnostics_icon);
 #endif
 
+        #if BACKGROUND_FILENAME
+        canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
+        #endif
+        loadingBar.style.display = "block";
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = () => {
+          createUnityInstance(canvas, config, (progress) => {
+            progressBarFull.style.width = 100 * progress + "%";
+          }).then((unityInstance) => {
+            window.unityInstance = unityInstance;
+            loadingBar.style.display = "none";
+            #if SHOW_DIAGNOSTICS
+            diagnostics_icon.onclick = () => {
+              unityDiagnostics.openDiagnosticsDiv(unityInstance.GetMemoryInfo);
+            };
+            #endif
+          }).catch((message) => {
+            alert(message);
+          });
+        };
+
+        document.body.appendChild(script);
+        
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        // canvas.style.height = "100vh";
+        // canvas.style.width = "50vh";
 
-        canvas.style.height = "100vh";
-        canvas.style.width = "50vh";
+        const warning = document.querySelector("#unity-warning");
+        warning.style.display = "block";
+        warning.innerHTML = "ПК - это скучно!<br/> Попробуйте Tonarchy на мобильном!"
       }
-
-#if BACKGROUND_FILENAME
-      canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
-#endif
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                window.unityInstance = unityInstance;
-                loadingBar.style.display = "none";
-#if SHOW_DIAGNOSTICS
-                diagnostics_icon.onclick = () => {
-                  unityDiagnostics.openDiagnosticsDiv(unityInstance.GetMemoryInfo);
-                };
-#endif
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
 
     </script>
   </body>
