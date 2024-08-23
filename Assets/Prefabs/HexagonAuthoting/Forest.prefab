@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8538051303376450882}
   - component: {fileID: 6267377725251869463}
   - component: {fileID: -1612984550635411299}
+  - component: {fileID: 1772522282759132246}
   m_Layer: 0
   m_Name: Forest
   m_TagString: Untagged
@@ -118,3 +119,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _threshhold: 0
   _baseChance: 100
+--- !u!114 &1772522282759132246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8551e25484f4708bfffc99524892269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  Radius: 1
+  CountNeeded: 1
+  Strict: 0

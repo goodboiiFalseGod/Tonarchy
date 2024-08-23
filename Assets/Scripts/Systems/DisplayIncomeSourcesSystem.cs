@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
@@ -28,7 +29,7 @@ namespace Tonarchy.MiniGame.Systems
             _hexagonPreviewPool = world.GetPool<HexagonPreview>();
             _hexagonPool = world.GetPool<Hexagon>();
             _tagsPool = world.GetPool<Tags>();
-            _hexagonFilter = world.Filter<Hexagon>().End();
+            _hexagonFilter = world.Filter<Hexagon>().Exc<Service>().End();
             _hexagonPreviewFilter = world.Filter<HexagonPreview>().Inc<Selected>().End();
             _hexagonPreviewUnselectedFilter = world.Filter<HexagonPreview>().Exc<Selected>().End();
 

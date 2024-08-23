@@ -64,6 +64,8 @@ namespace Tonarchy.MiniGame.Systems
 
             _acceptDeclineButtonsView.AcceptClicked += SpawnHexagon;
 
+            CreateStatue();
+            
             try
             {
                 Load();
@@ -73,6 +75,16 @@ namespace Tonarchy.MiniGame.Systems
                 ConsoleCommands.DeleteSave();
             }
 
+        }
+        
+        private void CreateStatue()
+        {
+            int newHexagonEntity = _world.NewEntity();
+            ref Hexagon hexagon = ref _hexagonPool.Add(newHexagonEntity);
+            hexagon.Position = new Vector2Int(0, 0);
+            EcsPool<Service> servicePool = _world.GetPool<Service>();
+            servicePool.Add(newHexagonEntity);
+            _mapView.InstantiateStatue(LogicalToReal(new Vector2Int(0, 0), false));
         }
 
         private void SpawnHexagon()
@@ -93,7 +105,7 @@ namespace Tonarchy.MiniGame.Systems
                 ref Tags tags = ref _tagsPool.Get(newHexagonEntity);
 
                 AoIncomeView aoIncomeView = hexagon.View.AOIncomeView;
-                hexagonIncome.IncomeValue = hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position);
+                hexagonIncome.IncomeValue = Mathf.Clamp(hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position), 0, float.MaxValue) ;
                 float incomeValue = hexagonIncome.IncomeValue;
                 aoIncomeView.SetValue(incomeValue);
 
@@ -103,6 +115,7 @@ namespace Tonarchy.MiniGame.Systems
                     fyreCurrency.Currency = 0;
                     fyreCurrency.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
                     hexagonIncome.FyreIncome = true;
+                    aoIncomeView.transform.position += Vector3.up;
                 }
                 else
                 {
@@ -226,6 +239,11 @@ private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorati
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
+
+                if (hexagonIncome.FyreIncome)
+                {
+                    hexagon.View.AOIncomeView.transform.position += Vector3.up;
+                }
                 
                 RandomizeDecorations(ref hexagon);
             }

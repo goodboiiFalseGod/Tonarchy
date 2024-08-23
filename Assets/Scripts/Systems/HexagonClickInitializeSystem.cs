@@ -1,3 +1,4 @@
+using Components;
 using Lean.Touch;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
@@ -22,7 +23,7 @@ namespace Tonarchy.MiniGame.Systems
             _heldPool = world.GetPool<Held>();
             _pinchDataPool = world.GetPool<PinchData>();
 
-            _filter = world.Filter<Hexagon>().End();
+            _filter = world.Filter<Hexagon>().Exc<Service>().End();
             _newHexFilter = world.Filter<New>().Inc<Hexagon>().End();
             _pinchDataFilter = world.Filter<PinchData>().End();
 
