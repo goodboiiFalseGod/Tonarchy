@@ -1,4 +1,5 @@
 using System;
+using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
@@ -16,7 +17,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _fyreCurrencyFilter;
         private EcsPool<HexagonIncome> _aoIncomePool;
         private EcsFilter _aoIncomeFilter;
-        private EcsFilter _newHexagonFitler;
+        private EcsFilter _gridUpdateFilter;
         
         public IncreaseFyreSystem(IncomesSettings incomesSettings, FyreIncomePerHourView fyreIncomePerHourView)
         {
@@ -30,7 +31,7 @@ namespace Tonarchy.MiniGame.Systems
             _fyreCurrencyPool = world.GetPool<FyreCurrency>();
             _aoIncomePool = world.GetPool<HexagonIncome>();
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().Inc<HexagonIncome>().End();
-            _newHexagonFitler = world.Filter<Hexagon>().Inc<New>().End();
+            _gridUpdateFilter = world.Filter<GridUpdated>().End();
             
             foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
             {
@@ -51,7 +52,7 @@ namespace Tonarchy.MiniGame.Systems
                 fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
             }
 
-            if (_newHexagonFitler.GetEntitiesCount() == 0)
+            if (_gridUpdateFilter.GetEntitiesCount() == 0)
             {
                 return;
             }
