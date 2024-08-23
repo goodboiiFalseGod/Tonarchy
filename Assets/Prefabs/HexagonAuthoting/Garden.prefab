@@ -55,14 +55,12 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
   _backgroundSprites:
   - Decoration: {fileID: 21300000, guid: afab079bf626b4e4fbd73ba3bbb125d5, type: 3}
-    Chance: 0.1
+    Chance: 0.5
   - Decoration: {fileID: 21300000, guid: e3a2c04f5d9060d43883684cb0c2f63f, type: 3}
-    Chance: 0.1
+    Chance: 0.6
   - Decoration: {fileID: 21300000, guid: 1ccf2f06ec7a9504d8e8ceeeab2ef1ef, type: 3}
-    Chance: 0.1
+    Chance: 0.6
   - Decoration: {fileID: 21300000, guid: 35a9c1d3eaee8dc47a2953d9a69d56f1, type: 3}
-    Chance: 0.1
-  - Decoration: {fileID: 21300000, guid: 22fa1429775a40d468255e3f9c7352e4, type: 3}
     Chance: 0.1
   - Decoration: {fileID: 21300000, guid: 22fa1429775a40d468255e3f9c7352e4, type: 3}
     Chance: 0.5
