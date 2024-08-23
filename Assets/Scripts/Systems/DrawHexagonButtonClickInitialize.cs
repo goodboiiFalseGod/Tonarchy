@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Components.Events;
+using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Core.StateMachine;
 using Tonarchy.MiniGame.Views;
 
@@ -12,6 +14,7 @@ namespace Tonarchy.MiniGame.Systems
     public class DrawHexagonButtonClickInitialize : IEcsInitSystem
     {
         private DrawHexagonsButton _drawHexagonsButton;
+        private readonly IncomesSettings _incomesSettings;
         private EcsWorld _world;
         private EcsPool<AvailableDraws> _availableDrawsPool;
         private EcsPoolInject<ClaimModalOpened> _claimModalOpenedPool;
@@ -23,11 +26,11 @@ namespace Tonarchy.MiniGame.Systems
         
         public DrawHexagonButtonClickInitialize(
             DrawHexagonsButton drawHexagonsButton,
-            StateRequester stateRequester
-            )
+            StateRequester stateRequester, IncomesSettings incomesSettings)
         {
             _drawHexagonsButton = drawHexagonsButton;
             _stateRequester = stateRequester;
+            _incomesSettings = incomesSettings;
         }
 
         public void Init(IEcsSystems systems)
@@ -63,6 +66,8 @@ namespace Tonarchy.MiniGame.Systems
                     availableDraws.AvaialbleDraw -= 1;
                 }
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
+                
+                availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
             }
 
             var eventEntity = _world.NewEntity();

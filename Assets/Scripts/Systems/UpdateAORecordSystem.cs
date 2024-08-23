@@ -30,7 +30,7 @@ namespace Tonarchy.MiniGame.Systems
                 int newEntity = world.NewEntity();
                 ref MaxAchievedAO maxAchievedAo = ref _maxAchievedAoPool.Add(newEntity);
                 maxAchievedAo.MaxAchievedAo = 0;
-                maxAchievedAo.LastRecord = 0;
+                maxAchievedAo.LastRecord = 10;
                 _savableEntityPool.Add(newEntity);
             }
             else
