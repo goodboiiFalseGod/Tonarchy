@@ -31,6 +31,15 @@ namespace Tonarchy.MiniGame.Systems
                 return;
             }
 
+            foreach (int clickedHexagon in _clickedFilter)
+            {
+                if (_selectedPool.Has(clickedHexagon))
+                {
+                    RemoveSelection();
+                    return;
+                }
+            }
+            
             RemoveSelection();
             AddSelection();
         }
