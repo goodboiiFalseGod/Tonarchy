@@ -115,6 +115,7 @@ namespace Tonarchy.MiniGame.Systems
                     fyreCurrency.Currency = 0;
                     fyreCurrency.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
                     hexagonIncome.FyreIncome = true;
+                    aoIncomeView.transform.position += Vector3.up;
                 }
                 else
                 {
@@ -238,6 +239,11 @@ private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorati
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
+
+                if (hexagonIncome.FyreIncome)
+                {
+                    hexagon.View.AOIncomeView.transform.position += Vector3.up;
+                }
                 
                 RandomizeDecorations(ref hexagon);
             }
