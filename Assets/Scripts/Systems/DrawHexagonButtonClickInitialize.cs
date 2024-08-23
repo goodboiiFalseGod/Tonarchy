@@ -84,6 +84,8 @@ namespace Tonarchy.MiniGame.Systems
             }
             
             float randomNumber = UnityEngine.Random.Range(0f, totalWeight);
+
+            bool full = false;
             
             foreach (var prefabWeight in weights)
             {
@@ -91,14 +93,28 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     var item = DeckManipulations<ClaimItem>.FindDeckItem(_world, prefabWeight.Key);
 
-                    if (item.Count >= 3 && availableDraws < weights.Count * 3)
+                    if (item.Count >= 3 && !full)
                     {
-                        CalculateDraw(availableDraws);
-                        return;
+                        continue;
                     }
                     
                     DeckManipulations<ClaimItem>.AddToDeck(_world, prefabWeight.Key, 1);
                     break;
+                }
+                
+                foreach (int claimItemEntity in DeckManipulations<ClaimItem>.FindAll(_world))
+                {
+                    ref ClaimItem claimItem = ref _world.GetPool<ClaimItem>().Get(claimItemEntity);
+
+                    if (claimItem.Count < 3)
+                    {
+                        full = false;
+                        break;
+                    }
+                    else
+                    {
+                        full = true;
+                    }
                 }
                 
                 randomNumber -= prefabWeight.Value;
