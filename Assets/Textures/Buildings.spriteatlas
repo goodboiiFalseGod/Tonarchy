@@ -86,9 +86,7 @@ SpriteAtlas:
     - 0e0fb95185415e446ab1d886363866b4: 21300000
     - 94c1a56128fdcf84b8cfbfeb919baf20: 21300000
     - 705aa871a7f75fc4cb9d69f579855118: 21300000
-    - baef9091ec6f8274db1002f179fad9ce: 21300000
     - 16b53591dcef19f49becf323e0636041: 21300000
-    - 79ed9ea1d663ed64aa192c1adef9df00: 21300000
     - b89664b1685feab40938472ecbdba9cc: 21300000
     - 27c73ac168638fc48bee69afd827bf23: 21300000
     - d87ab0e12d9025a428887e25e337420f: 21300000
@@ -145,7 +143,6 @@ SpriteAtlas:
     - cdd6c20630b5fa246a48436a5d4ff686: 21300000
     - 1ccf2f06ec7a9504d8e8ceeeab2ef1ef: 21300000
     - 9b286726eda0a844db8cbce5b03ef241: 21300000
-    - ec9b3b26a344bbb4cb08c47056d29b2c: 21300000
     - b098dd26348dead4ebc9bf8165cb1808: 21300000
     - b2302d46c71b243eba163730b350f7c6: 21300000
     - 592bb656b79fb2d418eab097a44fbcc1: 21300000
@@ -188,7 +185,6 @@ SpriteAtlas:
     - 9435bda945807604b91e2433455a3408: 21300000
     - 88cf31e91904dc44498ba5a74934a7da: 21300000
     - b9c825f90eb2a449a90205db4036eabf: 21300000
-    - d4c678f910fc8e347bdf3ce78cff7862: 21300000
     - d78d592aa7fb7ad4b996a322ce509c56: 21300000
     - 90af992a59737c446b6dcc92fb60aa5c: 21300000
     - c0fd813ace80039449bc35183d2fa2dc: 21300000
@@ -217,7 +213,6 @@ SpriteAtlas:
     - 56841bebcd86cc6408592e22b43b102a: 21300000
     - 4a6205fbb6b33b04c9a080b9100815ea: 21300000
     - a9f8640c6781a3a44acb519b6c7a3bd6: 21300000
-    - 2e571b0cd1d2a084db73be919ea7ee91: 21300000
     - 737dd71cbcfec88409e8e2ffe27a8a8b: 21300000
     - cda6c43ced3b4c9468d198eeace9dd6e: 21300000
     - 3f24ae3c4a95548f2a4857ba2817291c: 21300000
@@ -279,9 +274,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 0e0fb95185415e446ab1d886363866b4, type: 3}
   - {fileID: 21300000, guid: 94c1a56128fdcf84b8cfbfeb919baf20, type: 3}
   - {fileID: 21300000, guid: 705aa871a7f75fc4cb9d69f579855118, type: 3}
-  - {fileID: 21300000, guid: baef9091ec6f8274db1002f179fad9ce, type: 3}
   - {fileID: 21300000, guid: 16b53591dcef19f49becf323e0636041, type: 3}
-  - {fileID: 21300000, guid: 79ed9ea1d663ed64aa192c1adef9df00, type: 3}
   - {fileID: 21300000, guid: b89664b1685feab40938472ecbdba9cc, type: 3}
   - {fileID: 21300000, guid: 27c73ac168638fc48bee69afd827bf23, type: 3}
   - {fileID: 21300000, guid: d87ab0e12d9025a428887e25e337420f, type: 3}
@@ -338,7 +331,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: cdd6c20630b5fa246a48436a5d4ff686, type: 3}
   - {fileID: 21300000, guid: 1ccf2f06ec7a9504d8e8ceeeab2ef1ef, type: 3}
   - {fileID: 21300000, guid: 9b286726eda0a844db8cbce5b03ef241, type: 3}
-  - {fileID: 21300000, guid: ec9b3b26a344bbb4cb08c47056d29b2c, type: 3}
   - {fileID: 21300000, guid: b098dd26348dead4ebc9bf8165cb1808, type: 3}
   - {fileID: 21300000, guid: b2302d46c71b243eba163730b350f7c6, type: 3}
   - {fileID: 21300000, guid: 592bb656b79fb2d418eab097a44fbcc1, type: 3}
@@ -381,7 +373,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 9435bda945807604b91e2433455a3408, type: 3}
   - {fileID: 21300000, guid: 88cf31e91904dc44498ba5a74934a7da, type: 3}
   - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
-  - {fileID: 21300000, guid: d4c678f910fc8e347bdf3ce78cff7862, type: 3}
   - {fileID: 21300000, guid: d78d592aa7fb7ad4b996a322ce509c56, type: 3}
   - {fileID: 21300000, guid: 90af992a59737c446b6dcc92fb60aa5c, type: 3}
   - {fileID: 21300000, guid: c0fd813ace80039449bc35183d2fa2dc, type: 3}
@@ -410,7 +401,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 56841bebcd86cc6408592e22b43b102a, type: 3}
   - {fileID: 21300000, guid: 4a6205fbb6b33b04c9a080b9100815ea, type: 3}
   - {fileID: 21300000, guid: a9f8640c6781a3a44acb519b6c7a3bd6, type: 3}
-  - {fileID: 21300000, guid: 2e571b0cd1d2a084db73be919ea7ee91, type: 3}
   - {fileID: 21300000, guid: 737dd71cbcfec88409e8e2ffe27a8a8b, type: 3}
   - {fileID: 21300000, guid: cda6c43ced3b4c9468d198eeace9dd6e, type: 3}
   - {fileID: 21300000, guid: 3f24ae3c4a95548f2a4857ba2817291c, type: 3}
@@ -471,9 +461,7 @@ SpriteAtlas:
   - crack
   - Sunshrine_3
   - Abyss Seekers_5
-  - Garden of Delight_1
   - ocean_corals_5
-  - Garden of Delight_3
   - mountain_3
   - ocean_corals_2
   - Abyss Seekers_2
@@ -484,7 +472,7 @@ SpriteAtlas:
   - Orrery_2
   - ocean_red_rocks_1
   - ocean_corals_3
-  - "\u043F\u043E\u0440\u0442\u0430\u043B 2"
+  - Garden of Delight_2
   - Oasis_1
   - forest_trees_4
   - ocean_lilies_3
@@ -530,7 +518,6 @@ SpriteAtlas:
   - ocean_corals_4
   - garden_trees_3
   - Orangery_4
-  - Garden of Delight_5
   - Spaceships_4
   - warehouse_2
   - Sawmill_3
@@ -573,7 +560,6 @@ SpriteAtlas:
   - Oasis_3
   - ocean_bird_2
   - warehouse_1
-  - Garden of Delight_2
   - Orangery_2
   - Mortuary_1
   - Whale Farm_3
@@ -600,10 +586,9 @@ SpriteAtlas:
   - ocean_lilies_6
   - Sawmill_2
   - Orrery_4
-  - "\u043F\u043E\u0440\u0442\u0430\u043B 4"
-  - Druidic Tree_1
   - Garden of Delight_4
-  - "\u043F\u043E\u0440\u0442\u0430\u043B 1"
+  - Druidic Tree_1
+  - Garden of Delight_1
   - Orangery_5
   - house_1
   - ocean_red_rocks_3
@@ -614,7 +599,7 @@ SpriteAtlas:
   - crack_mountains_2
   - tower_2
   - ocean_lilies_1
-  - "\u043F\u043E\u043B\u0440\u0442\u0430 5"
+  - Garden of Delight_5
   - temple_1
   - ocean_bird_2
   - Sawmill_1
@@ -640,7 +625,7 @@ SpriteAtlas:
   - garden_trees_2
   - Sunshrine_1
   - "\u0448\u0430\u04402"
-  - "\u043F\u043E\u0440\u0442\u0430\u043B 3"
+  - Garden of Delight_3
   - temple_4
   - palm_7
   - Druidic Tree_3
