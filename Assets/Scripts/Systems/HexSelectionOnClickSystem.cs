@@ -9,19 +9,29 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _clickedFilter;
         private EcsFilter _heldFilter;
         private EcsFilter _selectedFilter;
+        private EcsFilter _previewFilter;
+        private IncomeViewPool _incomeViewPool;
         
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<Selected> _selectedPool;
 
+        private EcsWorld _world;
+
+        public HexSelectionOnClickSystem(IncomeViewPool incomeViewPool)
+        {
+            _incomeViewPool = incomeViewPool;
+        }
+
         public void Init(IEcsSystems systems)
         {
-            EcsWorld world = systems.GetWorld();
-            _clickedFilter = world.Filter<Hexagon>().Inc<Clicked>().End();
-            _heldFilter = world.Filter<Hexagon>().Inc<Held>().End();
-            _selectedFilter = world.Filter<Hexagon>().Inc<Selected>().End();
+            _world = systems.GetWorld();
+            _clickedFilter = _world.Filter<Hexagon>().Inc<Clicked>().End();
+            _heldFilter = _world.Filter<Hexagon>().Inc<Held>().End();
+            _selectedFilter = _world.Filter<Hexagon>().Inc<Selected>().End();
+            _previewFilter = _world.Filter<HexagonPreview>().End();
             
-            _hexagonPool = world.GetPool<Hexagon>();
-            _selectedPool = world.GetPool<Selected>();
+            _hexagonPool = _world.GetPool<Hexagon>();
+            _selectedPool = _world.GetPool<Selected>();
         }
 
         public void Run(IEcsSystems systems)
@@ -36,24 +46,22 @@ namespace Tonarchy.MiniGame.Systems
                 if (_selectedPool.Has(clickedHexagon))
                 {
                     RemoveSelection();
+                    _incomeViewPool.HideAll();
                     return;
                 }
             }
             
             RemoveSelection();
-            AddSelection();
+            AddSelection(_clickedFilter);
+            AddSelection(_heldFilter);
         }
 
-        private void AddSelection()
+        private void AddSelection(EcsFilter filter)
         {
-            foreach (int entity in _clickedFilter)
+            foreach (int entity in filter)
             {
                 _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
-                _selectedPool.Add(entity);
-            }
-            foreach (int entity in _heldFilter)
-            {
-                _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
+                _incomeViewPool.ShowIncome(_world,  _hexagonPool.Get(entity).Position);
                 _selectedPool.Add(entity);
             }
         }
@@ -63,6 +71,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int entity in _selectedFilter)
             {
                 _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Disabled);
+                _incomeViewPool.HideAll();
                 _selectedPool.Del(entity);
             }
         }

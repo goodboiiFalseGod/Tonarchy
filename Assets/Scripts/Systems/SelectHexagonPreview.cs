@@ -14,10 +14,12 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _selectedPreviewFilter;
 
         private readonly AcceptDeclineButtonsView _acceptDeclineButtonsView;
+        private readonly IncomeViewPool _incomeViewPool;
 
-        public SelectHexagonPreview(AcceptDeclineButtonsView acceptDeclineButtonsView)
+        public SelectHexagonPreview(AcceptDeclineButtonsView acceptDeclineButtonsView, IncomeViewPool incomeViewPool)
         {
             _acceptDeclineButtonsView = acceptDeclineButtonsView;
+            _incomeViewPool = incomeViewPool;
         }
 
         public void Init(IEcsSystems systems)
@@ -62,6 +64,7 @@ namespace Tonarchy.MiniGame.Systems
             }
             
             _acceptDeclineButtonsView.Toggle(false);
+            _incomeViewPool.HideIncomeSources();
         }
     }
 }
