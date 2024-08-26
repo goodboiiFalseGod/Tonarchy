@@ -17,6 +17,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
+        private readonly IncomeViewPool _incomeViewPool;
         
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
@@ -39,12 +40,12 @@ namespace Tonarchy.MiniGame.Systems
         public GridInitializeSystem(
             MapConfig mapConfig,
             MapView mapView,
-            HexagonScrollbar hexagonScrollbar
-            )
+            HexagonScrollbar hexagonScrollbar, IncomeViewPool incomeViewPool)
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _hexagonScrollbar = hexagonScrollbar;
+            _incomeViewPool = incomeViewPool;
         }
         
         public void Init(IEcsSystems systems)
@@ -170,6 +171,9 @@ namespace Tonarchy.MiniGame.Systems
 
         private void Clear()
         {
+            _incomeViewPool.HideAll();
+            //_incomeViewPool.HideIncomeSources();
+            
             foreach (int previewEntity in _previewFilter)
             {
                 _world.DelEntity(previewEntity);

@@ -132,24 +132,12 @@ namespace Tonarchy.MiniGame.Views
 
             Ray ray = finger.GetRay();
 
-            // Получаем все объекты, пересеченные лучом
-            RaycastHit2D[] hits = Physics2D.RaycastAll(ray.origin, ray.direction);
+            RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction);
 
-            if (hits.Length == 0) return false;
-
-            bool clicked = false;
-
-            foreach (var hit in hits)
-            {
-                IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
-                if (clickable != null)
-                {
-                    clickable.OnClick(finger);
-                    clicked = true;
-                }
-            }
-
-            return clicked;
+            if (hit.collider != true) return false;
+            IClickable clickable = hit.collider.gameObject.GetComponent<IClickable>();
+            clickable?.OnClick(finger);
+            return true;
         }
 
         private static bool OnHoldStarted(LeanFinger finger, out string name)

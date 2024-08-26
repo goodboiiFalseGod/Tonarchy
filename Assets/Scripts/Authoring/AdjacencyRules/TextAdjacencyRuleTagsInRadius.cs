@@ -71,6 +71,11 @@ namespace Tonarchy.MiniGame.Authoring
                 {
                     Vector2Int testPosition = new(i, j);
 
+                    if (testPosition == position)
+                    {
+                        continue;
+                    }
+
                     if (_occupiedPositions.ContainsKey(testPosition))
                     {
                         foreach (int hexEntity in _occupiedPositions[testPosition].Where(hexEntity => _tagsPool.Has(hexEntity)))

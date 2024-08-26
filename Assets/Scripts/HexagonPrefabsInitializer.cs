@@ -18,7 +18,7 @@ namespace Tonarchy.MiniGame
             
             foreach (HexagonPrefab hexagonPrefab in _hexagonPrefabs)
             {
-                HexagonPrefab instance = Instantiate(hexagonPrefab);
+                HexagonPrefab instance = Instantiate(hexagonPrefab, transform);
 
                 instance.name = hexagonPrefab.name;
                 

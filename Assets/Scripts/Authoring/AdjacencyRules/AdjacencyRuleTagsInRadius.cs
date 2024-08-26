@@ -71,6 +71,11 @@ namespace Tonarchy.MiniGame.Authoring
                 {
                     Vector2Int testPosition = new(i, j);
 
+                    if (testPosition == position)
+                    {
+                        continue;
+                    }
+
                     if (_occupiedPositions.ContainsKey(testPosition))
                     {
                         foreach (int hexEntity in _occupiedPositions[testPosition].Where(hexEntity => _tagsPool.Has(hexEntity)))
@@ -128,6 +133,11 @@ namespace Tonarchy.MiniGame.Authoring
                 for (int j = bottomLeft.y; j <= topRight.y; j++)
                 {
                     Vector2Int testPosition = new(i, j);
+
+                    if (testPosition == position)
+                    {
+                        continue;
+                    }
 
                     if (!occupiedPositions.TryGetValue(testPosition, out List<int> occupiedPosition)) continue;
                     foreach (int hexEntity in occupiedPosition.Where(hexEntity => _tagsPool.Has(hexEntity)))

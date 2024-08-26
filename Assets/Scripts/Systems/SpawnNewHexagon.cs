@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Components;
-using DG.Tweening;
 using Leopotam.EcsLite;
-using TMPro;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Console;
@@ -22,6 +20,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
         private readonly AOAdjencyView _aoAdjencyView;
+        private readonly IncomeViewPool _incomeViewPool;
         private EcsPool<Hexagon> _hexagonPool;
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
@@ -39,13 +38,14 @@ namespace Tonarchy.MiniGame.Systems
 
         private readonly AcceptDeclineButtonsView _acceptDeclineButtonsView;
 
-        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings, AOAdjencyView aoAdjencyView, AcceptDeclineButtonsView acceptDeclineButtonsView)
+        public SpawnNewHexagon(MapConfig mapConfig, MapView mapView, IncomesSettings incomesSettings, AOAdjencyView aoAdjencyView, AcceptDeclineButtonsView acceptDeclineButtonsView, IncomeViewPool incomeViewPool)
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _incomesSettings = incomesSettings;
             _aoAdjencyView = aoAdjencyView;
             _acceptDeclineButtonsView = acceptDeclineButtonsView;
+            _incomeViewPool = incomeViewPool;
         }
         
         public void Init(IEcsSystems systems)
@@ -103,11 +103,8 @@ namespace Tonarchy.MiniGame.Systems
                 
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Add(newHexagonEntity);
                 ref Tags tags = ref _tagsPool.Get(newHexagonEntity);
-
-                AoIncomeView aoIncomeView = hexagon.View.AOIncomeView;
+                
                 hexagonIncome.IncomeValue = Mathf.Clamp(hexagonPreview.Prefab.AdjacencyCalculator.CalculateAdditionalIncome(_world, hexagon.Position), 0, float.MaxValue) ;
-                float incomeValue = hexagonIncome.IncomeValue;
-                aoIncomeView.SetValue(incomeValue);
 
                 if (tags.TagList.Contains("Building"))
                 {
@@ -115,7 +112,6 @@ namespace Tonarchy.MiniGame.Systems
                     fyreCurrency.Currency = 0;
                     fyreCurrency.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.FyreIncomeTime);
                     hexagonIncome.FyreIncome = true;
-                    aoIncomeView.transform.position += Vector3.up;
                 }
                 else
                 {
@@ -132,8 +128,6 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetLayer(GroundLayer);
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 hexagon.View.DisplayLightning();
-
-                AnimateIncome(hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagon.Position, hexagonPreview.Fyre);
                 
                 _hexagonPreviewPool.Del(selClickedEntity);
 
@@ -141,65 +135,67 @@ namespace Tonarchy.MiniGame.Systems
                 
                 int gridUpdatedEvent = _world.NewEntity();
                 _gridUpdatedPool.Add(gridUpdatedEvent);
+                
+                _incomeViewPool.AnimateIncomeSources(hexagon.Position, hexagon.HexagonPrefab.AdjacencyCalculator.CalculateIncomeSources(_world, hexagon.Position), hexagonIncome.FyreIncome);
             }
             
             _acceptDeclineButtonsView.Toggle(false);
         }
 
-private void RandomizeDecorations(ref Hexagon hexagon)
-{
-    if (Random.value > hexagon.HexagonPrefab.DecorationAppearChance)
-    {
-        return;
-    }
-    
-    // Randomize background decoration based on chance
-    if (hexagon.HexagonPrefab.BackgroundSprites.Count > 0)
-    {
-        Sprite selectedBackground = GetRandomDecoration(hexagon.HexagonPrefab.BackgroundSprites);
-        if (selectedBackground != null)
+        private void RandomizeDecorations(ref Hexagon hexagon)
         {
-            hexagon.View.SetBackgroundDecoration(selectedBackground);
-        }
-    }
-}
-
-private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorationChances)
-{
-    // Calculate the total weight of all decorations
-    float totalWeight = 0f;
-    foreach (var decorationChance in decorationChances)
-    {
-        totalWeight += decorationChance.Chance;
-    }
-
-    // If total weight is 0, no decoration can be selected
-    if (totalWeight == 0f)
-    {
-        return null;
-    }
-
-    // Generate a random value within the total weight
-    float randomValue = Random.Range(0f, totalWeight);
-    float currentSum = 0f;
-
-    foreach (var decorationChance in decorationChances)
-    {
-        // Skip decorations with 0 chance
-        if (decorationChance.Chance == 0f)
-        {
-            continue;
+            if (Random.value > hexagon.HexagonPrefab.DecorationAppearChance)
+            {
+                return;
+            }
+            
+            // Randomize background decoration based on chance
+            if (hexagon.HexagonPrefab.BackgroundSprites.Count > 0)
+            {
+                Sprite selectedBackground = GetRandomDecoration(hexagon.HexagonPrefab.BackgroundSprites);
+                if (selectedBackground != null)
+                {
+                    hexagon.View.SetBackgroundDecoration(selectedBackground);
+                }
+            }
         }
 
-        currentSum += decorationChance.Chance;
-        if (randomValue <= currentSum)
+        private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorationChances)
         {
-            return decorationChance.Decoration;
-        }
-    }
+            // Calculate the total weight of all decorations
+            float totalWeight = 0f;
+            foreach (var decorationChance in decorationChances)
+            {
+                totalWeight += decorationChance.Chance;
+            }
 
-    return null; // In case no decoration is selected, although this should rarely happen
-}
+            // If total weight is 0, no decoration can be selected
+            if (totalWeight == 0f)
+            {
+                return null;
+            }
+
+            // Generate a random value within the total weight
+            float randomValue = Random.Range(0f, totalWeight);
+            float currentSum = 0f;
+
+            foreach (var decorationChance in decorationChances)
+            {
+                // Skip decorations with 0 chance
+                if (decorationChance.Chance == 0f)
+                {
+                    continue;
+                }
+
+                currentSum += decorationChance.Chance;
+                if (randomValue <= currentSum)
+                {
+                    return decorationChance.Decoration;
+                }
+            }
+
+            return null; // In case no decoration is selected, although this should rarely happen
+        }
 
 
         private void Load()
@@ -237,79 +233,10 @@ private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorati
                 hexagon.View.HoldAvailable = true;
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
-                hexagon.View.AOIncomeView.SetValue(hexagonIncome.IncomeValue);
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
-
-                if (hexagonIncome.FyreIncome)
-                {
-                    hexagon.View.AOIncomeView.transform.position += Vector3.up;
-                }
                 
                 RandomizeDecorations(ref hexagon);
             }
-        }
-
-        private void AnimateIncome(Dictionary<Vector2Int, float> incomeSources, Vector2Int originPosition, bool fyre)
-        {
-            string value = string.Empty;
-            
-            if (fyre)
-            {
-                value = "<sprite=\"EmojiOne\" name=\"Fire\"> ";
-            }
-            else
-            {
-                value = "<sprite=\"EmojiOne\" name=\"AO\"> ";
-            }
-            
-            if (incomeSources.ContainsKey(originPosition) && incomeSources.Count <= 1)
-            {
-                return;
-            }
-            
-            Vector3 worldPos = LogicalToReal(originPosition, false);
-            worldPos = new Vector3(worldPos.x, worldPos.y, -5);
-            worldPos.y += _mapConfig.OffsetY * 1.5f;
-            
-            float totalIncome = 0f;
-            
-            foreach (var source in incomeSources)
-            {
-                Vector2 realPosition = LogicalToReal(source.Key, true);
-                Vector3 worldPosition = new Vector3(realPosition.x, realPosition.y, -5);
-                
-                GameObject textObject = new GameObject("IncomeText");
-                TextMeshPro textMesh = textObject.AddComponent<TextMeshPro>();
-                
-                textMesh.transform.position = worldPosition;
-                textMesh.text = source.Value.ToString("F2") + value;
-                textMesh.fontSize = 5;
-                textMesh.alignment = TextAlignmentOptions.Center;
-                
-                textMesh.color = Color.yellow;
-                
-                totalIncome += source.Value;
-                
-                textMesh.transform.DOMove(worldPos, 1.0f)
-                    .SetEase(Ease.InOutQuad)
-                    .OnComplete(() => textObject.gameObject.SetActive(false));
-            }
-            
-            GameObject totalTextObject = new GameObject("TotalIncomeText");
-            TextMeshPro totalTextMesh = totalTextObject.AddComponent<TextMeshPro>();
-            
-            totalTextMesh.transform.position = worldPos;
-            totalTextMesh.text = totalIncome.ToString("F2") + value; 
-            totalTextMesh.fontSize = 5; 
-            totalTextMesh.alignment = TextAlignmentOptions.Center; 
-            
-            totalTextMesh.color = Color.green;
-            
-            totalTextMesh.gameObject.SetActive(false);
-            
-            DOVirtual.DelayedCall(1.0f, () => totalTextMesh.gameObject.SetActive(true));
-            DOVirtual.DelayedCall(2.0f,
-                () => totalTextMesh.gameObject.SetActive(false));
         }
         
         public Vector2 LogicalToReal(Vector2Int logicalCoord, bool center)

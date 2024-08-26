@@ -22,15 +22,8 @@ namespace Tonarchy.MiniGame.Views
 		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer1;
 		[SerializeField] private SpriteRenderer _frontDecorationSpriteRenderer2;
 		[SerializeField] private SelectionView _selectionView;
-		[SerializeField] private AoIncomeView _aoIncomeView;
-		[SerializeField] private AoCurrencyHexView _currencyView;
-		[SerializeField] private TextMeshPro _aoIncomeText;
-		[SerializeField] private TextMeshPro _fyreIncomeText;
 		[SerializeField] private GameObject _collect;
 		[SerializeField] private LightningView _lightningView;
-		
-		public AoIncomeView AOIncomeView => _aoIncomeView;
-		public AoCurrencyHexView CurrencyView => _currencyView;
 
 		public GameObject Collect => _collect;
 
@@ -136,74 +129,6 @@ namespace Tonarchy.MiniGame.Views
 		public void ClearOnClick()
 		{
 			Clicked = null;
-		}
-
-		private MapConfig _mapConfig;
-		
-		
-		public void DrawIncomeOneFrame(Vector2Int position, Dictionary<Vector2Int, float> incomeSources, MapConfig mapConfig)
-		{
-			_mapConfig = mapConfig;
-			
-			foreach (var entry in incomeSources)
-			{
-				using (Draw.ingame.xy.WithLineWidth(5))
-				{
-					Color color = Color.red;
-
-					if (entry.Value > 0f)
-					{
-						color = Color.green;
-					}
-					
-					using (Draw.ingame.xy.WithLineWidth(1.5f)) {
-						Draw.ingame.xy.Arrowhead( Vector2.Lerp(LogicalToReal(position), LogicalToReal(entry.Key), 0.65f)  , LogicalToReal(entry.Key) - LogicalToReal(position), 0.25f, color);
-					}
-					
-				}
-			}
-		}
-
-		public void DrawIncome(float value, bool fyre)
-		{ 
-			if (value == 0)
-			{
-				_aoIncomeText.gameObject.SetActive(false);
-				return;
-			}
-			else
-			{
-				_aoIncomeText.gameObject.SetActive(true);
-			}
-			
-			Color color = Color.red;
-
-			if (value > 0f)
-			{
-				color = Color.green;
-			}
-			
-			_aoIncomeText.color = color;
-
-			_aoIncomeText.text = "+" + value.ToString() ;
-			
-			if (fyre)
-			{
-				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"Fire\"> ";
-			}
-			else
-			{
-				_aoIncomeText.text += "<sprite=\"EmojiOne\" name=\"AO\"> ";
-			}
-		}
-
-		public Vector2 LogicalToReal(Vector2Int logicalCoord)
-		{
-			Vector2 result = new Vector2(logicalCoord.x * _mapConfig.OffsetX, logicalCoord.y * _mapConfig.OffsetY);
-
-			result += new Vector2(0, _mapConfig.OffsetY * 1.5f);
-
-			return result;
 		}
 
 		public void ToggleCollect(bool state)
