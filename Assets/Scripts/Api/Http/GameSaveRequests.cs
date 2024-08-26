@@ -20,29 +20,21 @@ namespace Tonarchy.MiniGame.Api.Http
         public GameSaveRequests(IMiniAppApi miniApp)
             : base(miniApp) { }
 
-        public async UniTask<object> GetGameSave()
+        public async UniTask<string> GetGameSave()
         {
             var url = _uri + _getGameSaveInfo;
             var headers = GetAuthHeader();
-            var answer = await Request.Get<object>(url, headers);
+            var answer = await Request.Get<GameSaveDTO>(url, headers);
 
-            return answer;
+            return answer.State;
         }
 
-        public async UniTask<object> SaveGame(string save)
+        public async UniTask<string> SaveGame(string save)
         {
             var url = _uri + _saveGame;
             var headers = GetAuthHeader();
-            var answer = await Request.Post<string, object>(url, save, headers);
-            return answer;
-        }
-
-        public async UniTask<object> UpdateGameSave(string save)
-        {
-            var url = _uri + _updateGameSave;
-            var headers = GetAuthHeader();
-            var answer = await Request.Put<string, object>(url, save, headers);
-            return answer;
+            var answer = await Request.Post<string, GameSaveDTO>(url, save, headers);
+            return answer.State;
         }
     }
 }
