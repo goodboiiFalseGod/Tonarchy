@@ -55,13 +55,13 @@ namespace Tonarchy.MiniGame.Systems
             var saveGame = await _gameSaveRequests.SaveGame(
                 "{ someBool: false, someStr:'Some string value'}"
             );
-            Debug.Log(JsonConvert.SerializeObject(saveGame));
+            /*Debug.Log(JsonConvert.SerializeObject(saveGame));
             var updateGameSave = await _gameSaveRequests.UpdateGameSave(
                 "{ someBool: true, someStr:'Some string value'}"
             );
             Debug.Log(JsonConvert.SerializeObject(updateGameSave));
             var gameSave = await _gameSaveRequests.GetGameSave();
-            Debug.Log(JsonConvert.SerializeObject(gameSave));
+            Debug.Log(JsonConvert.SerializeObject(gameSave));*/
 
             await _userRequests.AddIncome(1000000);
 

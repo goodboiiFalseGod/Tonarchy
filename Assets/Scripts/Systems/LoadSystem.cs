@@ -3,6 +3,7 @@ using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Console;
+using Tonarchy.MiniGame.Core.StateMachine.States;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
@@ -12,18 +13,36 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             SaveSystem.SaveStruct saveStruct;
+            string save = String.Empty;
 
-#if UNITY_EDITOR
+            if (save == "empty")
+            {
+                return;
+            }
+            
+            save = LoadingState.saveResult;
+
+            try
+            {
+                saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(save);
+            }
+            catch (Exception e)
+            {
+                return;
+            }
+
+            
+/*#if UNITY_EDITOR
             string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
             if (!System.IO.File.Exists(path))
             {
                 return;
             }
 
-            string saveData = System.IO.File.ReadAllText(path);
+            save = System.IO.File.ReadAllText(path);
             saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(saveData);
 #else
-            if (!PlayerPrefs.HasKey("Save"))
+            /*if (!PlayerPrefs.HasKey("Save"))
             {
                 return;
             }
@@ -36,7 +55,7 @@ namespace Tonarchy.MiniGame.Systems
             }
 
             saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(PlayerPrefs.GetString("Save"));
-#endif
+#endif*/
 
             EcsWorld world = systems.GetWorld();
             

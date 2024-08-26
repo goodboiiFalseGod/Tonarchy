@@ -4,6 +4,7 @@ using System.Linq;
 using Components;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
+using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class SaveSystem : IEcsInitSystem, IEcsRunSystem
     {
+        private readonly GameSaveRequests _gameSaveRequests;
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsFilter _savableEntityFilter;
         private EcsFilter _mapChangedFilter;
@@ -28,7 +30,12 @@ namespace Tonarchy.MiniGame.Systems
 
         private DateTime _nextSave;
         private int _savePeriod = 3;
-        
+
+        public SaveSystem(GameSaveRequests gameSaveRequests)
+        {
+            _gameSaveRequests = gameSaveRequests;
+        }
+
         public void Run(IEcsSystems systems)
         {
             if (DateTime.Now >= _nextSave)
@@ -77,13 +84,23 @@ namespace Tonarchy.MiniGame.Systems
             
             save = JsonConvert.SerializeObject(saveStruct);
 
-#if UNITY_EDITOR
+            _gameSaveRequests.SaveGame(save);
+
+            Vector2 desired = Vector2.up;
+            Vector2 needed = Vector2.left;
+
+            Vector2 delta = desired - needed;
+            
+            
+
+/*#if UNITY_EDITOR
             string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
             System.IO.File.WriteAllText(path, save);
 #else
-            PlayerPrefs.SetString("Save", save);
-            PlayerPrefs.Save();
+
 #endif
+            //PlayerPrefs.SetString("Save", save);
+            //PlayerPrefs.Save();*/
         }
         
         [Serializable]

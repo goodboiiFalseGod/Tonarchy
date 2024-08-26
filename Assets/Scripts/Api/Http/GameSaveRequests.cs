@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
@@ -27,6 +28,22 @@ namespace Tonarchy.MiniGame.Api.Http
             var answer = await Request.Get<GameSaveDTO>(url, headers);
 
             return answer.State;
+        }
+        
+        public async UniTask<string> TryGetGameSave()
+        {
+            var url = _uri + _getGameSaveInfo;
+            var headers = GetAuthHeader();
+
+            try
+            {
+                var answer = await Request.Get<GameSaveDTO>(url, headers);
+                return answer.State;
+            }
+            catch (Exception e)
+            {
+                return "empty";
+            }
         }
 
         public async UniTask<string> SaveGame(string save)

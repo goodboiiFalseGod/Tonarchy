@@ -1,5 +1,7 @@
 using System;
+using Cysharp.Threading.Tasks;
 using IngameDebugConsole;
+using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
 using Tonarchy.MiniGame.UI;
@@ -17,15 +19,18 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly HeroesWindow _heroesWindow;
 		private readonly IncomeWindow _incomeWindow;
 		private readonly DebugLogManager _debugLogManager;
+		private readonly GameSaveRequests _gameSaveRequests;
 
+		public static string saveResult;
+		
 		public LoadingState(
 			StateRequester stateRequester,
 			TutorialWindow tutorialPanel,
 			HeroesWindow heroesWindow,
 			IncomeWindow incomeWindow,
 			IMiniAppApi miniAppApi,
-			DebugLogManager debugLogManager
-			)
+			DebugLogManager debugLogManager, 
+			GameSaveRequests gameSaveRequests)
 		{
 			_miniAppApi = miniAppApi;
 			_stateRequester = stateRequester;
@@ -33,9 +38,10 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_heroesWindow = heroesWindow;
 			_incomeWindow = incomeWindow;
 			_debugLogManager = debugLogManager;
+			_gameSaveRequests = gameSaveRequests;
 		}
 		
-		public void OnStateEntered()
+		public async void OnStateEntered()
 		{
 			_heroesWindow.gameObject.SetActive(false);
 			_incomeWindow.gameObject.SetActive(false);
@@ -45,6 +51,8 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_miniAppApi.SetHeaderColor(HeaderColor);
 			_miniAppApi.SettingsButton.Show();
 			_miniAppApi.SettingsButton.OnClick += OpenConsole;
+
+			saveResult = await _gameSaveRequests.TryGetGameSave();
 			
 			_stateRequester.GoToState(StateTrigger.Main);
 		}
