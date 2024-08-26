@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace Tonarchy.MiniGame.Systems
 {
-    public class ClaimModalSystem : IEcsRunSystem, IEcsInitSystem, IEcsDestroySystem
+    public class ClaimModalSystem : IEcsInitSystem, IEcsDestroySystem
     {
         private const float MovementDuration = 0.5f;
         private const float ScaleDuration = 0.2f;
@@ -60,14 +60,6 @@ namespace Tonarchy.MiniGame.Systems
                 claimItem.Count = 0;
             }
             MovePackToBar(pack);
-        }
-
-        public void Run(IEcsSystems systems)
-        {
-            foreach (var eventEntity in _claimModalOpenedFilter.Value)
-            {
-                _claimNewPackView.HexScrollbar.UpdateHexagons();
-            }
         }
 
         public void Destroy(IEcsSystems systems)

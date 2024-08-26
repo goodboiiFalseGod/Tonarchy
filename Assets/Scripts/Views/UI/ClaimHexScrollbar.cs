@@ -31,6 +31,9 @@ namespace Tonarchy.MiniGame.UI
                     DeckManipulations<ClaimItem>.AddToDeck(_world, hexagonPrefab, 0);
                 }
             }
+            
+            UpdateHexagons();
+            DeckManipulations<ClaimItem>.DeckChanged += UpdateHexagons;
         }
 
         public void UpdateHexagons()

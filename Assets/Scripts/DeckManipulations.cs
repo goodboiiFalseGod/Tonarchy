@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
@@ -9,11 +9,15 @@ namespace Tonarchy.MiniGame
 {
     public static class DeckManipulations<T> where T : struct, IDeckItem
     {
+        public static event Action DeckChanged;
+        
         public static ref T AddToDeck(EcsWorld world, HexagonPrefab hexagonPrefab, int count)
         {
             ref var deckItem = ref FindDeckItem(world, hexagonPrefab);
             deckItem.Count += count;
 
+            DeckChanged?.Invoke();
+            
             return ref deckItem;
         }
         
@@ -22,6 +26,8 @@ namespace Tonarchy.MiniGame
             ref var deckItem = ref FindDeckItem(world, hexagonPrefab);
             deckItem.Count = count;
 
+            DeckChanged?.Invoke();
+            
             return ref deckItem;
         }
 
@@ -31,6 +37,8 @@ namespace Tonarchy.MiniGame
             deckItem.Count -= count;
             deckItem.Count = Mathf.Clamp(deckItem.Count, 0, int.MaxValue);
 
+            DeckChanged?.Invoke();
+            
             return ref deckItem;
         }
 

@@ -50,7 +50,6 @@ namespace Tonarchy.MiniGame.Systems
                         DeckManipulations<DeckItem>.AddToDeck(world, hexagonPrefab, deckItemSerializable.Count);
                     }
                 }
-            
             }
         }
     }

@@ -36,6 +36,9 @@ namespace Tonarchy.MiniGame.UI
             }
             
             ClearSelection();
+
+            UpdateBar();
+            DeckManipulations<DeckItem>.DeckChanged += UpdateBar;
         }
 
         public void SetSelection(HexagonPrefab hexagonPrefab)
@@ -64,7 +67,7 @@ namespace Tonarchy.MiniGame.UI
             }
         }
 
-        private void Update()
+        private void UpdateBar()
         {
             if (_world == null)
             {
