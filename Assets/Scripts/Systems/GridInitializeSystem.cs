@@ -18,6 +18,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly MapView _mapView;
         private readonly HexagonScrollbar _hexagonScrollbar;
         private readonly IncomeViewPool _incomeViewPool;
+        private readonly AcceptDeclineButtonsView _acceptDeclineButtonsView;
         
         private EcsPool<HexagonPreview> _hexagonPreviewPool;
         private EcsPool<New> _newPool;
@@ -40,12 +41,13 @@ namespace Tonarchy.MiniGame.Systems
         public GridInitializeSystem(
             MapConfig mapConfig,
             MapView mapView,
-            HexagonScrollbar hexagonScrollbar, IncomeViewPool incomeViewPool)
+            HexagonScrollbar hexagonScrollbar, IncomeViewPool incomeViewPool, AcceptDeclineButtonsView acceptDeclineButtonsView)
         {
             _mapConfig = mapConfig;
             _mapView = mapView;
             _hexagonScrollbar = hexagonScrollbar;
             _incomeViewPool = incomeViewPool;
+            _acceptDeclineButtonsView = acceptDeclineButtonsView;
         }
         
         public void Init(IEcsSystems systems)
@@ -80,6 +82,10 @@ namespace Tonarchy.MiniGame.Systems
                 _hexagonScrollbar.ClearSelection();
                 _currentPrefab = null;
                 _currentBarElement = null;
+                
+                _incomeViewPool.HideAll();
+                _incomeViewPool.HideIncomeSources();
+                _acceptDeclineButtonsView.Toggle(false);
                 return;
             }
             

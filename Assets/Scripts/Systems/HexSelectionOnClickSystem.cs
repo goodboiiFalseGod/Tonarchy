@@ -41,6 +41,11 @@ namespace Tonarchy.MiniGame.Systems
                 return;
             }
 
+            if (_previewFilter.GetEntitiesCount() > 0)
+            {
+                return;
+            }
+
             foreach (int clickedHexagon in _clickedFilter)
             {
                 if (_selectedPool.Has(clickedHexagon))
