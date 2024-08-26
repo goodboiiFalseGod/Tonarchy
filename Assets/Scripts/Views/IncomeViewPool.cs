@@ -7,6 +7,7 @@ using Leopotam.EcsLite;
 using TMPro;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Constants;
+using Tonarchy.MiniGame.Systems;
 using UnityEngine;
 using Zenject;
 
@@ -17,6 +18,7 @@ namespace Tonarchy.MiniGame.Views
         [SerializeField] private HexagonIncomeView _incomeViewPrefab;
 
         [Inject] private readonly MapConfig _mapConfig;
+        [Inject] private IncomesSettings _incomesSettings;
         
         private Queue<HexagonIncomeView> _hexagonIncomeViewsPool;
         private Dictionary<Vector2Int, HexagonIncomeView> _installedViews;
@@ -102,6 +104,7 @@ namespace Tonarchy.MiniGame.Views
 
             if (fyre)
             {
+                value = value * (3600 / _incomesSettings.FyreIncomeTime);
                 hexagonIncomeView.SetValues(0, value);
             }
             else
@@ -137,6 +140,8 @@ namespace Tonarchy.MiniGame.Views
 
             float sum = incomeSources.Values.Sum();
             sum = Mathf.Clamp(sum, 0, float.MaxValue);
+            
+            sum = sum * (3600 / _incomesSettings.FyreIncomeTime);
             
             Sequence sequence = DOTween.Sequence();
             
@@ -239,7 +244,8 @@ namespace Tonarchy.MiniGame.Views
 
                     if (hexagonIncome.FyreIncome)
                     {
-                        result += hexagonIncome.IncomeValue;
+                        DateTime now = DateTime.Now.AddHours(-1f);
+                        result += IncreaseFyreSystem.CalculateIncome(ref now, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
                     }
                 }
             }

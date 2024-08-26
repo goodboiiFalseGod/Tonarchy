@@ -41,6 +41,8 @@ namespace Tonarchy.MiniGame.Views
 
             _fyreIncomeText.text += fyre.ToString();
             _fyreIncomeText.text += "<sprite=\"EmojiOne\" name=\"Fire\"> ";
+
+            _fyreIncomeText.text += "/h";
         }
 
         public void Deactivate()

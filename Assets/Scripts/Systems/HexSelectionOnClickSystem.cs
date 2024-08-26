@@ -61,7 +61,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int entity in filter)
             {
                 _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
-                _incomeViewPool.ShowIncome(_world,  _hexagonPool.Get(entity).Position);
+                _incomeViewPool.ShowIncome(_world, _hexagonPool.Get(entity).Position);
                 _selectedPool.Add(entity);
             }
         }

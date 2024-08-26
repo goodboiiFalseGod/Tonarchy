@@ -66,7 +66,6 @@ namespace Tonarchy.MiniGame.Systems
             
             foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
             {
-                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
                 DateTime now = DateTime.Now.AddHours(-1f);
                 hourIncome += CalculateIncome(ref now, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
@@ -75,7 +74,7 @@ namespace Tonarchy.MiniGame.Systems
             _fyreIncomePerHourView.SetIncome(hourIncome);
         }
 
-        private float CalculateIncome(ref DateTime fromTime, float income, float timeToEarn)
+        public static float CalculateIncome(ref DateTime fromTime, float income, float timeToEarn)
         {
             float result = 0;
             
@@ -87,19 +86,5 @@ namespace Tonarchy.MiniGame.Systems
 
             return result;
         }
-        
-        private float CalculateHourIncome(ref DateTime fromTime, float income, float timeToEarn)
-        {
-            float result = 0;
-            
-            while (fromTime < DateTime.Now)
-            {
-                result += income;
-                fromTime = fromTime.AddSeconds(timeToEarn);
-            }
-
-            return result;
-        }
-        
     }
 }
