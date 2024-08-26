@@ -15,7 +15,7 @@ MonoBehaviour:
   _newDrawTickTime: 21600
   _newDrawCount: 15
   _aOToNewRecord: 10
-  _recordDrawReward: 1
+  _recordDrawReward: 15
   _fyreIncomeTime: 30
   _fyreCollectThreshold: 1
   _packSizeOnOneDraw: 3
