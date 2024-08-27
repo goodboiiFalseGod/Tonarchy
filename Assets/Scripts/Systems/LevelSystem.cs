@@ -29,7 +29,7 @@ namespace Tonarchy.MiniGame.Systems
 		private async UniTask GetUserData()
 		{
 			_userDto = await _userRequests.GetUserInfo();
-			_levelView.SetLevel(_userDto.Level);
+			_levelView.SetLevel(_userDto.User.Level);
 		}
 	}
 }

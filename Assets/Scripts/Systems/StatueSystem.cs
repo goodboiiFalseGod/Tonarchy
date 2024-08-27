@@ -33,7 +33,7 @@ namespace Tonarchy.MiniGame.Systems
 		private async UniTask GetUserData()
 		{
 			_userDto = await _userRequests.GetUserInfo();
-			_mapView.UpdateStatue(_statueVariants.variants[_userDto.Level]);
+			_mapView.UpdateStatue(_statueVariants.variants[_userDto.User.Level]);
 		}
 	}
 }
