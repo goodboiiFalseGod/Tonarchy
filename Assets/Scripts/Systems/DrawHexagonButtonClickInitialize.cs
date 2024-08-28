@@ -59,12 +59,16 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
-                while (availableDraws.AvaialbleDraw > 0)
+                int draws = availableDraws.AvaialbleDraw * _incomesSettings.PackSizeOnOneDraw;
+                while (draws > 0)
                 {
                     CalculateDraw(availableDraws.AvaialbleDraw);
                     
-                    availableDraws.AvaialbleDraw -= 1;
+                    draws -= 1;
                 }
+
+                availableDraws.AvaialbleDraw = 0;
+                
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
                 
                 availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);

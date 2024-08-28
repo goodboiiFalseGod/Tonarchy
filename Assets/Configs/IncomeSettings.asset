@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: IncomeSettings
   m_EditorClassIdentifier: 
   _newDrawTickTime: 21600
-  _newDrawCount: 15
+  _newDrawCount: 1
   _aOToNewRecord: 10
-  _recordDrawReward: 15
+  _recordDrawReward: 1
   _fyreIncomeTime: 3600
   _fyreCollectThreshold: 1
-  _packSizeOnOneDraw: 3
+  _packSizeOnOneDraw: 15
