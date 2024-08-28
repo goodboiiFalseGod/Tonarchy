@@ -70,8 +70,11 @@ namespace Tonarchy.MiniGame.Systems
                 availableDraws.AvaialbleDraw = 0;
                 
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
-                
-                availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
+
+                if ((DateTime.Now - availableDraws.NextIncomeTime).TotalSeconds > 0)
+                {
+                    availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
+                }
             }
 
             var eventEntity = _world.NewEntity();
