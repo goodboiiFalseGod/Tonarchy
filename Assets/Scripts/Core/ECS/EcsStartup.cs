@@ -76,6 +76,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<PopulateFogSystem>())
 				.Add(_systemFactory.Create<StatueSystem>())
 				.Add(_systemFactory.Create<LevelSystem>())
+				.Add(_systemFactory.Create<GetBotFyreSystem>())
 				
 				.Add(_systemFactory.Create<DrawHexagonButtonClickInitialize>())
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())

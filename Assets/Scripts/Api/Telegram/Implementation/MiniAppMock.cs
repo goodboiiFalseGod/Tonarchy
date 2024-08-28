@@ -16,7 +16,7 @@ namespace Tonarchy.MiniGame.Api.Telegram.Implementation
 		
 		public string GetInitData()
 		{
-			return "query_id=AAGdp14MAAAAAJ2nXgwiD-7D&user=%7B%22id%22%3A207529885%2C%22first_name%22%3A%22Kirill%22%2C%22last_name%22%3A%22Sidorov%22%2C%22username%22%3A%22sidorovkv%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1719903013&hash=3e6cb48198af1dd5bb824475314c28667c46d91f110025eafe5851f7cf225bba";
+			return "query_id=AAHSX1QtAgAAANJfVC3MRJgu&user=%7B%22id%22%3A5055471570%2C%22first_name%22%3A%22Art%22%2C%22last_name%22%3A%22Ul%22%2C%22username%22%3A%22jeejor%22%2C%22language_code%22%3A%22ru%22%2C%22allows_write_to_pm%22%3Atrue%7D&auth_date=1724825894&hash=a23a87ee777a0021fb56e6c03da0e3cbd5704c162a4948bd34f1fb96586fdb4e";
 		}
 		
 		public void SetHeaderColor(string color) { }
