@@ -2,7 +2,6 @@ using System;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Components;
-using Tonarchy.MiniGame.Console;
 using Tonarchy.MiniGame.Core.StateMachine.States;
 using UnityEngine;
 
@@ -13,14 +12,8 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             SaveSystem.SaveStruct saveStruct;
-            string save = String.Empty;
 
-            if (save == "empty")
-            {
-                return;
-            }
-            
-            save = LoadingState.saveResult;
+            string save = LoadingState.saveResult;
 
             try
             {
@@ -31,31 +24,6 @@ namespace Tonarchy.MiniGame.Systems
                 return;
             }
 
-            
-/*#if UNITY_EDITOR
-            string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
-            if (!System.IO.File.Exists(path))
-            {
-                return;
-            }
-
-            save = System.IO.File.ReadAllText(path);
-            saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(saveData);
-#else
-            /*if (!PlayerPrefs.HasKey("Save"))
-            {
-                return;
-            }
-
-            // Если установлен ключ "ClearSave", очищаем все данные и выходим
-            if (PlayerPrefs.HasKey("ClearSave"))
-            {
-                PlayerPrefs.DeleteAll();
-                return;
-            }
-
-            saveStruct = JsonConvert.DeserializeObject<SaveSystem.SaveStruct>(PlayerPrefs.GetString("Save"));
-#endif*/
 
             EcsWorld world = systems.GetWorld();
             
@@ -70,14 +38,7 @@ namespace Tonarchy.MiniGame.Systems
                 
                 foreach (var stringItem in itemJson)
                 {
-                    try
-                    {
-                        DeserializeItem(stringItem, entity, world);
-                    }
-                    catch (Exception E)
-                    {
-                        ConsoleCommands.DeleteSave();
-                    }
+                    DeserializeItem(stringItem, entity, world);
                 }
             }
         }
