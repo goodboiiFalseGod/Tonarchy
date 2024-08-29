@@ -45,5 +45,9 @@ namespace Tonarchy.MiniGame.Api.Telegram
 		
 		[DllImport("__Internal")]
 		public static extern string GetResponses();
+
+		// Импортируем метод из JSLib
+		[DllImport("__Internal")]
+		public static extern void Telegram_HapticFeedback_NotificationOccurred(int type);
 	}
 }

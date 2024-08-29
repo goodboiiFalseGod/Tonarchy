@@ -68,6 +68,7 @@ namespace Tonarchy.MiniGame.Systems
                 _hexagonPool.Get(entity).View.SetSelection(SelectionView.SelectionType.Green);
                 _incomeViewPool.ShowIncome(_world, _hexagonPool.Get(entity).Position);
                 _selectedPool.Add(entity);
+                HapticFeedback.TriggerHapticFeedback(HapticFeedback.NotificationType.Success);
             }
         }
 

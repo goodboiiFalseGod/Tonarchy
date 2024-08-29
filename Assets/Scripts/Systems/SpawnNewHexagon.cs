@@ -131,6 +131,7 @@ namespace Tonarchy.MiniGame.Systems
             }
             
             _acceptDeclineButtonsView.Toggle(false);
+            HapticFeedback.TriggerHapticFeedback(HapticFeedback.NotificationType.Success);
         }
 
         private void RandomizeDecorations(ref Hexagon hexagon)
