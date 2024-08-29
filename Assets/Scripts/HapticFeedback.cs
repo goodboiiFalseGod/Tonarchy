@@ -13,8 +13,11 @@ namespace Tonarchy.MiniGame
         
         public static void TriggerHapticFeedback(NotificationType type)
         {
-            // Вызов импортированного метода с передачей типа уведомления
+
+#if !UNITY_EDITOR
+                        // Вызов импортированного метода с передачей типа уведомления
             WebGLInterlayer.Telegram_HapticFeedback_NotificationOccurred((int)type);
+#endif
         }
     }
 }
