@@ -16,6 +16,7 @@ namespace Tonarchy.MiniGame.Systems
 
         private EcsFilter _fyreFilter;
         private EcsPool<FyreCurrency> _fyreCurrencyPool;
+        private EcsPool<SaveMark> _saveMarkPool;
 
         public GetBotFyreSystem(UserRequests userRequests, FyreCurrencyView fyreCurrencyView)
         {
@@ -27,6 +28,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             EcsWorld world = systems.GetWorld();
             _fyreCurrencyPool = world.GetPool<FyreCurrency>();
+            _saveMarkPool = world.GetPool<SaveMark>();
             _fyreFilter = world.Filter<FyreCurrency>().Inc<Global>().End();
 
             GetBotFyre();
@@ -64,6 +66,8 @@ namespace Tonarchy.MiniGame.Systems
             {
                 ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreEntity);
                 fyreCurrency.Currency += (int)answer.User.Fyre;
+                int newEntity = _fyreFilter.GetWorld().NewEntity();
+                _saveMarkPool.Add(newEntity);
                 _userRequests.ResetBalance();
                 _fyreCurrencyView.SetCurrency(fyreCurrency.Currency);
             }

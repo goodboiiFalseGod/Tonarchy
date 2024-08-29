@@ -82,6 +82,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<RewardMaxAchievedAoRecord>())
 				.Add(_systemFactory.Create<SaveSystem>())
 				
+				.DelHere<SaveMark>()
 				.DelHere<Clicked>()
 				.DelHere<Held>()
 				.DelHere<New>()
