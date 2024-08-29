@@ -1,6 +1,4 @@
 using System;
-using Cysharp.Threading.Tasks;
-using IngameDebugConsole;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
 using Tonarchy.MiniGame.Core.StateMachine.Infrastructure;
@@ -18,7 +16,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private readonly TutorialWindow _tutorialPanel;
 		private readonly HeroesWindow _heroesWindow;
 		private readonly IncomeWindow _incomeWindow;
-		private readonly DebugLogManager _debugLogManager;
 		private readonly GameSaveRequests _gameSaveRequests;
 
 		public static string saveResult;
@@ -29,7 +26,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			HeroesWindow heroesWindow,
 			IncomeWindow incomeWindow,
 			IMiniAppApi miniAppApi,
-			DebugLogManager debugLogManager, 
 			GameSaveRequests gameSaveRequests)
 		{
 			_miniAppApi = miniAppApi;
@@ -37,7 +33,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 			_tutorialPanel = tutorialPanel;
 			_heroesWindow = heroesWindow;
 			_incomeWindow = incomeWindow;
-			_debugLogManager = debugLogManager;
 			_gameSaveRequests = gameSaveRequests;
 		}
 		
@@ -71,7 +66,6 @@ namespace Tonarchy.MiniGame.Core.StateMachine.States
 		private void OpenConsole(object sender, EventArgs eventArgs)
 		{
 			Debug.Log("OpenConsole");
-			_debugLogManager.ShowLogWindow();
 		}
 	}
 }

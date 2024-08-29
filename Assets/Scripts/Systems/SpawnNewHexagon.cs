@@ -5,7 +5,6 @@ using Components;
 using Leopotam.EcsLite;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components;
-using Tonarchy.MiniGame.Console;
 using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.UI;
 using Tonarchy.MiniGame.Views;
@@ -66,15 +65,7 @@ namespace Tonarchy.MiniGame.Systems
 
             CreateStatue();
             
-            try
-            {
-                Load();
-            }
-            catch (Exception E)
-            {
-                ConsoleCommands.DeleteSave();
-            }
-
+            Load();
         }
         
         private void CreateStatue()
