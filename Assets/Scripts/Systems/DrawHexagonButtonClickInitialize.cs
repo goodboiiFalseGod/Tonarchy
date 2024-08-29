@@ -59,6 +59,12 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+
+                if (availableDraws.AvaialbleDraw <= 0)
+                {
+                    return;
+                }
+
                 int draws = availableDraws.AvaialbleDraw * _incomesSettings.PackSizeOnOneDraw;
                 while (draws > 0)
                 {
