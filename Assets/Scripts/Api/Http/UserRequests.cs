@@ -11,7 +11,8 @@ namespace Tonarchy.MiniGame.Api.Http
         private const string Root = "user";
         private readonly string _uri = UrlBuilder.GetURL();
         private readonly string _getUserInfo = $"{Root}/";
-        private readonly string _postNewAmount = $"{Root}/{{0}}";
+        private readonly string _postAddIncome = $"{Root}/{{0}}";
+        private readonly string _postSetBalance = $"{Root}/set/{{0}}";
         private readonly string _postResetBalance = $"{Root}/reset";
 
         public UserRequests(IMiniAppApi miniApp)
@@ -29,9 +30,17 @@ namespace Tonarchy.MiniGame.Api.Http
 
         public async UniTask<UserDTO> AddIncome(int newIncome)
         {
-            var url = _uri + string.Format(_postNewAmount, newIncome);
+            var url = _uri + string.Format(_postAddIncome, newIncome);
             var headers = GetAuthHeader();
             var answer = await Request.Post<int, UserDTO>(url, newIncome, headers);
+            return answer;
+        }
+
+        public async UniTask<User> SetBalance(int amount)
+        {
+            var url = _uri + string.Format(_postSetBalance, amount);
+            var headers = GetAuthHeader();
+            var answer = await Request.Post<User>(url, headers);
             return answer;
         }
 
