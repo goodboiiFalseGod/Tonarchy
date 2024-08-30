@@ -68,6 +68,8 @@ namespace Tonarchy.MiniGame.Systems
                     }
                     
                     _aoAdjencyView.AnimateDecrease(hexagon.HexagonPrefab);
+                    
+                    HapticFeedback.TriggerHapticFeedback(HapticFeedback.NotificationType.Success);
                 }
 
                 int newEntity = _world.NewEntity();

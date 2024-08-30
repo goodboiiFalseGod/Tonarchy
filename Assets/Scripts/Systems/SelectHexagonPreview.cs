@@ -49,6 +49,8 @@ namespace Tonarchy.MiniGame.Systems
                 _selectedPool.Add(clickedPreviewEntity);
 
                 _acceptDeclineButtonsView.Toggle(true);
+                
+                HapticFeedback.TriggerHapticFeedback(HapticFeedback.NotificationType.Success);
             }
         }
 

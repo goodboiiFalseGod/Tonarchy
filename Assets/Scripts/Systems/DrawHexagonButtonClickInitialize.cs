@@ -87,6 +87,8 @@ namespace Tonarchy.MiniGame.Systems
             _claimModalOpenedPool.Value.Add(eventEntity);
             
             _stateRequester.GoToState(StateTrigger.ClaimNewPack);
+            
+            HapticFeedback.TriggerHapticFeedback(HapticFeedback.NotificationType.Success);
         }
 
         private void CalculateDraw(int availableDraws)
