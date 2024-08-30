@@ -1,29 +1,23 @@
 mergeInto(LibraryManager.library, {
-    Telegram_HapticFeedback_ImpactOccurred: function(style) {
-        // Преобразуем стиль из целочисленного значения в строку
-        let styleStr;
-        switch (style) {
+    Telegram_HapticFeedback_NotificationOccurred: function(type) {
+        // Преобразуем тип из целочисленного значения в строку
+        let typeStr;
+        switch (type) {
             case 0:
-                styleStr = "light";
+                typeStr = "error";
                 break;
             case 1:
-                styleStr = "medium";
+                typeStr = "success";
                 break;
             case 2:
-                styleStr = "heavy";
-                break;
-            case 3:
-                styleStr = "rigid";
-                break;
-            case 4:
-                styleStr = "soft";
+                typeStr = "warning";
                 break;
             default:
                 return;
         }
         
         if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.HapticFeedback.impactOccurred(styleStr);
+            window.Telegram.WebApp.HapticFeedback.notificationOccurred(typeStr);
         }
     }
 });
