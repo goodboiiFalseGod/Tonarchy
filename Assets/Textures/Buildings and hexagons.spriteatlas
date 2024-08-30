@@ -6,7 +6,7 @@ SpriteAtlas:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Buildings
+  m_Name: Buildings and hexagons
   m_EditorData:
     serializedVersion: 2
     textureSettings:
@@ -45,35 +45,15 @@ SpriteAtlas:
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
-    - {fileID: 102900000, guid: 8ab13a58549f36742a4a1538e5278b9f, type: 3}
-    - {fileID: 102900000, guid: eeb488d83efc0ad47953393736cf0000, type: 3}
-    - {fileID: 102900000, guid: 5e802bb1f6418a142ab297afb5a335ba, type: 3}
-    - {fileID: 102900000, guid: e1de402ad72c658468f8a86adec98ddc, type: 3}
-    - {fileID: 102900000, guid: 9b3a3e9f6a78a274fb0665bb701848a7, type: 3}
-    - {fileID: 102900000, guid: 6204f2f1a68fd944e9905559342dc05a, type: 3}
-    - {fileID: 102900000, guid: 94da6b240204914489d0831df81885b9, type: 3}
-    - {fileID: 102900000, guid: 847414fb03d88a844853da7b13365cc8, type: 3}
-    - {fileID: 102900000, guid: 0c417af53785b1641a0f88c2129f2a64, type: 3}
-    - {fileID: 102900000, guid: 4b8911a7017b9d349b38a05256e02edf, type: 3}
-    - {fileID: 102900000, guid: a442702187aff634ba564b3228acdc9f, type: 3}
     - {fileID: 102900000, guid: 9ca496066de064085b66d7c98f013a17, type: 3}
-    - {fileID: 102900000, guid: f9cd6ea4b2322e44f850226b48a98958, type: 3}
-    - {fileID: 102900000, guid: 583f2d40f0d27714fa3ecdb92824e0dc, type: 3}
-    - {fileID: 102900000, guid: b64d6f498d1a02a4eb675bb4c82f6030, type: 3}
-    - {fileID: 102900000, guid: d9243ebd230dfa74b862e30f6da4aed1, type: 3}
-    - {fileID: 102900000, guid: 1f451e6885c064144aa5f27c39c9d920, type: 3}
-    - {fileID: 102900000, guid: e9b662cb348e2cc48bc053314b908236, type: 3}
-    - {fileID: 102900000, guid: 78a10e59b52b6784e98590a1ba76965c, type: 3}
-    - {fileID: 102900000, guid: 1fdd4d7a444861d4fa999b7bc59de449, type: 3}
-    - {fileID: 102900000, guid: d681f1597dff37d4297a0d6850fa043a, type: 3}
-    - {fileID: 102900000, guid: c8ee9f62210eaea45ac303e3eae5b4d5, type: 3}
-    - {fileID: 102900000, guid: b1c5fc1955932e84a98bf6466a61911a, type: 3}
+    - {fileID: 102900000, guid: 83f20ca0899515746b09e5b9ef79ed4f, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
     - 154d4d303d6ac27439d9ecb5d8ed2e91: 21300000
     - ffaa0670198d6424f8db75ea7729c43c: 21300000
+    - b8d47870d227efe4abf322a772813184: 21300000
     - 21e997a03372ba94da7be6a89924adbb: 21300000
     - f4496fc0217822042bfa8eb8a3be8366: 21300000
     - f98edaf0be8389e448aa2f6bfb9940a7: 21300000
@@ -124,6 +104,7 @@ SpriteAtlas:
     - 8bdabc5411e807744a3cf1d34850fc54: 21300000
     - 15ebe2649e3916d4c8d7a5b76b4d2930: 21300000
     - 4c4e886460061464b9743dfa2c94f7df: 21300000
+    - ab73c274a10d6b0469787336150eaf7a: 21300000
     - 4a0e36746882a27468b83c23ffcc44d9: 21300000
     - 48487d84acb255149a27311d89a89efc: 21300000
     - 4a68b9a47c220b845b0e4edc1d61b307: 21300000
@@ -137,6 +118,7 @@ SpriteAtlas:
     - ab0b9d051f3e93944a873a28b393ad94: 21300000
     - 21eb64254e49ad044b4f11e563f3c820: 21300000
     - a2d9db352a99f4ac1b30acc8aa1a0871: 21300000
+    - fc96a765f84cb9844bcf4e28da8a8563: 21300000
     - 4aed79658ab77b44a82dc32879d45585: 21300000
     - 8dea4c85471ae5a438cdeb2bd9a08391: 21300000
     - 658893953695c1a4c975cce99a9ff9ab: 21300000
@@ -182,6 +164,7 @@ SpriteAtlas:
     - 080de8891210eee4b90fd8100196ded7: 21300000
     - f02585995dce340f48cb4af9b2b37eed: 21300000
     - 5f730999fd0ace5409a76ce2315554c3: 21300000
+    - a74acf9903b73f8469205e6ad3ddf923: 21300000
     - 9435bda945807604b91e2433455a3408: 21300000
     - 88cf31e91904dc44498ba5a74934a7da: 21300000
     - b9c825f90eb2a449a90205db4036eabf: 21300000
@@ -207,6 +190,7 @@ SpriteAtlas:
     - 9c07707bea92efb4884a7c169306bc5e: 21300000
     - afab079bf626b4e4fbd73ba3bbb125d5: 21300000
     - 29b7689bb918b4b408d4812666c7df62: 21300000
+    - 710621cb572cc3547a20bd267cda189c: 21300000
     - b03fa4db92ea4290b583d0c4cdd9a91f: 21300000
     - a0c175dbdbd67ac43affed2b16e034d1: 21300000
     - 4959d6eb36a838e4495af10ce5b96e34: 21300000
@@ -262,6 +246,7 @@ SpriteAtlas:
   m_PackedSprites:
   - {fileID: 21300000, guid: 154d4d303d6ac27439d9ecb5d8ed2e91, type: 3}
   - {fileID: 21300000, guid: ffaa0670198d6424f8db75ea7729c43c, type: 3}
+  - {fileID: 21300000, guid: b8d47870d227efe4abf322a772813184, type: 3}
   - {fileID: 21300000, guid: 21e997a03372ba94da7be6a89924adbb, type: 3}
   - {fileID: 21300000, guid: f4496fc0217822042bfa8eb8a3be8366, type: 3}
   - {fileID: 21300000, guid: f98edaf0be8389e448aa2f6bfb9940a7, type: 3}
@@ -312,6 +297,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 8bdabc5411e807744a3cf1d34850fc54, type: 3}
   - {fileID: 21300000, guid: 15ebe2649e3916d4c8d7a5b76b4d2930, type: 3}
   - {fileID: 21300000, guid: 4c4e886460061464b9743dfa2c94f7df, type: 3}
+  - {fileID: 21300000, guid: ab73c274a10d6b0469787336150eaf7a, type: 3}
   - {fileID: 21300000, guid: 4a0e36746882a27468b83c23ffcc44d9, type: 3}
   - {fileID: 21300000, guid: 48487d84acb255149a27311d89a89efc, type: 3}
   - {fileID: 21300000, guid: 4a68b9a47c220b845b0e4edc1d61b307, type: 3}
@@ -325,6 +311,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: ab0b9d051f3e93944a873a28b393ad94, type: 3}
   - {fileID: 21300000, guid: 21eb64254e49ad044b4f11e563f3c820, type: 3}
   - {fileID: 21300000, guid: a2d9db352a99f4ac1b30acc8aa1a0871, type: 3}
+  - {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
   - {fileID: 21300000, guid: 4aed79658ab77b44a82dc32879d45585, type: 3}
   - {fileID: 21300000, guid: 8dea4c85471ae5a438cdeb2bd9a08391, type: 3}
   - {fileID: 21300000, guid: 658893953695c1a4c975cce99a9ff9ab, type: 3}
@@ -370,6 +357,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 080de8891210eee4b90fd8100196ded7, type: 3}
   - {fileID: 21300000, guid: f02585995dce340f48cb4af9b2b37eed, type: 3}
   - {fileID: 21300000, guid: 5f730999fd0ace5409a76ce2315554c3, type: 3}
+  - {fileID: 21300000, guid: a74acf9903b73f8469205e6ad3ddf923, type: 3}
   - {fileID: 21300000, guid: 9435bda945807604b91e2433455a3408, type: 3}
   - {fileID: 21300000, guid: 88cf31e91904dc44498ba5a74934a7da, type: 3}
   - {fileID: 21300000, guid: b9c825f90eb2a449a90205db4036eabf, type: 3}
@@ -395,6 +383,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 9c07707bea92efb4884a7c169306bc5e, type: 3}
   - {fileID: 21300000, guid: afab079bf626b4e4fbd73ba3bbb125d5, type: 3}
   - {fileID: 21300000, guid: 29b7689bb918b4b408d4812666c7df62, type: 3}
+  - {fileID: 21300000, guid: 710621cb572cc3547a20bd267cda189c, type: 3}
   - {fileID: 21300000, guid: b03fa4db92ea4290b583d0c4cdd9a91f, type: 3}
   - {fileID: 21300000, guid: a0c175dbdbd67ac43affed2b16e034d1, type: 3}
   - {fileID: 21300000, guid: 4959d6eb36a838e4495af10ce5b96e34, type: 3}
@@ -449,6 +438,7 @@ SpriteAtlas:
   m_PackedSpriteNamesToIndex:
   - Temple_1
   - Orangery_3
+  - "\u043F\u0430\u043A\u0430 \u0441\u0430\u0432\u0430\u043D\u0430 3"
   - forest_trees_3
   - Forgotten City_2
   - Mortuary_4
@@ -499,6 +489,7 @@ SpriteAtlas:
   - forest_trees_5
   - palm_3
   - Mortuary_5
+  - "\u0448\u0430\u043F\u043A\u0430 \u0433\u043E\u0440\u044B 2"
   - Abyss Seekers_1
   - Druidic Tree_5
   - ocean_lilies_3
@@ -512,6 +503,7 @@ SpriteAtlas:
   - ocean_lilies_2
   - ocean_rock_6
   - warehouse_3
+  - "\u043F\u0430\u043A\u0430 \u0441\u0430\u0434 3"
   - ocean_rock_4
   - ocean_rock_7
   - Forgotten City_5
@@ -557,6 +549,7 @@ SpriteAtlas:
   - ocean_bird_1
   - tower_1
   - ocean_red_rocks_2
+  - "\u0448\u0430\u043F\u043A\u0430 \u043B\u0435\u0441 4"
   - Oasis_3
   - ocean_bird_2
   - warehouse_1
@@ -582,6 +575,7 @@ SpriteAtlas:
   - Temple_2
   - garden_trees_1
   - palm_6
+  - "\u0433\u0430\u043F\u043A\u0430 \u043E\u043A\u0435\u0430\u043D 6"
   - headquarter_3
   - ocean_lilies_6
   - Sawmill_2
@@ -634,5 +628,5 @@ SpriteAtlas:
   - ocean_rock_2
   - Soul Loom_4
   m_RenderDataMap: {}
-  m_Tag: Buildings
+  m_Tag: Buildings and hexagons
   m_IsVariant: 0
