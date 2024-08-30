@@ -65,7 +65,7 @@ namespace Tonarchy.MiniGame.Systems
             foreach (int fyreEntity in _fyreFilter)
             {
                 ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreEntity);
-                fyreCurrency.Currency += (int)answer.User.Fyre;
+                fyreCurrency.Currency += (int)answer.User.QuestFyre;
                 int newEntity = _fyreFilter.GetWorld().NewEntity();
                 _saveMarkPool.Add(newEntity);
                 _userRequests.ResetBalance();

@@ -13,10 +13,13 @@ namespace Tonarchy.MiniGame.Systems
     public class SaveSystem : IEcsInitSystem, IEcsRunSystem
     {
         private readonly GameSaveRequests _gameSaveRequests;
+        private readonly UserRequests _userRequests;
         private EcsPool<SavableEntity> _savableEntityPool;
+        private EcsPool<FyreCurrency> _fyrePool;
         private EcsFilter _savableEntityFilter;
         private EcsFilter _mapChangedFilter;
         private EcsFilter _saveMark;
+        private EcsFilter _globalFyre;
         
         public void Init(IEcsSystems systems)
         {
@@ -26,6 +29,9 @@ namespace Tonarchy.MiniGame.Systems
             _savableEntityFilter = world.Filter<SavableEntity>().End();
             _mapChangedFilter = world.Filter<GridUpdated>().End();
             _saveMark = world.Filter<SaveMark>().End();
+            _fyrePool = world.GetPool<FyreCurrency>();
+
+            _globalFyre = world.Filter<FyreCurrency>().Inc<Global>().End();
 
             _nextSave = DateTime.Now.AddSeconds(_savePeriod);
         }
@@ -33,9 +39,10 @@ namespace Tonarchy.MiniGame.Systems
         private DateTime _nextSave;
         private int _savePeriod = 10;
 
-        public SaveSystem(GameSaveRequests gameSaveRequests)
+        public SaveSystem(GameSaveRequests gameSaveRequests, UserRequests userRequests)
         {
             _gameSaveRequests = gameSaveRequests;
+            _userRequests = userRequests;
         }
 
         public void Run(IEcsSystems systems)
@@ -88,12 +95,11 @@ namespace Tonarchy.MiniGame.Systems
 
             _gameSaveRequests.SaveGame(save);
 
-            Vector2 desired = Vector2.up;
-            Vector2 needed = Vector2.left;
-
-            Vector2 delta = desired - needed;
-            
-            
+            foreach (int fyreEntity in _globalFyre)
+            {
+                ref FyreCurrency fyreCurrency = ref  _fyrePool.Get(fyreEntity);
+                _userRequests.SetBalance(fyreCurrency.Currency);
+            }
 
 /*#if UNITY_EDITOR
             string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
