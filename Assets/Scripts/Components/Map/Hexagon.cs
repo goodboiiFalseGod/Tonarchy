@@ -4,9 +4,7 @@ using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
-using Tonarchy.MiniGame.Constants;
 using Tonarchy.MiniGame.Views;
-using UnityEditor;
 using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
@@ -24,9 +22,7 @@ namespace Tonarchy.MiniGame.Components
 			
 			var serializableHexagon = new SerializableHexagon
 			{
-				Id = this.Id,
 				Position = this.Position,
-				AppearanceModifier = this.AppearanceModifier,
 				HexagonPrefabName = name
 			};
 

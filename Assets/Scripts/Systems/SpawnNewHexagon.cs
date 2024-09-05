@@ -220,8 +220,7 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
                 hexagon.HexagonPrefab = hexagonPrefab;
                 hexagon.Position = serializableHexagon.Position;
-                hexagon.AppearanceModifier = serializableHexagon.AppearanceModifier;
-                hexagon.Id = serializableHexagon.Id;
+                hexagon.Id = Guid.NewGuid().ToString();
                 hexagon.View.HoldAvailable = true;
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
