@@ -7,7 +7,7 @@ using Tonarchy.MiniGame.Components;
 namespace Tonarchy.MiniGame
 {
     [Serializable]
-    public struct FyreCurrency : ISavebleComponent
+    public struct FyreCurrency : ISerializableComponent
     {
         public int Currency;
         public DateTime NextIncomeTime;
@@ -19,14 +19,6 @@ namespace Tonarchy.MiniGame
                 Content = this
             };
             return JsonConvert.SerializeObject(headerStruct);
-        }
-
-        public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
-        {
-            EcsPool<FyreCurrency> fyreCurrencyPool = world.GetPool<FyreCurrency>();
-            ref FyreCurrency fyreCurrency = ref fyreCurrencyPool.Add(entity);
-            JObject jObject = (JObject)headerStruct.Content;
-            fyreCurrency = jObject.ToObject<FyreCurrency>();
         }
     }
 }

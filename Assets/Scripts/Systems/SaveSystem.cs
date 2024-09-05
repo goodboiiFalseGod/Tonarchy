@@ -67,7 +67,7 @@ namespace Tonarchy.MiniGame.Systems
                 EcsWorld world = systems.GetWorld();
                 object[] components = null;
                 world.GetComponents(savableEntity, ref components);
-                var savableComponents = components.OfType<ISavebleComponent>();
+                var savableComponents = components.OfType<ISerializableComponent>();
 
                 if (savableComponents.Count() == 0)
                 {

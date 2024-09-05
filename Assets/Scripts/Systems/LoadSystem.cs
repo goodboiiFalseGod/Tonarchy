@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using Tonarchy.MiniGame.Components;
 using Tonarchy.MiniGame.Core.StateMachine.States;
 using UnityEngine;
+using DU = Tonarchy.MiniGame.DeserializationUtilities;
 
 namespace Tonarchy.MiniGame.Systems
 {
@@ -56,25 +57,40 @@ namespace Tonarchy.MiniGame.Systems
             
             switch (headerStruct.Name)
             {
-                case string name when name == nameof(SerializableHexagon):
-                    Hexagon.Deserialize(headerStruct, world, entity);
+                // change maybe?
+                case nameof(SerializableHexagon):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<SerializableHexagon>(headerStruct.Content));
                     break;
-                case string name when name == nameof(FyreCurrency):
-                    FyreCurrency.Deserialize(headerStruct, world, entity);
+                }
+                case nameof(DeckItemSerializable):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<DeckItemSerializable>(headerStruct.Content));
                     break;
-                case string name when name == nameof(AvailableDraws):
-                    AvailableDraws.Deserialize(headerStruct, world, entity);
+                }
+                // everything down is OK
+                case nameof(FyreCurrency):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<FyreCurrency>(headerStruct.Content));
                     break;
-                case string name when name == nameof(MaxAchievedAO):
-                    MaxAchievedAO.Deserialize(headerStruct, world, entity);
+                }
+                case nameof(AvailableDraws):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<AvailableDraws>(headerStruct.Content));
                     break;
-                case string name when name == nameof(HexagonIncome):
-                    HexagonIncome.Deserialize(headerStruct, world, entity);
+                }
+                case nameof(MaxAchievedAO):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<MaxAchievedAO>(headerStruct.Content));
                     break;
-                case string name when name == nameof(DeckItemSerializable):
-                    DeckItem.Deserialize(headerStruct, world, entity);
+                }
+                case nameof(HexagonIncome):
+                {
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<HexagonIncome>(headerStruct.Content));
                     break;
+                }
             }
         }
+
     }
 }

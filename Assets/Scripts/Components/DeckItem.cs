@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
-    public struct DeckItem : ISavebleComponent, IDeckItem
+    public struct DeckItem : ISerializableComponent, IDeckItem
     {
         public HexagonPrefab HexagonPrefab { get; set; }
         public int Count { get; set; }
@@ -34,22 +34,6 @@ namespace Tonarchy.MiniGame.Components
             };
             
             return JsonConvert.SerializeObject(headerStruct);
-        }
-
-        public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
-        {
-            JObject jObject = (JObject)headerStruct.Content;
-            DeckItemSerializable deckItemSerializable = jObject.ToObject<DeckItemSerializable>();
-
-            if (deckItemSerializable.HexagonPrefabName == null)
-            {
-                return;
-            }
-                
-            EcsPool<DeckItemSerializable> fyreCurrencyPool = world.GetPool<DeckItemSerializable>();
-            ref DeckItemSerializable fyreCurrency = ref fyreCurrencyPool.Add(entity);
-
-            fyreCurrency = deckItemSerializable;
         }
     }
     

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Tonarchy.MiniGame.Components
 {
     [Serializable]
-    public struct AvailableDraws : ISavebleComponent
+    public struct AvailableDraws : ISerializableComponent
     {
         public int AvaialbleDraw;
         public DateTime NextIncomeTime;
@@ -20,14 +20,6 @@ namespace Tonarchy.MiniGame.Components
                 Content = this
             };
             return JsonConvert.SerializeObject(headerStruct);
-        }
-
-        public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
-        {
-            EcsPool<AvailableDraws> availableDrawsPool = world.GetPool<AvailableDraws>();
-            ref AvailableDraws availableDraws = ref availableDrawsPool.Add(entity);
-            JObject jObject = (JObject)headerStruct.Content;
-            availableDraws = jObject.ToObject<AvailableDraws>();
         }
     }
 }

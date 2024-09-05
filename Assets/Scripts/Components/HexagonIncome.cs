@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 namespace Tonarchy.MiniGame.Components
 {
     [Serializable]
-    public struct HexagonIncome : ISavebleComponent
+    public struct HexagonIncome : ISerializableComponent
     {
         public float IncomeValue;
         public bool FyreIncome;
@@ -19,14 +19,6 @@ namespace Tonarchy.MiniGame.Components
                 Content = this
             };
             return JsonConvert.SerializeObject(headerStruct);
-        }
-
-        public static void Deserialize(HeaderStruct headerStruct, EcsWorld world, int entity)
-        {
-            EcsPool<HexagonIncome> fyreCurrencyPool = world.GetPool<HexagonIncome>();
-            ref HexagonIncome fyreCurrency = ref fyreCurrencyPool.Add(entity);
-            JObject jObject = (JObject)headerStruct.Content;
-            fyreCurrency = jObject.ToObject<HexagonIncome>();
         }
     }
 }
