@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Components;
 using Leopotam.EcsLite;
 using Leopotam.EcsLite.Di;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
@@ -24,6 +25,9 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilterInject<Inc<ClaimItem>> _claimItemFilter;
         private EcsPoolInject<ClaimItem> _claimItemPool;
         
+        private EcsPool<DateTimeNow> _dateTimeNowPool;
+        private EcsFilter _dateTimeFilter;
+        
         public DrawHexagonButtonClickInitialize(
             DrawHexagonsButton drawHexagonsButton,
             StateRequester stateRequester, IncomesSettings incomesSettings)
@@ -43,6 +47,9 @@ namespace Tonarchy.MiniGame.Systems
             _availableDrawsFilter = _world.Filter<AvailableDraws>().End();
 
             _drawHexagonsButton.Clicked += OnDrawClick;
+            
+            _dateTimeFilter = _world.Filter<DateTimeNow>().End();
+            _dateTimeNowPool = _world.GetPool<DateTimeNow>();
 
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
@@ -77,9 +84,14 @@ namespace Tonarchy.MiniGame.Systems
                 
                 _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
 
-                if ((DateTime.Now - availableDraws.NextIncomeTime).TotalSeconds > 0)
+                foreach (int dateTimeEntity in _dateTimeFilter)
                 {
-                    availableDraws.NextIncomeTime = DateTime.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
+                    DateTimeNow dateTimeNow = _dateTimeNowPool.Get(dateTimeEntity);
+                    
+                    if ((dateTimeNow.DateTime - availableDraws.NextIncomeTime).TotalSeconds > 0)
+                    {
+                        availableDraws.NextIncomeTime = dateTimeNow.DateTime.AddSeconds(_incomesSettings.NewDrawTickTime);
+                    }
                 }
             }
 

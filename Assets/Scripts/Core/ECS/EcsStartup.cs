@@ -43,6 +43,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 			_systems = new EcsSystems(_world, sharedData);
 
 			_systems
+				.Add(_systemFactory.Create<UpdateDateTimeNowSystem>())
 				.Add(_systemFactory.Create<InitializePrefabsListSystem>())
 				.Add(_systemFactory.Create<LoadSystem>())
 				.Add(_systemFactory.Create<DeckInitializer>())
