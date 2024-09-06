@@ -17,9 +17,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsPool<SavableEntity> _savableEntityPool;
         private EcsFilter _availableDrawsFilter;
         
-        private EcsPool<DateTimeNow> _dateTimeNowPool;
-        private EcsFilter _dateTimeFilter;
-
         public AddDrawsFromTimeSystem(IncomesSettings incomesSettings, DrawHexagonsButton drawHexagonsButton, RewardTimerView rewardTimerView)
         {
             _incomesSettings = incomesSettings;
@@ -33,22 +30,14 @@ namespace Tonarchy.MiniGame.Systems
             _availableDrawsPool = world.GetPool<AvailableDraws>();
             _availableDrawsFilter = world.Filter<AvailableDraws>().End();
             _savableEntityPool = world.GetPool<SavableEntity>();
-
-            _dateTimeFilter = world.Filter<DateTimeNow>().End();
-            _dateTimeNowPool = world.GetPool<DateTimeNow>();
             
             if (_availableDrawsFilter.GetEntitiesCount() <= 0)
             {
                 int newEntity = world.NewEntity();
                 ref AvailableDraws availableDraws = ref _availableDrawsPool.Add(newEntity);
                 _savableEntityPool.Add(newEntity);
-                
-                foreach (int dateTimeEntity in _dateTimeFilter)
-                {
-                    DateTimeNow dateTimeNow = _dateTimeNowPool.Get(dateTimeEntity);
-                    availableDraws.NextIncomeTime = dateTimeNow.DateTime.AddSeconds(_incomesSettings.NewDrawTickTime);
-                }
 
+                availableDraws.NextIncomeTime = UpdateDateTimeNowSystem.Now.AddSeconds(_incomesSettings.NewDrawTickTime);
                 availableDraws.AvaialbleDraw = 0;
                 _drawHexagonsButton.SetAvailableDraw(0);
             }
@@ -59,11 +48,7 @@ namespace Tonarchy.MiniGame.Systems
                     _savableEntityPool.Add(availableDrawsEntity);
                     ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
                     
-                    foreach (int dateTimeEntity in _dateTimeFilter)
-                    {
-                        ref DateTimeNow dateTimeNow = ref _dateTimeNowPool.Get(dateTimeEntity);
-                        availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, dateTimeNow.DateTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
-                    }
+                    availableDraws.AvaialbleDraw += CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
                     
                     _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
                 }
@@ -74,31 +59,26 @@ namespace Tonarchy.MiniGame.Systems
         {
             foreach (int availableDrawsEntity in _availableDrawsFilter)
             {
-                foreach (int dateTimeEntity in _dateTimeFilter)
-                {
-                    ref DateTimeNow dateTimeNow = ref _dateTimeNowPool.Get(dateTimeEntity);
-                    
-                    ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
+                ref AvailableDraws availableDraws = ref _availableDrawsPool.Get(availableDrawsEntity);
 
-                    int income = CalculateIncome(ref availableDraws.NextIncomeTime, dateTimeNow.DateTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
+                int income = CalculateIncome(ref availableDraws.NextIncomeTime, _incomesSettings.NewDrawCount, _incomesSettings.NewDrawTickTime);
                 
-                    _rewardTimerView.SetTime(availableDraws.NextIncomeTime - dateTimeNow.DateTime);
+                _rewardTimerView.SetTime(availableDraws.NextIncomeTime - UpdateDateTimeNowSystem.Now);
                 
-                    if (income > 0 && availableDraws.AvaialbleDraw != income)
-                    {
-                        availableDraws.AvaialbleDraw = income;
-                        _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
-                        _rewardTimerView.RewardTransitionScript.Move();
-                    }
+                if (income > 0 && availableDraws.AvaialbleDraw != income)
+                {
+                    availableDraws.AvaialbleDraw = income;
+                    _drawHexagonsButton.SetAvailableDraw(availableDraws.AvaialbleDraw);
+                    _rewardTimerView.RewardTransitionScript.Move();
                 }
             }
         }
         
-        private int CalculateIncome(ref DateTime nextIncome, DateTime now, int income, float timeToEarn)
+        private int CalculateIncome(ref DateTime nextIncome, int income, float timeToEarn)
         {
             int result = 0;
 
-            if (now > nextIncome)
+            if (UpdateDateTimeNowSystem.Now > nextIncome)
             {
                 result += income;
             }
