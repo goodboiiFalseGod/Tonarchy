@@ -45,7 +45,7 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        private static void DeserializeItem(HeaderStruct componentHeaderStruct, int entity, EcsWorld world)
+        private void DeserializeItem(HeaderStruct componentHeaderStruct, int entity, EcsWorld world)
         {
             HeaderStruct headerStruct = componentHeaderStruct;
             
@@ -61,7 +61,7 @@ namespace Tonarchy.MiniGame.Systems
                 // change maybe?
                 case nameof(Hexagon):
                 {
-                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<SerializableHexagon>(headerStruct.Content));
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<SerializableHexagon>(headerStruct.Content, JsonHelperSingleton.Instance.JsonSerializer));
                     break;
                 }
                 case nameof(DeckItem):

@@ -1,8 +1,7 @@
 using System;
-using Authoring;
-using Tonarchy.MiniGame.Constants;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -11,5 +10,44 @@ namespace Tonarchy.MiniGame.Components
     {
         public Vector2Int Position;
         public string HexagonPrefabName;
+    }
+    
+    public class SerializableHexagonConverter : JsonConverter<SerializableHexagon>
+    {
+        public override SerializableHexagon ReadJson(JsonReader reader, Type objectType, SerializableHexagon existingValue, bool hasExistingValue, JsonSerializer serializer)
+        {
+            JObject jsonObject = JObject.Load(reader);
+
+            // Extract the "Position" object
+            JToken position = jsonObject["Position"];
+
+            // Create a new instance of SerializableHexagon
+            return new SerializableHexagon
+            {
+                Position = new Vector2Int(
+                    (int)position["x"],
+                    (int)position["y"]
+                ),
+                HexagonPrefabName = (string)jsonObject["HexagonPrefabName"]
+            };
+        }
+
+        public override void WriteJson(JsonWriter writer, SerializableHexagon value, JsonSerializer serializer)
+        {
+            writer.WriteStartObject();
+        
+            writer.WritePropertyName("Position");
+            writer.WriteStartObject();
+            writer.WritePropertyName("x");
+            writer.WriteValue(value.Position.x);
+            writer.WritePropertyName("y");
+            writer.WriteValue(value.Position.y);
+            writer.WriteEndObject();
+        
+            writer.WritePropertyName("HexagonPrefabName");
+            writer.WriteValue(value.HexagonPrefabName);
+        
+            writer.WriteEndObject();
+        }
     }
 }

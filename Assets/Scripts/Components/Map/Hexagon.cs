@@ -1,4 +1,5 @@
 using Authoring;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Views;
@@ -23,7 +24,7 @@ namespace Tonarchy.MiniGame.Components
 				HexagonPrefabName = name
 			};
 
-			return JObject.FromObject(serializableHexagon);
+			return JObject.FromObject(serializableHexagon, JsonHelperSingleton.Instance.JsonSerializer);
 		}
 	}
 }
