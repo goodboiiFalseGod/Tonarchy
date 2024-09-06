@@ -7,11 +7,11 @@ namespace Tonarchy.MiniGame
     {
         public JsonSerializer JsonSerializer { get; private set; } = CreateSerializer();
         
-        
         private static JsonSerializer CreateSerializer()
         {
             JsonSerializer jsonSerializer = new JsonSerializer();
             jsonSerializer.Converters.Add(new SerializableHexagonConverter());
+            jsonSerializer.Converters.Add(new DateTimeConverter());
             return jsonSerializer;
         }
     }

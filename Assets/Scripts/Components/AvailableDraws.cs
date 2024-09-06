@@ -9,6 +9,6 @@ namespace Tonarchy.MiniGame.Components
         public int AvaialbleDraw;
         public DateTime NextIncomeTime;
         
-        public JObject Serialize() => JObject.FromObject(this);
+        public JObject Serialize() => JObject.FromObject(this, JsonHelperSingleton.Instance.JsonSerializer);
     }
 }

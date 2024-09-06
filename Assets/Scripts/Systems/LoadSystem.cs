@@ -72,12 +72,12 @@ namespace Tonarchy.MiniGame.Systems
                 // everything down is OK
                 case nameof(FyreCurrency):
                 {
-                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<FyreCurrency>(headerStruct.Content));
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<FyreCurrency>(headerStruct.Content, JsonHelperSingleton.Instance.JsonSerializer));
                     break;
                 }
                 case nameof(AvailableDraws):
                 {
-                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<AvailableDraws>(headerStruct.Content));
+                    DU.DeserializeComponent(world, entity, DU.ContentToComponentData<AvailableDraws>(headerStruct.Content, JsonHelperSingleton.Instance.JsonSerializer));
                     break;
                 }
                 case nameof(MaxAchievedAO):
