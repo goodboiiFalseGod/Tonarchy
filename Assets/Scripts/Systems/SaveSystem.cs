@@ -20,7 +20,11 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _mapChangedFilter;
         private EcsFilter _saveMark;
         private EcsFilter _globalFyre;
-        
+        private DateTime _nextSave;
+        private readonly int _saveInterval = 60;
+
+
+
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
@@ -33,11 +37,8 @@ namespace Tonarchy.MiniGame.Systems
 
             _globalFyre = world.Filter<FyreCurrency>().Inc<Global>().End();
 
-            _nextSave = DateTime.Now.AddSeconds(_savePeriod);
+            _nextSave = DateTime.Now.AddSeconds(_saveInterval);
         }
-
-        private DateTime _nextSave;
-        private int _savePeriod = 10;
 
         public SaveSystem(GameSaveRequests gameSaveRequests, UserRequests userRequests)
         {
@@ -49,7 +50,7 @@ namespace Tonarchy.MiniGame.Systems
         {
             if (DateTime.Now >= _nextSave)
             {
-                _nextSave = DateTime.Now.AddSeconds(3f);
+                _nextSave = DateTime.Now.AddSeconds(_saveInterval);
             }
             else if (_mapChangedFilter.GetEntitiesCount() == 0 && _saveMark.GetEntitiesCount() == 0)
             {
