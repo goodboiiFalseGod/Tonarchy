@@ -19,8 +19,6 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _aoIncomeFilter;
         private EcsFilter _gridUpdateFilter;
         
-        private EcsPool<DateTimeNow> _dateTimeNowPool;
-        private EcsFilter _dateTimeFilter;
         
         public IncreaseFyreSystem(IncomesSettings incomesSettings, FyreIncomePerHourView fyreIncomePerHourView)
         {
@@ -36,36 +34,25 @@ namespace Tonarchy.MiniGame.Systems
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().Inc<HexagonIncome>().End();
             _gridUpdateFilter = world.Filter<GridUpdated>().End();
             
-            _dateTimeFilter = world.Filter<DateTimeNow>().End();
-            _dateTimeNowPool = world.GetPool<DateTimeNow>();
-            
-            foreach (int dateTimeEntity in _dateTimeFilter)
+            foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
             {
-                DateTimeNow dateTimeNow = _dateTimeNowPool.Get(dateTimeEntity);
+                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
+                ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
                 
-                foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
-                {
-                    ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
-                    ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
-                
-                    fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, dateTimeNow.DateTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
-                }
-
-                CalculateHourIncome(dateTimeNow.DateTime);
+                fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
             }
+
+            CalculateHourIncome();
         }
         
         public void Run(IEcsSystems systems)
         {
-            foreach (int dateTimeEntity in _dateTimeFilter)
-            {
-                DateTimeNow dateTimeNow = _dateTimeNowPool.Get(dateTimeEntity);
                 
                 foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
                 {
                     ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
                     ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
-                    fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, dateTimeNow.DateTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
+                    fyreCurrency.Currency += (int)CalculateIncome(ref fyreCurrency.NextIncomeTime, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
                 }
 
                 if (_gridUpdateFilter.GetEntitiesCount() == 0)
@@ -73,30 +60,28 @@ namespace Tonarchy.MiniGame.Systems
                     return;
                 }
 
-                CalculateHourIncome(dateTimeNow.DateTime);
-            }
+                CalculateHourIncome();
         }
 
-        private void CalculateHourIncome(DateTime now)
+        private void CalculateHourIncome()
         {
             float hourIncome = 0f;
             
             foreach (int fyreCurrencyEntity in _fyreCurrencyFilter)
             {
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(fyreCurrencyEntity);
-                DateTime test = now;
-                test = test.AddHours(-1f);
-                hourIncome += CalculateIncome(ref test, now, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
+                DateTime test = UpdateDateTimeNowSystem.Now.AddHours(-1f);
+                hourIncome += CalculateIncome(ref test, hexagonIncome.IncomeValue, _incomesSettings.FyreIncomeTime);
             }
             
             _fyreIncomePerHourView.SetIncome(hourIncome);
         }
 
-        public static float CalculateIncome(ref DateTime fromTime, DateTime now, float income, float timeToEarn)
+        public static float CalculateIncome(ref DateTime fromTime, float income, float timeToEarn)
         {
             float result = 0;
             
-            while (fromTime < now)
+            while (fromTime < UpdateDateTimeNowSystem.Now)
             {
                 result += income;
                 fromTime = fromTime.AddSeconds(timeToEarn);
