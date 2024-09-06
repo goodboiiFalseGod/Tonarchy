@@ -4,6 +4,7 @@ using System.Linq;
 using Components;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
@@ -58,9 +59,10 @@ namespace Tonarchy.MiniGame.Systems
             }
             
             string save = String.Empty;
-            var saveStruct = new SaveStruct
+            
+            SaveStruct saveStruct = new SaveStruct
             {
-                Items = new List<List<string>>()
+                Items = new List<List<HeaderStruct>>()
             };
             
             foreach (int savableEntity in _savableEntityFilter)
@@ -69,22 +71,17 @@ namespace Tonarchy.MiniGame.Systems
                 object[] components = null;
                 world.GetComponents(savableEntity, ref components);
                 var savableComponents = components.OfType<ISerializableComponent>();
-
-                if (savableComponents.Count() == 0)
-                {
-                    continue;
-                }
                 
-                List<string> list = new List<string>();
-
-                foreach (var savableComponent in savableComponents)
-                {
-                    var serializedResult = savableComponent.Serialize();
-                    if (serializedResult != null)
+                List<HeaderStruct> list = (
+                    from savableComponent in savableComponents
+                    let serializedResult = savableComponent.Serialize()
+                    where serializedResult != null
+                    let typeName = savableComponent.GetType().Name
+                    select new HeaderStruct
                     {
-                        list.Add(serializedResult);
-                    }
-                }
+                        Name = typeName,
+                        Content = serializedResult
+                    }).ToList();
 
                 if (list.Count > 0)
                 {
@@ -115,7 +112,7 @@ namespace Tonarchy.MiniGame.Systems
         [Serializable]
         public struct SaveStruct
         {
-            public List<List<string>>  Items;
+            public List<List<HeaderStruct>> Items;
         }
     }
 }

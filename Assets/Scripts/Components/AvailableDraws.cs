@@ -1,8 +1,5 @@
 using System;
-using Leopotam.EcsLite;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -12,14 +9,6 @@ namespace Tonarchy.MiniGame.Components
         public int AvaialbleDraw;
         public DateTime NextIncomeTime;
         
-        public string Serialize()
-        {
-            HeaderStruct headerStruct = new HeaderStruct
-            {
-                Name = nameof(AvailableDraws),
-                Content = this
-            };
-            return JsonConvert.SerializeObject(headerStruct);
-        }
+        public JObject Serialize() => JObject.FromObject(this);
     }
 }

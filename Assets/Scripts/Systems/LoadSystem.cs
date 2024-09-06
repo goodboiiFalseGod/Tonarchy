@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Components;
@@ -33,20 +34,20 @@ namespace Tonarchy.MiniGame.Systems
                 return;
             }
             
-            foreach (var itemJson in saveStruct.Items)
+            foreach (List<HeaderStruct> componentsList in saveStruct.Items)
             {
                 int entity = world.NewEntity();
                 
-                foreach (var stringItem in itemJson)
+                foreach (HeaderStruct componentHeaderStruct in componentsList)
                 {
-                    DeserializeItem(stringItem, entity, world);
+                    DeserializeItem(componentHeaderStruct, entity, world);
                 }
             }
         }
 
-        private static void DeserializeItem(string itemJson, int entity, EcsWorld world)
+        private static void DeserializeItem(HeaderStruct componentHeaderStruct, int entity, EcsWorld world)
         {
-            HeaderStruct headerStruct = JsonConvert.DeserializeObject<HeaderStruct>(itemJson);
+            HeaderStruct headerStruct = componentHeaderStruct;
             
             if (headerStruct.Content == null)
             {
@@ -58,12 +59,12 @@ namespace Tonarchy.MiniGame.Systems
             switch (headerStruct.Name)
             {
                 // change maybe?
-                case nameof(SerializableHexagon):
+                case nameof(Hexagon):
                 {
                     DU.DeserializeComponent(world, entity, DU.ContentToComponentData<SerializableHexagon>(headerStruct.Content));
                     break;
                 }
-                case nameof(DeckItemSerializable):
+                case nameof(DeckItem):
                 {
                     DU.DeserializeComponent(world, entity, DU.ContentToComponentData<DeckItemSerializable>(headerStruct.Content));
                     break;

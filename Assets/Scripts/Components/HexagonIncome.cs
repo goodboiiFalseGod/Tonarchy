@@ -1,6 +1,4 @@
 using System;
-using Leopotam.EcsLite;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace Tonarchy.MiniGame.Components
@@ -10,15 +8,6 @@ namespace Tonarchy.MiniGame.Components
     {
         public float IncomeValue;
         public bool FyreIncome;
-
-        public string Serialize()
-        {
-            HeaderStruct headerStruct = new HeaderStruct
-            {
-                Name = nameof(HexagonIncome),
-                Content = this
-            };
-            return JsonConvert.SerializeObject(headerStruct);
-        }
+        public JObject Serialize() => JObject.FromObject(this);
     }
 }

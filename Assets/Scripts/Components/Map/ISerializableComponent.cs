@@ -1,7 +1,9 @@
-﻿namespace Tonarchy.MiniGame.Components
+﻿using Newtonsoft.Json.Linq;
+
+namespace Tonarchy.MiniGame.Components
 {
     public interface ISerializableComponent
     {
-        public string Serialize();
+        public JObject Serialize();
     }
 }

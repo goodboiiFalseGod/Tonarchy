@@ -1,10 +1,7 @@
 using System;
-using Leopotam.EcsLite;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Authoring.TestHexagon;
 using Tonarchy.MiniGame.Components.Infrastructure;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Components
 {
@@ -12,28 +9,17 @@ namespace Tonarchy.MiniGame.Components
     {
         public HexagonPrefab HexagonPrefab { get; set; }
         public int Count { get; set; }
-        public string Serialize()
+        public JObject Serialize()
         {
-            if (HexagonPrefab == null)
-            {
-                return null;
-            }
+            string path = HexagonPrefab.name;
             
-            var path = HexagonPrefab.name;
-
-            var serializableStruct = new DeckItemSerializable
+            DeckItemSerializable serializableStruct = new DeckItemSerializable
             {
                 Count = this.Count,
                 HexagonPrefabName = path
             };
 
-            HeaderStruct headerStruct = new HeaderStruct
-            {
-                Name = nameof(DeckItemSerializable),
-                Content = serializableStruct
-            };
-            
-            return JsonConvert.SerializeObject(headerStruct);
+            return JObject.FromObject(serializableStruct);
         }
     }
     
