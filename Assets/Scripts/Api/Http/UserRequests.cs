@@ -3,6 +3,7 @@ using Requests;
 using Tonarchy.MiniGame.Api.Http.DTO;
 using Tonarchy.MiniGame.Api.Http.Utils;
 using Tonarchy.MiniGame.Api.Telegram.Infrastructure;
+using Tonarchy.MiniGame.UI;
 
 namespace Tonarchy.MiniGame.Api.Http
 {
@@ -14,16 +15,20 @@ namespace Tonarchy.MiniGame.Api.Http
         private readonly string _postResetBalance = $"{Root}/reset";
         private readonly string _postAddIncome = $"{Root}/{{0}}";
         private readonly string _postSetBalance = $"{Root}/set/{{0}}";
+        private ConnectionErrorView _connectionErrorView;
 
-        public UserRequests(IMiniAppApi miniApp)
-            : base(miniApp) { }
+        public UserRequests(IMiniAppApi miniApp, ConnectionErrorView connectionErrorView)
+            : base(miniApp)
+        {
+            _connectionErrorView = connectionErrorView;
+        }
 
         public async UniTask<UserDTO> GetUserInfo()
         {
             var url = _uri + _getUserInfo;
             var headers = GetAuthHeader();
 
-            var answer = await Request.Get<UserDTO>(url, headers);
+            var answer = await Request.Get<UserDTO>(url, _connectionErrorView, headers);
 
             return answer;
         }
@@ -32,7 +37,7 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + string.Format(_postAddIncome, newIncome);
             var headers = GetAuthHeader();
-            var answer = await Request.Post<int, UserDTO>(url, newIncome, headers);
+            var answer = await Request.Post<int, UserDTO>(url, newIncome, _connectionErrorView, headers);
             return answer;
         }
         
@@ -40,7 +45,7 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + string.Format(_postSetBalance, amount);
             var headers = GetAuthHeader();
-            var answer = await Request.Post<User>(url, headers);
+            var answer = await Request.Post<User>(url, _connectionErrorView, headers);
             return answer;
         }
 
@@ -48,7 +53,7 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + _postResetBalance;
             var headers = GetAuthHeader();
-            var answer = await Request.Post<User>(url, headers);
+            var answer = await Request.Post<User>(url, _connectionErrorView, headers);
             return answer;
         }
     }
