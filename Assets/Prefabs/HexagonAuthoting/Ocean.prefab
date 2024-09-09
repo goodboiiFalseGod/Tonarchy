@@ -11,11 +11,12 @@ GameObject:
   - component: {fileID: 4241685891072198749}
   - component: {fileID: -7622289436891457998}
   - component: {fileID: -2638453635847410674}
-  - component: {fileID: 1863250392945863966}
   - component: {fileID: 7039645794636266264}
   - component: {fileID: 1747789919065122524}
   - component: {fileID: -3202931800225798119}
   - component: {fileID: 6657917590836705399}
+  - component: {fileID: 2692834940083779462}
+  - component: {fileID: 7685674913500975145}
   m_Layer: 0
   m_Name: Ocean
   m_TagString: Untagged
@@ -124,19 +125,6 @@ MonoBehaviour:
   Inverse: 0
   CanBePlacedOnOccupiedCells: 0
   ExcludeTags: []
---- !u!114 &1863250392945863966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353721958985381331}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tagsGameObjects: []
 --- !u!114 &7039645794636266264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,3 +181,33 @@ MonoBehaviour:
   Radius: 1
   CountNeeded: 1
   Strict: 0
+--- !u!114 &2692834940083779462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 1
+  _tagSettings:
+  - Tag: Statue
+    Count: 1
+  _radius: 1
+--- !u!114 &7685674913500975145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24de8243fb2444bdb09f1f297d25f2d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tagsGameObjects: []

@@ -12,11 +12,11 @@ GameObject:
   - component: {fileID: -7622289436891457998}
   - component: {fileID: -2638453635847410674}
   - component: {fileID: 1863250392945863966}
-  - component: {fileID: 8962569838295963840}
   - component: {fileID: 7039645794636266264}
   - component: {fileID: 3499178041717540894}
   - component: {fileID: 7273251376419100775}
   - component: {fileID: -6808849814106747928}
+  - component: {fileID: -2849650304659478083}
   m_Layer: 0
   m_Name: Desert
   m_TagString: Untagged
@@ -110,23 +110,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _tagsGameObjects: []
---- !u!114 &8962569838295963840
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353721958985381331}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6987c13fa95f4f13a4873b1327d5bd01, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Inverse: 0
-  _tagSettings:
-  - Tag: {fileID: 1483514621729207841, guid: f226dda1146d7dc40ad1fcacb766fe44, type: 3}
-    Count: 1
-  _radius: 1
 --- !u!114 &7039645794636266264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,3 +166,22 @@ MonoBehaviour:
   Radius: 1
   CountNeeded: 1
   Strict: 0
+--- !u!114 &-2849650304659478083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353721958985381331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05fb628e59ae4032823d9498169da982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Inverse: 0
+  _tagSettings:
+  - Tag: Ocean
+    Count: 1
+  - Tag: Statue
+    Count: 1
+  _radius: 1

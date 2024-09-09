@@ -73,6 +73,10 @@ namespace Tonarchy.MiniGame.Systems
             int newHexagonEntity = _world.NewEntity();
             ref Hexagon hexagon = ref _hexagonPool.Add(newHexagonEntity);
             hexagon.Position = new Vector2Int(0, 0);
+            EcsPool<Tags> tags = _world.GetPool<Tags>();
+            ref Tags tag = ref tags.Add(newHexagonEntity);
+            tag.TagList = new List<string>();
+            tag.TagList.Add("Statue");
             EcsPool<Service> servicePool = _world.GetPool<Service>();
             servicePool.Add(newHexagonEntity);
             _mapView.InstantiateStatue(LogicalToReal(new Vector2Int(0, 0), false));
