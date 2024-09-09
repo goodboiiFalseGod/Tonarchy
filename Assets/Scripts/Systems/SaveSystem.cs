@@ -4,7 +4,6 @@ using System.Linq;
 using Components;
 using Leopotam.EcsLite;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Components;
 using UnityEngine;
@@ -15,24 +14,18 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly GameSaveRequests _gameSaveRequests;
         private readonly UserRequests _userRequests;
-        private EcsPool<SavableEntity> _savableEntityPool;
         private EcsPool<FyreCurrency> _fyrePool;
         private EcsFilter _savableEntityFilter;
-        private EcsFilter _mapChangedFilter;
         private EcsFilter _saveMark;
         private EcsFilter _globalFyre;
         private DateTime _nextSave;
         private readonly int _saveInterval = 60;
 
-
-
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
 
-            _savableEntityPool = world.GetPool<SavableEntity>();
             _savableEntityFilter = world.Filter<SavableEntity>().End();
-            _mapChangedFilter = world.Filter<GridUpdated>().End();
             _saveMark = world.Filter<SaveMark>().End();
             _fyrePool = world.GetPool<FyreCurrency>();
 
@@ -53,7 +46,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 _nextSave = DateTime.Now.AddSeconds(_saveInterval);
             }
-            else if (_mapChangedFilter.GetEntitiesCount() == 0 && _saveMark.GetEntitiesCount() == 0)
+            else if (_saveMark.GetEntitiesCount() == 0)
             {
                 return;
             }
@@ -98,15 +91,6 @@ namespace Tonarchy.MiniGame.Systems
                 ref FyreCurrency fyreCurrency = ref  _fyrePool.Get(fyreEntity);
                 _userRequests.SetBalance(fyreCurrency.Currency);
             }
-
-/*#if UNITY_EDITOR
-            string path = System.IO.Path.Combine(Application.persistentDataPath, "save.json");
-            System.IO.File.WriteAllText(path, save);
-#else
-
-#endif
-            //PlayerPrefs.SetString("Save", save);
-            //PlayerPrefs.Save();*/
         }
         
         [Serializable]
