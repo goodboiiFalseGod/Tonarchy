@@ -52,7 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IsRoot: 0
   InitialCount: 3
-  _sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
+  _sprite: {fileID: 21300000, guid: 16261acf7adacd3458edc547d1a48dcf, type: 3}
   _backgroundSprites:
   - Decoration: {fileID: 21300000, guid: afab079bf626b4e4fbd73ba3bbb125d5, type: 3}
     Chance: 0.5

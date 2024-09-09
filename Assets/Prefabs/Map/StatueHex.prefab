@@ -1064,10 +1064,6 @@ MonoBehaviour:
   _frontDecorationSpriteRenderer1: {fileID: 0}
   _frontDecorationSpriteRenderer2: {fileID: 0}
   _selectionView: {fileID: 0}
-  _aoIncomeView: {fileID: 0}
-  _currencyView: {fileID: 800158063013652561}
-  _aoIncomeText: {fileID: 0}
-  _fyreIncomeText: {fileID: 0}
   _collect: {fileID: 0}
   _lightningView: {fileID: 0}
   HoldAvailable: 0
@@ -1184,7 +1180,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: fc96a765f84cb9844bcf4e28da8a8563, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1271f5b42f8237241907671db4dfc59a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
