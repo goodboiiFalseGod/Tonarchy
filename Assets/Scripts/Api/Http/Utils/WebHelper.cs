@@ -14,7 +14,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 	{
 		private const string ContentType = "application/json";
 		
-		public static UniTask<TResultType> Post<TPayloadType, TResultType>(
+		public static async UniTask<TResultType> Post<TPayloadType, TResultType>(
 			string url,
 			TPayloadType payload,
 			ConnectionErrorView connectionErrorView,
@@ -22,30 +22,48 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 		) where TResultType : new()
 		{
 			var payloadJson = JsonConvert.SerializeObject(payload);
-			var webRequest = UnityWebRequest.Post(url, payloadJson, ContentType);
-			return SendChangeRequest<TResultType>(webRequest, connectionErrorView, payloadJson, headers);
+			return await Post<TResultType>(url, connectionErrorView, payloadJson, headers);
 		}
 
-		public static UniTask<TResultType> Post<TResultType>(
+		public static async UniTask<TResultType> Post<TResultType>(
 			string url,
 			ConnectionErrorView connectionErrorView,
+			string payload = "",
 			Dictionary<string, string> headers = null
 		) where TResultType : new()
 		{
-			var webRequest = UnityWebRequest.Post(url, string.Empty, ContentType);
-			return SendChangeRequest<TResultType>(webRequest, connectionErrorView, headers: headers);
-		}
+			var webRequest = UnityWebRequest.Post(url, payload, ContentType);
 
-		public static UniTask<TResultType> Put<TPayloadType, TResultType>(
-			string url,
-			TPayloadType payload,
-			ConnectionErrorView connectionErrorView,
-			Dictionary<string, string> headers = null
-		)
-		{
-			var payloadJson = JsonConvert.SerializeObject(payload);
-			var webRequest = UnityWebRequest.Put(url, payloadJson);
-			return SendChangeRequest<TResultType>(webRequest, connectionErrorView, payloadJson, headers);
+			using (webRequest)
+			{
+				webRequest.disposeUploadHandlerOnDispose = true;
+				if (headers != null)
+				{
+					webRequest.AddHeaders(headers);
+				}
+
+				webRequest.timeout = 60;
+
+				if (payload != null)
+				{
+					var webRequestUploadHandler = CreateUploadHandler(payload);
+					webRequest.uploadHandler = webRequestUploadHandler;
+				}
+
+				var answer = await webRequest.SendWebRequest();
+				var json = webRequest.downloadHandler.text;
+
+				if (answer == UnityWebRequest.Result.Success)
+					return ParseJsonResponse<TResultType>(answer, json, webRequest);
+
+				StringBuilder errorStringBuilder = new StringBuilder()
+					.AppendLine(answer.ToString())
+					.AppendLine(webRequest.responseCode.ToString())
+					.AppendLine(webRequest.error);
+
+				await connectionErrorView.RequestRetry(errorStringBuilder.ToString());
+				return await Post<TResultType>(url, connectionErrorView, payload, headers);
+			}
 		}
 
 		public static async UniTask<TResultType> Get<TResultType>(
@@ -76,45 +94,6 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 
 			await connectionErrorView.RequestRetry(errorStringBuilder.ToString());
 			return await Get<TResultType>(url, connectionErrorView, headers);
-		}
-
-		private static async UniTask<TResultType> SendChangeRequest<TResultType>(
-			UnityWebRequest request,
-			ConnectionErrorView connectionErrorView,
-			string payloadJson = null,
-			Dictionary<string, string> headers = null
-		)
-		{
-			using (request)
-			{
-				request.disposeUploadHandlerOnDispose = true;
-				if (headers != null)
-				{
-					request.AddHeaders(headers);
-				}
-
-				request.timeout = 60;
-
-				if (payloadJson != null)
-				{
-					var webRequestUploadHandler = CreateUploadHandler(payloadJson);
-					request.uploadHandler = webRequestUploadHandler;
-				}
-
-				var answer = await request.SendWebRequest();
-				var json = request.downloadHandler.text;
-
-				if (answer == UnityWebRequest.Result.Success)
-					return ParseJsonResponse<TResultType>(answer, json, request);
-
-				StringBuilder errorStringBuilder = new StringBuilder()
-					.AppendLine(answer.ToString())
-					.AppendLine(request.responseCode.ToString())
-					.AppendLine(request.error);
-
-				await connectionErrorView.RequestRetry(errorStringBuilder.ToString());
-				return await SendChangeRequest<TResultType>(request, connectionErrorView, payloadJson, headers);
-			}
 		}
 
 		private static TResultType ParseJsonResponse<TResultType>(UnityWebRequest.Result answer, string json,

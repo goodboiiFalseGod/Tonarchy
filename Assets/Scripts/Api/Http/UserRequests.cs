@@ -45,7 +45,7 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + string.Format(_postSetBalance, amount);
             var headers = GetAuthHeader();
-            var answer = await Request.Post<User>(url, _connectionErrorView, headers);
+            var answer = await Request.Post<User>(url, _connectionErrorView, headers: headers);
             return answer;
         }
 
@@ -53,7 +53,7 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + _postResetBalance;
             var headers = GetAuthHeader();
-            var answer = await Request.Post<User>(url, _connectionErrorView, headers);
+            var answer = await Request.Post<User>(url, _connectionErrorView, headers: headers);
             return answer;
         }
     }
