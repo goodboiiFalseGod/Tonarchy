@@ -19,7 +19,7 @@ namespace Tonarchy.MiniGame.Systems
         private EcsFilter _saveMark;
         private EcsFilter _globalFyre;
         private DateTime _nextSave;
-        private readonly int _saveInterval = 60;
+        private const int SAVE_INTERVAL = 60;
 
         public void Init(IEcsSystems systems)
         {
@@ -31,7 +31,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _globalFyre = world.Filter<FyreCurrency>().Inc<Global>().End();
 
-            _nextSave = DateTime.Now.AddSeconds(_saveInterval);
+            _nextSave = DateTime.Now.AddSeconds(SAVE_INTERVAL);
         }
 
         public SaveSystem(GameSaveRequests gameSaveRequests, UserRequests userRequests)
@@ -44,15 +44,13 @@ namespace Tonarchy.MiniGame.Systems
         {
             if (DateTime.Now >= _nextSave)
             {
-                _nextSave = DateTime.Now.AddSeconds(_saveInterval);
+                _nextSave = DateTime.Now.AddSeconds(SAVE_INTERVAL);
             }
             else if (_saveMark.GetEntitiesCount() == 0)
             {
                 return;
             }
-            
-            string save = String.Empty;
-            
+
             SaveStruct saveStruct = new SaveStruct
             {
                 Items = new List<List<HeaderStruct>>()
@@ -85,14 +83,18 @@ namespace Tonarchy.MiniGame.Systems
             save = JsonConvert.SerializeObject(saveStruct);
 
             _gameSaveRequests.SaveGame(save);
+            SetFyreBalance();
+        }
 
+        private void SetFyreBalance()
+        {
             foreach (int fyreEntity in _globalFyre)
             {
                 ref FyreCurrency fyreCurrency = ref  _fyrePool.Get(fyreEntity);
                 _userRequests.SetBalance(fyreCurrency.Currency);
             }
         }
-        
+
         [Serializable]
         public struct SaveStruct
         {
