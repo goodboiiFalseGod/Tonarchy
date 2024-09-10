@@ -13,7 +13,8 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 	public static class Request
 	{
 		private const string ContentType = "application/json";
-		
+		private const int WEB_REQUEST_TIMEOUT = 15;
+
 		public static async UniTask<TResultType> Post<TPayloadType, TResultType>(
 			string url,
 			TPayloadType payload,
@@ -42,7 +43,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 					webRequest.AddHeaders(headers);
 				}
 
-				webRequest.timeout = 60;
+				webRequest.timeout = WEB_REQUEST_TIMEOUT;
 
 				if (payload != null)
 				{
@@ -78,7 +79,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 				webRequest.AddHeaders(headers);
 			}
 
-			webRequest.timeout = 60;
+			webRequest.timeout = WEB_REQUEST_TIMEOUT;
 
 			var answer = await webRequest.SendWebRequest();
 
