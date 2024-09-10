@@ -6,7 +6,6 @@ using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Requests.DTO;
 using Tonarchy.MiniGame.UI;
-using UnityEngine;
 using UnityEngine.Networking;
 
 namespace Tonarchy.MiniGame.Api.Http.Utils
@@ -75,7 +74,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 				.AppendLine(webRequest.responseCode.ToString())
 				.AppendLine(webRequest.error);
 
-			await connectionErrorView.Show(errorStringBuilder.ToString());
+			await connectionErrorView.RequestRetry(errorStringBuilder.ToString());
 			return await Get<TResultType>(url, connectionErrorView, headers);
 		}
 
@@ -113,7 +112,7 @@ namespace Tonarchy.MiniGame.Api.Http.Utils
 					.AppendLine(request.responseCode.ToString())
 					.AppendLine(request.error);
 
-				await connectionErrorView.Show(errorStringBuilder.ToString());
+				await connectionErrorView.RequestRetry(errorStringBuilder.ToString());
 				return await SendChangeRequest<TResultType>(request, connectionErrorView, payloadJson, headers);
 			}
 		}
