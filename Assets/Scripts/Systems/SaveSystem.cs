@@ -15,6 +15,7 @@ namespace Tonarchy.MiniGame.Systems
         private readonly GameSaveRequests _gameSaveRequests;
         private readonly UserRequests _userRequests;
         private EcsPool<FyreCurrency> _fyrePool;
+        private EcsFilter _gridUpdated;
         private EcsFilter _savableEntityFilter;
         private EcsFilter _saveMark;
         private EcsFilter _globalFyre;
@@ -27,6 +28,7 @@ namespace Tonarchy.MiniGame.Systems
 
             _savableEntityFilter = world.Filter<SavableEntity>().End();
             _saveMark = world.Filter<SaveMark>().End();
+            _gridUpdated = world.Filter<GridUpdated>().End();
             _fyrePool = world.GetPool<FyreCurrency>();
 
             _globalFyre = world.Filter<FyreCurrency>().Inc<Global>().End();
@@ -46,7 +48,7 @@ namespace Tonarchy.MiniGame.Systems
             {
                 _nextSave = DateTime.Now.AddSeconds(SAVE_INTERVAL);
             }
-            else if (_saveMark.GetEntitiesCount() == 0)
+            else if (_saveMark.GetEntitiesCount() == 0 && _gridUpdated.GetEntitiesCount() == 0)
             {
                 return;
             }
