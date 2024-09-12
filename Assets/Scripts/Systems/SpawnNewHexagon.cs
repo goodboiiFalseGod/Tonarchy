@@ -15,7 +15,7 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class SpawnNewHexagon : IEcsInitSystem
     {
-        private Dictionary<Vector2Int, List<HexagonView>> _positionView;
+        public static Dictionary<Vector2Int, List<HexagonView>> _positionView;
         
         private const int GroundLayer = 0;
         private readonly MapConfig _mapConfig;

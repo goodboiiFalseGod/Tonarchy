@@ -54,6 +54,8 @@ namespace Tonarchy.MiniGame.Systems
                 ref Hexagon hexagon = ref _hexagonPool.Get(heldHexagonEntity);
 
                 HexagonView hexagonView = hexagon.View;
+
+                SpawnNewHexagon._positionView[hexagon.Position].Remove(hexagonView);
                 
                 DeleteHexagon(hexagonView, hexagon.HexagonPrefab);
 

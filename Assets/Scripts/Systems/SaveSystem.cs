@@ -80,7 +80,7 @@ namespace Tonarchy.MiniGame.Systems
                 }
             }
             
-            save = JsonConvert.SerializeObject(saveStruct);
+            string save = JsonConvert.SerializeObject(saveStruct);
 
             _gameSaveRequests.SaveGame(save);
             SetFyreBalance();
