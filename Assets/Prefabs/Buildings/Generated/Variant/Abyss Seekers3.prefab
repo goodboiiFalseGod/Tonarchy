@@ -57,7 +57,7 @@ MonoBehaviour:
   InitialCount: 0
   _sprite: {fileID: 21300000, guid: 4cca8751cfed644499b2e2ca425dd4a9, type: 3}
   _backgroundSprites: []
-  _layer: 1
+  _layer: 2
   DecorationAppearChance: 1
   ConvertToDecorationChances: []
 --- !u!114 &1963769337059287669

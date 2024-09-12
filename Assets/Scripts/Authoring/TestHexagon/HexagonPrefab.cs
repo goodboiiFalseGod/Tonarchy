@@ -47,7 +47,7 @@ namespace Tonarchy.MiniGame.Authoring.TestHexagon
         public enum  HexagonLayers
         {
             Ground = 0,
-            Building = 1
+            Building = 2
         }
 
         public void Initialize(

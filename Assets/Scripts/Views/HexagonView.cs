@@ -70,17 +70,14 @@ namespace Tonarchy.MiniGame.Views
         public void SetBackgroundDecoration(Sprite newBackgroundDecorationSprite)
         {
 	        _bgDecorationSpriteRenderer.sprite = newBackgroundDecorationSprite;
-
-	        if (Random.value > 0.5f)
-	        {
-		        float xOffset = _bgDecorationSpriteRenderer.sprite.pivot.x - 50f;
-		        _bgDecorationSpriteRenderer.gameObject.transform.position = new Vector3(
-			        _bgDecorationSpriteRenderer.gameObject.transform.position.x - xOffset * 0.001f,
-			        _bgDecorationSpriteRenderer.gameObject.transform.position.y,
-			        _bgDecorationSpriteRenderer.gameObject.transform.position.z);
-		        _bgDecorationSpriteRenderer.flipX = true;
-	        }
-        }
+	        
+	        float xOffset = _bgDecorationSpriteRenderer.sprite.pivot.x - 50f;
+	        _bgDecorationSpriteRenderer.gameObject.transform.position = new Vector3(
+		        _bgDecorationSpriteRenderer.gameObject.transform.position.x - xOffset * 0.001f,
+		        _bgDecorationSpriteRenderer.gameObject.transform.position.y,
+		        _bgDecorationSpriteRenderer.gameObject.transform.position.z);
+	        _bgDecorationSpriteRenderer.flipX = true;
+        }	
         public void SetForegroundDecoration1(Sprite newBackgroundDecorationSprite)
         {
 	        _frontDecorationSpriteRenderer1.sprite = newBackgroundDecorationSprite;
