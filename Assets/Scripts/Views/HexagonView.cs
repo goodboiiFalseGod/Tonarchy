@@ -77,34 +77,11 @@ namespace Tonarchy.MiniGame.Views
 		        _bgDecorationSpriteRenderer.gameObject.transform.position.y,
 		        _bgDecorationSpriteRenderer.gameObject.transform.position.z);
 	        _bgDecorationSpriteRenderer.flipX = true;
-        }	
-        public void SetForegroundDecoration1(Sprite newBackgroundDecorationSprite)
-        {
-	        _frontDecorationSpriteRenderer1.sprite = newBackgroundDecorationSprite;
-
-	        if (Random.value > 0.5f)
-	        {
-		        float xOffset = _frontDecorationSpriteRenderer1.sprite.pivot.x - 50f;
-		        _frontDecorationSpriteRenderer1.gameObject.transform.position = new Vector3(
-			        _frontDecorationSpriteRenderer1.gameObject.transform.position.x - xOffset * 0.001f,
-			        _frontDecorationSpriteRenderer1.gameObject.transform.position.y,
-			        _frontDecorationSpriteRenderer1.gameObject.transform.position.z);
-		        _frontDecorationSpriteRenderer1.flipX = true;
-	        }
         }
-        public void SetForegroundDecoration2(Sprite newBackgroundDecorationSprite)
-        {
-	        _frontDecorationSpriteRenderer2.sprite = newBackgroundDecorationSprite;
 
-	        if (Random.value > 0.5f)
-	        {
-		        float xOffset = _frontDecorationSpriteRenderer2.sprite.pivot.x - 50f;
-		        _frontDecorationSpriteRenderer2.gameObject.transform.position = new Vector3(
-			        _frontDecorationSpriteRenderer2.gameObject.transform.position.x - xOffset * 0.001f,
-			        _frontDecorationSpriteRenderer2.gameObject.transform.position.y,
-			        _frontDecorationSpriteRenderer2.gameObject.transform.position.z);
-		        _frontDecorationSpriteRenderer2.flipX = true;
-	        }
+        public void DisableDecorations()
+        {
+	        _bgDecorationSpriteRenderer.gameObject.SetActive(false);
         }
 
 		public void SetSelection(SelectionView.SelectionType selectionType)

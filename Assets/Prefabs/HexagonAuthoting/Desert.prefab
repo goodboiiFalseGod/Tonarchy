@@ -55,30 +55,10 @@ MonoBehaviour:
   InitialCount: 3
   _sprite: {fileID: 21300000, guid: a2dded991b57e8248a17ef3027501d45, type: 3}
   _backgroundSprites:
-  - Decoration: {fileID: 21300000, guid: 0e0fb95185415e446ab1d886363866b4, type: 3}
-    Chance: 0.15
-  - Decoration: {fileID: 21300000, guid: d09a9aa4640057645a06e686987a629a, type: 3}
+  - Decoration: {fileID: 21300000, guid: 16dacc87c49d18e448dfdf260820fb61, type: 3}
     Chance: 0.5
-  - Decoration: {fileID: 21300000, guid: 995af348d5a08a6489b7f6eba400e2fd, type: 3}
-    Chance: 0.3
-  - Decoration: {fileID: 21300000, guid: b89664b1685feab40938472ecbdba9cc, type: 3}
-    Chance: 0.3
-  - Decoration: {fileID: 21300000, guid: 14cbd4ada38c69e44900f9defdbaa0a9, type: 3}
-    Chance: 0.1
-  - Decoration: {fileID: 21300000, guid: 14786714e20b0244d960b04c70186b1c, type: 3}
-    Chance: 0.2
-  - Decoration: {fileID: 21300000, guid: 15ebe2649e3916d4c8d7a5b76b4d2930, type: 3}
-    Chance: 0.1
-  - Decoration: {fileID: 21300000, guid: 8e46a1783995c964397cce0dc546c400, type: 3}
-    Chance: 0.2
-  - Decoration: {fileID: 21300000, guid: 37be328ee5ba37941ad1eac140213472, type: 3}
-    Chance: 0.2
-  - Decoration: {fileID: 21300000, guid: 29b7689bb918b4b408d4812666c7df62, type: 3}
-    Chance: 0.25
-  - Decoration: {fileID: 21300000, guid: 4bcca78fe6d435f4ea022840cdc5e221, type: 3}
-    Chance: 0.25
-  - Decoration: {fileID: 21300000, guid: fc4a1883aa347c944b414464c82674cb, type: 3}
-    Chance: 0.25
+  - Decoration: {fileID: 21300000, guid: 21adc20079a01f74fbcab40fea83230e, type: 3}
+    Chance: 0.5
   _layer: 0
   DecorationAppearChance: 0.25
   ConvertToDecorationChances: []

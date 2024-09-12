@@ -15,6 +15,8 @@ namespace Tonarchy.MiniGame.Systems
 {
     public class SpawnNewHexagon : IEcsInitSystem
     {
+        private Dictionary<Vector2Int, List<HexagonView>> _positionView;
+        
         private const int GroundLayer = 0;
         private readonly MapConfig _mapConfig;
         private readonly MapView _mapView;
@@ -49,6 +51,7 @@ namespace Tonarchy.MiniGame.Systems
         
         public void Init(IEcsSystems systems)
         {
+            _positionView = new Dictionary<Vector2Int, List<HexagonView>>();
             _world = systems.GetWorld();
             _hexagonPool = _world.GetPool<Hexagon>();
             _hexagonPreviewPool = _world.GetPool<HexagonPreview>();
@@ -127,6 +130,21 @@ namespace Tonarchy.MiniGame.Systems
                 _hexagonPreviewPool.Del(selClickedEntity);
 
                 RandomizeDecorations(ref hexagon);
+                
+                if (!_positionView.ContainsKey(hexagon.Position))
+                {
+                    _positionView[hexagon.Position] = new List<HexagonView>();
+                }
+                
+                _positionView[hexagon.Position].Add(hexagon.View);
+
+                if (_positionView[hexagon.Position].Count() > 1)
+                {
+                    foreach (var hexagonView in _positionView[hexagon.Position])
+                    {
+                        hexagonView.DisableDecorations();
+                    }
+                }
                 
                 int gridUpdatedEvent = _world.NewEntity();
                 _gridUpdatedPool.Add(gridUpdatedEvent);
@@ -221,6 +239,7 @@ namespace Tonarchy.MiniGame.Systems
                 
                 hexagonPrefab.EntityAuthoring.InitializeEntity(serializableHexagonEntity, _world);
                 hexagon.View = _mapView.InstantiateHexagon(LogicalToReal(serializableHexagon.Position, false));
+                
                 hexagon.View.Initialize(hexagonPrefab.Sprite, hexagonPrefab.name);
                 hexagon.HexagonPrefab = hexagonPrefab;
                 hexagon.Position = serializableHexagon.Position;
@@ -232,6 +251,21 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
                 
                 RandomizeDecorations(ref hexagon);
+                
+                if (!_positionView.ContainsKey(serializableHexagon.Position))
+                {
+                    _positionView[serializableHexagon.Position] = new List<HexagonView>();
+                }
+                
+                _positionView[serializableHexagon.Position].Add(hexagon.View);
+
+                if (_positionView[serializableHexagon.Position].Count() > 1)
+                {
+                    foreach (var hexagonView in _positionView[serializableHexagon.Position])
+                    {
+                        hexagonView.DisableDecorations();
+                    }
+                }
             }
         }
         
