@@ -14,6 +14,9 @@ namespace Tonarchy.MiniGame.Components
 		public Vector2Int Position { get; set; }
 		public HexagonPrefab HexagonPrefab { get; set; }
 		public AppearanceModifier AppearanceModifier { get; set; }
+		
+		public int DecorationID { get; set; }
+		
 		public JObject Serialize()
 		{
 			string name = HexagonPrefab.name;
@@ -21,7 +24,8 @@ namespace Tonarchy.MiniGame.Components
 			SerializableHexagon serializableHexagon = new()
 			{
 				Position = this.Position,
-				HexagonPrefabName = name
+				HexagonPrefabName = name,
+				DecorationID = this.DecorationID
 			};
 
 			return JObject.FromObject(serializableHexagon, JsonHelperSingleton.Instance.JsonSerializer);

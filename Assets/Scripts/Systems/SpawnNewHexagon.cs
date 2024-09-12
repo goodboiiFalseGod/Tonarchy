@@ -142,7 +142,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     foreach (var hexagonView in _positionView[hexagon.Position])
                     {
-                        hexagonView.DisableDecorations();
+                        hexagonView.ToggleDecorations(false);
                     }
                 }
                 
@@ -160,13 +160,17 @@ namespace Tonarchy.MiniGame.Systems
         {
             if (Random.value > hexagon.HexagonPrefab.DecorationAppearChance)
             {
+                hexagon.DecorationID = -1;
                 return;
             }
             
             // Randomize background decoration based on chance
             if (hexagon.HexagonPrefab.BackgroundSprites.Count > 0)
             {
-                Sprite selectedBackground = GetRandomDecoration(hexagon.HexagonPrefab.BackgroundSprites);
+                Sprite selectedBackground = GetRandomDecoration(hexagon.HexagonPrefab.BackgroundSprites, out int index);
+                
+                hexagon.DecorationID = index;
+                
                 if (selectedBackground != null)
                 {
                     hexagon.View.SetBackgroundDecoration(selectedBackground);
@@ -174,8 +178,31 @@ namespace Tonarchy.MiniGame.Systems
             }
         }
 
-        private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorationChances)
+        private void LoadDecorations(ref Hexagon hexagon)
         {
+            if (hexagon.HexagonPrefab.BackgroundSprites.Count <= hexagon.DecorationID)
+            {
+                return;
+            }
+
+            if (hexagon.DecorationID == -1)
+            {
+                return;
+            }
+
+            if (hexagon.DecorationID == -2)
+            {
+                RandomizeDecorations(ref hexagon);
+                return;
+            }
+            
+            hexagon.View.SetBackgroundDecoration(hexagon.HexagonPrefab.BackgroundSprites[hexagon.DecorationID].Decoration);
+        }
+
+        private Sprite GetRandomDecoration(List<HexagonPrefab.DecorationChance> decorationChances, out int index)
+        {
+            index = 0;
+            
             // Calculate the total weight of all decorations
             float totalWeight = 0f;
             foreach (var decorationChance in decorationChances)
@@ -204,6 +231,7 @@ namespace Tonarchy.MiniGame.Systems
                 currentSum += decorationChance.Chance;
                 if (randomValue <= currentSum)
                 {
+                    index = decorationChances.IndexOf(decorationChance);
                     return decorationChance.Decoration;
                 }
             }
@@ -248,8 +276,9 @@ namespace Tonarchy.MiniGame.Systems
                 hexagon.View.SetSelection(SelectionView.SelectionType.Disabled);
                 ref HexagonIncome hexagonIncome = ref _aoIncomePool.Get(serializableHexagonEntity);
                 hexagon.View.transform.position += Vector3.forward * hexagonPrefab.Layer;
+                hexagon.DecorationID = serializableHexagon.DecorationID;
                 
-                RandomizeDecorations(ref hexagon);
+                LoadDecorations(ref hexagon);
                 
                 if (!_positionView.ContainsKey(serializableHexagon.Position))
                 {
@@ -262,7 +291,7 @@ namespace Tonarchy.MiniGame.Systems
                 {
                     foreach (var hexagonView in _positionView[serializableHexagon.Position])
                     {
-                        hexagonView.DisableDecorations();
+                        hexagonView.ToggleDecorations(false);
                     }
                 }
             }

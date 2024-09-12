@@ -79,9 +79,9 @@ namespace Tonarchy.MiniGame.Views
 	        _bgDecorationSpriteRenderer.flipX = true;
         }
 
-        public void DisableDecorations()
+        public void ToggleDecorations(bool state)
         {
-	        _bgDecorationSpriteRenderer.gameObject.SetActive(false);
+	        _bgDecorationSpriteRenderer.gameObject.SetActive(state);
         }
 
 		public void SetSelection(SelectionView.SelectionType selectionType)

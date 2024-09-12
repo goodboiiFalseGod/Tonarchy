@@ -10,6 +10,7 @@ namespace Tonarchy.MiniGame.Components
     {
         public Vector2Int Position;
         public string HexagonPrefabName;
+        public int DecorationID;
     }
     
     public class SerializableHexagonConverter : JsonConverter<SerializableHexagon>
@@ -21,6 +22,17 @@ namespace Tonarchy.MiniGame.Components
             // Extract the "Position" object
             JToken position = jsonObject["Position"];
 
+            int decorationID = 0;
+            
+            try
+            {
+                decorationID = (int)jsonObject["DecorationID"];
+            }
+            catch (Exception e)
+            {
+                decorationID = -2;
+            }
+            
             // Create a new instance of SerializableHexagon
             return new SerializableHexagon
             {
@@ -28,7 +40,8 @@ namespace Tonarchy.MiniGame.Components
                     (int)position["x"],
                     (int)position["y"]
                 ),
-                HexagonPrefabName = (string)jsonObject["HexagonPrefabName"]
+                HexagonPrefabName = (string)jsonObject["HexagonPrefabName"],
+                DecorationID = decorationID
             };
         }
 
@@ -46,6 +59,9 @@ namespace Tonarchy.MiniGame.Components
         
             writer.WritePropertyName("HexagonPrefabName");
             writer.WriteValue(value.HexagonPrefabName);
+            
+            writer.WritePropertyName("DecorationID");
+            writer.WriteValue(value.DecorationID);
         
             writer.WriteEndObject();
         }
