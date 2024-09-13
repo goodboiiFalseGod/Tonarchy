@@ -23,12 +23,15 @@ namespace Tonarchy.MiniGame.Api.Http.DTO
 
         [JsonProperty(PropertyName = "fyre")]
         public long Fyre { get; set; }
-        
+
         [JsonProperty(PropertyName = "questFyre")]
         public long QuestFyre { get; set; }
 
         [JsonProperty(PropertyName = "level")]
         public int Level { get; set; }
+
+        [JsonProperty(PropertyName = "hexagonCompensation")]
+        public int HexagonCompensation { get; set; }
     }
 
     [Serializable]

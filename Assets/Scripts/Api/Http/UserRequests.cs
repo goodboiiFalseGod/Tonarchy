@@ -15,6 +15,8 @@ namespace Tonarchy.MiniGame.Api.Http
         private readonly string _postResetBalance = $"{Root}/reset";
         private readonly string _postAddIncome = $"{Root}/{{0}}";
         private readonly string _postSetBalance = $"{Root}/set/{{0}}";
+        private readonly string _getCompensation = $"{Root}/compensation";
+        private readonly string _resetCompensation = $"{Root}/compensation";
         private ConnectionErrorView _connectionErrorView;
 
         public UserRequests(IMiniAppApi miniApp, ConnectionErrorView connectionErrorView)
@@ -37,10 +39,15 @@ namespace Tonarchy.MiniGame.Api.Http
         {
             var url = _uri + string.Format(_postAddIncome, newIncome);
             var headers = GetAuthHeader();
-            var answer = await Request.Post<int, UserDTO>(url, newIncome, _connectionErrorView, headers);
+            var answer = await Request.Post<int, UserDTO>(
+                url,
+                newIncome,
+                _connectionErrorView,
+                headers
+            );
             return answer;
         }
-        
+
         public async UniTask<User> SetBalance(int amount)
         {
             var url = _uri + string.Format(_postSetBalance, amount);
@@ -54,6 +61,23 @@ namespace Tonarchy.MiniGame.Api.Http
             var url = _uri + _postResetBalance;
             var headers = GetAuthHeader();
             var answer = await Request.Post<User>(url, _connectionErrorView, headers: headers);
+            return answer;
+        }
+
+        public async UniTask<int> GetCompensation()
+        {
+            var url = _uri + _getCompensation;
+            var headers = GetAuthHeader();
+            var answer = await Request.Get<int>(url, _connectionErrorView, headers: headers);
+            return answer;
+        }
+
+        public async UniTask<User> ResetCompensation()
+        {
+            var url = _uri + _resetCompensation;
+            var headers = GetAuthHeader();
+            var answer = await Request.Post<User>(url, _connectionErrorView, headers: headers);
+
             return answer;
         }
     }
