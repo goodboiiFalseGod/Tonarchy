@@ -51,7 +51,7 @@ namespace Tonarchy.MiniGame.Core.ECS
 				.Add(_systemFactory.Create<CameraInitiateSystem>())
 				.Add(_systemFactory.Create<CameraFocusOffsetSystem>())
 				.Add(_systemFactory.Create<CameraCentralizeSystem>())
-				
+				.Add(_systemFactory.Create<LoadFyreSystem>())
 				.Add(_systemFactory.Create<SpawnNewHexagon>())
 				.Add(_systemFactory.Create<VerifyBuildings>())
 				.Add(_systemFactory.Create<DeleteMarkedHexagons>())

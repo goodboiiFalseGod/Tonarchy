@@ -6,7 +6,6 @@ using Leopotam.EcsLite;
 using Newtonsoft.Json;
 using Tonarchy.MiniGame.Api.Http;
 using Tonarchy.MiniGame.Components;
-using UnityEngine;
 
 namespace Tonarchy.MiniGame.Systems
 {

@@ -12,9 +12,8 @@ namespace Tonarchy.MiniGame.Systems
     {
         private readonly FyreCurrencyView _fyreCurrencyView;
         private readonly IncomesSettings _incomesSettings;
-        private EcsPool<SavableEntity> _saveableEntityPool;
+        
         private EcsPool<FyreCurrency> _fyreCurrencyPool;
-        private EcsPool<Global> _globalPool;
         private EcsPool<Hexagon> _hexagonPool;
 
         private EcsFilter _clickedHexagonFilter;
@@ -31,17 +30,13 @@ namespace Tonarchy.MiniGame.Systems
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _saveableEntityPool = world.GetPool<SavableEntity>();
             _fyreCurrencyPool = world.GetPool<FyreCurrency>();
-            _globalPool = world.GetPool<Global>();
             _hexagonPool = world.GetPool<Hexagon>();
 
             _clickedHexagonFilter = world.Filter<Clicked>().Inc<Hexagon>().Inc<FyreCurrency>().End();
             _heldHexagonFilter = world.Filter<Held>().Inc<Hexagon>().Inc<FyreCurrency>().End();
             _globalFyreCurrencyFilter = world.Filter<FyreCurrency>().Inc<Global>().End();
             _fyreCurrencyFilter = world.Filter<FyreCurrency>().Inc<Hexagon>().End();
-
-            Load(world);
         }
 
         public void Run(IEcsSystems systems)
@@ -87,31 +82,6 @@ namespace Tonarchy.MiniGame.Systems
                 globalFyreCurrency.Currency += fyreCurrency.Currency;
                 fyreCurrency.Currency = 0;
                 _fyreCurrencyView.SetCurrency(globalFyreCurrency.Currency, hexagon.View);
-            }
-        }
-
-        private void Load(EcsWorld world)
-        {
-            EcsFilter fyreCurrencyFilter = world.Filter<FyreCurrency>().Exc<Hexagon>().End();
-
-            if (fyreCurrencyFilter.GetEntitiesCount() == 0)
-            {
-                int newEntity = world.NewEntity();
-                _globalPool.Add(newEntity);
-                _saveableEntityPool.Add(newEntity);
-                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Add(newEntity);
-                fyreCurrency.Currency = 0;
-                fyreCurrency.NextIncomeTime = DateTime.Now;
-                _fyreCurrencyView.SetCurrency(fyreCurrency.Currency);
-                return;
-            }
-
-            foreach (int fyreCurrencyEntity in fyreCurrencyFilter)
-            {
-                _globalPool.Add(fyreCurrencyEntity);
-                _saveableEntityPool.Add(fyreCurrencyEntity);
-                ref FyreCurrency fyreCurrency = ref _fyreCurrencyPool.Get(fyreCurrencyEntity);
-                _fyreCurrencyView.SetCurrency(fyreCurrency.Currency);
             }
         }
     }
